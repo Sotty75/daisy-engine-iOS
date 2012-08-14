@@ -13,6 +13,8 @@
 
 @implementation DSOpenGLES1Renderer
 
+#pragma mark -
+#pragma mark Initialization Methods
 - (id) init
 {
     if (self = [super init])
@@ -45,41 +47,14 @@
     glGetRenderbufferParameterivOES(GL_RENDERBUFFER_OES, GL_RENDERBUFFER_WIDTH_OES, &m_width);
     glGetRenderbufferParameterivOES(GL_RENDERBUFFER_OES, GL_RENDERBUFFER_HEIGHT_OES, &m_height);
 
-    //...combined stencil/depth buffer is not supported in iOS simulator
-    NSString *rendererDescription = [NSString stringWithUTF8String:(const char*)glGetString(GL_RENDERER)];
+    //...create the depth/stencil combined buffer
+    glGenRenderbuffersOES(1, &m_depthstencilRenderBuffer);
+    glBindRenderbufferOES(GL_RENDERBUFFER_OES, m_depthstencilRenderBuffer);
     
-    //...if using the software renderer, use two separate buffers
-    if ([rendererDescription isEqualToString:@"Apple lklkjSoftware Renderer"])
-    {
-        //...create the depth buffer
-        glGenRenderbuffersOES(1, &m_depthRenderBuffer);
-        glBindRenderbufferOES(GL_RENDERBUFFER_OES, m_depthRenderBuffer);
-        
-        //...attach the depth buffer to the frame buffer (n iOS 4.0 and later, separate stencil buffers are not supported).
-        glRenderbufferStorageOES(GL_RENDERBUFFER_OES, GL_DEPTH_COMPONENT16_OES, m_width, m_height);
-        glFramebufferRenderbufferOES(GL_FRAMEBUFFER_OES, GL_DEPTH_ATTACHMENT_OES, GL_RENDERBUFFER_OES, m_depthRenderBuffer);
-        glFramebufferRenderbufferOES(GL_FRAMEBUFFER_OES, GL_STENCIL_ATTACHMENT_OES, GL_RENDERBUFFER_OES, m_depthRenderBuffer);
-
-        //...create the stencil buffer
-        glGenRenderbuffersOES(1, &m_stencilRenderBuffer);
-        glBindRenderbufferOES(GL_RENDERBUFFER_OES, m_stencilRenderBuffer);
-        
-        //...attach the srencil buffer to the frame buffer (n iOS 4.0 and later, separate stencil buffers are not supported).
-        glRenderbufferStorageOES(GL_RENDERBUFFER_OES, GL_STENCIL_INDEX8_OES, m_width, m_height);
-        glFramebufferRenderbufferOES(GL_FRAMEBUFFER_OES, GL_DEPTH_ATTACHMENT_OES, GL_RENDERBUFFER_OES, m_stencilRenderBuffer);
-        glFramebufferRenderbufferOES(GL_FRAMEBUFFER_OES, GL_STENCIL_ATTACHMENT_OES, GL_RENDERBUFFER_OES, m_stencilRenderBuffer);        
-    }
-    else
-    {
-        //...create the depth/stencil combined buffer
-        glGenRenderbuffersOES(1, &m_depthstencilRenderBuffer);
-        glBindRenderbufferOES(GL_RENDERBUFFER_OES, m_depthstencilRenderBuffer);
-        
-        //...attach the depth/stencil buffer to the frame buffer (n iOS 4.0 and later, separate stencil buffers are not supported).
-        glRenderbufferStorageOES(GL_RENDERBUFFER_OES, GL_DEPTH24_STENCIL8_OES, m_width, m_height);
-        glFramebufferRenderbufferOES(GL_FRAMEBUFFER_OES, GL_DEPTH_ATTACHMENT_OES, GL_RENDERBUFFER_OES, m_depthstencilRenderBuffer);
-        glFramebufferRenderbufferOES(GL_FRAMEBUFFER_OES, GL_STENCIL_ATTACHMENT_OES, GL_RENDERBUFFER_OES, m_depthstencilRenderBuffer);
-    }
+    //...attach the depth/stencil buffer to the frame buffer (n iOS 4.0 and later, separate stencil buffers are not supported).
+    glRenderbufferStorageOES(GL_RENDERBUFFER_OES, GL_DEPTH24_STENCIL8_OES, m_width, m_height);
+    glFramebufferRenderbufferOES(GL_FRAMEBUFFER_OES, GL_DEPTH_ATTACHMENT_OES, GL_RENDERBUFFER_OES, m_depthstencilRenderBuffer);
+    glFramebufferRenderbufferOES(GL_FRAMEBUFFER_OES, GL_STENCIL_ATTACHMENT_OES, GL_RENDERBUFFER_OES, m_depthstencilRenderBuffer);
 
     //...rebind the color buffer as current render buffer (it was replaced by the depth buffer
     glBindRenderbufferOES(GL_RENDERBUFFER_OES, m_colorRenderBuffer);
