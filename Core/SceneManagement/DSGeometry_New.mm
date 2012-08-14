@@ -221,7 +221,7 @@
 
 #pragma mark -
 #pragma mark Render State Update Methods
-- (void) propagateStateToChildren:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack
+- (void) applyRenderState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack
 {
     //...update the geometry state
     for (int i = 0; i < DS_GLOBALSTATE_MAXSTATE; ++i)

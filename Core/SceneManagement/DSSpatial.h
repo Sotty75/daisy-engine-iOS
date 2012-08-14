@@ -75,11 +75,11 @@
 - (void) removeAllLights;
 
 // Render state update
-- (void) updateRS:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
+- (void) updateRenderState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
 - (void) propagateStateFromRoot:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
 - (void) pushState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
 - (void) popState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
-- (void) propagateStateToChildren:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
+- (void) applyRenderState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
 
 // Draw Scene Methods
 - (void) onDrawWithRenderer:(DSRenderer*)renderer noCullEnabled:(BOOL)noCull;

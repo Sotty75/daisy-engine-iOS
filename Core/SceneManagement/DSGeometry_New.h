@@ -60,7 +60,7 @@
 - (void) updateWorldBound;
 
 // Render State Update
-- (void) propagateStateToChildren:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
+- (void) applyRenderState:(NSMutableArray *)globalStateStack andLightStack:(DSStack *)lightStack;
 
 // Draw Scene Methods
 - (void) drawWithRenderer:(DSRenderer*)renderer noCullEnabled:(BOOL)noCull;

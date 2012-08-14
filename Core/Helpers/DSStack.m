@@ -26,7 +26,6 @@
 
 - (void)dealloc {
     [m_array release];
-    [self dealloc];
     [super dealloc];
 }
 

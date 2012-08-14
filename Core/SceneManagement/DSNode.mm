@@ -195,13 +195,13 @@
 
 #pragma mark -
 #pragma mark Render State Update Methods
-- (void) propagateStateToChildren:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack
+- (void) applyRenderState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack
 {
     for (DSSpatial *child in m_children)    
     {
         if (child != nil)
         {
-            [child updateRS:globalStateStack andLightStack:lightStack];
+            [child updateRenderState:globalStateStack andLightStack:lightStack];
         }
     }
 }

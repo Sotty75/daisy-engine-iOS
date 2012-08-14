@@ -17,6 +17,8 @@
 #import "DSParametricKleinBottle.h"
 #import "DSMeshSurface.h"
 #import "DSMeshReader.h"
+#import "DSNode.h"
+#import "DSLight_New.h"
 #import "DSTriMesh.h"
 
 
@@ -26,8 +28,14 @@
     DSGeometry *meshGeometry;
     DSGeometry *disk;
     
+    //...new scene;
     DSGeometry_New *meshGeometry_new;
-    DSTriMesh *dado;
+    DSNode *root;
+    DSLight_New *light;
+    DSTriMesh *dice;
 }
+
+- (void) buildScene;
+
 
 @end

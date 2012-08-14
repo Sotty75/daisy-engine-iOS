@@ -233,7 +233,7 @@
 #pragma mark -
 #pragma mark Render State Update Methods
 
-- (void) updateRS:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack
+- (void) updateRenderState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack
 {
     // ...the initiator is responsible to 
     // allocate and deallocate the stack
@@ -260,7 +260,7 @@
         }
         
         // ...stack has no lights initially
-        DSStack *lightStack = [[DSStack alloc] init];
+        lightStack = [[DSStack alloc] init];
         
         // ...traverse tree to root and push states from root to this node
         [self propagateStateFromRoot:globalStateStack andLightStack:lightStack];
@@ -271,19 +271,17 @@
         [self pushState:globalStateStack andLightStack:lightStack];
     }
     
-    // ...propagate the new states to the subtree rooted here
-    [self propagateStateToChildren:globalStateStack andLightStack:lightStack];
+    // ...propagate the new states to the subtree rooted here or, if geometry, copy states to geometry
+    [self applyRenderState:globalStateStack andLightStack:lightStack];
+    
+    // ...pop states at this node
+    [self popState:globalStateStack andLightStack:lightStack];
     
     if (isInitiator)
     {
         // ...release the memory once the up-down traversal has been completed
         [globalStateStack release];
         [lightStack release];
-    }
-    else
-    {
-        // ...pop states at this node
-        [self popState:globalStateStack andLightStack:lightStack];
     }
     
     return;
@@ -335,7 +333,7 @@
 }
 
 // The actual implementation is present in the Node and Geometry classes
-- (void) propagateStateToChildren:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack
+- (void) applyRenderState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack
 {
     return;
 }

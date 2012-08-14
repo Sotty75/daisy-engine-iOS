@@ -85,7 +85,7 @@
         // on cammera change and eventually from a node controller
         [[m_scene getRootNode] updateControllersWithTimeStep:timeStep];
         [[m_scene getRootNode] updateGSWithTimeStep:timeStep isInitiator:true];
-        [[m_scene getRootNode] updateRS:nil andLightStack:nil];
+        [[m_scene getRootNode] updateRenderState:nil andLightStack:nil];
     }
 }
 

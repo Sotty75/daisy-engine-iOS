@@ -18,38 +18,39 @@
 
 - (DSSpatial *) getRootNode
 {
-    return (DSSpatial*)dado;
+    return (DSSpatial*)root;
 }
 
 - (id) init
 {
     if (self = [super init]) 
     {
-        
-        // DSMeshReader *reader = [[DSMeshReader alloc] init];
-        // DSMeshSurface *mesh = [reader CreateMeshFromObj:@"dado" withDrawElements:YES];
-        // meshGeometry = [[DSGeometry alloc] init];
-        // [meshGeometry createFromMesh:mesh];
-
-        // DSParametricTrefoilKnot *knotSurface =[ [DSParametricTrefoilKnot alloc] initWithScale:1.6f];
-        // knot = [[DSGeometry alloc] init];
-        // [knot createFromSurface:knotSurface withTexture:@"Grid16"];
-        // [knotSurface release];
-        // [reader release];
-        
-        // meshGeometry_new = [[DSGeometry_New alloc] init];
-        
-        dado = [[DSTriMesh alloc] initWithObjFile:@"dado"];
-        
+        [self buildScene];
     }
 
     return self;
 }
 
+- (void) buildScene
+{
+    root = [[DSNode alloc] init];
+    light = [[DSLight_New alloc] init];
+    dice = [[DSTriMesh alloc] initWithObjFile:@"dado"];
+    
+    [root attachChild:dice];
+    [root setLight:light];
+}
+
+- (void) releaseScene
+{
+    [dice release];
+    [light release];
+    [root release];
+}
+
 - (void) dealloc
 {
-    [dado release];
-    [knot release];
+    [self releaseScene];
     [super dealloc];
 }
 @end
