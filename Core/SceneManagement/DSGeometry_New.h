@@ -1,0 +1,68 @@
+//
+//  DSGeometry_New.h
+//  Chapter6
+//
+//  Created by Luca Paolo Sotgiu on 5/8/12.
+//  Copyright (c) 2012 Sotty Systems. All rights reserved.
+//
+
+#import "DSSpatial.h"
+#import "DSTypes.h"
+#import "DSGlobalState.h"
+#import "DSBoundingVolume.h"
+
+@interface DSGeometry_New : DSSpatial
+{
+    // Geometry Type and Format Definitions
+    DSGeometryType m_geometryType;
+    DSGeometryFormat m_geometryFormat;
+     
+    // Geometry array size and elements count
+    GLuint m_indexesArraySize;
+    GLuint m_interleavedArraySize;
+    GLuint m_elementsCount;
+    
+    // Geometry Information for Mesh Rendering,
+    // data is interleaved (vertices, normals and texture) depending on the geometry format
+    // Format depends on the Geometry Format value
+    GLuint *m_indexesArray;
+    GLfloat *m_interleavedArray;
+    
+    // Model Bound
+    DSSphereBoundingVolume* m_modelBound;
+
+    // Global State
+    NSMutableArray* m_states;
+    NSMutableArray* m_lights;
+}
+
+@property (nonatomic, retain) DSSphereBoundingVolume* ModelBound;
+@property (nonatomic, retain) NSMutableArray* States;
+@property (nonatomic, retain) NSMutableArray* Lights;
+@property (nonatomic, readwrite) DSGeometryType GeometryType;
+@property (nonatomic, readwrite) DSGeometryFormat GeometryFormat;
+@property (nonatomic, readwrite) GLuint* IndexesArray;
+@property (nonatomic, readwrite) GLfloat* InterleavedArray;
+@property (nonatomic, readwrite) GLuint IndexesArraySize;
+@property (nonatomic, readwrite) GLuint InterleavedArraySize;
+@property (nonatomic, readwrite) GLuint ElementsCount;
+
+
+// Initialization methods
+- (id) init;
+- (id) initWithArray:(GLfloat*)array elementsCount:(GLuint)elmCount usingGeometryFormat:(DSGeometryFormat)format usingGeometryType:(DSGeometryType)type;
+- (id) initWithArray:(GLfloat *)array withIndexes:(GLuint*)indexes elementsCount:(GLuint)elmCount indexesCount:(GLuint)idxCount usingGeometryFormat:(DSGeometryFormat)format usingGeometryType:(DSGeometryType)type;
+
+// Model State Update
+- (void) updateMS;
+- (void) updateModelBound;
+- (void) updateModelNormals;
+- (void) updateWorldBound;
+
+// Render State Update
+- (void) propagateStateToChildren:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
+
+// Draw Scene Methods
+- (void) drawWithRenderer:(DSRenderer*)renderer noCullEnabled:(BOOL)noCull;
+
+@end

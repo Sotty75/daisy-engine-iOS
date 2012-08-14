@@ -1,0 +1,33 @@
+//
+//  Chapter6Scene.h
+//  Chapter6
+//
+//  Created by Luca Paolo Sotgiu on 4/25/12.
+//  Copyright (c) 2012 Sotty Systems. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+#import "DSScene.h"
+
+#import "DSParametricCone.h"
+#import "DSParametricSphere.h"
+#import "DSParametricTorus.h"
+#import "DSParametricTrefoilKnot.h"
+#import "DSParametricMobiusStrip.h"
+#import "DSParametricKleinBottle.h"
+#import "DSMeshSurface.h"
+#import "DSMeshReader.h"
+#import "DSTriMesh.h"
+
+
+@interface Chapter6Scene : DSScene 
+{
+    DSGeometry *knot;
+    DSGeometry *meshGeometry;
+    DSGeometry *disk;
+    
+    DSGeometry_New *meshGeometry_new;
+    DSTriMesh *dado;
+}
+
+@end

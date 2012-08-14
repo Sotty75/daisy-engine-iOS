@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VariablesViewState
+   version = "1.0">
+   <ContextStates>
+      <ContextState
+         contextName = "-[DSCamera_New onFrameChange]:DSCamera_New.m">
+      </ContextState>
+      <ContextState
+         contextName = "-[DSCamera_New isBoundCulled:]:DSCamera_New.m">
+         <PersistentStrings>
+            <PersistentString
+               value = "(__NSArrayM *)self-&gt;m_cullPlane">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+   </ContextStates>
+</VariablesViewState>

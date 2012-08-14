@@ -1,0 +1,184 @@
+//
+//  DSRenderer.h
+//  Chapter6
+//
+//  Created by Luca Paolo Sotgiu on 5/30/12.
+//  Copyright (c) 2012 Sotty Systems. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+#import <QuartzCore/QuartzCore.h>
+#import <GLKit/GLKit.h>
+
+@class DSSpatial;
+@class DSCamera_New;
+@class DSNode;
+@class DSLight_New;
+@class DSGeometry_New;
+@class DSEffect;
+@class DSZBufferState;
+@class DSAlphaState;
+@class DSMaterialState;
+@class DSFogState;
+@class DSCullState;
+@class DSShadingState;
+@class DSTexture;
+
+@interface DSRenderer : NSObject
+{
+    //...window parameters
+    GLint m_width;
+    GLint m_height;
+    GLKVector4 m_backgroundColor;
+    
+    //...current font for text drawing
+    GLint m_fontID;
+    
+    //...textures and lights
+    GLint m_maxTextures;
+    GLint m_maxLights;
+    
+    //...current camera
+    DSCamera_New *m_camera;
+    
+    //...single-pass / multi-pass drawing
+    DSNode* m_node;
+    DSGeometry_New* m_geometry;
+    DSEffect* m_localEffect;
+    DSEffect* m_globalEffect;
+    GLboolean m_drawDeferred;
+    GLint m_deferredQuantity;
+    
+    
+    //...draw primitive flags
+    GLboolean m_allowGlobalState;
+    GLboolean m_allowLighting;
+    GLboolean m_allowNormals;
+    GLboolean m_allowColors;
+    GLboolean m_allowTextures;
+    GLboolean m_allowWorldTransform;
+    
+    //...enable states flags
+    GLboolean m_allowZBufferState;
+    GLboolean m_allowAlphaState;
+    GLboolean m_allowMaterialState;
+    GLboolean m_allowFogState;
+    GLboolean m_allowCullState;
+    GLboolean m_allowShadingState;
+}
+
+@property (nonatomic, retain) DSCamera_New *Camera;
+@property (nonatomic, retain) DSEffect *LocalEffect;
+@property (nonatomic, retain) DSGeometry_New *Geometry;
+
+//..draw primitive flags properties
+@property (nonatomic, readwrite) GLboolean AllowGlobalState;
+@property (nonatomic, readwrite) GLboolean AllowLighting;
+@property (nonatomic, readwrite) GLboolean AllowNormals;
+@property (nonatomic, readwrite) GLboolean AllowColors;
+@property (nonatomic, readwrite) GLboolean AllowTextures;
+@property (nonatomic, readwrite) GLboolean AllowWorldTransform;
+
+//..state flags properties
+@property (nonatomic, readwrite) GLboolean AllowZBufferState;
+@property (nonatomic, readwrite) GLboolean AllowAlphaState;
+@property (nonatomic, readwrite) GLboolean AllowMaterialState;
+@property (nonatomic, readwrite) GLboolean AllowFogState;
+@property (nonatomic, readwrite) GLboolean AllowCullState;
+@property (nonatomic, readwrite) GLboolean AllowShadingState;
+
+//..render buffer clear color
+@property (nonatomic, readwrite) GLKVector4 RenderBufferClearColor;
+
+//...windows parameters
+- (GLint) getWidth;
+- (GLint) getHeight;
+
+//...background color get/set
+- (void) setBackgroundColor:(GLKVector4)color;
+- (GLKVector4) getBackgroundColor;
+
+//...text drawing
+- (GLint) loadFont:(NSString*)faceName withSize:(GLint)size isBold:(BOOL)bold isItalic:(BOOL)italic;
+- (void) unloadFont:(GLint)fontID;
+- (void) selectFont:(GLint)fontID;
+- (void) drawText:(NSString*)text atXPos:(GLint)xPos atYPos:(GLint)yPos withColor:(GLKVector4)color;
+
+//...rendering camera
+- (void) setCamera:(DSCamera_New *)camera;
+- (DSCamera_New*) getCamera;
+
+//...full window buffer operations
+- (void) clearColorRenderBuffer;
+- (void) clearDepthRenderBuffer;
+- (void) clearStencilRenderBuffer;
+- (void) clearAllRenderBuffers;
+
+//...clear the buffer in the specified subwindow
+- (void) clearColorRenderBufferAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H ;
+- (void) clearDepthRenderBufferAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H ;
+- (void) clearStencilRenderBufferAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H ;
+- (void) clearAllRenderBuffersAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H ;
+
+//...present the render buffer in the device display
+- (void) displayRenderBuffer;
+
+//...single-Pass Drawing
+- (BOOL) beginScene;
+- (void) endScene;
+
+//...object drawing
+- (void) drawScene:(DSSpatial*)scene;
+- (void) drawGeometry:(DSGeometry_New*)geometry;
+- (void) drawPrimitive;
+- (void) drawDeferred;
+
+//...number of supported textures and lights
+- (GLint) getMaxTextures;
+- (GLint) getMaxLights;
+
+//...camera related methods
+- (void) updateViewportTransform;
+- (void) updateFrustumTransform;
+
+//...init method
+- (id) init;
+- (void) createRendererForContext:(EAGLContext *)context fromDrawable:(CAEAGLLayer*) eaglLayer;
+- (void) resetDrawPrimitiveFlagsWithDeafault:(GLboolean)defaultValue;
+- (void) resetAllowedRenderStatesFlagsWithDefault:(GLboolean)defaultValue;
+
+//...draw primitive methods - set global states
+- (void) setGlobalState:(NSMutableArray*)states;
+- (void) setZBufferState:(DSZBufferState*)state;
+- (void) setAlphaState:(DSAlphaState*)state;
+- (void) setMaterialState:(DSMaterialState*)state;
+- (void) setFogState:(DSFogState*)state;
+- (void) setCullState:(DSCullState*)state;
+- (void) setShadingState:(DSShadingState*)state;
+
+//...draw primitive methods - pipiline...//
+- (void) enableLighting;
+- (void) enableTextures;
+- (void) disableLighting;
+- (void) disableTextures;
+
+//...pipeline - pure virtual methods...//
+- (void) enableLight:(DSLight_New*)light withId:(int)i;
+- (void) disableLight:(DSLight_New*)light withId:(int)i;
+- (void) enableVertices;
+- (void) enableNormals;
+- (void) disableVertices;
+- (void) disableNormals;
+- (void) enableColorRGBAs;
+- (void) enableColorRGBs;
+- (void) disableColorRGBAs;
+- (void) disableColorRGBs;
+- (void) enableTexture:(DSTexture*)light forUnit:(int)texUnit WithId:(int)i;
+- (void) disableTexture:(DSTexture*)light forUnit:(int)texUnit WithId:(int)i;
+- (void) setWorldTransformation;
+- (void) setScreenTransformation;
+- (void) restoreWorldTransformation;
+- (void) restoreScreenTransformation;
+- (void) drawElements;
+
+@end
