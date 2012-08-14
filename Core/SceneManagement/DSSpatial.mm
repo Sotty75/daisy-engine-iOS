@@ -27,7 +27,7 @@
 // Update Geometry State is the first entry point for the geometric
 // update system. The function is both for propagation of transformation from parents
 // to childre and propagation of world bounding volumes from children to parents.
-- (void) updateGSWithTimeStep:(GLfloat)timeStep isInitiator:(BOOL)isInitiator
+- (void) updateGeometryStateWithTimeStep:(GLfloat)timeStep isInitiator:(BOOL)isInitiator
 {
     // The UpdateWorldData recursively gets called on al the tree nodes/geometry
     [self updateWorldDataWithTimeStep:timeStep];

@@ -193,7 +193,7 @@
     // This should be a wrapper around a call to updateGS and
     // is executed whenever you set the coordinate  system components
     // DSGlobalSettings *settings = [DSGlobalSettings getInstance];
-    // [self updateGSWithTimeStep:settings.ElapsedSeconds isInitiator:YES];
+    // [self updateGeometryStateWithTimeStep:settings.ElapsedSeconds isInitiator:YES];
 }
 
 #pragma mark -

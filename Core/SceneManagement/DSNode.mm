@@ -34,7 +34,7 @@
     {   
         DSSpatial* child = (DSSpatial*)[m_children objectAtIndex:i];
         if (child != nil)   
-            [child updateGSWithTimeStep:timeStep isInitiator:NO];
+            [child updateGeometryStateWithTimeStep:timeStep isInitiator:NO];
     }        
 }
 

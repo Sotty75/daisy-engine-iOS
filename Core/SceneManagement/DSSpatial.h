@@ -54,7 +54,7 @@
 - (id) init;
 
 // Scene Traversal Management Methods
-- (void) updateGSWithTimeStep:(GLfloat)timeStep isInitiator:(BOOL)isInitiator;
+- (void) updateGeometryStateWithTimeStep:(GLfloat)timeStep isInitiator:(BOOL)isInitiator;
 - (void) updateBS;
 - (void) updateWorldDataWithTimeStep:(GLfloat)timeStep;
 - (void) updateWorldBound;

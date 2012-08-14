@@ -84,7 +84,7 @@
         //...just in this case we call the update scene methods (the UpdateGS method should be called
         // on cammera change and eventually from a node controller
         [[m_scene getRootNode] updateControllersWithTimeStep:timeStep];
-        [[m_scene getRootNode] updateGSWithTimeStep:timeStep isInitiator:true];
+        [[m_scene getRootNode] updateGeometryStateWithTimeStep:timeStep isInitiator:true];
         [[m_scene getRootNode] updateRenderState:nil andLightStack:nil];
     }
 }
