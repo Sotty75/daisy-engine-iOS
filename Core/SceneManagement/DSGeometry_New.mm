@@ -20,6 +20,7 @@
 @synthesize IndexesArraySize = m_indexesArraySize;
 @synthesize InterleavedArraySize = m_interleavedArraySize;
 @synthesize ElementsCount = m_elementsCount;
+@synthesize IsCashingEnabled = m_isCachingEnabled;
 
 #pragma mark -
 #pragma mark Initialization Methods
@@ -35,7 +36,6 @@
         self.IndexesArraySize = 0;
         self.InterleavedArraySize = 0;
         self.ElementsCount = 0;
-        
         self.ModelBound = [[DSSphereBoundingVolume alloc] initWithCenter:GLKVector3Make(0, 0, 0) andRadius:1];
 
         //...initialize model level render states array, using during the draw method

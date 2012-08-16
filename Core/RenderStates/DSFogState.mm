@@ -15,8 +15,9 @@
 @synthesize End = m_end;
 @synthesize Color = m_color;
 @synthesize Density = m_density;
-@synthesize DensityFunction = m_densityFunction;
+@synthesize Mode = m_fogMode;
 @synthesize ApplyFunction = m_applyFunction;
+@synthesize Hint = m_hint;
 
 
 #pragma mark -
@@ -30,9 +31,11 @@
         self.End = 1;
         self.Density = 1;
         self.Color = GLKVector4Make(0, 0, 0, 1);
-        self.DensityFunction = DS_DF_LINEAR;
+        self.Mode = DS_FOG_MODE_LINEAR;
         self.ApplyFunction = DS_AF_PER_VERTEX;
+        self.Hint = DS_FOG_DONT_CARE;
     }
+    
     
     return self;
 }

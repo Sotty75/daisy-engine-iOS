@@ -21,6 +21,7 @@
     GLuint m_indexesArraySize;
     GLuint m_interleavedArraySize;
     GLuint m_elementsCount;
+    GLboolean m_isCachingEnabled;
     
     // Geometry Information for Mesh Rendering,
     // data is interleaved (vertices, normals and texture) depending on the geometry format
@@ -46,6 +47,7 @@
 @property (nonatomic, readwrite) GLuint IndexesArraySize;
 @property (nonatomic, readwrite) GLuint InterleavedArraySize;
 @property (nonatomic, readwrite) GLuint ElementsCount;
+@property (nonatomic, readwrite) GLboolean IsCashingEnabled;
 
 
 // Initialization methods

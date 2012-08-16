@@ -16,6 +16,7 @@ typedef enum tag_DS_SRC_BLEND_FACTOR
     DS_SBF_SRC_ALPHA,
     DS_SBF_ONE_MINUS_SRC_ALPHA,
     DS_SBF_DEST_ALPHA,
+    DS_SBF_ONE_MINUS_DEST_ALPHA,
     DS_SBF_DST_COLOR,
     DS_SBF_ONE_MINUS_DEST_COLOR,
     DS_SBF_ALPHA_SATURATE,
@@ -31,6 +32,7 @@ typedef enum tag_DS_DST_BLEND_FACTOR
     DS_DBF_SRC_ALPHA,
     DS_DBF_ONE_MINUS_SRC_ALPHA,
     DS_DBF_DEST_ALPHA,
+    DS_DBF_ONE_MINUS_DEST_ALPHA,
     DS_DBF_SRC_COLOR,
     DS_DBF_ONE_MINUS_SRC_COLOR,
     DS_DBF_QUANTITY
@@ -55,20 +57,20 @@ DS_TEST_FACTOR;
 
 @interface DSAlphaState : DSGlobalState
 {
-    BOOL m_blendEnabled;
+    BOOL m_enabled;
     DS_SRC_BLEND_FACTOR m_srcBlend;
     DS_DST_BLEND_FACTOR m_dstBlend;
     
-    BOOL m_testEnabled;
-    DS_TEST_FACTOR m_testFactor;
-    GLfloat m_testReference;
+    BOOL m_alphaTestEnabled;
+    DS_TEST_FACTOR m_alphaTestFactor;
+    GLfloat m_alphaTestReference;
 }
 
-@property (nonatomic, assign) BOOL BlendEnabled;
+@property (nonatomic, assign) BOOL Enabled;
 @property (nonatomic, assign) DS_SRC_BLEND_FACTOR SrcBlend;
 @property (nonatomic, assign) DS_DST_BLEND_FACTOR DstBlend;
-@property (nonatomic, assign) BOOL TestEnabled;
-@property (nonatomic, assign) DS_TEST_FACTOR TestFactor;
-@property (nonatomic, assign) GLfloat TestReference;
+@property (nonatomic, assign) BOOL AlphaTestEnabled;
+@property (nonatomic, assign) DS_TEST_FACTOR AlphaTestFactor;
+@property (nonatomic, assign) GLfloat AlphaTestReference;
 
 @end

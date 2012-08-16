@@ -8,14 +8,14 @@
 
 #import "DSGlobalState.h"
 
-typedef enum tag_DS_DENSITY_FUNCTION
+typedef enum tag_DS_FOG_MODE
 {
-    DS_DF_LINEAR,
-    DS_DF_EXP,
-    DS_DF_EXPSQR,
-    DS_DF_QUANTYITY
+    DS_FOG_MODE_LINEAR,
+    DS_FOG_MODE_EXP,
+    DS_FOG_MODE_EXPSQR,
+    DS_FOG_MODE_QUANTYITY
 }
-DS_DENSITY_FUNCTION;
+DS_FOG_MODE;
 
 typedef enum tag_DS_APPLY_FUNCTION
 {
@@ -25,6 +25,14 @@ typedef enum tag_DS_APPLY_FUNCTION
 }
 DS_APPLY_FUNCTION;
 
+typedef enum tag_DS_FOG_HINT
+{
+    DS_FOG_DONT_CARE,
+    DS_FOG_NICEST,
+    DS_FOG_FASTEST
+}
+DS_FOG_HINT;
+
 
 @interface DSFogState : DSGlobalState
 {
@@ -33,8 +41,9 @@ DS_APPLY_FUNCTION;
     GLfloat m_end;
     GLfloat m_density;
     GLKVector4 m_color;
-    DS_DENSITY_FUNCTION m_densityFunction;
+    DS_FOG_MODE m_fogMode;
     DS_APPLY_FUNCTION m_applyFunction;
+    DS_FOG_HINT m_hint;
 }
 
 @property (nonatomic, assign) BOOL Enabled;
@@ -42,8 +51,9 @@ DS_APPLY_FUNCTION;
 @property (nonatomic, assign) GLfloat End;
 @property (nonatomic, assign) GLfloat Density;
 @property (nonatomic, assign) GLKVector4 Color;
-@property (nonatomic, assign) DS_DENSITY_FUNCTION DensityFunction;
+@property (nonatomic, assign) DS_FOG_MODE Mode;
 @property (nonatomic, assign) DS_APPLY_FUNCTION ApplyFunction;
+@property (nonatomic, assign) DS_FOG_HINT Hint;
 
 
 @end

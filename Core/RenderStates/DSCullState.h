@@ -20,6 +20,7 @@ typedef enum tag_DS_CULL_TYPE
 {
     DS_CT_FRONT,
     DS_CT_BACK,
+    DS_CT_FRONT_AND_BACK,
     DS_CT_QUANTITY
 }
 DS_CULL_TYPE;

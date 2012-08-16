@@ -123,19 +123,6 @@
 {
     if (scene != nil)
     {
-        //...before to render the scene, check if the viewport has been updated
-        // if (self.Camera.IsViewportChanged)
-        // {
-        //   [self updateViewportTransform];
-        //     self.Camera.IsViewportChanged = NO;
-        // }
-        
-        //...before to render the scene, check if the view frustum has been updated
-        // if (self.Camera.IsFrustumChanged)
-        // {
-        //     [self updateFrustumTransform];
-        //     self.Camera.IsFrustumChanged = NO;
-        // }
         
         //...when rendering the scene, the initial setting for the no cull flag is NO
         [scene onDrawWithRenderer:self noCullEnabled:YES];
@@ -239,8 +226,12 @@
 {
     DSGlobalState *currentState;
     
+    // ...alpha state requires depth test to be disabled...
+    // so if it is enabled we don't perform the zbuffering
     if (m_allowAlphaState)
     {
+        m_allowZBufferState = NO;
+        
         currentState = [states objectAtIndex:DS_GLOBALSTATE_ALPHA];
         [self setAlphaState:(DSAlphaState*)currentState];
     }
@@ -277,9 +268,6 @@
     
     return;
 }
-
-
-
 
 //...draw primitive methods - pipiline...//
 - (void) enableLighting

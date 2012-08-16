@@ -8,8 +8,14 @@
 
 #import "DSOpenGLES1Renderer.h"
 #import "DSCamera_New.h"
+#import "DSLight_New.h"
 #import "DSGeometry_New.h"
-
+#import "DSZBufferState.h"
+#import "DSAlphaState.h"
+#import "DSMaterialState.h"
+#import "DSFogState.h"
+#import "DSCullState.h"
+#import "DSShadingState.h"
 
 @implementation DSOpenGLES1Renderer
 
@@ -19,7 +25,7 @@
 {
     if (self = [super init])
     {
-        m_maxLights = 0;
+        glGetIntegerv(GL_MAX_LIGHTS, &m_maxLights);
         m_maxTextures = 0;
     }
     
@@ -107,12 +113,315 @@
 #pragma mark -
 #pragma mark Global States setters
 //...global render state setup methods
-- (void) setZBufferState:(DSZBufferState*)state { return; }
-- (void) setAlphaState:(DSAlphaState*)state { return; }
-- (void) setMaterialState:(DSMaterialState*)state { return; }
-- (void) setFogState:(DSFogState*)state { return; }
-- (void) setCullState:(DSCullState*)state { return; }
-- (void) setShadingState:(DSShadingState*)state { return; }
+- (void) setZBufferState:(DSZBufferState*)state
+{
+    if (state.Enabled)
+    {
+        glEnable(GL_DEPTH_TEST);
+        glDepthMask(GL_TRUE);
+        
+        switch (state.Compare)
+        {
+            case DS_ZBUFFER_NEVER:
+                glDepthFunc(GL_NEVER);
+                break;
+            case DS_ZBUFFER_ALWAYS:
+                glDepthFunc(GL_ALWAYS);
+                break;
+            case DS_ZBUFFER_EQUAL:
+                glDepthFunc(GL_EQUAL);
+                break;
+            case DS_ZBUFFER_GEQUAL:
+                glDepthFunc(GL_GEQUAL);
+                break;
+            case DS_ZBUFFER_LEQUAL:
+                glDepthFunc(GL_LEQUAL);
+                break;
+            case DS_ZBUFFER_GREATER:
+                glDepthFunc(GL_GREATER);
+                break;
+            case DS_ZBUFFER_LESS:
+                glDepthFunc(GL_LESS);
+                break;
+            case DS_ZBUFFER_NOTEQUAL:
+                glDepthFunc(GL_NOTEQUAL);
+                break;
+            default:
+                glDepthFunc(GL_ALWAYS);
+                break;
+        }
+    }
+    else
+    {
+        glDisable(GL_DEPTH_TEST);
+        glDepthMask(GL_FALSE);
+    }
+    
+    return;
+}
+
+- (void) setAlphaState:(DSAlphaState*)state
+{
+    if (state.Enabled)
+    {
+        glDisable(GL_DEPTH_TEST);
+
+        
+        if (state.AlphaTestEnabled)
+        {
+            glEnable(GL_ALPHA_TEST);
+            GLuint alphaFunction;
+            
+            switch (state.AlphaTestFactor)
+            {
+                case DS_TEST_ALWAYS:
+                    alphaFunction = GL_ALWAYS;
+                    break;
+                case DS_TEST_EQUAL:
+                    alphaFunction = GL_EQUAL;
+                    break;
+                case DS_TEST_GEQUAL:
+                    alphaFunction = GL_GEQUAL;
+                    break;
+                case DS_TEST_GREATER:
+                    alphaFunction = GL_GREATER;
+                    break;
+                case DS_TEST_LEQUAL:
+                    alphaFunction = GL_LEQUAL;
+                    break;
+                case DS_TEST_LESS:
+                    alphaFunction = GL_LESS;
+                    break;
+                case DS_TEST_NEVER:
+                    alphaFunction = GL_NEVER;
+                    break;
+                case DS_TEST_NOTEQUAL:
+                    alphaFunction = GL_NOTEQUAL;
+                    break;
+                default:
+                    alphaFunction = GL_ALWAYS;
+                    break;
+            }
+            
+            glAlphaFunc(alphaFunction, state.AlphaTestFactor);
+        }
+        else
+        {
+            glEnable(GL_BLEND);
+            GLuint srcFactor, dstFactor;
+            
+            switch (state.SrcBlend)
+            {
+                case DS_SBF_ZERO:
+                    srcFactor = GL_ZERO;
+                    break;
+                case DS_SBF_ONE:
+                    srcFactor = GL_ONE;
+                    break;
+                case DS_SBF_SRC_ALPHA:
+                    srcFactor = GL_SRC_ALPHA;
+                    break;
+                case DS_SBF_ONE_MINUS_SRC_ALPHA:
+                    srcFactor = GL_ONE_MINUS_SRC_ALPHA;
+                    break;
+                case DS_SBF_DEST_ALPHA:
+                    srcFactor = GL_DST_ALPHA;
+                    break;
+                case DS_SBF_ONE_MINUS_DEST_ALPHA:
+                    srcFactor = GL_ONE_MINUS_DST_ALPHA;
+                    break;
+                case DS_SBF_DST_COLOR:
+                    srcFactor = GL_DST_COLOR;
+                    break;
+                case DS_SBF_ONE_MINUS_DEST_COLOR:
+                    srcFactor = GL_ONE_MINUS_DST_COLOR;
+                    break;
+                case DS_SBF_ALPHA_SATURATE:
+                    srcFactor = GL_SRC_ALPHA_SATURATE;
+                    break;
+                default:
+                    srcFactor = GL_ONE;
+                    break;
+            }
+            
+            switch (state.DstBlend)
+            {
+                case DS_DBF_ZERO:
+                    dstFactor = GL_ZERO;
+                    break;
+                case DS_DBF_ONE:
+                    dstFactor = GL_ONE;
+                    break;
+                case DS_DBF_SRC_ALPHA:
+                    dstFactor = GL_SRC_ALPHA;
+                    break;
+                case DS_DBF_ONE_MINUS_SRC_ALPHA:
+                    dstFactor = GL_ONE_MINUS_SRC_ALPHA;
+                    break;
+                case DS_DBF_DEST_ALPHA:
+                    dstFactor = GL_DST_ALPHA;
+                    break;
+                case DS_DBF_ONE_MINUS_DEST_ALPHA:
+                    dstFactor = GL_ONE_MINUS_DST_ALPHA;
+                    break;
+                case DS_DBF_SRC_COLOR:
+                    dstFactor = GL_SRC_COLOR;
+                    break;
+                case DS_DBF_ONE_MINUS_SRC_COLOR:
+                    dstFactor = GL_ONE_MINUS_SRC_COLOR;
+                    break;
+                default:
+                    dstFactor = GL_ONE;
+                    break;
+            }
+            
+            glBlendFunc(srcFactor, dstFactor);
+        }
+        
+    }
+    else
+    {
+        glDisable(GL_BLEND);
+        glDisable(GL_ALPHA_TEST);
+    }
+    return;
+}
+
+- (void) setMaterialState:(DSMaterialState*)state
+{
+    glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, state.AmbientColor.v);
+    glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, state.SpecularColor.v);
+    glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, state.EmissiveColor.v);
+    glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, state.DiffuseColor.v);
+    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, state.Shininess);
+
+    return;
+}
+
+- (void) setFogState:(DSFogState*)state
+{
+    if (state.Enabled)
+    {
+        glEnable(GL_FOG);
+
+        GLuint fogMode;
+        GLuint fogHint;
+        
+        switch (state.Mode)
+        {
+            case DS_FOG_MODE_LINEAR:
+                fogMode = GL_LINEAR;
+                break;
+            case DS_FOG_MODE_EXP:
+                fogMode = GL_EXP;
+                break;
+            case DS_FOG_MODE_EXPSQR:
+                fogMode = GL_EXP2;
+            default:
+                fogMode = GL_LINEAR;
+                break;
+        }
+        
+        switch (state.Hint)
+        {
+            case DS_FOG_DONT_CARE:
+                fogHint = GL_DONT_CARE;
+                break;
+            case DS_FOG_FASTEST:
+                fogHint = GL_FASTEST;
+                break;
+            case DS_FOG_NICEST:
+                fogHint = GL_NICEST;
+                break;
+            default:
+                fogHint = GL_DONT_CARE;
+                break;
+        }
+        
+        glFogf(GL_FOG_MODE, fogMode);
+        glFogf(GL_FOG_HINT, fogHint);
+        glFogf(GL_FOG_DENSITY, state.Density);
+        glFogf(GL_FOG_START, state.Start);
+        glFogf(GL_FOG_END, state.End);
+        glFogfv(GL_FOG_COLOR, state.Color.v);
+
+    }
+    else
+    {
+        glDisable(GL_FOG);
+    }
+    return;
+}
+
+- (void) setCullState:(DSCullState*)state
+{
+    if (state.Enabled)
+    {
+        glEnable(GL_CULL_FACE);
+        GLuint frontFace;
+        GLuint cullFace;
+        
+        switch (state.FrontFace)
+        {
+            case DS_FT_CCW:
+                frontFace = GL_CCW;
+                break;
+            case DS_FT_CW:
+                frontFace = GL_CW;
+                break;
+            default:
+                frontFace = GL_CCW;
+                break;
+        }
+        
+        switch (state.CullFace)
+        {
+            case DS_CT_BACK:
+                cullFace = GL_BACK;
+                break;
+            case DS_CT_FRONT:
+                cullFace = GL_FRONT;
+                break;
+            case DS_CT_FRONT_AND_BACK:
+                cullFace = GL_FRONT_AND_BACK;
+                break;
+            default:
+                cullFace = GL_BACK;
+                break;
+        }
+        
+        glFrontFace(frontFace);
+        glCullFace(cullFace);
+    }
+    else
+    {
+        glDisable(GL_CULL_FACE);
+    }
+    
+    return;
+}
+
+- (void) setShadingState:(DSShadingState*)state
+{
+    GLuint shadeModel;
+    
+    switch (state.Shade)
+    {
+        case DS_SM_FLAT:
+            shadeModel = GL_FLAT;
+            break;
+        case DS_SM_SMOOTH:
+            shadeModel = GL_SMOOTH;
+            break;
+        default:
+            shadeModel = GL_SMOOTH;
+            break;
+    }
+    
+    glShadeModel(shadeModel);
+    
+    return;
+}
 
 //...transform setup and renderer methods
 - (void) drawDeferred { return; }
@@ -139,11 +448,138 @@
 }
 
 //...pipeline - pure virtual methods...all stubbed for implementation in derived class...//
-- (void) enableLight:(DSLight_New*)light withId:(int)i { return; }
-- (void) disableLight:(DSLight_New*)light withId:(int)i { return; }
-- (void) enableVertices { return; }
-- (void) enableNormals { return; }
-- (void) disableVertices { return; }
+- (void) enableLight:(DSLight_New*)light withId:(int)i
+{
+    glEnable(GL_LIGHTING);
+    
+    int lightID = -1;
+    
+    switch (i)
+    {
+        case 0:
+            glEnable(GL_LIGHT0);
+            lightID = GL_LIGHT0;
+            break;
+        case 1:
+            glEnable(GL_LIGHT1);
+            lightID = GL_LIGHT1;
+            break;
+        case 2:
+            glEnable(GL_LIGHT2);
+            lightID = GL_LIGHT2;
+            break;
+        case 3:
+            glEnable(GL_LIGHT3);
+            lightID = GL_LIGHT3;
+            break;
+        case 4:
+            glEnable(GL_LIGHT4);
+            lightID = GL_LIGHT4;
+            break;
+        case 5:
+            glEnable(GL_LIGHT5);
+            lightID = GL_LIGHT5;
+            break;
+        case 6:
+            glEnable(GL_LIGHT6);
+            lightID = GL_LIGHT6;
+            break;
+        case 7:
+            glEnable(GL_LIGHT7);
+            lightID = GL_LIGHT7;
+            break;
+        default:
+            break;
+    }
+
+    //...initialize the matrix mode
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+    
+    //...set light properties
+    glLightfv(lightID, GL_POSITION, [light getLocation].v);
+    glLightfv(lightID, GL_AMBIENT, GLKVector4MultiplyScalar(light.LightAmbient, light.LightIntensity).v);
+    glLightfv(lightID, GL_DIFFUSE, GLKVector4MultiplyScalar(light.LightDiffuse, light.LightIntensity).v);
+    glLightfv(lightID, GL_SPECULAR, GLKVector4MultiplyScalar(light.LightSpecular, light.LightIntensity).v);
+    
+    //...depending on the light type, additional light properties are processed
+    if (light.LightType == DS_LT_SPOT || light.LightType == DS_LT_POINT)
+    {
+        glLightfv(lightID, GL_SPOT_DIRECTION, [light getDirectionVector].v);
+        glLightf(lightID, GL_SPOT_EXPONENT, light.LightSpotExponent);
+        glLightf(lightID, GL_SPOT_CUTOFF, light.LightSpotCutoff);
+     
+        if  (light.Attenuate)
+        {
+            glLightf(lightID, GL_CONSTANT_ATTENUATION, light.LightConstantAttenuation);
+            glLightf(lightID, GL_LINEAR_ATTENUATION, light.LightLinearAttenuation);
+            glLightf(lightID, GL_QUADRATIC_ATTENUATION, light.LightQuadraticAttenuation);
+        }
+    }
+    
+    return;
+}
+
+- (void) disableLight:(DSLight_New*)light withId:(int)i
+{
+    glDisable(GL_LIGHTING);
+    
+    switch (i)
+    {
+        case 0:
+            glDisable(GL_LIGHT0);
+            break;
+        case 1:
+            glDisable(GL_LIGHT1);
+            break;
+        case 2:
+            glDisable(GL_LIGHT2);
+            break;
+        case 3:
+            glDisable(GL_LIGHT3);
+            break;
+        case 4:
+            glDisable(GL_LIGHT4);
+            break;
+        case 5:
+            glDisable(GL_LIGHT5);
+            break;
+        case 6:
+            glDisable(GL_LIGHT6);
+            break;
+        case 7:
+            glDisable(GL_LIGHT7);
+            break;
+        default:
+            break;
+    }
+
+    return;
+}
+
+- (void) enableVertices
+{
+    // if (is caching enabled) check for geometry in cache
+        // if not present, load geometry in cache
+    
+    // if caching disabled process vertices as usual
+    
+    
+    
+    return;
+}
+
+- (void) disableVertices
+{
+    return;
+}
+
+- (void) enableNormals
+{
+    return;
+}
+
+
 - (void) disableNormals { return; }
 - (void) enableColorRGBAs { return; }
 - (void) enableColorRGBs { return; }

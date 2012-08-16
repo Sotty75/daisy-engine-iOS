@@ -82,9 +82,6 @@ const BOOL ForceES1 = YES;
 
 - (void) drawView:(CADisplayLink*) displayLink
 {
-    
-    
-    
     if (displayLink != nil) 
     {
         DSGlobalSettings *settings = [DSGlobalSettings getInstance];
@@ -92,10 +89,11 @@ const BOOL ForceES1 = YES;
         m_timestamp = displayLink.timestamp; 
 
         [m_applicationEngine updateAnimation:settings.ElapsedSeconds];
+        [m_applicationEngine render];
+        [m_context presentRenderbuffer:GL_RENDERBUFFER];
     }
-    
-    [m_applicationEngine render];
-    [m_context presentRenderbuffer:GL_RENDERBUFFER];
+ 
+    return;
 }
 
 

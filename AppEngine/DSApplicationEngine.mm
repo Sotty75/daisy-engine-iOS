@@ -59,11 +59,8 @@
             [self updateVisual];
             [self updateCameraStatus];
             [m_renderer drawScene:[m_scene getRootNode]];
- 
-            // Temporary, migrating to scene traversal based rendering
-            // [m_scene render];
         }
-    }
+}
     
     return;
 }

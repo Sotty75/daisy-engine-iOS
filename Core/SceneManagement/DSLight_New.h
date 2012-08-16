@@ -42,18 +42,18 @@ DS_LIGHT_TYPE;
     GLfloat m_lightSpotCutoff;
 }
 
-@property (nonatomic, assign) DS_LIGHT_TYPE LightType;
-@property (nonatomic, assign) GLboolean On;
-@property (nonatomic, assign) GLboolean Attenuate;
-@property (nonatomic, assign) GLKVector4 LightAmbient;
-@property (nonatomic, assign) GLKVector4 LightDiffuse;
-@property (nonatomic, assign) GLKVector4 LightSpecular;
-@property (nonatomic, assign) GLfloat LightIntensity;
-@property (nonatomic, assign) GLfloat LightConstantAttenuation;
-@property (nonatomic, assign) GLfloat LightLinearAttenuation;
-@property (nonatomic, assign) GLfloat LightQuadraticAttenuation;
-@property (nonatomic, assign) GLfloat LightSpotExponent;
-@property (nonatomic, assign) GLfloat LightSpotCutoff;
+@property (nonatomic, readwrite) DS_LIGHT_TYPE LightType;
+@property (nonatomic, readwrite) GLboolean On;
+@property (nonatomic, readwrite) GLboolean Attenuate;
+@property (nonatomic, readwrite) GLKVector4 LightAmbient;
+@property (nonatomic, readwrite) GLKVector4 LightDiffuse;
+@property (nonatomic, readwrite) GLKVector4 LightSpecular;
+@property (nonatomic, readwrite) GLfloat LightIntensity;
+@property (nonatomic, readwrite) GLfloat LightConstantAttenuation;
+@property (nonatomic, readwrite) GLfloat LightLinearAttenuation;
+@property (nonatomic, readwrite) GLfloat LightQuadraticAttenuation;
+@property (nonatomic, readwrite) GLfloat LightSpotExponent;
+@property (nonatomic, readwrite) GLfloat LightSpotCutoff;
 
 //...light Spatial Methods
 - (void) setFrameLocation:(GLKVector3)location 

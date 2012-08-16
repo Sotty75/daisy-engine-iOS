@@ -10,12 +10,12 @@
 
 @implementation DSAlphaState
 
-@synthesize BlendEnabled = m_blendEnabled;
+@synthesize Enabled = m_enabled;
 @synthesize SrcBlend = m_srcBlend;
 @synthesize DstBlend = m_dstBlend;
-@synthesize TestEnabled = m_testEnabled;
-@synthesize TestFactor = m_testFactor;
-@synthesize TestReference = m_testReference;
+@synthesize AlphaTestEnabled = m_alphaTestEnabled;
+@synthesize AlphaTestFactor = m_alphaTestFactor;
+@synthesize AlphaTestReference = m_alphaTestReference;
 
 #pragma mark -
 #pragma mark Initialization Methods
@@ -23,13 +23,13 @@
 {
     if (self = [super init]) 
     {
-        self.BlendEnabled = NO;
+        self.Enabled = NO;
         self.SrcBlend = DS_SBF_SRC_ALPHA;
         self.DstBlend = DS_DBF_ONE_MINUS_SRC_ALPHA;
         
-        self.TestEnabled = NO;
-        self.TestFactor = DS_TEST_ALWAYS;
-        self.TestReference = 0.0f;
+        self.AlphaTestEnabled = NO;
+        self.AlphaTestFactor = DS_TEST_ALWAYS;
+        self.AlphaTestReference = 0.0f;
     }
     
     return self;
