@@ -559,34 +559,169 @@
 
 - (void) enableVertices
 {
-    // if (is caching enabled) check for geometry in cache
-        // if not present, load geometry in cache
     
-    // if caching disabled process vertices as usual
-    
-    
-    
+    //...set vertex array
+    glEnableClientState(GL_VERTEX_ARRAY);
+
+    // ...if (is caching enabled) check for geometry in cache
+    // if not present, load geometry in cache
+    if (m_geometry.IsCachingEnabled)
+    {
+        if (!m_geometry.IsGeometryCached)
+        {
+            GLuint bufferingMode;
+            if (m_geometry.IsCachingStatic)
+            {
+                bufferingMode = GL_STATIC_DRAW;
+            }
+            else
+            {
+                bufferingMode = GL_DYNAMIC_DRAW;
+            }
+
+            // Interleaved Array Caching logic
+            glGenBuffers(1, &(m_geometry->m_interleavedArrayVBO));
+            glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+            glBufferData(GL_ARRAY_BUFFER, m_geometry.InterleavedArraySize * sizeof(GLfloat), &m_geometry->m_interleavedArray, bufferingMode);
+
+            // Indexes Array Caching logic
+            glGenBuffers(1, &(m_geometry->m_indexesArrayVBO));
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+            glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_geometry.IndexesArraySize * sizeof(GLuint), &m_geometry->m_indexesArray, bufferingMode);
+            
+            // Attached Effect >> Colors Array Caching Logic
+            if ((m_localEffect->m_colorRGBAs != NULL) || (m_localEffect->m_colorRGBs != NULL))
+            {
+                glGenBuffers(1, &(m_localEffect->m_colorsArrayVBO));
+                glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
+
+                if (m_localEffect->m_colorRGBAs != NULL)
+                {
+                    glBufferData(GL_ARRAY_BUFFER, m_localEffect.ColorsArraySize*sizeof(GLfloat), &m_localEffect->m_colorRGBAs, bufferingMode);
+                }
+                else
+                {
+                    glBufferData(GL_ARRAY_BUFFER, m_localEffect.ColorsArraySize*sizeof(GLfloat), &m_localEffect->m_colorRGBs, bufferingMode);
+                }
+            }
+   
+            // Attached Effect >> Textures Caching Logic
+        }
+        
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+        glVertexPointer(3, GL_FLOAT, m_geometry.Stride, 0);
+    }
+    else
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+        glVertexPointer(3, GL_FLOAT, m_geometry.Stride, m_geometry->m_interleavedArray);
+    }
+
+
     return;
 }
 
 - (void) disableVertices
 {
+    glDisableClientState(GL_VERTEX_ARRAY);
     return;
 }
 
 - (void) enableNormals
 {
+    if (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT)
+    {
+        glEnableClientState(GL_NORMAL_ARRAY);
+        
+        if (m_geometry.IsCachingEnabled)
+        {
+            const GLvoid* normalOffset = (const GLvoid*)sizeof(m_geometry.NormalOffset);
+            glNormalPointer(GL_FLOAT, m_geometry.Stride, normalOffset);
+        }
+        else
+        {
+            glNormalPointer(GL_FLOAT, m_geometry.Stride, (GLvoid*)(&(m_geometry->m_interleavedArray[m_geometry.NormalOffset/3])));
+        }
+    }
+
+
+    
     return;
 }
 
 
-- (void) disableNormals { return; }
-- (void) enableColorRGBAs { return; }
-- (void) enableColorRGBs { return; }
-- (void) disableColorRGBAs { return; }
-- (void) disableColorRGBs { return; }
-- (void) enableTexture:(DSTexture*)light forUnit:(int)texUnit WithId:(int)i { return; }
-- (void) disableTexture:(DSTexture*)light forUnit:(int)texUnit WithId:(int)i { return; }
+- (void) disableNormals
+{
+    if (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT)
+    {
+        glDisableClientState(GL_NORMAL_ARRAY);
+    }
+
+    return;
+}
+
+- (void) enableColorRGBAs
+{
+    if (m_localEffect->m_colorRGBAs != NULL)
+    {
+        glEnableClientState(GL_COLOR_ARRAY);
+        
+        if (m_geometry.IsCachingEnabled)
+        {
+            glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
+            glColorPointer(4, GL_FLOAT, 0, 0);
+        }
+        else
+        {
+            glColorPointer(4, GL_FLOAT, 0, m_localEffect->m_colorRGBAs);
+        }
+    }
+    return;
+}
+
+- (void) enableColorRGBs
+{
+    if (m_localEffect->m_colorRGBs != NULL)
+    {
+        glEnableClientState(GL_COLOR_ARRAY);
+
+        if (m_geometry.IsCachingEnabled)
+        {
+            glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
+            glColorPointer(3, GL_FLOAT, 0, 0);
+        }
+        else
+        {
+            glColorPointer(3, GL_FLOAT, 0, m_localEffect->m_colorRGBs);
+        }
+    }
+
+    return;
+}
+
+- (void) disableColorRGBAs
+{
+    if (m_localEffect->m_colorRGBAs != NULL)
+    {
+        glDisableClientState(GL_COLOR_ARRAY);
+    }
+
+    return;
+}
+
+- (void) disableColorRGBs
+{
+    if (m_localEffect->m_colorRGBs != NULL)
+    {
+        glDisableClientState(GL_COLOR_ARRAY);
+    }
+
+    return;
+}
+- (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit WithId:(int)i { return; }
+- (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit WithId:(int)i { return; }
 - (void) setWorldTransformation { return; }
 - (void) setScreenTransformation { return; }
 - (void) restoreWorldTransformation { return; }

@@ -130,6 +130,7 @@
 //...object drawing
 - (void) drawScene:(DSSpatial*)scene;
 - (void) drawGeometry:(DSGeometry_New*)geometry;
+- (void) drawEffect:(DSEffect*)effect;
 - (void) drawPrimitive;
 - (void) drawDeferred;
 
@@ -173,12 +174,13 @@
 - (void) enableColorRGBs;
 - (void) disableColorRGBAs;
 - (void) disableColorRGBs;
-- (void) enableTexture:(DSTexture*)light forUnit:(int)texUnit WithId:(int)i;
-- (void) disableTexture:(DSTexture*)light forUnit:(int)texUnit WithId:(int)i;
+- (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit WithId:(int)i;
+- (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit WithId:(int)i;
 - (void) setWorldTransformation;
 - (void) setScreenTransformation;
 - (void) restoreWorldTransformation;
 - (void) restoreScreenTransformation;
 - (void) drawElements;
+
 
 @end

@@ -38,6 +38,8 @@
 {
     if (self = [super init]) 
     {
+        m_resourceManager = [DSResourceManager getInstance];
+        
         self.Filter = DS_TF_LINEAR;
         self.Mipmap = DS_TMM_LINEAR_LINEAR;
         self.CoordU = DS_TCM_CLAMP_EDGE;
@@ -45,7 +47,6 @@
         self.TexGeneration = DS_TGM_NONE;
         self.Apply = DS_TAM_REPLACE;
         self.BlendColor = GLKVector4Make(0, 0, 0, 1);
-        
         self.CombineFuncAlpha = DS_TACF_REPLACE;
         self.CombineFuncRGB  = DS_TACF_REPLACE;
         self.CombineSrc0_RGB = DS_TACS_TEXTURE;
@@ -62,9 +63,81 @@
         self.CombineOp2_ALPHA = DS_TACO_SRC_COLOR;
         self.CombineScale_RGB = DS_TACSC_ONE;
         self.CombineScale_ALPHA = DS_TACSC_ONE;
+        
+        m_texData = NULL;
+        m_texWidth = 0;
+        m_texHeight = 0;
     }
     
     return self;
+}
+
+// Supported texture file formats are PNG and PRV
+- (id) initWithImage:(NSString*)fileName usingFormat:(DS_TEXTURE_FILE_FORMAT)fileFormat
+{
+    if (self = [super init])
+    {
+        m_resourceManager = [DSResourceManager getInstance];
+        
+        self.Filter = DS_TF_LINEAR;
+        self.Mipmap = DS_TMM_LINEAR_LINEAR;
+        self.CoordU = DS_TCM_CLAMP_EDGE;
+        self.CoordV = DS_TCM_CLAMP_EDGE;
+        self.TexGeneration = DS_TGM_NONE;
+        self.Apply = DS_TAM_REPLACE;
+        self.BlendColor = GLKVector4Make(0, 0, 0, 1);        
+        self.CombineFuncAlpha = DS_TACF_REPLACE;
+        self.CombineFuncRGB  = DS_TACF_REPLACE;
+        self.CombineSrc0_RGB = DS_TACS_TEXTURE;
+        self.CombineSrc1_RGB = DS_TACS_TEXTURE;
+        self.CombineSrc2_RGB = DS_TACS_TEXTURE;
+        self.CombineSrc0_ALPHA = DS_TACS_TEXTURE;
+        self.CombineSrc1_ALPHA = DS_TACS_TEXTURE;
+        self.CombineSrc2_ALPHA = DS_TACS_TEXTURE;
+        self.CombineOp0_RGB = DS_TACO_SRC_COLOR;
+        self.CombineOp1_RGB = DS_TACO_SRC_COLOR;
+        self.CombineOp2_RGB = DS_TACO_SRC_COLOR;
+        self.CombineOp0_ALPHA = DS_TACO_SRC_COLOR;
+        self.CombineOp1_ALPHA = DS_TACO_SRC_COLOR;
+        self.CombineOp2_ALPHA = DS_TACO_SRC_COLOR;
+        self.CombineScale_RGB = DS_TACSC_ONE;
+        self.CombineScale_ALPHA = DS_TACSC_ONE;
+        
+        switch (fileFormat)
+        {
+            m_texFileName = fileName;
+            
+            case DS_FORMAT_PNG:
+                [m_resourceManager loadPngImage:fileName];
+                m_texData = (GLubyte*)[m_resourceManager getImageData];
+                m_texWidth = (GLuint)[m_resourceManager getImageSize].x;
+                m_texHeight = (GLuint)[m_resourceManager getImageSize].y;
+                [m_resourceManager unloadImage];
+                break;
+            case DS_FORMAT_PVR:
+                [m_resourceManager loadPvrImage:fileName];
+                m_texData = (GLubyte *)[m_resourceManager getImageData];
+                m_texWidth = (GLuint)[m_resourceManager getImageSize].x;
+                m_texHeight = (GLuint)[m_resourceManager getImageSize].y;
+                [m_resourceManager unloadImage];
+                break;
+            default:
+                m_texData = NULL;
+                m_texWidth = 0;
+                m_texHeight = 0;
+                break;
+        }
+    }
+    
+    return self;
+}
+
+-(void) dealloc
+{
+    if (m_texData != NULL)
+        free(m_texData);
+    
+    [super dealloc];
 }
 
 @end

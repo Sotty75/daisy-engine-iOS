@@ -10,6 +10,7 @@
 #import "DSNode.h"
 #import "DSCamera_New.h"
 #import "DSGeometry_New.h"
+#import "DSEffect.h"
 #import "DSZBufferState.h"
 #import "DSLight_New.h"
 
@@ -144,7 +145,7 @@
         
         if (m_localEffect != nil)
         {
-            [m_localEffect draw];
+            [m_localEffect drawWithRenderer:self];
         }
         else
         {
@@ -160,6 +161,11 @@
     }
 }
 
+- (void) drawEffect:(DSEffect*)effect
+{
+    return;
+}
+
 // ...drawPrimitive method, implemented in the inheriting classes
 - (void) drawPrimitive
 {
@@ -171,15 +177,14 @@
     
     [self enableVertices];
     
-    
     if (m_allowNormals && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
         [self enableNormals];
     
     if (m_allowColors && m_localEffect != nil)  
     {
-        if (m_localEffect.ColorRGBAs)
+        if (m_localEffect->m_colorRGBAs != NULL)
             [self enableColorRGBAs];
-        else if (m_localEffect.ColorRGBs)
+        else if (m_localEffect->m_colorRGBs != NULL)
             [self enableColorRGBs];
     }
     
@@ -201,11 +206,11 @@
     if (m_allowTextures)
         [self disableTextures];
 
-    if (m_allowColors && m_localEffect != nil)  
+    if (m_allowColors && m_localEffect != nil)
     {
-        if (m_localEffect.ColorRGBAs)
+        if (m_localEffect->m_colorRGBAs != NULL)
             [self disableColorRGBAs];
-        else if (m_localEffect.ColorRGBs)
+        else if (m_localEffect->m_colorRGBs != NULL)
             [self disableColorRGBs];
     }
     

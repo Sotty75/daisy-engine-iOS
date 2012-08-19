@@ -18,6 +18,18 @@
     if (self = [super initWithArray:surface.InterleavedArray withIndexes:surface.IndexesArray elementsCount:surface.VertexCount indexesCount:surface.IndexesArraySize usingGeometryFormat:DS_GEOMETRYFORMAT_VNT usingGeometryType:DS_GEOMETRYTYPE_TRIMESH])
     {
         
+        // attach effect object to DSTriMesh with a texture
+        DSTexture* texture = [[DSTexture alloc] initWithImage:surface.TextureName usingFormat:surface.TextureFormat];
+        DSEffect* effect = [[DSEffect alloc] init];
+     
+        // add texture to effect
+        [effect addTexture:texture];
+        
+        // attach effect to DsTriMesh
+        [self setEffect:effect];
+        
+        [texture release];
+        [effect release];
     }
     
     [reader release];

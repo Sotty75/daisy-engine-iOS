@@ -99,8 +99,22 @@
                 if ([[lineElements objectAtIndex:0] isEqualToString:@"map_Kd"])
                 {
                     NSMutableArray *fileNameElements = (NSMutableArray *)[[lineElements objectAtIndex:1] componentsSeparatedByString:@"."];
-                
-                    [newMesh setTextureName:[fileNameElements objectAtIndex:0] withFormat:[fileNameElements objectAtIndex:1]];
+                    
+                    DS_TEXTURE_FILE_FORMAT textFormat;
+                    if ([[[fileNameElements objectAtIndex:1] uppercaseString] isEqualToString:@"PNG"])
+                    {
+                        textFormat = DS_FORMAT_PNG;
+                    }
+                    else if ([[[fileNameElements objectAtIndex:1] uppercaseString] isEqualToString:@"PVR"])
+                    {
+                        textFormat = DS_FORMAT_PVR;
+                    }
+                    else
+                    {
+                        NSLog(@"ERROR: Loaded Texture is in an unrecognised format");
+                    }
+                    
+                    [newMesh setTextureName:[fileNameElements objectAtIndex:0] withFormat:textFormat];
                     
                     break;
                 }

@@ -21,7 +21,7 @@
     
     // Changes for iOS implementation
     NSString *m_textureName;
-    NSString *m_textureFormat;
+    DS_TEXTURE_FILE_FORMAT m_textureFormat;
     
 @public
     GLuint *m_indexesArray;
@@ -32,7 +32,7 @@
 @property (nonatomic, readwrite) GLuint VertexCount;
 @property (nonatomic, readwrite) GLuint IndexesArraySize;
 @property (nonatomic, retain) NSString *TextureName;
-@property (nonatomic, retain) NSString *TextureFormat;
+@property (nonatomic, readwrite) DS_TEXTURE_FILE_FORMAT TextureFormat;
 @property (nonatomic, readwrite) GLuint *IndexesArray;
 @property (nonatomic, readwrite) GLfloat *InterleavedArray;
 
@@ -42,7 +42,7 @@
 //..mesh creation methods
 - (void) setIndexesArrayWithArray:(const GLuint *)inputArray withSize:(const GLuint) arraySize;
 - (void) setInterleavedArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize;
-- (void) setTextureName:(NSString*)filename withFormat:(NSString*)format;
+- (void) setTextureName:(NSString*)filename withFormat:(DS_TEXTURE_FILE_FORMAT)format;
 - (NSString*) getTextureName;
 
 @end

@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import <GLKit/GLKit.h>
+#import "DSResourceManager.h"
 
 typedef enum tag_DS_TEXTURE_FILTER
 {
@@ -103,6 +104,13 @@ typedef enum tag_DS_TEXTURE_APPLY_COMBINE_SCALE
 }
 DS_TEXTURE_APPLY_COMBINE_SCALE;
 
+typedef enum tag_DS_TEXTURE_FILE_FORMAT
+{
+    DS_FORMAT_PNG,
+    DS_FORMAT_PVR,
+    DS_FORMAT_QUANTITY
+}
+DS_TEXTURE_FILE_FORMAT;
 
 
 @interface DSTexture : NSObject
@@ -110,10 +118,10 @@ DS_TEXTURE_APPLY_COMBINE_SCALE;
     
 @public
     GLubyte *m_texData; 
-    GLuint m_texSizeInBytes;
     GLuint m_texName;
     GLuint m_texWidth;
     GLuint m_texHeight;
+    NSString *m_texFileName;
     
 @private
     DS_TEXTURE_FILTER m_filter;
@@ -138,7 +146,8 @@ DS_TEXTURE_APPLY_COMBINE_SCALE;
     DS_TEXTURE_APPLY_COMBINE_OPERAND m_combineOp2_ALPHA;
     DS_TEXTURE_APPLY_COMBINE_SCALE m_combineScale_RGB;
     DS_TEXTURE_APPLY_COMBINE_SCALE m_combineScale_ALPHA;
-    GLKVector4 m_blendColor;    
+    GLKVector4 m_blendColor;
+    DSResourceManager *m_resourceManager;
 }
 
 @property (nonatomic, assign) DS_TEXTURE_FILTER Filter;
@@ -164,5 +173,7 @@ DS_TEXTURE_APPLY_COMBINE_SCALE;
 @property (nonatomic, assign) DS_TEXTURE_APPLY_COMBINE_SCALE CombineScale_RGB;
 @property (nonatomic, assign) DS_TEXTURE_APPLY_COMBINE_SCALE CombineScale_ALPHA;
 @property (nonatomic, assign) GLKVector4 BlendColor;
+
+- (id) initWithImage:(NSString*)fileName usingFormat:(DS_TEXTURE_FILE_FORMAT)fileFormat;
 
 @end

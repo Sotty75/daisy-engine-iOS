@@ -8,22 +8,35 @@
 
 #import <Foundation/Foundation.h>
 #import <GLKit/GLKit.h>
+#import "DSRenderer.h"
+#import "DSTexture.h"
 
 @interface DSEffect : NSObject
 {
-    GLKVector3* m_colorRGBs;
-    GLKVector4* m_colorRGBAs;
-    NSMutableArray* m_textures;
-    NSMutableArray* m_UVs;
+    GLuint m_colorsArraySize;
+    NSMutableArray* m_textures;               // Array of texture objects
+    NSMutableArray* m_texturesUVs;            // Array of (GLfloat*) arrays....each texture may have its own set of UV coordinates.
+    NSMutableArray* m_texturesUvsArraysSize;  // For each UV array, we need to know the number of coordinates (required for cloning by memcpy)
+
+@public
+    GLuint m_colorsArrayVBO;
+    GLfloat* m_colorRGBs;
+    GLfloat* m_colorRGBAs;
 }
 
-@property (nonatomic, assign) GLKVector3 *ColorRGBs;
-@property (nonatomic, assign) GLKVector4 *ColorRGBAs;
-@property (nonatomic, retain) NSMutableArray *Textures;
-@property (nonatomic, retain) NSMutableArray *UVs;
+@property (nonatomic, readwrite) GLuint ColorsArraySize;
+@property (nonatomic, retain) NSMutableArray* Textures;
+@property (nonatomic, retain) NSMutableArray* TexturesUVs;
+@property (nonatomic, retain) NSMutableArray* TexturesUVsArraySize;
+
+- (id) init;
+- (id) initWithEffect:(DSEffect*)sourceEffect;
 
 // ...maybe we will have to add a reference to the renderer to call the draw function from the renderer to render this objcet.
-- (void) draw;
+- (void) drawWithRenderer:(DSRenderer*)renderer;
 - (DSEffect*) clone;
+
+- (void) addTexture:(DSTexture*)newTexture;
+- (void) addTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize;
 
 @end

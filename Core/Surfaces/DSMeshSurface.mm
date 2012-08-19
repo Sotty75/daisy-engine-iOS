@@ -73,7 +73,7 @@
     return;
 }
 
-- (void) setTextureName:(NSString*)filename withFormat:(NSString*)format
+- (void) setTextureName:(NSString*)filename withFormat:(DS_TEXTURE_FILE_FORMAT)format
 {
     m_textureName = filename;
     m_textureFormat = format;

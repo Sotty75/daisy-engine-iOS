@@ -20,7 +20,14 @@
 @synthesize IndexesArraySize = m_indexesArraySize;
 @synthesize InterleavedArraySize = m_interleavedArraySize;
 @synthesize ElementsCount = m_elementsCount;
-@synthesize IsCashingEnabled = m_isCachingEnabled;
+@synthesize Stride = m_stride;
+@synthesize NormalOffset = m_normalOffset;
+@synthesize TextureOffset = m_textureOffset;
+@synthesize IsCachingEnabled = m_isCachingEnabled;
+@synthesize IsCachingStatic = m_isCachingStatic;
+@synthesize IsGeometryCached = m_isGeometryCached;
+@synthesize InterleavedArrayVBO = m_interleavedArrayVBO;
+@synthesize IndexesArrayVBO = m_indexesArrayVBO;
 
 #pragma mark -
 #pragma mark Initialization Methods
@@ -36,6 +43,9 @@
         self.IndexesArraySize = 0;
         self.InterleavedArraySize = 0;
         self.ElementsCount = 0;
+        self.Stride = 0;
+        self.NormalOffset = 0;
+        self.TextureOffset = 0;
         self.ModelBound = [[DSSphereBoundingVolume alloc] initWithCenter:GLKVector3Make(0, 0, 0) andRadius:1];
 
         //...initialize model level render states array, using during the draw method
@@ -45,6 +55,13 @@
         
         //...initialize the lights attached to this node
         self.Lights = [[NSMutableArray alloc] init];
+        
+        //...initialize GPU cache data
+        self.IsCachingEnabled = NO;
+        self.IsCachingStatic = NO;
+        self.IsGeometryCached = NO;
+        self.IndexesArrayVBO = 0;
+        self.InterleavedArrayVBO = 0;
     }
     
     return self;
@@ -66,23 +83,34 @@
         {
             case DS_GEOMETRYFORMAT_V:
                 floatsPerElement = 3;
+                self.NormalOffset = 0;
+                self.TextureOffset = 0;
                 break;
             case DS_GEOMETRYFORMAT_VN:
                 floatsPerElement = 6;
+                self.NormalOffset = 3 * sizeof(GLfloat);
+                self.TextureOffset = 0;
                 break;
             case DS_GEOMETRYFORMAT_VT:
                 floatsPerElement = 5;
+                self.NormalOffset = 0;
+                self.TextureOffset = 2 * sizeof(GLfloat);
                 break;
             case DS_GEOMETRYFORMAT_VNT:
                 floatsPerElement = 8;
+                self.NormalOffset = 3 * sizeof(GLfloat);
+                self.TextureOffset = 2 * sizeof(GLfloat);
                 break;
             default:
                 floatsPerElement = 0;
+                self.NormalOffset = 0;
+                self.TextureOffset = 0;
                 break;
         }
         
         self.InterleavedArraySize = floatsPerElement * elmCount;
         self.ElementsCount = elmCount;
+        self.Stride = floatsPerElement * sizeof(GLfloat);
         
         // Populate the vertices array
         self.InterleavedArray = (GLfloat*)malloc(self.InterleavedArraySize * sizeof(GLfloat));
@@ -101,6 +129,13 @@
 
         self.ModelBound = [[DSSphereBoundingVolume alloc] initWithCenter:GLKVector3Make(0, 0, 0) andRadius:1];
         [self.ModelBound computeFromData:self.InterleavedArray withElementsCount:self.ElementsCount usingFormat:self.GeometryFormat];
+        
+        //...initialize GPU cache data
+        self.IsCachingEnabled = NO;
+        self.IsCachingStatic = NO;
+        self.IsGeometryCached = NO;
+        self.IndexesArrayVBO = 0;
+        self.InterleavedArrayVBO = 0;
     }
     
     return self;
@@ -119,24 +154,35 @@
         {
             case DS_GEOMETRYFORMAT_V:
                 floatsPerElement = 3;
+                self.NormalOffset = 0;
+                self.TextureOffset = 0;
                 break;
             case DS_GEOMETRYFORMAT_VN:
                 floatsPerElement = 6;
+                self.NormalOffset = 3 * sizeof(GLfloat);
+                self.TextureOffset = 0;
                 break;
             case DS_GEOMETRYFORMAT_VT:
                 floatsPerElement = 5;
+                self.NormalOffset = 0;
+                self.TextureOffset = 2 * sizeof(GLfloat);
                 break;
             case DS_GEOMETRYFORMAT_VNT:
                 floatsPerElement = 8;
+                self.NormalOffset = 3 * sizeof(GLfloat);
+                self.TextureOffset = 2 * sizeof(GLfloat);
                 break;
             default:
                 floatsPerElement = 0;
+                self.NormalOffset = 0;
+                self.TextureOffset = 0;
                 break;
         }
         
         self.InterleavedArraySize = floatsPerElement * elmCount;
         self.IndexesArraySize = idxCount;
         self.ElementsCount = elmCount;
+        self.Stride = floatsPerElement * sizeof(GLfloat);
         
         // Populate the vertices array
         self.InterleavedArray = (GLfloat*)malloc(self.InterleavedArraySize * sizeof(GLfloat));
@@ -157,6 +203,13 @@
         
         self.ModelBound = [[DSSphereBoundingVolume alloc] initWithCenter:GLKVector3Make(0, 0, 0) andRadius:1];
         [self.ModelBound computeFromData:self.InterleavedArray withElementsCount:self.ElementsCount usingFormat:self.GeometryFormat];
+        
+        //...initialize GPU cache data
+        self.IsCachingEnabled = NO;
+        self.IsCachingStatic = NO;
+        self.IsGeometryCached = NO;
+        self.IndexesArrayVBO = 0;
+        self.InterleavedArrayVBO = 0;
     }
     
     return self;

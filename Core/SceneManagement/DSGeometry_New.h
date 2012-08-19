@@ -20,14 +20,10 @@
     // Geometry array size and elements count
     GLuint m_indexesArraySize;
     GLuint m_interleavedArraySize;
+    GLuint m_stride;
+    GLuint m_normalOffset;
+    GLuint m_textureOffset;
     GLuint m_elementsCount;
-    GLboolean m_isCachingEnabled;
-    
-    // Geometry Information for Mesh Rendering,
-    // data is interleaved (vertices, normals and texture) depending on the geometry format
-    // Format depends on the Geometry Format value
-    GLuint *m_indexesArray;
-    GLfloat *m_interleavedArray;
     
     // Model Bound
     DSSphereBoundingVolume* m_modelBound;
@@ -35,6 +31,20 @@
     // Global State
     NSMutableArray* m_states;
     NSMutableArray* m_lights;
+    
+    // VBO Data
+    GLboolean m_isCachingEnabled;
+    GLboolean m_isGeometryCached;
+    GLboolean m_isCachingStatic;
+    
+    // Geometry Information for Mesh Rendering,
+    // data is interleaved (vertices, normals and texture) depending on the geometry format
+    // Format depends on the Geometry Format value
+@public
+    GLuint *m_indexesArray;
+    GLfloat *m_interleavedArray;
+    GLuint m_interleavedArrayVBO;
+    GLuint m_indexesArrayVBO;
 }
 
 @property (nonatomic, retain) DSSphereBoundingVolume* ModelBound;
@@ -47,7 +57,14 @@
 @property (nonatomic, readwrite) GLuint IndexesArraySize;
 @property (nonatomic, readwrite) GLuint InterleavedArraySize;
 @property (nonatomic, readwrite) GLuint ElementsCount;
-@property (nonatomic, readwrite) GLboolean IsCashingEnabled;
+@property (nonatomic, readwrite) GLuint Stride;
+@property (nonatomic, readwrite) GLuint NormalOffset;
+@property (nonatomic, readwrite) GLuint TextureOffset;
+@property (nonatomic, readwrite) GLboolean IsCachingEnabled;
+@property (nonatomic, readwrite) GLboolean IsCachingStatic;
+@property (nonatomic, readwrite) GLboolean IsGeometryCached;
+@property (nonatomic, readwrite) GLuint InterleavedArrayVBO;
+@property (nonatomic, readwrite) GLuint IndexesArrayVBO;
 
 
 // Initialization methods
