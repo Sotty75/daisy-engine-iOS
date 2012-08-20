@@ -174,13 +174,17 @@
 - (void) enableColorRGBs;
 - (void) disableColorRGBAs;
 - (void) disableColorRGBs;
-- (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit WithId:(int)i;
-- (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit WithId:(int)i;
+- (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit;
+- (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit;
 - (void) setWorldTransformation;
 - (void) setScreenTransformation;
 - (void) restoreWorldTransformation;
 - (void) restoreScreenTransformation;
 - (void) drawElements;
+
+//...texture units setup methods
+- (void) setTextureUnitEnvironment;
+- (void) getTextureUnitWithInt:(int)unitNumber;
 
 
 @end

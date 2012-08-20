@@ -22,18 +22,15 @@
         m_isTextured = NO;
         
         m_vertexArray = nil;
-        m_vertexExpandedArray = nil;
         m_vertexNormalArray = nil;
         m_vertexTextureArray = nil;
-        m_vertexArrayElements = nil;
-        m_vertexNormalExpandedArray = nil;
-        m_vertexTextureExpandedArray = nil;
         m_elementIndexesArray  = nil;
         m_interleavedArray = nil;
     }
     
     return self;
 }
+
 
 // This method parses the OBJ file and generates a DSMesh object
 // if vertex indexing is enabled then we have a normal per each shared vertex,
@@ -50,15 +47,9 @@
     DSMeshSurface *newMesh = [[[DSMeshSurface alloc] initWithName:filename] autorelease];
     
     // Init the arrays used to fill the DSMesh object data
-    m_vertexExpandedArray = [[NSMutableArray alloc] init];
-    m_vertexNormalExpandedArray = [[NSMutableArray alloc] init];
-    m_vertexTextureExpandedArray = [[NSMutableArray alloc] init];
     m_vertexArray = [[NSMutableArray alloc] init];
     m_vertexTextureArray = [[NSMutableArray alloc] init];
     m_vertexNormalArray = [[NSMutableArray alloc] init];
-    m_vertexArrayElements = [[NSMutableArray alloc] init];
-    m_vertexNormalArrayElements = [[NSMutableArray alloc] init];
-    m_vertexTextureArrayElements = [[NSMutableArray alloc] init];
     m_elementIndexesArray = [[NSMutableArray alloc] init];
     
     // ...the element index is used as a temporary struct
@@ -77,6 +68,7 @@
         NSError *error;
         NSString *inputFile;
         NSArray *lines;
+        NSMutableArray *lineElements = nil;
         
         // ... file is read and stored in memory in an array of lines
         NSCharacterSet *whiteSpaceCharset = [NSCharacterSet characterSetWithCharactersInString:@" "];
@@ -86,7 +78,7 @@
         //...now we process the lines one-by-one
         for (int i = 0; i < [lines count]; ++i)
         {
-            NSMutableArray *lineElements = (NSMutableArray *)[[lines objectAtIndex:i] componentsSeparatedByString:@" "];
+            lineElements = (NSMutableArray *)[[lines objectAtIndex:i] componentsSeparatedByString:@" "];
             
             if ([lineElements count] > 1)
             {
@@ -100,7 +92,8 @@
                 {
                     NSMutableArray *fileNameElements = (NSMutableArray *)[[lineElements objectAtIndex:1] componentsSeparatedByString:@"."];
                     
-                    DS_TEXTURE_FILE_FORMAT textFormat;
+                    DS_TEXTURE_FILE_FORMAT textFormat = DS_FORMAT_UNKNOWN;
+                    
                     if ([[[fileNameElements objectAtIndex:1] uppercaseString] isEqualToString:@"PNG"])
                     {
                         textFormat = DS_FORMAT_PNG;
@@ -119,6 +112,8 @@
                     break;
                 }
             }
+            
+            [lineElements removeAllObjects];
         }
     }
     
@@ -137,6 +132,7 @@
         NSCharacterSet *whiteSpaceCharset = [NSCharacterSet characterSetWithCharactersInString:@" "];
         inputFile = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:&error];
         lines = [inputFile componentsSeparatedByString:@"\n"];
+        NSMutableArray *lineElements = nil;
         
         //...now we process the lines one-by-one
         for (int i = 0; i < [lines count]; ++i)
@@ -146,7 +142,7 @@
             
             //...parsing the line, we take elements separated by a whitespace
             //as a result we get an array of elements
-            NSMutableArray *lineElements = (NSMutableArray *)[[lines objectAtIndex:i] componentsSeparatedByString:@" "];
+            lineElements = [NSMutableArray arrayWithArray:[[lines objectAtIndex:i] componentsSeparatedByString:@" "]];
             
             //...evaluate the first line element to determine the line type
             if ([lineElements count] > 1)
@@ -209,16 +205,22 @@
                     elementIndexes = (NSMutableArray *)[[lineElements objectAtIndex:3] componentsSeparatedByString:@"/"];
                     [self updateElementIndexesArray:elementIndexes];
                     
+                    [elementIndexes removeAllObjects];
+                    
                     break;
                 }
                 default:
                 {
                     break;
                 }
+                    
             }
             
+
         }
         
+        if (lineElements != nil)
+            [lineElements removeAllObjects];
     }
     
     
@@ -254,6 +256,7 @@
     
     [self calculateNormals];
     
+    /*
     for (int i = 0; i  < [m_elementIndexesArray count]; i++)
     {
         ElementIndex element;
@@ -265,7 +268,7 @@
         NSLog(@"Vt: %@ %@", [m_interleavedArray objectAtIndex:8*TextureIndex+6],
               [m_interleavedArray objectAtIndex:8*TextureIndex+7]);
     }
-    
+    */
     
     //...C-style arrays creation
     GLuint cStyleIndexesArray[[m_elementIndexesArray count]];
@@ -287,6 +290,12 @@
     
     [newMesh setIndexesArrayWithArray:cStyleIndexesArray withSize:(GLuint)[m_elementIndexesArray count]];
     [newMesh setInterleavedArrayWithArray:cStyleInterleavedArray withSize:(GLuint)[m_interleavedArray count]];
+    
+    [m_vertexArray release];
+    [m_vertexTextureArray release];
+    [m_vertexNormalArray release];
+    [m_elementIndexesArray release];
+    [m_interleavedArray release];
     
     return newMesh;
 }
@@ -409,10 +418,17 @@
             newVertexNormal = GLKVector3Normalize(newVertexNormal);
         
         GLuint normalIndex = pivotElement.mainIndex;
+        NSString *NormalX = [[NSString alloc] initWithFormat:@"%f", newVertexNormal.x ];
+        NSString *NormalY = [[NSString alloc] initWithFormat:@"%f", newVertexNormal.y ];
+        NSString *NormalZ = [[NSString alloc] initWithFormat:@"%f", newVertexNormal.z ];
         
-        [m_interleavedArray replaceObjectAtIndex:(8*normalIndex+3) withObject:[NSString stringWithFormat:@"%f", newVertexNormal.x]];
-        [m_interleavedArray replaceObjectAtIndex:(8*normalIndex+4) withObject:[NSString stringWithFormat:@"%f", newVertexNormal.y]];
-        [m_interleavedArray replaceObjectAtIndex:(8*normalIndex+5) withObject:[NSString stringWithFormat:@"%f", newVertexNormal.z]];
+        [m_interleavedArray replaceObjectAtIndex:(8*normalIndex+3) withObject:NormalX];
+        [m_interleavedArray replaceObjectAtIndex:(8*normalIndex+4) withObject:NormalY];
+        [m_interleavedArray replaceObjectAtIndex:(8*normalIndex+5) withObject:NormalZ];
+        
+        [NormalX release];
+        [NormalY release];
+        [NormalZ release];
     }
     
     return;

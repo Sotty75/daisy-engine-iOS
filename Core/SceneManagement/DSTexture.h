@@ -106,6 +106,7 @@ DS_TEXTURE_APPLY_COMBINE_SCALE;
 
 typedef enum tag_DS_TEXTURE_FILE_FORMAT
 {
+    DS_FORMAT_UNKNOWN,
     DS_FORMAT_PNG,
     DS_FORMAT_PVR,
     DS_FORMAT_QUANTITY
@@ -117,13 +118,14 @@ DS_TEXTURE_FILE_FORMAT;
 {
     
 @public
-    GLubyte *m_texData; 
-    GLuint m_texName;
-    GLuint m_texWidth;
-    GLuint m_texHeight;
-    NSString *m_texFileName;
+    GLubyte *m_textureData;
+    GLuint m_textureWidth;
+    GLuint m_textureHeight;
+    GLuint m_textureBufferName;
+    NSString *m_textureFileName;
     
 @private
+    DSResourceManager *m_resourceManager;
     DS_TEXTURE_FILTER m_filter;
     DS_TEXTURE_MIPMAP_MODE m_mipmap;
     DS_TEXTURE_COORD_MODE m_coordU;
@@ -147,7 +149,7 @@ DS_TEXTURE_FILE_FORMAT;
     DS_TEXTURE_APPLY_COMBINE_SCALE m_combineScale_RGB;
     DS_TEXTURE_APPLY_COMBINE_SCALE m_combineScale_ALPHA;
     GLKVector4 m_blendColor;
-    DSResourceManager *m_resourceManager;
+    GLboolean m_isTextureBuffered;
 }
 
 @property (nonatomic, assign) DS_TEXTURE_FILTER Filter;
@@ -173,6 +175,7 @@ DS_TEXTURE_FILE_FORMAT;
 @property (nonatomic, assign) DS_TEXTURE_APPLY_COMBINE_SCALE CombineScale_RGB;
 @property (nonatomic, assign) DS_TEXTURE_APPLY_COMBINE_SCALE CombineScale_ALPHA;
 @property (nonatomic, assign) GLKVector4 BlendColor;
+@property (nonatomic, readwrite) GLboolean IsTextureBuffered;
 
 - (id) initWithImage:(NSString*)fileName usingFormat:(DS_TEXTURE_FILE_FORMAT)fileFormat;
 

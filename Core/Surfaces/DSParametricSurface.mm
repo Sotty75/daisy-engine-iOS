@@ -10,12 +10,12 @@
 
 @implementation DSParametricSurface
 
-- (GLuint) getVertexBufferSize
+- (GLint) getVertexBufferSize
 {
     return vertexBufferSize;
 }
 
-- (GLuint) getIndexBufferSize
+- (GLint) getIndexBufferSize
 {
     return indexBufferSize;
 }

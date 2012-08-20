@@ -30,8 +30,8 @@ ParametricInterval;
 	GLKVector2 textureCount;
 }
 
-- (GLuint) getVertexBufferSize;
-- (GLuint) getIndexBufferSize;
+- (GLint) getVertexBufferSize;
+- (GLint) getIndexBufferSize;
 - (GLint) getVertexCount;
 - (GLint) getLineIndexCount;
 - (GLint) getTriangleIndexCount;

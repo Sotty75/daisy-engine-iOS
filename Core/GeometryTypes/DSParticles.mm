@@ -10,4 +10,24 @@
 
 @implementation DSParticles
 
+- (id) initWithLocations:(GLKVector3*)locations withSizes:(GLfloat*)sizes wantNormalsFlag:(BOOL)wantNormals
+{
+    if (self = [super init]) {
+        ;
+    }
+    
+    return self;
+}
+
+- (void) setActiveQuantity:(GLuint)activeQuantity
+{}
+
+- (GLuint) getActiveQuantity
+{
+    return 0;
+}
+
+- (void) generateParticles
+{}
+
 @end

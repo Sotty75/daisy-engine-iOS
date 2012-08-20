@@ -84,12 +84,12 @@
     return m_textureName;
 }
 
-- (GLuint) getVertexBufferSize
+- (GLint) getVertexBufferSize
 {
     return m_interleavedArraySize;
 }
 
-- (GLuint) getIndexBufferSize
+- (GLint) getIndexBufferSize
 {
     return m_indexesArraySize;
 }
@@ -119,10 +119,17 @@
     return;
 }
 
-- (GLuint) getTriangleIndexCount
+- (GLint) getTriangleIndexCount
 {
     return m_indexesArraySize;
 }
 
+- (void) dealloc
+{
+    free(m_indexesArray);
+    free(m_interleavedArray);
+    
+    [super dealloc];
+}
 
 @end

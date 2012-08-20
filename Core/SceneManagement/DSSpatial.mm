@@ -55,7 +55,9 @@
 - (void) updateWorldDataWithTimeStep:(GLfloat)timeStep
 {
     [self updateControllersWithTimeStep:timeStep];
-    
+ 
+    // The WorldIsCurrent flag may be set to YES by the updateControllers method
+    // if the controllers are updating the transform by themselves
     if (!self.WorldIsCurrent)
     {
         if (m_parent != nil) 
@@ -246,17 +248,9 @@
     {
         globalStateStack = [[NSMutableArray alloc] initWithCapacity:DS_GLOBALSTATE_MAXSTATE];
         for (int i = 0; i < DS_GLOBALSTATE_MAXSTATE; ++i)
-            [globalStateStack addObject:[[[DSGlobalState alloc] init] autorelease]];
-
-        // ...the states stack is actually an array of stacks, we fill it with the default states
-        for (int i = 0; i < DS_GLOBALSTATE_MAXSTATE; i++)
         {
-            // ...create the stack used to store the current state
-            DSStack *stateStack = [[DSStack alloc] init];
-            [stateStack push:[DSGlobalState getDefaultGlobalStateForType:i]];
-            
-            // ...add the stack to the list of stacks maintained for the current spatial node
-            [globalStateStack replaceObjectAtIndex:i withObject:stateStack];
+            [globalStateStack addObject:[[DSStack alloc] init]];
+            [[globalStateStack objectAtIndex:i] push:[DSGlobalState getDefaultGlobalStateForType:i]];
         }
         
         // ...stack has no lights initially
@@ -279,6 +273,10 @@
     
     if (isInitiator)
     {
+        // Release memory taken by each state stack
+        for (int i = 0; i < DS_GLOBALSTATE_MAXSTATE; ++i)
+            [[globalStateStack objectAtIndex:i] release];
+            
         // ...release the memory once the up-down traversal has been completed
         [globalStateStack release];
         [lightStack release];

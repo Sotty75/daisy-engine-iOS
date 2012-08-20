@@ -41,6 +41,11 @@
     [root setLight:light];
 }
 
+- (void) destroyScene
+{
+    
+}
+
 - (void) releaseScene
 {
     [dice release];

@@ -39,4 +39,5 @@
 - (void) addTexture:(DSTexture*)newTexture;
 - (void) addTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize;
 
+
 @end

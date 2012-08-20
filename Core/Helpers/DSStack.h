@@ -11,11 +11,9 @@
 @interface DSStack : NSObject
 {
     NSMutableArray *m_array;
-    int m_count;
 }
 
-@property (nonatomic, readonly) int Count;
-@property (nonatomic, retain) NSMutableArray *Array;
+@property (nonatomic, retain) NSMutableArray *Data;
 
 - (void) push:(id)item;
 - (id) pop;

@@ -10,17 +10,17 @@
 
 @implementation DSSurface
 
-- (GLuint) getVertexBufferSize
+- (GLint) getVertexBufferSize
 {
     return 0;
 }
 
-- (GLuint) getIndexBufferSize
+- (GLint) getIndexBufferSize
 {
     return 0;
 }
 
-- (GLuint) getTriangleIndexCount
+- (GLint) getTriangleIndexCount
 {
     return 0;
 }

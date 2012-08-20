@@ -36,6 +36,7 @@
 }
 
 - (void) buildScene;
+- (void) destroyScene;
 
 
 @end

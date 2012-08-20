@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		9705564614CC50BA00D65CF9 /* DSGridMesh.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9705564514CC50BA00D65CF9 /* DSGridMesh.mm */; };
 		9705D48415276014008E8368 /* PixelLightingVert.glsl in Resources */ = {isa = PBXBuildFile; fileRef = 9705D48315276014008E8368 /* PixelLightingVert.glsl */; };
 		9705D4871527605F008E8368 /* PixelLightingFrag.glsl in Resources */ = {isa = PBXBuildFile; fileRef = 9705D4861527605F008E8368 /* PixelLightingFrag.glsl */; };
 		9705D48A15279646008E8368 /* micronapalmv2.obj in Resources */ = {isa = PBXBuildFile; fileRef = 9705D48815279646008E8368 /* micronapalmv2.obj */; };
@@ -95,8 +94,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		9705564414CC50BA00D65CF9 /* DSGridMesh.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSGridMesh.h; sourceTree = "<group>"; };
-		9705564514CC50BA00D65CF9 /* DSGridMesh.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSGridMesh.mm; sourceTree = "<group>"; };
 		9705D48315276014008E8368 /* PixelLightingVert.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = PixelLightingVert.glsl; sourceTree = "<group>"; };
 		9705D4861527605F008E8368 /* PixelLightingFrag.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = PixelLightingFrag.glsl; sourceTree = "<group>"; };
 		9705D48815279646008E8368 /* micronapalmv2.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = micronapalmv2.obj; sourceTree = "<group>"; };
@@ -287,8 +284,6 @@
 				97904BF614CB24BE00497961 /* DSLight.mm */,
 				97904BFC14CC412B00497961 /* DSAxisMesh.h */,
 				97904BFD14CC412B00497961 /* DSAxisMesh.mm */,
-				9705564414CC50BA00D65CF9 /* DSGridMesh.h */,
-				9705564514CC50BA00D65CF9 /* DSGridMesh.mm */,
 				97CFA1F814DD9B2300B7D058 /* DSIcosahedron.h */,
 				97CFA1F914DD9B2400B7D058 /* DSIcosahedron.mm */,
 				9714683F150C9CE7004210F8 /* DSAnimation.h */,
@@ -552,6 +547,7 @@
 			isa = PBXGroup;
 			children = (
 				971EE0EA15A8B60800D85CAB /* Daisy.h */,
+				97292D4514EC6E0D00AA9209 /* DSTypes.h */,
 				974350E614BBA05D009BD4BC /* DSGestureManager.m */,
 				974350E514BBA05D009BD4BC /* DSGestureManager.h */,
 				9723943714CC88FB00F23407 /* DSGestureStatus.h */,
@@ -560,7 +556,6 @@
 				97857E0C1548133C00D98D0F /* DSGlobalSettings.mm */,
 				9790B295154D3C9A003574C3 /* DSShaderManager.h */,
 				9790B296154D3C9A003574C3 /* DSShaderManager.mm */,
-				97292D4514EC6E0D00AA9209 /* DSTypes.h */,
 				97904BF914CC36EF00497961 /* DSMeshReader.h */,
 				97904BFA14CC36EF00497961 /* DSMeshReader.mm */,
 				97E7E54C14E7DE1400A315F1 /* DSShaderReader.h */,
@@ -688,7 +683,6 @@
 				97904BF714CB24BE00497961 /* DSLight.mm in Sources */,
 				97904BFB14CC36EF00497961 /* DSMeshReader.mm in Sources */,
 				97904BFE14CC412B00497961 /* DSAxisMesh.mm in Sources */,
-				9705564614CC50BA00D65CF9 /* DSGridMesh.mm in Sources */,
 				9723943914CC88FB00F23407 /* DSGestureStatus.m in Sources */,
 				97CFA1FA14DD9B2400B7D058 /* DSIcosahedron.mm in Sources */,
 				97E7E54E14E7DE1400A315F1 /* DSShaderReader.mm in Sources */,

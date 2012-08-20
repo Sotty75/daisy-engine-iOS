@@ -11,15 +11,15 @@
 
 @interface DSSurface : NSObject
 {
-    GLuint vertexBufferSize;
-    GLuint indexBufferSize;
+    GLint vertexBufferSize;
+    GLint indexBufferSize;
         
     @public NSString *m_name;
 }
 
-- (GLuint) getVertexBufferSize;
-- (GLuint) getIndexBufferSize;
-- (GLuint) getTriangleIndexCount;
+- (GLint) getVertexBufferSize;
+- (GLint) getIndexBufferSize;
+- (GLint) getTriangleIndexCount;
 - (GLvoid) generateVertices:(GLfloat **)vertices withFlag:(GLchar)flags;
 - (GLvoid) generateTriangleIndices:(GLushort **)indices;
 

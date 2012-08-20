@@ -10,6 +10,8 @@
 
 @implementation DSTriMesh
 
+@synthesize TrianglesCount = m_trianglesCount;
+
 - (id) initWithObjFile:(NSString*)filename
 {
     DSMeshReader *reader = [[DSMeshReader alloc] init];
@@ -17,19 +19,20 @@
     
     if (self = [super initWithArray:surface.InterleavedArray withIndexes:surface.IndexesArray elementsCount:surface.VertexCount indexesCount:surface.IndexesArraySize usingGeometryFormat:DS_GEOMETRYFORMAT_VNT usingGeometryType:DS_GEOMETRYTYPE_TRIMESH])
     {
+        self.TrianglesCount = [surface getTriangleIndexCount];
         
         // attach effect object to DSTriMesh with a texture
-        DSTexture* texture = [[DSTexture alloc] initWithImage:surface.TextureName usingFormat:surface.TextureFormat];
-        DSEffect* effect = [[DSEffect alloc] init];
+        // DSTexture* texture = [[DSTexture alloc] initWithImage:surface.TextureName usingFormat:surface.TextureFormat];
+        // DSEffect* effect = [[DSEffect alloc] init];
      
         // add texture to effect
-        [effect addTexture:texture];
+        // [effect addTexture:texture];
         
         // attach effect to DsTriMesh
-        [self setEffect:effect];
+        // [self setEffect:effect];
         
-        [texture release];
-        [effect release];
+        // [texture release];
+        // [effect release];
     }
     
     [reader release];

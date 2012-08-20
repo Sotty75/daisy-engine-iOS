@@ -94,12 +94,12 @@
             case DS_GEOMETRYFORMAT_VT:
                 floatsPerElement = 5;
                 self.NormalOffset = 0;
-                self.TextureOffset = 2 * sizeof(GLfloat);
+                self.TextureOffset = 3 * sizeof(GLfloat);
                 break;
             case DS_GEOMETRYFORMAT_VNT:
                 floatsPerElement = 8;
                 self.NormalOffset = 3 * sizeof(GLfloat);
-                self.TextureOffset = 2 * sizeof(GLfloat);
+                self.TextureOffset = 6 * sizeof(GLfloat);
                 break;
             default:
                 floatsPerElement = 0;
@@ -287,8 +287,8 @@
     //...clear previous light status
     [m_lights removeAllObjects];
     
-    //...regenerate lights
-    for (DSLight_New *currentLight in lightStack.Array)
+    //...regenerate lights]
+    for (DSLight_New *currentLight in lightStack.Data)
     {
         [m_lights addObject:currentLight];
     }

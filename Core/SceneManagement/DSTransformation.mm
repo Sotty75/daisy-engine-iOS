@@ -86,6 +86,19 @@
     return m_scale.x;
 }
 
+- (GLKMatrix4) getHomogeneousMatrix
+{
+    GLKMatrix3 scaleMatrix = GLKMatrix3MakeScale(m_scale.x, m_scale.y, m_scale.z);
+    GLKMatrix3 RS = GLKMatrix3Multiply(m_rotate, scaleMatrix);
+    
+    GLKMatrix4 homogeneousMatrix = GLKMatrix4Make(RS.m00, RS.m01, RS.m02, 0,
+                                                  RS.m10, RS.m11, RS.m12, 0,
+                                                  RS.m20, RS.m21, RS.m22, 0,
+                                                  m_translate.x, m_translate.y, m_translate.z, 1);
+    
+    return homogeneousMatrix;
+}
+
 #pragma mark -
 #pragma mark Helpers
 

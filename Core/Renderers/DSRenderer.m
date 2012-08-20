@@ -147,10 +147,8 @@
         {
             [m_localEffect drawWithRenderer:self];
         }
-        else
-        {
-            [self drawPrimitive];
-        }
+        
+        [self drawPrimitive];
         
         m_localEffect = nil;
         m_geometry = nil;
@@ -321,7 +319,7 @@
             tMax = m_maxTextures;
         
         for (i = 0; i < tMax; i++)
-            [self enableTexture:[m_localEffect.Textures objectAtIndex:i] forUnit:unit++ WithId:i];
+            [self enableTexture:[m_localEffect.Textures objectAtIndex:i] forUnit:unit++];
     }
     
     //...set the global effect texture units
@@ -333,7 +331,7 @@
             tMax = m_maxTextures;
         
         for (i = 0; i < tMax; i++)
-            [self enableTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++ WithId:i];
+            [self enableTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
     }
 
 }
@@ -352,7 +350,7 @@
             tMax = m_maxTextures;
         
         for (i = 0; i < tMax; i++)
-            [self disableTexture:[m_localEffect.Textures objectAtIndex:i] forUnit:unit++ WithId:i];
+            [self disableTexture:[m_localEffect.Textures objectAtIndex:i] forUnit:unit++];
     }
     
     //...set the global effect texture units
@@ -364,7 +362,7 @@
             tMax = m_maxTextures;
         
         for (i = 0; i < tMax; i++)
-            [self disableTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++ WithId:i];
+            [self disableTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
     }
 }
 
@@ -396,13 +394,15 @@
 - (void) enableColorRGBs { return; }
 - (void) disableColorRGBAs { return; }
 - (void) disableColorRGBs { return; }
-- (void) enableTexture:(DSTexture*)light forUnit:(int)texUnit WithId:(int)i { return; }
-- (void) disableTexture:(DSTexture*)light forUnit:(int)texUnit WithId:(int)i { return; }
+- (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
+- (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
 - (void) setWorldTransformation { return; }
 - (void) setScreenTransformation { return; }
 - (void) restoreWorldTransformation { return; }
 - (void) restoreScreenTransformation { return; }
 - (void) drawElements { return; }
+- (void) setTextureUnitEnvironment { return; }
+- (void) getTextureUnitWithInt:(int)unitNumber { return; }
 
 #pragma mark -
 #pragma mark Init Methods

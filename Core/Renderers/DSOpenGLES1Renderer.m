@@ -16,6 +16,7 @@
 #import "DSFogState.h"
 #import "DSCullState.h"
 #import "DSShadingState.h"
+#import "DSTriMEsh.h"
 
 @implementation DSOpenGLES1Renderer
 
@@ -26,7 +27,7 @@
     if (self = [super init])
     {
         glGetIntegerv(GL_MAX_LIGHTS, &m_maxLights);
-        m_maxTextures = 0;
+        glGetIntegerv(GL_MAX_TEXTURE_UNITS, &m_maxTextures);
     }
     
     return self;
@@ -317,6 +318,7 @@
                 break;
             case DS_FOG_MODE_EXPSQR:
                 fogMode = GL_EXP2;
+                break;
             default:
                 fogMode = GL_LINEAR;
                 break;
@@ -614,11 +616,8 @@
     }
     else
     {
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
         glVertexPointer(3, GL_FLOAT, m_geometry.Stride, m_geometry->m_interleavedArray);
     }
-
 
     return;
 }
@@ -638,15 +637,14 @@
         if (m_geometry.IsCachingEnabled)
         {
             const GLvoid* normalOffset = (const GLvoid*)sizeof(m_geometry.NormalOffset);
+            glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
             glNormalPointer(GL_FLOAT, m_geometry.Stride, normalOffset);
         }
         else
         {
-            glNormalPointer(GL_FLOAT, m_geometry.Stride, (GLvoid*)(&(m_geometry->m_interleavedArray[m_geometry.NormalOffset/3])));
+            glNormalPointer(GL_FLOAT, m_geometry.Stride, (GLvoid*)(&(m_geometry->m_interleavedArray[m_geometry.NormalOffset/sizeof(GLfloat)])));
         }
     }
-
-
     
     return;
 }
@@ -720,13 +718,202 @@
 
     return;
 }
-- (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit WithId:(int)i { return; }
-- (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit WithId:(int)i { return; }
-- (void) setWorldTransformation { return; }
-- (void) setScreenTransformation { return; }
-- (void) restoreWorldTransformation { return; }
-- (void) restoreScreenTransformation { return; }
-- (void) drawElements { return; }
+- (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit
+{
+    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    
+    if (texture.IsTextureBuffered == NO)
+        glGenTextures(1, &(texture->m_textureBufferName));
+    
+    glActiveTexture([self getTextureUnitFromInteger:texUnit]);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
+    [self setTextureUnitEnvironment];
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
+    
+    
+    // Temporary...To be modified when setting separately the texture coordinates array per each texture unit...
+    if (m_geometry.IsCachingEnabled)
+    {
+        const GLvoid* textureOffset = (const GLvoid*)sizeof(m_geometry.TextureOffset);
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        glTexCoordPointer(2, GL_FLOAT, m_geometry.Stride, textureOffset);
+    }
+    else
+    {
+        glTexCoordPointer(2, GL_FLOAT, m_geometry.Stride, (GLvoid*)(&(m_geometry->m_interleavedArray[m_geometry.TextureOffset/sizeof(GLfloat)])));
+    }
+    
+    return;
+}
+
+- (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit
+{
+    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+    return;
+}
+
+- (void) setWorldTransformation
+{
+    // ...push current transformation matrix  in order to not
+    // overwrite the current world transformation.
+    // Then load the world transformation from my geometry
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+    glLoadMatrixf([m_geometry.WorldTransform getHomogeneousMatrix].m);    
+
+    return;
+}
+
+- (void) restoreWorldTransformation
+{
+    glPopMatrix();
+
+    return;
+}
+
+- (void) setScreenTransformation
+{
+    return;
+}
+
+- (void) restoreScreenTransformation
+{
+    return;
+}
+
+- (void) drawElements
+{
+    switch (m_geometry.GeometryType)
+    {
+        case DS_GEOMETRYTYPE_TRIMESH:
+            if (m_geometry.IsCachingEnabled)
+                glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, 0);
+            else
+                glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, m_geometry->m_indexesArray);
+            break;
+        default:
+            break;
+    }
+
+    return;
+}
+
+- (void) setTextureUnitEnvironment
+{
+    glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, GL_TRUE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+}
+
+- (int) getTextureUnitFromInteger:(int)unitNumber
+{
+    int textureUnit = GL_TEXTURE0;
+    
+    switch (unitNumber) {
+        case 0:
+            textureUnit = GL_TEXTURE0;
+            break;
+        case 1:
+            textureUnit = GL_TEXTURE1;
+            break;
+        case 2:
+            textureUnit = GL_TEXTURE2;
+            break;
+        case 3:
+            textureUnit = GL_TEXTURE3;
+            break;
+        case 4:
+            textureUnit = GL_TEXTURE4;
+            break;
+        case 5:
+            textureUnit = GL_TEXTURE5;
+            break;
+        case 6:
+            textureUnit = GL_TEXTURE6;
+            break;
+        case 7:
+            textureUnit = GL_TEXTURE7;
+            break;
+        case 8:
+            textureUnit = GL_TEXTURE8;
+            break;
+        case 9:
+            textureUnit = GL_TEXTURE9;
+            break;
+        case 10:
+            textureUnit = GL_TEXTURE10;
+            break;
+        case 11:
+            textureUnit = GL_TEXTURE11;
+            break;
+        case 12:
+            textureUnit = GL_TEXTURE12;
+            break;
+        case 13:
+            textureUnit = GL_TEXTURE13;
+            break;
+        case 14:
+            textureUnit = GL_TEXTURE14;
+            break;
+        case 15:
+            textureUnit = GL_TEXTURE15;
+            break;
+        case 16:
+            textureUnit = GL_TEXTURE16;
+            break;
+        case 17:
+            textureUnit = GL_TEXTURE17;
+            break;
+        case 18:
+            textureUnit = GL_TEXTURE18;
+            break;
+        case 19:
+            textureUnit = GL_TEXTURE19;
+            break;
+        case 20:
+            textureUnit = GL_TEXTURE20;
+            break;
+        case 21:
+            textureUnit = GL_TEXTURE21;
+            break;
+        case 22:
+            textureUnit = GL_TEXTURE22;
+            break;
+        case 23:
+            textureUnit = GL_TEXTURE23;
+            break;
+        case 24:
+            textureUnit = GL_TEXTURE24;
+            break;
+        case 25:
+            textureUnit = GL_TEXTURE25;
+            break;
+        case 26:
+            textureUnit = GL_TEXTURE26;
+            break;
+        case 27:
+            textureUnit = GL_TEXTURE27;
+            break;
+        case 28:
+            textureUnit = GL_TEXTURE28;
+            break;
+        case 29:
+            textureUnit = GL_TEXTURE29;
+            break;
+        case 30:
+            textureUnit = GL_TEXTURE30;
+            break;
+        default:
+            break;
+    }
+    
+    return textureUnit;
+}
+
 
 
 @end

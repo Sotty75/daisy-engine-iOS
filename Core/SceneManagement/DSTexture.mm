@@ -33,6 +33,7 @@
 @synthesize CombineOp2_ALPHA = m_combineOp2_ALPHA;
 @synthesize CombineScale_RGB = m_combineScale_RGB;
 @synthesize CombineScale_ALPHA = m_combineScale_ALPHA;
+@synthesize IsTextureBuffered = m_isTextureBuffered;
 
 - (id) init
 {
@@ -63,10 +64,12 @@
         self.CombineOp2_ALPHA = DS_TACO_SRC_COLOR;
         self.CombineScale_RGB = DS_TACSC_ONE;
         self.CombineScale_ALPHA = DS_TACSC_ONE;
+        self.IsTextureBuffered = NO;
         
-        m_texData = NULL;
-        m_texWidth = 0;
-        m_texHeight = 0;
+        m_textureData = NULL;
+        m_textureWidth = 0;
+        m_textureHeight = 0;
+        m_textureBufferName = 0;
     }
     
     return self;
@@ -102,31 +105,34 @@
         self.CombineOp2_ALPHA = DS_TACO_SRC_COLOR;
         self.CombineScale_RGB = DS_TACSC_ONE;
         self.CombineScale_ALPHA = DS_TACSC_ONE;
+        self.IsTextureBuffered = NO;
         
         switch (fileFormat)
         {
-            m_texFileName = fileName;
+            m_textureFileName = fileName;
             
             case DS_FORMAT_PNG:
                 [m_resourceManager loadPngImage:fileName];
-                m_texData = (GLubyte*)[m_resourceManager getImageData];
-                m_texWidth = (GLuint)[m_resourceManager getImageSize].x;
-                m_texHeight = (GLuint)[m_resourceManager getImageSize].y;
+                m_textureData = (GLubyte*)[m_resourceManager getImageData];
+                m_textureWidth = (GLuint)[m_resourceManager getImageSize].x;
+                m_textureHeight = (GLuint)[m_resourceManager getImageSize].y;
                 [m_resourceManager unloadImage];
                 break;
             case DS_FORMAT_PVR:
                 [m_resourceManager loadPvrImage:fileName];
-                m_texData = (GLubyte *)[m_resourceManager getImageData];
-                m_texWidth = (GLuint)[m_resourceManager getImageSize].x;
-                m_texHeight = (GLuint)[m_resourceManager getImageSize].y;
+                m_textureData = (GLubyte *)[m_resourceManager getImageData];
+                m_textureWidth = (GLuint)[m_resourceManager getImageSize].x;
+                m_textureHeight = (GLuint)[m_resourceManager getImageSize].y;
                 [m_resourceManager unloadImage];
                 break;
             default:
-                m_texData = NULL;
-                m_texWidth = 0;
-                m_texHeight = 0;
+                m_textureData = NULL;
+                m_textureWidth = 0;
+                m_textureHeight = 0;
                 break;
         }
+        
+        m_textureBufferName = 0;
     }
     
     return self;
@@ -134,8 +140,8 @@
 
 -(void) dealloc
 {
-    if (m_texData != NULL)
-        free(m_texData);
+    if (m_textureData != NULL)
+        free(m_textureData);
     
     [super dealloc];
 }

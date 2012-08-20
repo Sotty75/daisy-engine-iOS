@@ -39,6 +39,7 @@
 - (GLKVector3) getScaleTransform;
 - (void) setUniformScaleTransform:(float)scale;
 - (float) getUniformScaleTransform;
+- (GLKMatrix4) getHomogeneousMatrix;
 
 // Helpers
 - (float) getMinimumScale;

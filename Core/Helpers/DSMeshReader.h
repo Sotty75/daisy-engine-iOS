@@ -40,17 +40,7 @@ typedef struct tag_ElementIndex
     NSMutableArray *m_vertexArray;
     NSMutableArray *m_vertexTextureArray;
     NSMutableArray *m_vertexNormalArray;
-    
-    //...expanded OBJ data
-    NSMutableArray *m_vertexExpandedArray;
-    NSMutableArray *m_vertexTextureExpandedArray;
-    NSMutableArray *m_vertexNormalExpandedArray;
-    
-    //...elements OBJ arrays
-    NSMutableArray *m_vertexArrayElements;
-    NSMutableArray *m_vertexTextureArrayElements;
-    NSMutableArray *m_vertexNormalArrayElements;
-    
+        
     //...index array
     NSMutableArray *m_singleIndexArray;    //..array di elementi interi
     NSMutableArray *m_elementIndexesArray; //..array di elementi elementIndex
