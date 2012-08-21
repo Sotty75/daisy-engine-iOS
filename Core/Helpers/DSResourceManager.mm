@@ -219,7 +219,7 @@
     }
 }
 
-- (void *) getImageData
+- (void *) getImageDataPointer
 {
     @synchronized(self)
     {
@@ -235,6 +235,31 @@
     }
 }
 
+- (void) getImageData:(GLubyte **)destPointer
+{
+    @synchronized(self)
+    {
+        if (*destPointer != NULL)
+            free(*destPointer);
+        
+        if (!m_hasPvrHeader)
+        {
+            (*destPointer) = (GLubyte*)malloc(m_imageData.length);
+            memcpy(*destPointer, [m_imageData bytes], m_imageData.length);
+        }
+        else
+        {
+            PVR_Texture_Header* header = (PVR_Texture_Header*)[m_imageData bytes];
+            unsigned int headerSize = header->dwHeaderSize;
+            (*destPointer) = (GLubyte*)malloc(m_imageData.length - headerSize);
+            memcpy(*destPointer, (GLubyte*)[m_imageData bytes] + headerSize, m_imageData.length - headerSize);
+        }
+        
+        return;
+    }
+}
+
+
 - (GLKVector2) getImageSize
 {
     @synchronized(self)
@@ -247,7 +272,7 @@
 {
     @synchronized(self)
     {
-        m_imageData = 0;
+        m_imageData = nil;
     }
 }
 

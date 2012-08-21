@@ -25,6 +25,7 @@
 @synthesize IsViewportChanged = m_isViewportChanged;
 @synthesize IsFrustumChanged = m_isFrustumChanged;
 @synthesize Renderer = m_renderer;
+@synthesize LookAtMatrix = m_lookAtMatrix;
 
 #pragma mark -
 #pragma mark Camera Frame Managment Methods
@@ -84,17 +85,28 @@
 
 - (GLKVector3) getDirectionVector
 {
-    return GLKVector3Make(self.LocalTransform.Rotate.m00, self.LocalTransform.Rotate.m10, self.LocalTransform.Rotate.m20); 
+    return GLKVector3Make(self.LocalTransform.Rotate.m00, self.LocalTransform.Rotate.m01, self.LocalTransform.Rotate.m02);
 }
 
 - (GLKVector3) getUpVector
 {
-    return GLKVector3Make(self.LocalTransform.Rotate.m01, self.LocalTransform.Rotate.m11, self.LocalTransform.Rotate.m21);
+    return GLKVector3Make(self.LocalTransform.Rotate.m10, self.LocalTransform.Rotate.m11, self.LocalTransform.Rotate.m12);
 }
 
 - (GLKVector3) getRightVector
 {
-    return GLKVector3Make(self.LocalTransform.Rotate.m02, self.LocalTransform.Rotate.m12, self.LocalTransform.Rotate.m22);
+    return GLKVector3Make(self.LocalTransform.Rotate.m20, self.LocalTransform.Rotate.m21, self.LocalTransform.Rotate.m22);
+}
+
+- (void) updateLookAtMatrix
+{
+    GLKVector3 eye = [self getLocation];
+    GLKVector3 center = GLKVector3Add([self getLocation], [self getDirectionVector]);
+    GLKVector3 up = [self getUpVector];
+    
+    m_lookAtMatrix = GLKMatrix4MakeLookAt(eye.x, eye.y, eye.z,
+                                          center.x, center.y, center.z,
+                                          up.x, up.y, up.z);
 }
 
 //...camera frame (world coordinates)
@@ -193,7 +205,7 @@
     // This should be a wrapper around a call to updateGS and
     // is executed whenever you set the coordinate  system components
     // DSGlobalSettings *settings = [DSGlobalSettings getInstance];
-    // [self updateGeometryStateWithTimeStep:settings.ElapsedSeconds isInitiator:YES];
+    [self updateLookAtMatrix];
 }
 
 #pragma mark -

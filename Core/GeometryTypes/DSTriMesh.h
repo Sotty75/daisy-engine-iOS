@@ -15,13 +15,7 @@
     //...local arrays used for normals update logic
     GLfloat *m_vertexArray;
     GLfloat *m_normalsArray;
-    
-    //...number of triangles to be rendered in the drawElements call
-    GLint m_trianglesCount;
 }
-
-@property (nonatomic, readwrite) GLint TrianglesCount;
-
 
 - (id) initWithObjFile:(NSString*)filename;
 - (void) updateModelNormals;

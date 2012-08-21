@@ -54,6 +54,7 @@
 
 // OpenGL Version Specific Methods
 - (void) createRendererVersion:(DSOpenGLVersion)version ForContext:(EAGLContext *)context fromDrawable:(CAEAGLLayer*) eaglLayer;
+- (void) setupRendererFlags;
 - (void) render;
 
 @end

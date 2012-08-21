@@ -84,4 +84,7 @@
 // Draw Scene Methods
 - (void) drawWithRenderer:(DSRenderer*)renderer noCullEnabled:(BOOL)noCull;
 
+// Helpers
+- (GLushort) calculateOffsetsByFormat:(DSGeometryFormat)format;
+
 @end

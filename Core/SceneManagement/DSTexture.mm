@@ -113,14 +113,14 @@
             
             case DS_FORMAT_PNG:
                 [m_resourceManager loadPngImage:fileName];
-                m_textureData = (GLubyte*)[m_resourceManager getImageData];
+                [m_resourceManager getImageData:(&m_textureData)];
                 m_textureWidth = (GLuint)[m_resourceManager getImageSize].x;
                 m_textureHeight = (GLuint)[m_resourceManager getImageSize].y;
                 [m_resourceManager unloadImage];
                 break;
             case DS_FORMAT_PVR:
                 [m_resourceManager loadPvrImage:fileName];
-                m_textureData = (GLubyte *)[m_resourceManager getImageData];
+                [m_resourceManager getImageData:(&m_textureData)];
                 m_textureWidth = (GLuint)[m_resourceManager getImageSize].x;
                 m_textureHeight = (GLuint)[m_resourceManager getImageSize].y;
                 [m_resourceManager unloadImage];

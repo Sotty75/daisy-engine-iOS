@@ -72,6 +72,7 @@
 		97AB868714BA4F600016F85D /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB868614BA4F600016F85D /* OpenGLES.framework */; };
 		97AB86A614BA5B730016F85D /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB86A514BA5B720016F85D /* QuartzCore.framework */; };
 		97B38B431528A548009BCBBE /* DSSurface.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97B38B421528A548009BCBBE /* DSSurface.mm */; };
+		97BAD2A215E3873F00EC9FA6 /* Dice_Large.png in Resources */ = {isa = PBXBuildFile; fileRef = 97BAD2A115E3873F00EC9FA6 /* Dice_Large.png */; };
 		97CCE8D914F6F10700A82420 /* DSApplicationEngine.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97CCE8D814F6F10700A82420 /* DSApplicationEngine.mm */; };
 		97CFA1F114DD612200B7D058 /* Dice.png in Resources */ = {isa = PBXBuildFile; fileRef = 97CFA1EC14DD612200B7D058 /* Dice.png */; };
 		97CFA1F214DD612200B7D058 /* dado.mtl in Resources */ = {isa = PBXBuildFile; fileRef = 97CFA1ED14DD612200B7D058 /* dado.mtl */; };
@@ -216,10 +217,11 @@
 		97AB86A514BA5B720016F85D /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		97B38B411528A548009BCBBE /* DSSurface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSSurface.h; sourceTree = "<group>"; };
 		97B38B421528A548009BCBBE /* DSSurface.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSSurface.mm; sourceTree = "<group>"; };
+		97BAD2A115E3873F00EC9FA6 /* Dice_Large.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Dice_Large.png; sourceTree = "<group>"; };
 		97CCE8D714F6F10700A82420 /* DSApplicationEngine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSApplicationEngine.h; sourceTree = "<group>"; };
 		97CCE8D814F6F10700A82420 /* DSApplicationEngine.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSApplicationEngine.mm; sourceTree = "<group>"; };
 		97CCE8DA14F6F73000A82420 /* DSParametricMobiusStrip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricMobiusStrip.h; sourceTree = "<group>"; };
-		97CFA1EC14DD612200B7D058 /* Dice.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Dice.png; sourceTree = "<group>"; };
+		97CFA1EC14DD612200B7D058 /* Dice.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Dice.png; path = /Users/Sotty/Documents/XCodeProjects/Videogames/Daisy_Engine/Assets/Dice.png; sourceTree = "<absolute>"; };
 		97CFA1ED14DD612200B7D058 /* dado.mtl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = dado.mtl; sourceTree = "<group>"; };
 		97CFA1EE14DD612200B7D058 /* dado.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = dado.obj; sourceTree = "<group>"; };
 		97CFA1EF14DD612200B7D058 /* SimpleCube.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SimpleCube.obj; sourceTree = "<group>"; };
@@ -314,6 +316,7 @@
 		973E45FB15D94B8500E5C4FF /* Textures */ = {
 			isa = PBXGroup;
 			children = (
+				97BAD2A115E3873F00EC9FA6 /* Dice_Large.png */,
 				97CFA1EC14DD612200B7D058 /* Dice.png */,
 				97E9C991153CB16F00EA749C /* Grid16.pvr */,
 				978EE073153AFA7500D73A35 /* Grid16.png */,
@@ -643,6 +646,7 @@
 				978D9E9D153F501900C8F46B /* Monochrome8-PVRTool.pvr in Resources */,
 				978D9E9E153F501900C8F46B /* Grid16-PVRTool.pvr in Resources */,
 				974A19E115C4121B00DDD67E /* earthTexture_2.png in Resources */,
+				97BAD2A215E3873F00EC9FA6 /* Dice_Large.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

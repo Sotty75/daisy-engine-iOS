@@ -46,6 +46,8 @@
 @property (nonatomic, retain) DSTransformation* WorldTransform;
 @property (nonatomic, retain) DSSphereBoundingVolume* WorldBound;
 @property (nonatomic, retain) DSEffect* Effect;
+@property (nonatomic, retain) NSMutableArray* GlobalStatesList;
+@property (nonatomic, retain) NSMutableArray* GlobalLightsList;
 @property (nonatomic, assign) BOOL WorldIsCurrent;
 @property (nonatomic, assign) BOOL WorldBoundIsCurrent;
 @property (nonatomic, assign) BOOL ForceCull;

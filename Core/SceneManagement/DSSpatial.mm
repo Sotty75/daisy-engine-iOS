@@ -20,6 +20,9 @@
 @synthesize WorldBoundIsCurrent = m_WorldBoundIsCurrent;
 @synthesize ForceCull = m_ForceCull;
 @synthesize Effect = m_effect;
+@synthesize GlobalStatesList = m_globalStatesList;
+@synthesize GlobalLightsList = m_lightsList;
+
 
 #pragma mark -
 #pragma mark Geometric Updates Methods

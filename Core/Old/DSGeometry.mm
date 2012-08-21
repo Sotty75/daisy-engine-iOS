@@ -148,7 +148,7 @@
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         
         [m_resourceManager loadPngImage:[mesh getTextureName]];
-        void *pixels = [m_resourceManager getImageData];
+        void *pixels = [m_resourceManager getImageDataPointer];
         GLKVector2 size = [m_resourceManager getImageSize];
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, size.x, size.y, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
         [m_resourceManager unloadImage];
@@ -178,7 +178,7 @@
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         
         [m_resourceManager loadPngImage:[mesh getTextureName]];
-        void *pixels = [m_resourceManager getImageData];
+        void *pixels = [m_resourceManager getImageDataPointer];
         GLKVector2 size = [m_resourceManager getImageSize];
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, size.x, size.y, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
         [m_resourceManager unloadImage];
@@ -235,7 +235,7 @@
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         
         [m_resourceManager loadPngImage:filename];
-        void *pixels = [m_resourceManager getImageData];
+        void *pixels = [m_resourceManager getImageDataPointer];
         GLKVector2 size = [m_resourceManager getImageSize];
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, size.x, size.y, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
         [m_resourceManager unloadImage];
@@ -265,7 +265,7 @@
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
         
         [m_resourceManager loadPngImage:filename];
-        void *pixels = [m_resourceManager getImageData];
+        void *pixels = [m_resourceManager getImageDataPointer];
         GLKVector2 size = [m_resourceManager getImageSize];
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, size.x, size.y, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
         [m_resourceManager unloadImage];
@@ -325,7 +325,7 @@
             NSLog(@"Unsupported format.");
     }
     
-    void *data = [[DSResourceManager getInstance] getImageData];
+    void *data = [[DSResourceManager getInstance] getImageDataPointer];
     GLKVector2 size = description.Size;
     glTexImage2D(GL_TEXTURE_2D, 0, format, size.x, size.y, 0, format, type, data);
     [[DSResourceManager getInstance] unloadImage];
@@ -386,7 +386,7 @@
             NSLog(@"Unsupported format.");
     }
     
-    void *data = [[DSResourceManager getInstance] getImageData];
+    void *data = [[DSResourceManager getInstance] getImageDataPointer];
     GLKVector2 size = description.Size;
     glTexImage2D(GL_TEXTURE_2D, 0, format, size.x, size.y, 0, format, type, data);
     [[DSResourceManager getInstance] unloadImage];
@@ -433,7 +433,7 @@
             NSLog(@"Unsupported format.");
     }
     
-    void *data = [[DSResourceManager getInstance] getImageData];
+    void *data = [[DSResourceManager getInstance] getImageDataPointer];
     GLKVector2 size = description.Size;
     glTexImage2D(GL_TEXTURE_2D, 0, format, size.x, size.y, 0, format, type, data);
     [[DSResourceManager getInstance] unloadImage];
@@ -443,7 +443,7 @@
 {
     DSTextureDescription description = [[DSResourceManager getInstance] loadPvrImage:filename];
     
-    unsigned char* data = (unsigned char*)[m_resourceManager getImageData];
+    unsigned char* data = (unsigned char*)[m_resourceManager getImageDataPointer];
     int width = description.Size.x;
     int height = description.Size.y;
     

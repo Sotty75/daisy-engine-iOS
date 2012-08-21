@@ -25,6 +25,7 @@
 {
     if (self = [super init]) 
     {
+        root = [[DSNode alloc] init];
         [self buildScene];
     }
 
@@ -33,29 +34,45 @@
 
 - (void) buildScene
 {
-    root = [[DSNode alloc] init];
+
+    //....init light and light properties
     light = [[DSLight_New alloc] init];
-    dice = [[DSTriMesh alloc] initWithObjFile:@"dado"];
+    light.On = YES;
+    light.Type = DS_LT_AMBIENT;
+    light.LocalTransform.Translate = GLKVector3Make(0.0f, 0.0f, 0.0f);
+    light.AmbientColor = GLKVector4Make(1, 1, 1, 1);
+    light.SpecularColor = GLKVector4Make(1, 1, 1, 1);
+    light.DiffuseColor = GLKVector4Make(1, 1, 1, 1);
+    light.Intensity = 1.0;
     
+    //...init dice and set dice properties
+    dice = [[DSTriMesh alloc] initWithObjFile:@"dado"];
+    dice.IsCachingEnabled = YES;
+    dice.IsCachingStatic = YES;
+    dice.LocalTransform.Translate = GLKVector3Make(0, 0, -10);
+    //....create the dice material state
+    DSMaterialState *diceMaterial = [[DSMaterialState alloc] init];
+    diceMaterial.AmbientColor = GLKVector4Make(1, 1, 1, 1);
+    diceMaterial.SpecularColor = GLKVector4Make(1, 1, 1, 1);
+    diceMaterial.DiffuseColor = GLKVector4Make(1, 1, 1, 1);
+    diceMaterial.EmissiveColor = GLKVector4Make(0, 0, 0, 0);
+    diceMaterial.Shininess = 0.7f;
+    //....attache the dice material to the dice geometry
+    [dice setCurrentGlobalState:diceMaterial];
+    
+    // build scene hierarchy
     [root attachChild:dice];
     [root setLight:light];
-}
 
-- (void) destroyScene
-{
-    
-}
-
-- (void) releaseScene
-{
+    [diceMaterial release];
     [dice release];
     [light release];
-    [root release];
+
 }
 
 - (void) dealloc
 {
-    [self releaseScene];
+    [root release];
     [super dealloc];
 }
 @end

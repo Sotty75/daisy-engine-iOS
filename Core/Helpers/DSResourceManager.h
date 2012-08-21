@@ -26,7 +26,8 @@
 - (DSTextureDescription) loadQuartzImage:(NSString *)fileName;
 - (DSTextureDescription) loadQuartzPotImage:(NSString *)fileName;
 - (DSTextureDescription) generateQuartzCircle;
-- (void *) getImageData;
+- (void *) getImageDataPointer;
+- (void) getImageData:(GLubyte **)destPointer;
 - (GLKVector2) getImageSize;
 - (void) unloadImage;
 - (unsigned int) NextPot:(unsigned int )n;

@@ -88,6 +88,7 @@
 - (void) clearDepthRenderBufferAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H { return; }
 - (void) clearStencilRenderBufferAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H { return; }
 - (void) clearAllRenderBuffersAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H { return; }
+- (void) discardAllRenderBuffers { return; }
 
 //...present the render buffer in the device display
 - (void) displayRenderBuffer { return; }
@@ -167,6 +168,8 @@
 // ...drawPrimitive method, implemented in the inheriting classes
 - (void) drawPrimitive
 {
+    [self updateCameraPosition];
+    
     if (m_allowGlobalState)
         [self setGlobalState:m_geometry.States];
     
@@ -380,6 +383,7 @@
 
 //...transform setup and renderer methods
 - (void) drawDeferred { return; }
+- (void) updateCameraPosition { return; }
 - (void) updateViewportTransform { return; }
 - (void) updateFrustumTransform { return; }
 

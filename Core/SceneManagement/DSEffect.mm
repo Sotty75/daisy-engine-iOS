@@ -94,11 +94,8 @@
             
             currentIndex++;
         }
-
     }
-        
-    
-    
+
     return self;
 }
 

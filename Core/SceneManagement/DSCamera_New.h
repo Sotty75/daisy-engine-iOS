@@ -65,6 +65,9 @@ DSFrustumPlanes;
     GLboolean m_isViewportChanged;
     GLboolean m_isFrustumChanged;
     
+    // LookAt Matrix
+    GLKMatrix4 m_lookAtMatrix;
+    
     // DSRenderer instance owning the camera
     DSRenderer *m_renderer;
 }
@@ -81,6 +84,7 @@ DSFrustumPlanes;
 @property (nonatomic, readonly) GLfloat ViewPortHeight;
 @property (nonatomic, readwrite) GLboolean IsViewportChanged;
 @property (nonatomic, readwrite) GLboolean IsFrustumChanged;
+@property (nonatomic, readwrite) GLKMatrix4 LookAtMatrix;
 @property (nonatomic, retain) DSRenderer *Renderer;
 
 //...Camera Frame Management Methods
@@ -99,6 +103,8 @@ DSFrustumPlanes;
                     right:(GLKVector3)RVector;
 
 - (void) setAxes:(GLKMatrix3)axes;
+
+- (void) updateLookAtMatrix;
 
 - (GLKVector3) getLocation;
 - (GLKVector3) getDirectionVector;

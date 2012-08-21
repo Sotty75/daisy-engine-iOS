@@ -20,7 +20,7 @@
 #import "DSNode.h"
 #import "DSLight_New.h"
 #import "DSTriMesh.h"
-
+#import "DSMaterialState.h"
 
 @interface Chapter6Scene : DSScene 
 {
@@ -36,7 +36,5 @@
 }
 
 - (void) buildScene;
-- (void) destroyScene;
-
 
 @end

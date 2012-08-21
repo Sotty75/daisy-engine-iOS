@@ -113,6 +113,7 @@
 - (void) clearDepthRenderBuffer;
 - (void) clearStencilRenderBuffer;
 - (void) clearAllRenderBuffers;
+- (void) discardAllRenderBuffers;
 
 //...clear the buffer in the specified subwindow
 - (void) clearColorRenderBufferAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H ;
@@ -139,6 +140,7 @@
 - (GLint) getMaxLights;
 
 //...camera related methods
+- (void) updateCameraPosition;
 - (void) updateViewportTransform;
 - (void) updateFrustumTransform;
 

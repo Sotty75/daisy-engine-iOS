@@ -33,9 +33,15 @@
         [m_renderer createRendererForContext:context fromDrawable:eaglLayer];
     }
     
-    // create the camera and attache it to the renderer
+    [self setupRendererFlags];
+    
+    // create the camera and attach it to the renderer
     m_camera = [[DSCamera_New alloc] init];
     [m_renderer setCamera:m_camera];
+    [m_camera setLocation:GLKVector3Make(0, 0, -2)];
+    [m_camera setAxesDirection:GLKVector3Make(0, 0, -1)
+                            up:GLKVector3Make(0, 1, 0)
+                         right:GLKVector3Make(1, 0, 0)];
     
     // setup the root scene
     Chapter6Scene *ch6 = [[Chapter6Scene alloc] init];
@@ -50,7 +56,7 @@
 {
     if (m_scene != nil)
     {
-        [m_renderer setBackgroundColor:GLKVector4Make(0.2, 0.2, 0.2, 1.0)];
+        [m_renderer setBackgroundColor:GLKVector4Make(1.0, 1.0, 1.0, 1.0)];
         [m_renderer clearAllRenderBuffers];
         
         if ([m_renderer beginScene]) 
@@ -60,7 +66,9 @@
             [self updateCameraStatus];
             [m_renderer drawScene:[m_scene getRootNode]];
         }
-}
+        
+        [m_renderer discardAllRenderBuffers];
+    }
     
     return;
 }
@@ -157,6 +165,24 @@
     //...update the camera status (viewport and frustum)
     [m_camera setFrustumDMin:5 DMax:10 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
     [m_camera setViewPortOriginX:lowerLeft.x OriginY:lowerLeft.y Width:size.x Height:size.y];        
+}
+
+- (void) setupRendererFlags
+{
+    m_renderer.AllowAlphaState = NO;
+    m_renderer.AllowColors = YES;
+    m_renderer.AllowFogState = NO;
+    m_renderer.AllowGlobalState = YES;
+    m_renderer.AllowCullState = NO;
+    m_renderer.AllowLighting = YES;
+    m_renderer.AllowMaterialState = YES;
+    m_renderer.AllowNormals = YES;
+    m_renderer.AllowShadingState = YES;
+    m_renderer.AllowTextures = YES;
+    m_renderer.AllowWorldTransform = YES;
+    m_renderer.AllowZBufferState = YES;
+    
+    return;
 }
 
 // Scene Management

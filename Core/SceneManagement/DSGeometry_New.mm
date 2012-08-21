@@ -77,36 +77,7 @@
         self.GeometryType = type;
         self.GeometryFormat = format;
         
-        GLushort floatsPerElement;
-        
-        switch (format)
-        {
-            case DS_GEOMETRYFORMAT_V:
-                floatsPerElement = 3;
-                self.NormalOffset = 0;
-                self.TextureOffset = 0;
-                break;
-            case DS_GEOMETRYFORMAT_VN:
-                floatsPerElement = 6;
-                self.NormalOffset = 3 * sizeof(GLfloat);
-                self.TextureOffset = 0;
-                break;
-            case DS_GEOMETRYFORMAT_VT:
-                floatsPerElement = 5;
-                self.NormalOffset = 0;
-                self.TextureOffset = 3 * sizeof(GLfloat);
-                break;
-            case DS_GEOMETRYFORMAT_VNT:
-                floatsPerElement = 8;
-                self.NormalOffset = 3 * sizeof(GLfloat);
-                self.TextureOffset = 6 * sizeof(GLfloat);
-                break;
-            default:
-                floatsPerElement = 0;
-                self.NormalOffset = 0;
-                self.TextureOffset = 0;
-                break;
-        }
+        GLushort floatsPerElement = [self calculateOffsetsByFormat:format];
         
         self.InterleavedArraySize = floatsPerElement * elmCount;
         self.ElementsCount = elmCount;
@@ -148,37 +119,8 @@
         self.GeometryType = type;
         self.GeometryFormat = format;
         
-        GLushort floatsPerElement;
-        
-        switch (format)
-        {
-            case DS_GEOMETRYFORMAT_V:
-                floatsPerElement = 3;
-                self.NormalOffset = 0;
-                self.TextureOffset = 0;
-                break;
-            case DS_GEOMETRYFORMAT_VN:
-                floatsPerElement = 6;
-                self.NormalOffset = 3 * sizeof(GLfloat);
-                self.TextureOffset = 0;
-                break;
-            case DS_GEOMETRYFORMAT_VT:
-                floatsPerElement = 5;
-                self.NormalOffset = 0;
-                self.TextureOffset = 2 * sizeof(GLfloat);
-                break;
-            case DS_GEOMETRYFORMAT_VNT:
-                floatsPerElement = 8;
-                self.NormalOffset = 3 * sizeof(GLfloat);
-                self.TextureOffset = 2 * sizeof(GLfloat);
-                break;
-            default:
-                floatsPerElement = 0;
-                self.NormalOffset = 0;
-                self.TextureOffset = 0;
-                break;
-        }
-        
+        GLushort floatsPerElement = [self calculateOffsetsByFormat:format];
+                
         self.InterleavedArraySize = floatsPerElement * elmCount;
         self.IndexesArraySize = idxCount;
         self.ElementsCount = elmCount;
@@ -271,7 +213,6 @@
     [renderer drawGeometry:self];
 }
 
-
 #pragma mark -
 #pragma mark Render State Update Methods
 - (void) applyRenderState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack
@@ -295,5 +236,43 @@
     
 }
 
+#pragma mark - 
+#pragma mark Helper Methods
+- (GLushort) calculateOffsetsByFormat:(DSGeometryFormat)format
+{
+    GLushort floatsPerElement = 0;
+    
+    switch (format)
+    {
+        case DS_GEOMETRYFORMAT_V:
+            floatsPerElement = 3;
+            m_normalOffset = 0;
+            m_textureOffset = 0;
+            break;
+        case DS_GEOMETRYFORMAT_VN:
+            floatsPerElement = 6;
+            m_normalOffset = 3 * sizeof(GLfloat);
+            m_textureOffset = 0;
+            break;
+        case DS_GEOMETRYFORMAT_VT:
+            floatsPerElement = 5;
+            m_normalOffset = 0;
+            m_textureOffset = 3 * sizeof(GLfloat);
+            break;
+        case DS_GEOMETRYFORMAT_VNT:
+            floatsPerElement = 8;
+            m_normalOffset = 3 * sizeof(GLfloat);
+            m_textureOffset = 6 * sizeof(GLfloat);
+            break;
+        default:
+            floatsPerElement = 0;
+            m_normalOffset = 0;
+            m_textureOffset = 0;
+            break;
+    }
+
+
+    return floatsPerElement;
+}
 
 @end

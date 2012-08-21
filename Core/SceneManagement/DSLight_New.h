@@ -27,9 +27,9 @@ DS_LIGHT_TYPE;
     GLboolean m_attenuate;
     
     //...light components
-    GLKVector4 m_lightAmbient;
-    GLKVector4 m_lightDiffuse;
-    GLKVector4 m_lightSpecular;
+    GLKVector4 m_lightAmbientColor;
+    GLKVector4 m_lightDiffuseColor;
+    GLKVector4 m_lightSpecularColor;
     
     //...light behavior
     GLfloat m_lightIntensity;
@@ -42,18 +42,21 @@ DS_LIGHT_TYPE;
     GLfloat m_lightSpotCutoff;
 }
 
-@property (nonatomic, readwrite) DS_LIGHT_TYPE LightType;
+@property (nonatomic, readwrite) DS_LIGHT_TYPE Type;
 @property (nonatomic, readwrite) GLboolean On;
 @property (nonatomic, readwrite) GLboolean Attenuate;
-@property (nonatomic, readwrite) GLKVector4 LightAmbient;
-@property (nonatomic, readwrite) GLKVector4 LightDiffuse;
-@property (nonatomic, readwrite) GLKVector4 LightSpecular;
-@property (nonatomic, readwrite) GLfloat LightIntensity;
-@property (nonatomic, readwrite) GLfloat LightConstantAttenuation;
-@property (nonatomic, readwrite) GLfloat LightLinearAttenuation;
-@property (nonatomic, readwrite) GLfloat LightQuadraticAttenuation;
-@property (nonatomic, readwrite) GLfloat LightSpotExponent;
-@property (nonatomic, readwrite) GLfloat LightSpotCutoff;
+@property (nonatomic, readwrite) GLKVector4 AmbientColor;
+@property (nonatomic, readwrite) GLKVector4 DiffuseColor;
+@property (nonatomic, readwrite) GLKVector4 SpecularColor;
+@property (nonatomic, readwrite) GLfloat Intensity;
+@property (nonatomic, readwrite) GLfloat ConstantAttenuation;
+@property (nonatomic, readwrite) GLfloat LinearAttenuation;
+@property (nonatomic, readwrite) GLfloat QuadraticAttenuation;
+@property (nonatomic, readwrite) GLfloat SpotExponent;
+@property (nonatomic, readwrite) GLfloat SpotCutoff;
+
+// initialization method
+- (id) initWithType:(DS_LIGHT_TYPE)type;
 
 //...light Spatial Methods
 - (void) setFrameLocation:(GLKVector3)location 

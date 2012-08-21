@@ -13,36 +13,36 @@
 
 @synthesize On = m_on;
 @synthesize Attenuate = m_attenuate;
-@synthesize LightAmbient = m_lightAmbient;
-@synthesize LightDiffuse = m_lightDiffuse;
-@synthesize LightSpecular = m_lightSpecular;
-@synthesize LightIntensity = m_lightIntensity;
-@synthesize LightConstantAttenuation = m_lightConstantAttenuation;
-@synthesize LightLinearAttenuation = m_lightLinearAttenuation;
-@synthesize LightQuadraticAttenuation = m_lightQuadraticAttenuation;
-@synthesize LightSpotExponent = m_lightSpotExponent;
-@synthesize LightSpotCutoff = m_lightSpotCutoff;
-@synthesize LightType = m_lightType;
+@synthesize AmbientColor = m_lightAmbientColor;
+@synthesize DiffuseColor = m_lightDiffuseColor;
+@synthesize SpecularColor = m_lightSpecularColor;
+@synthesize Intensity = m_lightIntensity;
+@synthesize ConstantAttenuation = m_lightConstantAttenuation;
+@synthesize LinearAttenuation = m_lightLinearAttenuation;
+@synthesize QuadraticAttenuation = m_lightQuadraticAttenuation;
+@synthesize SpotExponent = m_lightSpotExponent;
+@synthesize SpotCutoff = m_lightSpotCutoff;
+@synthesize Type = m_lightType;
 
 #pragma mark -
 #pragma mark Initialization Methods
-- (id) init
+- (id) initWithType:(DS_LIGHT_TYPE)type
 {
     if (self = [super init]) 
     {
-        self.LightType = m_lightType;
+        self.Type = type;
         self.On = YES;
         self.Attenuate = NO;
-        self.LightAmbient = GLKVector4Make(0, 0, 0, 1);
-        self.LightDiffuse = GLKVector4Make(0, 0, 0, 1);
-        self.LightSpecular = GLKVector4Make(0, 0, 0, 1);
-        self.LightIntensity = 1;
-        self.LightConstantAttenuation = 1;
-        self.LightLinearAttenuation = 0;
-        self.LightQuadraticAttenuation = 0;
+        self.AmbientColor = GLKVector4Make(0, 0, 0, 1);
+        self.DiffuseColor = GLKVector4Make(0, 0, 0, 1);
+        self.SpecularColor = GLKVector4Make(0, 0, 0, 1);
+        self.Intensity = 1;
+        self.ConstantAttenuation = 1;
+        self.LinearAttenuation = 0;
+        self.QuadraticAttenuation = 0;
         
-        self.LightSpotExponent = 0;
-        self.LightSpotCutoff = 0;
+        self.SpotExponent = 0;
+        self.SpotCutoff = 0;
         
     }
     
@@ -97,17 +97,17 @@
 
 - (GLKVector3) getDirectionVector
 {
-    return GLKVector3Make(self.LocalTransform.Rotate.m00, self.LocalTransform.Rotate.m10, self.LocalTransform.Rotate.m20); 
+    return GLKVector3Make(self.LocalTransform.Rotate.m00, self.LocalTransform.Rotate.m01, self.LocalTransform.Rotate.m02);
 }
 
 - (GLKVector3) getUpVector
 {
-    return GLKVector3Make(self.LocalTransform.Rotate.m01, self.LocalTransform.Rotate.m11, self.LocalTransform.Rotate.m21);
+    return GLKVector3Make(self.LocalTransform.Rotate.m10, self.LocalTransform.Rotate.m11, self.LocalTransform.Rotate.m12);
 }
 
 - (GLKVector3) getRightVector
 {
-    return GLKVector3Make(self.LocalTransform.Rotate.m02, self.LocalTransform.Rotate.m12, self.LocalTransform.Rotate.m22);
+    return GLKVector3Make(self.LocalTransform.Rotate.m20, self.LocalTransform.Rotate.m21, self.LocalTransform.Rotate.m22);
 }
 
 //...methods for directional lights

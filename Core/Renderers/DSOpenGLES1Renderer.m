@@ -102,6 +102,15 @@
     return;
 }
 
+- (void) discardAllRenderBuffers
+{
+    const GLenum discards[]  = {GL_COLOR_ATTACHMENT0_OES, GL_DEPTH_ATTACHMENT_OES, GL_STENCIL_ATTACHMENT_OES};
+    glBindFramebuffer(GL_FRAMEBUFFER, m_frameBuffer);
+    glDiscardFramebufferEXT(GL_FRAMEBUFFER, 3 ,discards);
+
+    return;
+}
+
 //...clear the buffer in the specified subwindow
 - (void) clearColorRenderBufferAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H { return; }
 - (void) clearDepthRenderBufferAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H { return; }
@@ -449,6 +458,17 @@
     return;
 }
 
+// ...executed only if the camera frustum is changed
+- (void) updateCameraPosition
+{
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+    glLoadMatrixf(m_camera.LookAtMatrix.m);
+    
+    return;
+}
+
+
 //...pipeline - pure virtual methods...all stubbed for implementation in derived class...//
 - (void) enableLight:(DSLight_New*)light withId:(int)i
 {
@@ -456,68 +476,47 @@
     
     int lightID = -1;
     
-    switch (i)
-    {
-        case 0:
-            glEnable(GL_LIGHT0);
-            lightID = GL_LIGHT0;
-            break;
-        case 1:
-            glEnable(GL_LIGHT1);
-            lightID = GL_LIGHT1;
-            break;
-        case 2:
-            glEnable(GL_LIGHT2);
-            lightID = GL_LIGHT2;
-            break;
-        case 3:
-            glEnable(GL_LIGHT3);
-            lightID = GL_LIGHT3;
-            break;
-        case 4:
-            glEnable(GL_LIGHT4);
-            lightID = GL_LIGHT4;
-            break;
-        case 5:
-            glEnable(GL_LIGHT5);
-            lightID = GL_LIGHT5;
-            break;
-        case 6:
-            glEnable(GL_LIGHT6);
-            lightID = GL_LIGHT6;
-            break;
-        case 7:
-            glEnable(GL_LIGHT7);
-            lightID = GL_LIGHT7;
-            break;
-        default:
-            break;
-    }
-
+    glEnable(GL_LIGHT0 + i);
+    lightID = GL_LIGHT0 + i;
+    
     //...initialize the matrix mode
     glMatrixMode(GL_MODELVIEW);
+    
+    //...we push the current matrix (set to be equal to the lookAt Matrix)
+    glPushMatrix();
     glLoadIdentity();
     
     //...set light properties
-    glLightfv(lightID, GL_POSITION, [light getLocation].v);
-    glLightfv(lightID, GL_AMBIENT, GLKVector4MultiplyScalar(light.LightAmbient, light.LightIntensity).v);
-    glLightfv(lightID, GL_DIFFUSE, GLKVector4MultiplyScalar(light.LightDiffuse, light.LightIntensity).v);
-    glLightfv(lightID, GL_SPECULAR, GLKVector4MultiplyScalar(light.LightSpecular, light.LightIntensity).v);
+    GLKVector4 position = GLKVector4MakeWithVector3([light getLocation], 1);
     
+    //...for directional lights the W value is set to 0
+    if (light.Type == DS_LT_DIRECTIONAL || light.Type == DS_LT_SPOT)
+    {
+        position.w = 0;
+    }
+    
+    glLightfv(lightID, GL_POSITION, position.v);
+    glLightfv(lightID, GL_AMBIENT, GLKVector4MultiplyScalar(light.AmbientColor, light.Intensity).v);
+    glLightfv(lightID, GL_DIFFUSE, GLKVector4MultiplyScalar(light.DiffuseColor, light.Intensity).v);
+    glLightfv(lightID, GL_SPECULAR, GLKVector4MultiplyScalar(light.SpecularColor, light.Intensity).v);
+
     //...depending on the light type, additional light properties are processed
-    if (light.LightType == DS_LT_SPOT || light.LightType == DS_LT_POINT)
+    if (light.Type == DS_LT_SPOT || light.Type == DS_LT_POINT)
     {
         glLightfv(lightID, GL_SPOT_DIRECTION, [light getDirectionVector].v);
-        glLightf(lightID, GL_SPOT_EXPONENT, light.LightSpotExponent);
-        glLightf(lightID, GL_SPOT_CUTOFF, light.LightSpotCutoff);
+        glLightf(lightID, GL_SPOT_EXPONENT, light.SpotExponent);
+        glLightf(lightID, GL_SPOT_CUTOFF, light.SpotCutoff);
      
         if  (light.Attenuate)
         {
-            glLightf(lightID, GL_CONSTANT_ATTENUATION, light.LightConstantAttenuation);
-            glLightf(lightID, GL_LINEAR_ATTENUATION, light.LightLinearAttenuation);
-            glLightf(lightID, GL_QUADRATIC_ATTENUATION, light.LightQuadraticAttenuation);
+            glLightf(lightID, GL_CONSTANT_ATTENUATION, light.ConstantAttenuation);
+            glLightf(lightID, GL_LINEAR_ATTENUATION, light.LinearAttenuation);
+            glLightf(lightID, GL_QUADRATIC_ATTENUATION, light.QuadraticAttenuation);
         }
     }
+    
+    //...we pop the lookAtMatrix
+    glPopMatrix();
     
     return;
 }
@@ -525,36 +524,7 @@
 - (void) disableLight:(DSLight_New*)light withId:(int)i
 {
     glDisable(GL_LIGHTING);
-    
-    switch (i)
-    {
-        case 0:
-            glDisable(GL_LIGHT0);
-            break;
-        case 1:
-            glDisable(GL_LIGHT1);
-            break;
-        case 2:
-            glDisable(GL_LIGHT2);
-            break;
-        case 3:
-            glDisable(GL_LIGHT3);
-            break;
-        case 4:
-            glDisable(GL_LIGHT4);
-            break;
-        case 5:
-            glDisable(GL_LIGHT5);
-            break;
-        case 6:
-            glDisable(GL_LIGHT6);
-            break;
-        case 7:
-            glDisable(GL_LIGHT7);
-            break;
-        default:
-            break;
-    }
+    glDisable(GL_LIGHT0 + i);
 
     return;
 }
@@ -571,7 +541,10 @@
     {
         if (!m_geometry.IsGeometryCached)
         {
+            m_geometry.IsGeometryCached = YES;
+            
             GLuint bufferingMode;
+            
             if (m_geometry.IsCachingStatic)
             {
                 bufferingMode = GL_STATIC_DRAW;
@@ -584,12 +557,12 @@
             // Interleaved Array Caching logic
             glGenBuffers(1, &(m_geometry->m_interleavedArrayVBO));
             glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-            glBufferData(GL_ARRAY_BUFFER, m_geometry.InterleavedArraySize * sizeof(GLfloat), &m_geometry->m_interleavedArray, bufferingMode);
+            glBufferData(GL_ARRAY_BUFFER, m_geometry.InterleavedArraySize * sizeof(GLfloat), &(m_geometry->m_interleavedArray[0]), bufferingMode);
 
             // Indexes Array Caching logic
             glGenBuffers(1, &(m_geometry->m_indexesArrayVBO));
             glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
-            glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_geometry.IndexesArraySize * sizeof(GLuint), &m_geometry->m_indexesArray, bufferingMode);
+            glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_geometry.IndexesArraySize * sizeof(GLuint), &(m_geometry->m_indexesArray[0]), bufferingMode);
             
             // Attached Effect >> Colors Array Caching Logic
             if ((m_localEffect->m_colorRGBAs != NULL) || (m_localEffect->m_colorRGBs != NULL))
@@ -664,6 +637,7 @@
 {
     if (m_localEffect->m_colorRGBAs != NULL)
     {
+        
         glEnableClientState(GL_COLOR_ARRAY);
         
         if (m_geometry.IsCachingEnabled)
@@ -723,14 +697,23 @@
     glEnableClientState(GL_TEXTURE_COORD_ARRAY);
     
     if (texture.IsTextureBuffered == NO)
+    {
+        texture.IsTextureBuffered = YES;
+        
         glGenTextures(1, &(texture->m_textureBufferName));
-    
-    glActiveTexture([self getTextureUnitFromInteger:texUnit]);
-    glEnable(GL_TEXTURE_2D);
-    glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
-    [self setTextureUnitEnvironment];
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
-    
+        glActiveTexture([self getTextureUnitFromInteger:texUnit]);
+        glEnable(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
+        [self setTextureUnitEnvironment];
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
+    }
+    else
+    {
+        glActiveTexture([self getTextureUnitFromInteger:texUnit]);
+        glEnable(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
+        [self setTextureUnitEnvironment];
+    }
     
     // Temporary...To be modified when setting separately the texture coordinates array per each texture unit...
     if (m_geometry.IsCachingEnabled)
@@ -760,8 +743,7 @@
     // Then load the world transformation from my geometry
     glMatrixMode(GL_MODELVIEW);
     glPushMatrix();
-    glLoadIdentity();
-    glLoadMatrixf([m_geometry.WorldTransform getHomogeneousMatrix].m);    
+    glMultMatrixf([m_geometry.WorldTransform getHomogeneousMatrix].m);
 
     return;
 }
