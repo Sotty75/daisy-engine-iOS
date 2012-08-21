@@ -173,9 +173,6 @@
     if (m_allowGlobalState)
         [self setGlobalState:m_geometry.States];
     
-    if (m_allowLighting)
-        [self enableLighting];
-    
     [self enableVertices];
     
     if (m_allowNormals && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
@@ -197,6 +194,11 @@
     else 
         [self setScreenTransformation];
 
+    if (m_allowLighting)
+        [self enableLighting];
+    
+
+    
     [self drawElements];
     
     if (m_allowWorldTransform)  

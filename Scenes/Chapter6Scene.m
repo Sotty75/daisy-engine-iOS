@@ -40,7 +40,7 @@
     light.On = YES;
     light.Type = DS_LT_AMBIENT;
     light.LocalTransform.Translate = GLKVector3Make(0.0f, 0.0f, 0.0f);
-    light.AmbientColor = GLKVector4Make(1, 1, 1, 1);
+    light.AmbientColor = GLKVector4Make(1, 0, 0, 1);
     light.SpecularColor = GLKVector4Make(1, 1, 1, 1);
     light.DiffuseColor = GLKVector4Make(1, 1, 1, 1);
     light.Intensity = 1.0;

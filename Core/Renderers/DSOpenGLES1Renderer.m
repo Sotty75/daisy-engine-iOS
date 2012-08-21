@@ -609,7 +609,7 @@
         
         if (m_geometry.IsCachingEnabled)
         {
-            const GLvoid* normalOffset = (const GLvoid*)sizeof(m_geometry.NormalOffset);
+            const GLvoid* normalOffset = (const GLvoid*)(m_geometry.NormalOffset);
             glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
             glNormalPointer(GL_FLOAT, m_geometry.Stride, normalOffset);
         }
@@ -718,7 +718,7 @@
     // Temporary...To be modified when setting separately the texture coordinates array per each texture unit...
     if (m_geometry.IsCachingEnabled)
     {
-        const GLvoid* textureOffset = (const GLvoid*)sizeof(m_geometry.TextureOffset);
+        const GLvoid* textureOffset = (const GLvoid*)(m_geometry.TextureOffset);
         glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
         glTexCoordPointer(2, GL_FLOAT, m_geometry.Stride, textureOffset);
     }

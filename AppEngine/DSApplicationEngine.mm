@@ -170,7 +170,7 @@
 - (void) setupRendererFlags
 {
     m_renderer.AllowAlphaState = NO;
-    m_renderer.AllowColors = YES;
+    m_renderer.AllowColors = NO;
     m_renderer.AllowFogState = NO;
     m_renderer.AllowGlobalState = YES;
     m_renderer.AllowCullState = NO;
