@@ -71,6 +71,7 @@
 		97AB868514BA4E410016F85D /* DSOpenGLView.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97AB868414BA4E410016F85D /* DSOpenGLView.mm */; };
 		97AB868714BA4F600016F85D /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB868614BA4F600016F85D /* OpenGLES.framework */; };
 		97AB86A614BA5B730016F85D /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB86A514BA5B720016F85D /* QuartzCore.framework */; };
+		97AF943015E4B09B00B73D96 /* DSController.m in Sources */ = {isa = PBXBuildFile; fileRef = 97AF942F15E4B09B00B73D96 /* DSController.m */; };
 		97B38B431528A548009BCBBE /* DSSurface.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97B38B421528A548009BCBBE /* DSSurface.mm */; };
 		97BAD2A215E3873F00EC9FA6 /* Dice_Large.png in Resources */ = {isa = PBXBuildFile; fileRef = 97BAD2A115E3873F00EC9FA6 /* Dice_Large.png */; };
 		97CCE8D914F6F10700A82420 /* DSApplicationEngine.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97CCE8D814F6F10700A82420 /* DSApplicationEngine.mm */; };
@@ -215,6 +216,8 @@
 		97AB868414BA4E410016F85D /* DSOpenGLView.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSOpenGLView.mm; sourceTree = "<group>"; };
 		97AB868614BA4F600016F85D /* OpenGLES.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGLES.framework; path = System/Library/Frameworks/OpenGLES.framework; sourceTree = SDKROOT; };
 		97AB86A514BA5B720016F85D /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		97AF942E15E4B09B00B73D96 /* DSController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSController.h; sourceTree = "<group>"; };
+		97AF942F15E4B09B00B73D96 /* DSController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSController.m; sourceTree = "<group>"; };
 		97B38B411528A548009BCBBE /* DSSurface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSSurface.h; sourceTree = "<group>"; };
 		97B38B421528A548009BCBBE /* DSSurface.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSSurface.mm; sourceTree = "<group>"; };
 		97BAD2A115E3873F00EC9FA6 /* Dice_Large.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Dice_Large.png; sourceTree = "<group>"; };
@@ -413,6 +416,8 @@
 				978B6B13156C503300C8613F /* DSEffect.mm */,
 				97987F6814C3836A00BCD73D /* DSTexture.h */,
 				97987F6914C3836A00BCD73D /* DSTexture.mm */,
+				97AF942E15E4B09B00B73D96 /* DSController.h */,
+				97AF942F15E4B09B00B73D96 /* DSController.m */,
 			);
 			name = "Scene Management";
 			path = Core/SceneManagement;
@@ -737,6 +742,7 @@
 				971EE0F315A8D97B00D85CAB /* DSOpenGLES1Renderer.m in Sources */,
 				971EE0F615A8D9FD00D85CAB /* DSOpenGLES2Renderer.m in Sources */,
 				971EE0F915A8E1A200D85CAB /* SolarSystemScene.m in Sources */,
+				97AF943015E4B09B00B73D96 /* DSController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
