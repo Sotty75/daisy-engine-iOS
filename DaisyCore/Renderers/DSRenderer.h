@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 #import <QuartzCore/QuartzCore.h>
 #import <GLKit/GLKit.h>
+#import "DSObject.h"
 
 @class DSSpatial;
 @class DSCamera_New;
@@ -24,7 +25,7 @@
 @class DSShadingState;
 @class DSTexture;
 
-@interface DSRenderer : NSObject
+@interface DSRenderer : DSObject
 {
     //...window parameters
     GLint m_width;

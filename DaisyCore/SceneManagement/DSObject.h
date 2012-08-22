@@ -8,6 +8,20 @@
 
 #import <Foundation/Foundation.h>
 
-@interface DSObject : NSObject
+@class DSController;
 
+@interface DSObject : NSObject
+{
+    NSMutableArray *m_controllersList;
+}
+
+// Controllers List setters/getters
+- (void) setController:(DSController*)controller;
+- (DSController*) getControllerAtIndex:(int)i;
+- (void) removeController:(DSController*)controller;
+- (void) removeAllControllers;
+- (int) getControllerQuantity;
+
+// Controllers list update
+- (void) updateControllersWithTime:(double)appTime;
 @end

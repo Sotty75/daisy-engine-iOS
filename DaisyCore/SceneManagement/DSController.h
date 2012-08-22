@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "DSObject.h"
 
 typedef enum tag_DS_ANIMATION_REPEAT_TIME
 {
@@ -18,7 +19,7 @@ typedef enum tag_DS_ANIMATION_REPEAT_TIME
 }
 DS_ANIMATION_REPEAT_TIME;
 
-@interface DSController : NSObject
+@interface DSController : DSObject
 {
 @private
     NSObject *m_object;

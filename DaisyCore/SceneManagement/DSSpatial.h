@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "DSObject.h"
 #import "DSTransformation.h"
 #import "DSGlobalState.h"
 #import "DSEffect.h"
@@ -17,7 +18,7 @@
 @class DSLight_New;
 @class DSCamera_New;
 
-@interface DSSpatial : NSObject
+@interface DSSpatial : DSObject
 {
     // Scene Hierichy info
     DSSpatial *m_parent;

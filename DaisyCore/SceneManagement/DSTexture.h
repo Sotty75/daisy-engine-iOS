@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import <GLKit/GLKit.h>
+#import "DSObject.h"
 #import "DSResourceManager.h"
 
 typedef enum tag_DS_TEXTURE_FILTER
@@ -114,7 +115,7 @@ typedef enum tag_DS_TEXTURE_FILE_FORMAT
 DS_TEXTURE_FILE_FORMAT;
 
 
-@interface DSTexture : NSObject
+@interface DSTexture : DSObject
 {
     
 @public

@@ -11,8 +11,9 @@
 #import "DSTransformation.h"
 #import "DSPlane.h"
 #import "DSTypes.h"
+#import "DSObject.h"
 
-@interface DSBoundingVolume : NSObject
+@interface DSBoundingVolume : DSObject
 {
     GLKVector3 m_center;
     GLfloat m_radius;

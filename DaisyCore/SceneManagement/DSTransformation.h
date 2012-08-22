@@ -8,8 +8,9 @@
 
 #import <UIKit/UIKit.h>
 #import "GLKit/GLKit.h"
+#import "DSObject.h"
 
-@interface DSTransformation : NSObject
+@interface DSTransformation : DSObject
 {
     GLKMatrix3 m_rotate;
     GLKVector3 m_translate;

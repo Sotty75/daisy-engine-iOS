@@ -8,7 +8,9 @@
 
 #import <Foundation/Foundation.h>
 #import "GLKit/GLKit.h"
-@interface DSPlane : NSObject
+#import "DSObject.h"
+
+@interface DSPlane : DSObject
 {
     GLKVector3 m_normal;
     GLfloat m_constant;

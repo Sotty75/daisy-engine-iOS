@@ -10,6 +10,7 @@
 #import <Foundation/Foundation.h>
 #import "GLKit/GLKit.h"
 #import "DSTypes.h"
+#import "DSObject.h"
 
 @class DSZBufferState;
 @class DSAlphaState;
@@ -18,7 +19,7 @@
 @class DSCullState;
 @class DSShadingState;
 
-@interface DSGlobalState : NSObject
+@interface DSGlobalState : DSObject
 {
 }
 

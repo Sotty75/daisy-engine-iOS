@@ -8,8 +8,9 @@
 
 #import <Foundation/Foundation.h>
 #import "DSGeometry.h"
+#import "DSObject.h"
 
-@interface DSScene : NSObject
+@interface DSScene : DSObject
 {
 }
 

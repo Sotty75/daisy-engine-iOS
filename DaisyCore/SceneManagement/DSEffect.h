@@ -8,10 +8,11 @@
 
 #import <Foundation/Foundation.h>
 #import <GLKit/GLKit.h>
+#import "DSObject.h"
 #import "DSRenderer.h"
 #import "DSTexture.h"
 
-@interface DSEffect : NSObject
+@interface DSEffect : DSObject
 {
     GLuint m_colorsArraySize;
     NSMutableArray* m_textures;               // Array of texture objects
