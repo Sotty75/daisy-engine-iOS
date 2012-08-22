@@ -56,12 +56,12 @@
 - (id) init;
 
 // Scene Traversal Management Methods
-- (void) updateGeometryStateWithTimeStep:(GLfloat)timeStep isInitiator:(BOOL)isInitiator;
+- (void) updateGeometryStateWithTime:(double)appTime isInitiator:(BOOL)isInitiator;
 - (void) updateBS;
-- (void) updateWorldDataWithTimeStep:(GLfloat)timeStep;
+- (void) updateWorldDataWithTime:(double)appTime;
 - (void) updateWorldBound;
 - (void) propagateBoundToRoot;
-- (void) updateControllersWithTimeStep:(GLfloat)timestep;
+- (void) updateControllersWithTime:(double)appTime;
 
 // Global State management methods
 - (void) setCurrentGlobalState:(DSGlobalState*)state;

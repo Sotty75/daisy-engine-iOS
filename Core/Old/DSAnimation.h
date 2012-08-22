@@ -14,8 +14,9 @@
 {
 @public 
     bool m_isActive;
-    float m_elapsed;
-    float m_duration;
+    double m_elapsed;
+    double m_timeStep;
+    double m_duration;
     NSMutableArray *m_startingVisuals;
     NSMutableArray *m_endingVisuals;
 }

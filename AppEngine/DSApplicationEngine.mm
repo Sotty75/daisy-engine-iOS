@@ -73,22 +73,13 @@
     return;
 }
 
-- (void) updateAnimation:(GLfloat) timeStep
+- (void) updateAnimation:(double)appTime
 {
-    if (m_animation->m_isActive)
-    {
-        m_animation->m_elapsed += timeStep;
-        if (m_animation->m_elapsed > m_animation->m_duration)
-        {
-            m_animation->m_isActive = false;
-        }
-    }
- 
     if (m_scene != nil)
     {
         //...just in this case we call the update scene methods (the UpdateGS method should be called
         // on cammera change and eventually from a node controller
-        [[m_scene getRootNode] updateGeometryStateWithTimeStep:timeStep isInitiator:true];
+        [[m_scene getRootNode] updateGeometryStateWithTime:appTime isInitiator:true];
         [[m_scene getRootNode] updateRenderState:nil andLightStack:nil];
     }
 }

@@ -26,15 +26,15 @@
 #pragma mark - 
 #pragma mark 
 
-- (void) updateWorldDataWithTimeStep:(GLfloat)timeStep
+- (void) updateWorldDataWithTime:(double)appTime
 {
-    [super updateWorldDataWithTimeStep:timeStep];
+    [super updateWorldDataWithTime:appTime];
     
     for (int i = 0; i < [m_children count]; i++)
     {   
         DSSpatial* child = (DSSpatial*)[m_children objectAtIndex:i];
         if (child != nil)   
-            [child updateGeometryStateWithTimeStep:timeStep isInitiator:NO];
+            [child updateGeometryStateWithTime:appTime isInitiator:NO];
     }        
 }
 

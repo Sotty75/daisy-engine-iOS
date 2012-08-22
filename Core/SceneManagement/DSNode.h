@@ -26,7 +26,7 @@
 - (DSSpatial*) getChildAtIndex:(int)i;
 
 // Geometric Updates Methods (Spatial)
-- (void) updateWorldDataWithTimeStep:(GLfloat)timeStep;
+- (void) updateWorldDataWithTime:(double)appTime;
 - (void) updateWorldBound;
 
 // Render State Update

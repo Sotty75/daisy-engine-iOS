@@ -30,10 +30,10 @@
 // Update Geometry State is the first entry point for the geometric
 // update system. The function is both for propagation of transformation from parents
 // to childre and propagation of world bounding volumes from children to parents.
-- (void) updateGeometryStateWithTimeStep:(GLfloat)timeStep isInitiator:(BOOL)isInitiator
+- (void) updateGeometryStateWithTime:(double)appTime isInitiator:(BOOL)isInitiator
 {
     // The UpdateWorldData recursively gets called on al the tree nodes/geometry
-    [self updateWorldDataWithTimeStep:timeStep];
+    [self updateWorldDataWithTime:appTime];
     
     // The updateWorldBound will use the bound volumes updated during the upward pass
     [self updateWorldBound];
@@ -55,9 +55,9 @@
 
 // Supports the propagation of transformations in the 
 // downward pass. To be implemented in the hinerited Node class
-- (void) updateWorldDataWithTimeStep:(GLfloat)timeStep
+- (void) updateWorldDataWithTime:(double)appTime
 {
-    [self updateControllersWithTimeStep:timeStep];
+    [self updateControllersWithTime:appTime];
  
     // The WorldIsCurrent flag may be set to YES by the updateControllers method
     // if the controllers are updating the transform by themselves
@@ -92,7 +92,7 @@
 }
 
 // Update controllers for global state and lights
-- (void) updateControllersWithTimeStep:(GLfloat)timestep
+- (void) updateControllersWithTime:(double)appTime
 {
     return;
 }

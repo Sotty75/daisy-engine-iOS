@@ -37,7 +37,7 @@
 }
 
 // Common application logic
-- (void) updateAnimation:(GLfloat) timeStep;
+- (void) updateAnimation:(double)appTime;
 - (void) onRotate:(DSDeviceOrientation) newOrientation;
 - (void) onFingerUp:(GLKVector2)location;
 - (void) onFingerDown:(GLKVector2)location;
