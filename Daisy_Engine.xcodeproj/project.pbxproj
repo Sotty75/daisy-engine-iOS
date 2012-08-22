@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		97146841150C9CE7004210F8 /* DSAnimation.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97146840150C9CE7004210F8 /* DSAnimation.mm */; };
+		971D85B415E4E73D00A1D751 /* DSObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 971D85B315E4E73D00A1D751 /* DSObject.m */; };
 		971EE0F315A8D97B00D85CAB /* DSOpenGLES1Renderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 971EE0F215A8D97B00D85CAB /* DSOpenGLES1Renderer.m */; };
 		971EE0F615A8D9FD00D85CAB /* DSOpenGLES2Renderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 971EE0F515A8D9FD00D85CAB /* DSOpenGLES2Renderer.m */; };
 		971EE0F915A8E1A200D85CAB /* SolarSystemScene.m in Sources */ = {isa = PBXBuildFile; fileRef = 971EE0F815A8E1A200D85CAB /* SolarSystemScene.m */; };
@@ -83,6 +84,8 @@
 		9705D48915279646008E8368 /* Ninja.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Ninja.obj; sourceTree = "<group>"; };
 		9714683F150C9CE7004210F8 /* DSAnimation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSAnimation.h; sourceTree = "<group>"; };
 		97146840150C9CE7004210F8 /* DSAnimation.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSAnimation.mm; sourceTree = "<group>"; };
+		971D85B215E4E73D00A1D751 /* DSObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSObject.h; sourceTree = "<group>"; };
+		971D85B315E4E73D00A1D751 /* DSObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSObject.m; sourceTree = "<group>"; };
 		971EE0EA15A8B60800D85CAB /* Daisy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Daisy.h; sourceTree = "<group>"; };
 		971EE0F115A8D97B00D85CAB /* DSOpenGLES1Renderer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSOpenGLES1Renderer.h; sourceTree = "<group>"; };
 		971EE0F215A8D97B00D85CAB /* DSOpenGLES1Renderer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSOpenGLES1Renderer.m; sourceTree = "<group>"; };
@@ -252,10 +255,10 @@
 		972393D714CC64C500F23407 /* Application Engine */ = {
 			isa = PBXGroup;
 			children = (
-				97857E061548022A00D98D0F /* Scenes */,
-				97CFA1EA14DD5FDA00B7D058 /* Assets */,
 				97AF943215E4D2B800B73D96 /* Game Initialization */,
+				97CFA1EA14DD5FDA00B7D058 /* Assets */,
 				97AF943115E4D2A400B73D96 /* Custom Controllers */,
+				97857E061548022A00D98D0F /* Scenes */,
 				97AB86A414BA5AA20016F85D /* Shaders */,
 			);
 			name = "Application Engine";
@@ -395,6 +398,8 @@
 				97987F6914C3836A00BCD73D /* DSTexture.mm */,
 				97AF942E15E4B09B00B73D96 /* DSController.h */,
 				97AF942F15E4B09B00B73D96 /* DSController.m */,
+				971D85B215E4E73D00A1D751 /* DSObject.h */,
+				971D85B315E4E73D00A1D751 /* DSObject.m */,
 			);
 			name = "Scene Management";
 			path = SceneManagement;
@@ -717,6 +722,7 @@
 				971EE0F615A8D9FD00D85CAB /* DSOpenGLES2Renderer.m in Sources */,
 				971EE0F915A8E1A200D85CAB /* SolarSystemScene.m in Sources */,
 				97AF943015E4B09B00B73D96 /* DSController.m in Sources */,
+				971D85B415E4E73D00A1D751 /* DSObject.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
