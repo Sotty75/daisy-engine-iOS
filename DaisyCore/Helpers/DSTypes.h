@@ -14,7 +14,7 @@
     #define PI 3.1415926535898
 #endif
 
-#import "DSVisual.h"
+#import "DSViewport.h"
 #import "DSAnimation.h"
 
 typedef enum tag_DSVertexFlags 

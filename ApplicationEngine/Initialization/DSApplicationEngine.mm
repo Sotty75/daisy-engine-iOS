@@ -12,14 +12,10 @@
 
 - (void) createRendererVersion:(DSOpenGLVersion)version ForContext:(EAGLContext *)context fromDrawable:(CAEAGLLayer*) eaglLayer
 {
-    DSGlobalSettings *settings = [DSGlobalSettings getInstance];
-    settings.ScreenWidth = [eaglLayer frame].size.width;
-    settings.ScreenHeight = [eaglLayer frame].size.height;
-    
-    m_trackballRadius = settings.ScreenWidth/3;
-    m_screenSize = GLKVector2Make(settings.ScreenWidth, settings.ScreenHeight);
-    m_centerPoint = GLKVector2MultiplyScalar(m_screenSize, 0.5);
-    m_meshReader = [[DSMeshReader alloc] init];
+    m_globalSettings.ScreenWidth = [eaglLayer frame].size.width;
+    m_globalSettings.ScreenHeight = [eaglLayer frame].size.height;
+
+    [self initializeViewport];
 
     // Pass the surfaces to the rendering engine
     if (version == OpenGLES11)
@@ -33,10 +29,10 @@
         [m_renderer createRendererForContext:context fromDrawable:eaglLayer];
     }
     
+    // ...additional rederer setup code
     [self setupRendererFlags];
     
-    // create the camera and attach it to the renderer
-    m_camera = [[DSCamera_New alloc] init];
+    // attach the camera and attach it to the renderer
     [m_renderer setCamera:m_camera];
     [m_camera setLocation:GLKVector3Make(0, 0, -2)];
     [m_camera setAxesDirection:GLKVector3Make(0, 0, -1)
@@ -44,11 +40,9 @@
                          right:GLKVector3Make(1, 0, 0)];
     
     // setup the root scene
-    Chapter6Scene *ch6 = [[Chapter6Scene alloc] init];
-    [self setScene:ch6];
-    [ch6 release];
-    
-    m_resourceManager = [DSResourceManager getInstance];
+    Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
+    [self setScene:testScene];
+    [testScene release];
 }
 
 // ...start rendering the required scene
@@ -61,9 +55,6 @@
         
         if ([m_renderer beginScene]) 
         {
-            
-            [self updateVisual];
-            [self updateCameraStatus];
             [m_renderer drawScene:[m_scene getRootNode]];
         }
         
@@ -75,6 +66,8 @@
 
 - (void) updateAnimation:(double)appTime
 {
+    [self updateCameraStatus];
+    
     if (m_scene != nil)
     {
         //...just in this case we call the update scene methods (the UpdateGS method should be called
@@ -86,77 +79,62 @@
 
 - (void) onFingerUp:(GLKVector2)location
 {
-    m_spinning = NO;
+    for (DSInputController* controller in m_inputManager.Controllers)
+    {
+        [controller onFingerUp:location];
+    }
 }
 
 - (void) onFingerDown:(GLKVector2)location
 {
-    m_fingerStart = location;
-    m_previousOrientation = m_orientation;
-    m_spinning = YES;
+    for (DSInputController* controller in m_inputManager.Controllers)
+    {
+        [controller onFingerDown:location];
+    }
+   
 }
 
 - (void) onFingerMoveFrom:(GLKVector2)oldLocation to:(GLKVector2)newLocation
 {
-    if (m_spinning)
+ 
+    for (DSInputController* controller in m_inputManager.Controllers)
     {
-        GLKVector3 start = [self mapToSphere:m_fingerStart];
-        GLKVector3 end = [self mapToSphere:newLocation];
-        GLKQuaternion delta = [DSQuaternionHelper CreateFromVector:start toVector:end];
-        m_orientation = [DSQuaternionHelper Rotated:delta by:m_previousOrientation];
+        [controller onFingerMoveFrom:oldLocation to:newLocation];
     }
 }
 
 // On Device Rotation do nothing.
 -(void) onRotate:(DSDeviceOrientation) newOrientation
 {
+    for (DSInputController* controller in m_inputManager.Controllers)
+    {
+        [controller onRotate:newOrientation];
+    }
     return;
 }
 
-- (GLKVector3) mapToSphere:(GLKVector2)touchpoint
+- (void) initializeViewport
 {
-    GLKVector2 p = GLKVector2Subtract(touchpoint, m_centerPoint);
-    p.y = -p.y;
-    
-    const float radius = m_trackballRadius;
-    const float safeRadius = radius-1;
-    
-    if (GLKVector2Length(p) > safeRadius)
-    {
-        float theta = atan2(p.y, p.x);
-        p.x = safeRadius * cos(theta);
-        p.y = safeRadius * sin(theta);
-    }
-    
-    float z = sqrt(radius * radius - [DSVectorHelper GLKVector2LenghtSquared:p]);
-    GLKVector3 mapped = GLKVector3Make(p.x, p.y, z);
-    
-    return GLKVector3DivideScalar(mapped, radius);
-}
-
-- (void) updateVisual
-{    
     DSGlobalSettings *settings = [DSGlobalSettings getInstance];
     
-    settings.CurrentVisual->Color = m_spinning ?  GLKVector3Make(1, 1, 1) : GLKVector3Make(0.75, 0.75, 0.75);
-    settings.CurrentVisual->ViewportSize = GLKVector2Make(m_screenSize.x, m_screenSize.y);
-    settings.CurrentVisual->LowerLeft = GLKVector2Make(0, 48);
-    settings.CurrentVisual->Orientation = m_orientation;
+    settings.CurrentViewport->ClearColor = GLKVector3Make(1.0, 1.0, 1.0);
+    settings.CurrentViewport->ViewportSize = GLKVector2Make(settings.ScreenWidth,settings.ScreenHeight);
+    settings.CurrentViewport->LowerLeft = GLKVector2Make(0, 0);
 }
-
 
 - (void) updateCameraStatus
 {
     //...get updated camera info
     DSGlobalSettings *settings = [DSGlobalSettings getInstance];
-    GLKVector2 size = settings.CurrentVisual->ViewportSize;
-    GLKVector2 lowerLeft = settings.CurrentVisual->LowerLeft;
+    GLKVector2 size = settings.CurrentViewport->ViewportSize;
+    GLKVector2 lowerLeft = settings.CurrentViewport->LowerLeft;
     GLfloat h = 4.0f * size.y / size.x;
     
     //...update the camera status (viewport and frustum)
     [m_camera setFrustumDMin:5 DMax:10 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
-    [m_camera setViewPortOriginX:lowerLeft.x OriginY:lowerLeft.y Width:size.x Height:size.y];        
+    [m_camera setViewPortOriginX:lowerLeft.x OriginY:lowerLeft.y Width:size.x Height:size.y];
 }
+
 
 - (void) setupRendererFlags
 {
@@ -190,19 +168,25 @@
 {
     if (self = [super init])
     {
-        m_orientation = GLKQuaternionIdentity;
-        m_previousOrientation = GLKQuaternionIdentity;
-        m_spinning = false;
-        m_animation = [[DSAnimation alloc] init];
-        m_animation->m_isActive = false;
+        // Initialize application managers
+        m_globalSettings = [DSGlobalSettings getInstance];
+        m_inputManager = [DSInputManager getInstance];
+        m_resourceManager = [DSResourceManager getInstance];
+        m_inputManager = [DSInputManager getInstance];
+        m_meshReader = [[DSMeshReader alloc] init];
+        
+        // Initialize main camera
+        m_camera = [[DSCamera_New alloc] init];
+        
+        // Initialize Scene
+        m_scene = [[DSScene alloc] init];
     }
-    
+        
     return self;
 }
 
 - (void) dealloc
 {
-    [m_animation release];
     [m_renderer release];
     [m_resourceManager release];
     [m_meshReader release];

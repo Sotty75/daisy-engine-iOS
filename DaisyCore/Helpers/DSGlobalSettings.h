@@ -8,12 +8,12 @@
 
 #import <UIKit/UIKit.h>
 #import "DSTypes.h"
-#import "DSVisual.h"
+#import "DSViewport.h"
 
 @interface DSGlobalSettings : NSObject
 {
     DSOpenGLVersion m_rendererVersion;
-    DSVisual *m_currentVisual;
+    DSViewport *m_currentViewport;
     
     GLuint m_screenWidth;
     GLuint m_screenHeight;
@@ -22,7 +22,7 @@
 }
 
 @property (nonatomic) DSOpenGLVersion RendererVersion;
-@property (nonatomic, retain) DSVisual *CurrentVisual;
+@property (nonatomic, retain) DSViewport *CurrentViewport;
 @property (nonatomic, readwrite) GLuint ScreenWidth;
 @property (nonatomic, readwrite) GLuint ScreenHeight;
 @property (nonatomic, readwrite) GLfloat ElapsedSeconds;

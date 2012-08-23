@@ -10,7 +10,7 @@
 #import "GLKit/GLKit.h"
 #import "DSObject.h"
 
-@interface DSViewPort : DSObject
+@interface DSViewport : DSObject
 {
 @public
     GLKVector3 ClearColor;

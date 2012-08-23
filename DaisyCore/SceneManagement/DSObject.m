@@ -54,8 +54,13 @@
 #pragma mark update controller method
 - (void) updateControllersWithTime:(double)appTime
 {
-    for (DSController* currentController in m_controllersList)
-        [currentController updateWithTime:appTime];
+    if (m_controllersList != nil)
+    {
+        for (DSController* currentController in m_controllersList)
+            [currentController updateWithTime:appTime];
+    }
+    
+    return;
 }
 
 #pragma mark -

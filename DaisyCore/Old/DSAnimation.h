@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import <GLKit/GLKit.h>
-#import "DSVisual.h"
+#import "DSViewport.h"
 
 @interface DSAnimation : NSObject
 {

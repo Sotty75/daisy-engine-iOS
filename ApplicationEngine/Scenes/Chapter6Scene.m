@@ -12,8 +12,6 @@
 
 - (void) render
 {
-    // [knot render];
-    
 }
 
 - (DSSpatial *) getRootNode
@@ -37,7 +35,7 @@
 
     //....init light and light properties
     light = [[DSLight_New alloc] init];
-    light.On = YES;
+    light.On = NO;
     light.Type = DS_LT_AMBIENT;
     light.LocalTransform.Translate = GLKVector3Make(0.0f, 0.0f, 0.0f);
     light.AmbientColor = GLKVector4Make(1, 0, 0, 1);
@@ -59,11 +57,19 @@
     diceMaterial.Shininess = 0.7f;
     //....attache the dice material to the dice geometry
     [dice setCurrentGlobalState:diceMaterial];
+    //....create the dice controller, then attach it to the dice geometry
+    DSDiceController* diceController = [[DSDiceController alloc] init];
+    [dice setController:diceController];
+    
+    //...update the input manager with new input controllers
+    DSInputManager *inputManager = [DSInputManager getInstance];
+    [inputManager setController:diceController];
     
     // build scene hierarchy
     [root attachChild:dice];
     [root setLight:light];
 
+    [diceController release];
     [diceMaterial release];
     [dice release];
     [light release];

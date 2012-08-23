@@ -23,7 +23,7 @@
 #import "DSEffect.h"
 #import "DSTexture.h"
 #import "DSRenderer.h"
-#import "DSVisual.h"
+#import "DSViewport.h"
 #import "DSShaderManager.h"
 #import "DSOpenGLES1Renderer.h"
 #import "DSOpenGLES2Renderer.h"

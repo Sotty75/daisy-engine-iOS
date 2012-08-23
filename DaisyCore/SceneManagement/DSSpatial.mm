@@ -9,6 +9,7 @@
 #import "DSSpatial.h"
 #import "DSLight_New.h"
 #import "DSCamera_New.h"
+#import "DSController.h"
 
 @implementation DSSpatial
 
@@ -89,12 +90,6 @@
         [self.Parent updateWorldBound];
         [self.Parent propagateBoundToRoot];
     }
-}
-
-// Update controllers for global state and lights
-- (void) updateControllersWithTime:(double)appTime
-{
-    return;
 }
 
 #pragma mark -

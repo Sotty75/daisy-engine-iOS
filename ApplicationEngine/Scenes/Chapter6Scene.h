@@ -21,15 +21,12 @@
 #import "DSLight_New.h"
 #import "DSTriMesh.h"
 #import "DSMaterialState.h"
+#import "DSDiceController.h"
+#import "DSInputManager.h"
 
 @interface Chapter6Scene : DSScene 
 {
-    DSGeometry *knot;
-    DSGeometry *meshGeometry;
-    DSGeometry *disk;
-    
     //...new scene;
-    DSGeometry_New *meshGeometry_new;
     DSNode *root;
     DSLight_New *light;
     DSTriMesh *dice;

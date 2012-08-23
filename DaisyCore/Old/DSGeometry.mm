@@ -45,12 +45,11 @@
         
         //...set the model-view transform
 
-        GLKMatrix4 rotation = GLKMatrix4MakeWithQuaternion(settings.CurrentVisual->Orientation);
-        GLKMatrix4 modelview = GLKMatrix4Multiply(m_translation, rotation);
-        glLoadMatrixf(modelview.m);
+        //GLKMatrix4 modelview = GLKMatrix4Multiply(m_translation, rotation);
+        //glLoadMatrixf(modelview.m);
         
         //...set the color
-        GLKVector3 color = GLKVector3MultiplyScalar((settings.CurrentVisual->Color), 1.0);
+        GLKVector3 color = GLKVector3MultiplyScalar((settings.CurrentViewport->ClearColor), 1.0);
         GLKVector4 diffuse = GLKVector4Make(color.x, color.y, color.z, 1);
         glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, diffuse.v);
         // glColor4f(color.r, color.g, color.b, 1);
@@ -73,18 +72,18 @@
          glUniform3fv(m_shaderManager.m_uniforms.LightPosition, 1, lightPosition.v);
          
          //...set the model-view transform
-         GLKMatrix4 rotation = GLKMatrix4MakeWithQuaternion(settings.CurrentVisual->Orientation);
-         GLKMatrix4 modelview = GLKMatrix4Multiply(m_translation, rotation);
-         glUniformMatrix4fv(m_shaderManager.m_uniforms.ModelView, 1, 0, modelview.m);
+         //GLKMatrix4 rotation = GLKMatrix4MakeWithQuaternion(settings.CurrentVisual->Orientation);
+         //GLKMatrix4 modelview = GLKMatrix4Multiply(m_translation, rotation);
+         //glUniformMatrix4fv(m_shaderManager.m_uniforms.ModelView, 1, 0, modelview.m);
          
          // ...set the normal matrix
          // it is orthogonal, so its Inverse-Transpose is itself!
-         GLKMatrix3 normalMatrix = GLKMatrix4GetMatrix3(modelview);
-         glUniformMatrix3fv(m_shaderManager.m_uniforms.NormalMatrix, 1, 0, normalMatrix.m);
+         //GLKMatrix3 normalMatrix = GLKMatrix4GetMatrix3(modelview);
+         //glUniformMatrix3fv(m_shaderManager.m_uniforms.NormalMatrix, 1, 0, normalMatrix.m);
                   
          //...set the diffuse color
-         GLKVector3 color = GLKVector3MultiplyScalar(settings.CurrentVisual->Color, 1.0);
-         glVertexAttrib4f(m_shaderManager.m_attributes.Diffuse, color.x, color.y, color.z, 1); 
+         //GLKVector3 color = GLKVector3MultiplyScalar(settings.CurrentVisual->Color, 1.0);
+         //glVertexAttrib4f(m_shaderManager.m_attributes.Diffuse, color.x, color.y, color.z, 1);
     }
 
     

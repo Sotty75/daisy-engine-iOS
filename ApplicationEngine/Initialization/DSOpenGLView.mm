@@ -62,7 +62,8 @@ const BOOL ForceES1 = YES;
         m_resourceManager = [DSResourceManager getInstance];
 
         //...create a link between my rendering class and the application running loop
-        m_timestamp = CACurrentMediaTime();
+        m_startTime = CACurrentMediaTime();
+        m_timeStamp = m_startTime;
         CADisplayLink *displayLink;
         displayLink = [CADisplayLink displayLinkWithTarget:self selector:@selector(drawView:)]; //...bind my rendering method to the link
         [displayLink addToRunLoop:[NSRunLoop currentRunLoop] forMode:NSDefaultRunLoopMode];     //...bind the link to the current run loop
@@ -85,10 +86,10 @@ const BOOL ForceES1 = YES;
     if (displayLink != nil) 
     {
         DSGlobalSettings *settings = [DSGlobalSettings getInstance];
-        settings.ElapsedSeconds = displayLink.timestamp - m_timestamp;
-        m_timestamp = displayLink.timestamp; 
+        settings.ElapsedSeconds = displayLink.timestamp - m_timeStamp;
+        m_timeStamp = displayLink.timestamp;
 
-        [m_applicationEngine updateAnimation:settings.ElapsedSeconds];
+        [m_applicationEngine updateAnimation:m_timeStamp];
         [m_applicationEngine render];
         [m_context presentRenderbuffer:GL_RENDERBUFFER];
     }
@@ -137,7 +138,7 @@ const BOOL ForceES1 = YES;
     CGPoint previous = [touch previousLocationInView:self];
     CGPoint current = [touch locationInView:self];
     [m_applicationEngine onFingerMoveFrom:GLKVector2Make(previous.x, previous.y) 
-                                     to:GLKVector2Make(current.x, current.y)];
+                                       to:GLKVector2Make(current.x, current.y)];
 }
 
 - (void)touchesEnded:(NSSet *)touches withEvent:(UIEvent *)event

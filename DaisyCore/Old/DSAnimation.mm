@@ -19,14 +19,13 @@
         
         for (int i = 0; i < 6; ++i)
         {
-            DSVisual *startVisual = [[DSVisual alloc] init];
-            DSVisual *endVisual = [[DSVisual alloc] init];
+            DSViewport *startVisual = [[DSViewport alloc] init];
+            DSViewport *endVisual = [[DSViewport alloc] init];
             [m_startingVisuals insertObject:startVisual atIndex:i];    
             [m_endingVisuals insertObject:endVisual atIndex:i];    
             [startVisual release];
             [endVisual release];
         }
-        
     }
     
     return self;

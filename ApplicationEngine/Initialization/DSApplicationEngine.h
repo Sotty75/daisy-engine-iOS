@@ -11,30 +11,28 @@
 #import <GLKit/GLKit.h>
 
 #import "Daisy.h"
+#import "DSInputManager.h"
 #import "DSGlobalSettings.h"
 #import "SolarSystemScene.h"
 #import "Chapter6Scene.h"
 
 @interface DSApplicationEngine : NSObject
 {
-    GLfloat m_trackballRadius;
-    GLKVector2 m_screenSize;
-    GLKVector2 m_centerPoint;
-    GLKVector2 m_fingerStart;
-    GLboolean m_spinning;
-    GLKQuaternion m_orientation;
-    GLKQuaternion m_previousOrientation;
-    DSAnimation *m_animation;
-    DSMeshReader *m_meshReader;
-    
     // Scenes Collection
     DSScene *m_scene;
     
     // Daisy Engine Classes
+    DSGlobalSettings *m_globalSettings;
     DSRenderer *m_renderer;
     DSCamera_New *m_camera;
+    DSInputManager *m_inputManager;
     DSResourceManager *m_resourceManager;
+    DSMeshReader *m_meshReader;
+    
 }
+
+// Initialization Methods
+- (void) initializeViewport;
 
 // Common application logic
 - (void) updateAnimation:(double)appTime;
@@ -42,12 +40,6 @@
 - (void) onFingerUp:(GLKVector2)location;
 - (void) onFingerDown:(GLKVector2)location;
 - (void) onFingerMoveFrom:(GLKVector2)oldLocation to:(GLKVector2)newLocation;
-
-// Camera status is update by the DSApplicationEngine
-- (void) updateCameraStatus;
-
-// User Interface
-- (GLKVector3) mapToSphere:(GLKVector2)touchpoint;
 
 // Scene Management
 - (void) setScene:(DSScene *)scene;

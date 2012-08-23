@@ -19,7 +19,8 @@
 {
 @private
     EAGLContext* m_context;
-    float m_timestamp;
+    double m_startTime;
+    double m_timeStamp;
     
     DSApplicationEngine *m_applicationEngine;  
     DSGestureManager *m_gestureManager;

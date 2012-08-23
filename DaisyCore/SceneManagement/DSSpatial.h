@@ -62,7 +62,6 @@
 - (void) updateWorldDataWithTime:(double)appTime;
 - (void) updateWorldBound;
 - (void) propagateBoundToRoot;
-- (void) updateControllersWithTime:(double)appTime;
 
 // Global State management methods
 - (void) setCurrentGlobalState:(DSGlobalState*)state;

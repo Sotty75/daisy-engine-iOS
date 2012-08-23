@@ -10,4 +10,8 @@
 
 @implementation DSInputController
 
+- (void) onFingerUp:(GLKVector2)location { return; }
+- (void) onFingerDown:(GLKVector2)location { return; }
+- (void) onFingerMoveFrom:(GLKVector2)oldLocation to:(GLKVector2)newLocation { return; }
+- (void) onRotate:(DSDeviceOrientation) newOrientation { return; }
 @end

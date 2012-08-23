@@ -11,7 +11,7 @@
 @implementation DSGlobalSettings
 
 @synthesize RendererVersion = m_rendererVersion;
-@synthesize CurrentVisual = m_currentVisual;
+@synthesize CurrentViewport = m_currentViewport;
 @synthesize ScreenWidth = m_screenWidth;
 @synthesize ScreenHeight = m_screenHeight;
 @synthesize ElapsedSeconds = m_elapsedSeconds;
@@ -53,7 +53,7 @@ static DSGlobalSettings *instance = nil;
 	{
 		if ((self = [super init])) 
 		{
-            m_currentVisual = [[DSVisual alloc] init];
+            m_currentViewport = [[DSViewport alloc] init];
         }
         
         return self;
