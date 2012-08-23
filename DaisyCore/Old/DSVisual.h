@@ -8,14 +8,14 @@
 
 #import <Foundation/Foundation.h>
 #import "GLKit/GLKit.h"
+#import "DSObject.h"
 
-@interface DSVisual : NSObject
+@interface DSViewPort : DSObject
 {
 @public
-    GLKVector3 Color;
+    GLKVector3 ClearColor;
     GLKVector2 LowerLeft;
     GLKVector2 ViewportSize;
-    GLKQuaternion Orientation;
 }
 @end
 

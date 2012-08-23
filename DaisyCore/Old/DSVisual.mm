@@ -6,8 +6,8 @@
 //  Copyright (c) 2012 Sotty Systems. All rights reserved.
 //
 
-#import "DSVisual.h"
+#import "DSViewPort.h"
 
-@implementation DSVisual
+@implementation DSViewPort
 
 @end
