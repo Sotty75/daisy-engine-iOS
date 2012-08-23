@@ -1,0 +1,157 @@
+//
+//  DSEffect.m
+//  Chapter6
+//
+//  Created by Luca Paolo Sotgiu on 5/23/12.
+//  Copyright (c) 2012 Sotty Systems. All rights reserved.
+//
+
+#import "DSEffect.h"
+
+@implementation DSEffect
+
+@synthesize ColorsArraySize = m_colorsArraySize;
+@synthesize Textures = m_textures;
+@synthesize TexturesUVs = m_texturesUVs;
+@synthesize TexturesUVsArraySize = m_texturesUvsArraysSize;
+
+#pragma mark -
+#pragma mark Draw Scene Methods
+
+- (id) init
+{
+    if (self = [super init])
+    {
+        m_colorRGBAs = NULL;
+        m_colorRGBs = NULL;
+        m_colorsArraySize = 0;
+        
+        //...initialize the textures attached to this node
+        m_textures = [[NSMutableArray alloc] init];
+        m_texturesUVs = [[NSMutableArray alloc] init];
+        m_texturesUvsArraysSize = [[NSMutableArray alloc] init];
+    }
+    
+    return self;
+}
+
+- (id) initWithEffect:(DSEffect*)sourceEffect
+{
+    if (self = [super init])
+    {
+        if (sourceEffect->m_colorRGBAs != NULL)
+        {
+            m_colorRGBs = NULL;
+            m_colorsArraySize = sourceEffect.ColorsArraySize;
+            m_colorRGBAs = (GLfloat*)malloc(m_colorsArraySize * sizeof(GLfloat));
+            memcpy(m_colorRGBAs, sourceEffect->m_colorRGBAs, m_colorsArraySize * sizeof(GLfloat));
+        }
+        else if (sourceEffect->m_colorRGBs != NULL)
+        {
+            m_colorRGBAs = NULL;
+            m_colorsArraySize = sourceEffect.ColorsArraySize;
+            m_colorRGBs = (GLfloat*)malloc(m_colorsArraySize * sizeof(GLfloat));
+            memcpy(m_colorRGBs, sourceEffect->m_colorRGBs, m_colorsArraySize * sizeof(GLfloat));
+        }
+        else
+        {
+            m_colorsArraySize = 0;
+            m_colorRGBs = NULL;
+            m_colorRGBAs = NULL;
+        }
+        
+        // copy references to textures
+        // ... Textures Data
+        // ... Textures UVs
+
+        m_textures = [[NSMutableArray alloc] init];
+        for (DSTexture* currentTexture in sourceEffect.Textures)
+        {
+            [m_textures addObject:currentTexture];
+        }
+        
+        m_texturesUvsArraysSize = [[NSMutableArray alloc] init];
+        for (NSNumber* currentNumber in sourceEffect.TexturesUVsArraySize)
+        {
+            [m_texturesUvsArraysSize addObject:currentNumber];
+        }
+        
+        int currentIndex = 0;
+        m_texturesUVs = [[NSMutableArray alloc] init];
+        for (NSValue* currentArray in sourceEffect.TexturesUVs)
+        {
+            //...allocate memory to put UVs coordinates for current texture
+            int arraySize = [(NSNumber *)[sourceEffect.TexturesUVsArraySize objectAtIndex:currentIndex] intValue];
+            GLfloat *destinationArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
+            
+            //...get array starting address from source, and clone memory
+            NSValue *sourcePointerBoxed = [sourceEffect.TexturesUVs objectAtIndex:currentIndex];
+            GLfloat *sourceArray = (GLfloat*)[sourcePointerBoxed pointerValue];
+            memcpy(destinationArray, sourceArray, arraySize*sizeof(GLfloat));
+            
+            //...add the new pointer to the destination array
+            [m_texturesUVs addObject:[NSValue valueWithPointer:(void*)destinationArray]];
+            
+            currentIndex++;
+        }
+    }
+
+    return self;
+}
+
+
+- (void) drawWithRenderer:(DSRenderer*)renderer
+{
+    [renderer drawEffect:self];
+}
+
+// Create a clone of the effect, which shares the same colors and textures of the 
+// original effect
+- (DSEffect*) clone
+{
+    return (DSEffect*) [[[DSEffect alloc] initWithEffect:self] autorelease];
+}
+
+- (void) dealloc
+{
+    [m_textures release];
+    [m_texturesUvsArraysSize release];
+    
+    for (NSValue* arrayPointer in m_texturesUVs)
+        free((GLfloat*)[arrayPointer pointerValue]);
+    
+    [m_texturesUVs release];
+    
+    if (m_colorRGBAs != NULL)
+        free(m_colorRGBAs);
+    
+    if (m_colorRGBs != NULL)
+        free(m_colorRGBs);
+    
+    [super dealloc];
+}
+
+- (void) addTexture:(DSTexture*)newTexture
+{
+    [m_textures addObject:newTexture];
+    [self.TexturesUVsArraySize addObject:[NSNumber numberWithInt:0]];
+    [self.TexturesUVs addObject:[NSValue valueWithPointer:NULL]];
+
+    return;
+}
+
+- (void) addTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize
+{    
+    [m_textures addObject:newTexture];
+    [self.TexturesUVsArraySize addObject:[NSNumber numberWithInt:arraySize]];
+    
+    //...allocate memory to put UVs coordinates for current texture
+    GLfloat *destinationArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
+    memcpy(destinationArray, textureUVs, arraySize*sizeof(GLfloat));
+    [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)destinationArray]];
+
+    return;
+}
+
+
+@end

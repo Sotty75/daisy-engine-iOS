@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		97146841150C9CE7004210F8 /* DSAnimation.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97146840150C9CE7004210F8 /* DSAnimation.mm */; };
+		97146841150C9CE7004210F8 /* DSAnimation.m in Sources */ = {isa = PBXBuildFile; fileRef = 97146840150C9CE7004210F8 /* DSAnimation.m */; };
 		971D85B415E4E73D00A1D751 /* DSObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 971D85B315E4E73D00A1D751 /* DSObject.m */; };
 		971D85B815E5285B00A1D751 /* DSDiceController.m in Sources */ = {isa = PBXBuildFile; fileRef = 971D85B715E5285B00A1D751 /* DSDiceController.m */; };
 		971D85BE15E52CDB00A1D751 /* DSInputController.m in Sources */ = {isa = PBXBuildFile; fileRef = 971D85BD15E52CDB00A1D751 /* DSInputController.m */; };
@@ -33,67 +33,67 @@
 		971EE0F915A8E1A200D85CAB /* SolarSystemScene.m in Sources */ = {isa = PBXBuildFile; fileRef = 971EE0F815A8E1A200D85CAB /* SolarSystemScene.m */; };
 		9723943914CC88FB00F23407 /* DSGestureStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 9723943814CC88FB00F23407 /* DSGestureStatus.m */; };
 		9723F6101531892800C6B3A2 /* DSResourceManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9723F60F1531892800C6B3A2 /* DSResourceManager.mm */; };
-		97292D3714EB097F00AA9209 /* DSQuaternionHelper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97292D3614EB097F00AA9209 /* DSQuaternionHelper.mm */; };
+		97292D3714EB097F00AA9209 /* DSQuaternionHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 97292D3614EB097F00AA9209 /* DSQuaternionHelper.m */; };
 		974350E714BBA05D009BD4BC /* DSGestureManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 974350E614BBA05D009BD4BC /* DSGestureManager.m */; };
-		974FB8DC14FA69BC00D1DAF8 /* DSViewport.mm in Sources */ = {isa = PBXBuildFile; fileRef = 974FB8DB14FA69BC00D1DAF8 /* DSViewport.mm */; };
-		974FB8E014FA6A0900D1DAF8 /* DSGeometry.mm in Sources */ = {isa = PBXBuildFile; fileRef = 974FB8DF14FA6A0900D1DAF8 /* DSGeometry.mm */; };
-		9758B1A4155F0382000A174D /* DSTriMesh.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1A3155F0382000A174D /* DSTriMesh.mm */; };
-		9758B1A8155F068E000A174D /* DSParticles.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1A7155F068E000A174D /* DSParticles.mm */; };
-		9758B1AC155FAA5E000A174D /* DSGlobalState.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1AB155FAA5E000A174D /* DSGlobalState.mm */; };
-		9758B1AF155FCFD7000A174D /* DSZBufferState.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1AE155FCFD7000A174D /* DSZBufferState.mm */; };
-		9758B1B2155FCFF0000A174D /* DSAlphaState.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1B1155FCFF0000A174D /* DSAlphaState.mm */; };
-		9758B1B5155FD00F000A174D /* DSMaterialState.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1B4155FD00F000A174D /* DSMaterialState.mm */; };
-		9758B1B8155FD142000A174D /* DSFogState.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1B7155FD142000A174D /* DSFogState.mm */; };
-		9758B1BB155FD196000A174D /* DSCullState.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1BA155FD196000A174D /* DSCullState.mm */; };
-		9758B1C1155FD21E000A174D /* DSShadingState.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1C0155FD21E000A174D /* DSShadingState.mm */; };
-		9758B1C41562FC5D000A174D /* DSLight_New.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1C31562FC5D000A174D /* DSLight_New.mm */; };
-		975AFE2914F5A76D0012AA64 /* DSParametricSphere.mm in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE2814F5A76D0012AA64 /* DSParametricSphere.mm */; };
-		975AFE2D14F5A7950012AA64 /* DSParametricTorus.mm in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE2C14F5A7950012AA64 /* DSParametricTorus.mm */; };
-		975AFE3014F5A7C30012AA64 /* DSParametricTrefoilKnot.mm in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE2F14F5A7C30012AA64 /* DSParametricTrefoilKnot.mm */; };
-		975AFE3314F5A7DE0012AA64 /* DSParametricMobiusStrip.mm in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE3214F5A7DE0012AA64 /* DSParametricMobiusStrip.mm */; };
-		975AFE3614F5A7F30012AA64 /* DSParametricKleinBottle.mm in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.mm */; };
-		97857E0215460A1D00D98D0F /* DSParametricQuad.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97857E0115460A1D00D98D0F /* DSParametricQuad.mm */; };
-		97857E051548012300D98D0F /* DSScene.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97857E041548012300D98D0F /* DSScene.mm */; };
+		974FB8DC14FA69BC00D1DAF8 /* DSViewport.m in Sources */ = {isa = PBXBuildFile; fileRef = 974FB8DB14FA69BC00D1DAF8 /* DSViewport.m */; };
+		974FB8E014FA6A0900D1DAF8 /* DSGeometry.m in Sources */ = {isa = PBXBuildFile; fileRef = 974FB8DF14FA6A0900D1DAF8 /* DSGeometry.m */; };
+		9758B1A4155F0382000A174D /* DSTriMesh.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1A3155F0382000A174D /* DSTriMesh.m */; };
+		9758B1A8155F068E000A174D /* DSParticles.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1A7155F068E000A174D /* DSParticles.m */; };
+		9758B1AC155FAA5E000A174D /* DSGlobalState.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1AB155FAA5E000A174D /* DSGlobalState.m */; };
+		9758B1AF155FCFD7000A174D /* DSZBufferState.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1AE155FCFD7000A174D /* DSZBufferState.m */; };
+		9758B1B2155FCFF0000A174D /* DSAlphaState.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1B1155FCFF0000A174D /* DSAlphaState.m */; };
+		9758B1B5155FD00F000A174D /* DSMaterialState.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1B4155FD00F000A174D /* DSMaterialState.m */; };
+		9758B1B8155FD142000A174D /* DSFogState.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1B7155FD142000A174D /* DSFogState.m */; };
+		9758B1BB155FD196000A174D /* DSCullState.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1BA155FD196000A174D /* DSCullState.m */; };
+		9758B1C1155FD21E000A174D /* DSShadingState.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1C0155FD21E000A174D /* DSShadingState.m */; };
+		9758B1C41562FC5D000A174D /* DSLight_New.m in Sources */ = {isa = PBXBuildFile; fileRef = 9758B1C31562FC5D000A174D /* DSLight_New.m */; };
+		975AFE2914F5A76D0012AA64 /* DSParametricSphere.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE2814F5A76D0012AA64 /* DSParametricSphere.m */; };
+		975AFE2D14F5A7950012AA64 /* DSParametricTorus.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE2C14F5A7950012AA64 /* DSParametricTorus.m */; };
+		975AFE3014F5A7C30012AA64 /* DSParametricTrefoilKnot.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE2F14F5A7C30012AA64 /* DSParametricTrefoilKnot.m */; };
+		975AFE3314F5A7DE0012AA64 /* DSParametricMobiusStrip.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE3214F5A7DE0012AA64 /* DSParametricMobiusStrip.m */; };
+		975AFE3614F5A7F30012AA64 /* DSParametricKleinBottle.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.m */; };
+		97857E0215460A1D00D98D0F /* DSParametricQuad.m in Sources */ = {isa = PBXBuildFile; fileRef = 97857E0115460A1D00D98D0F /* DSParametricQuad.m */; };
+		97857E051548012300D98D0F /* DSScene.m in Sources */ = {isa = PBXBuildFile; fileRef = 97857E041548012300D98D0F /* DSScene.m */; };
 		97857E09154803A000D98D0F /* Chapter6Scene.m in Sources */ = {isa = PBXBuildFile; fileRef = 97857E08154803A000D98D0F /* Chapter6Scene.m */; };
-		97857E0D1548133C00D98D0F /* DSGlobalSettings.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97857E0C1548133C00D98D0F /* DSGlobalSettings.mm */; };
+		97857E0D1548133C00D98D0F /* DSGlobalSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 97857E0C1548133C00D98D0F /* DSGlobalSettings.m */; };
 		9787DA751576B54100516027 /* DSRenderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 9787DA741576B54100516027 /* DSRenderer.m */; };
-		9789F3BB1558A3A1009A7DF1 /* DSBoundingVolume.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9789F3BA1558A3A1009A7DF1 /* DSBoundingVolume.mm */; };
-		9789F3BF1558A7D4009A7DF1 /* DSPlane.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9789F3BE1558A7D4009A7DF1 /* DSPlane.mm */; };
-		9789F3C21558AD0C009A7DF1 /* DSSphereBoundingVolume.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9789F3C11558AD0C009A7DF1 /* DSSphereBoundingVolume.mm */; };
-		9789F3C51558AD27009A7DF1 /* DSBoxBoundingVolume.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9789F3C41558AD27009A7DF1 /* DSBoxBoundingVolume.mm */; };
-		978A5045155EB28C007E5F3A /* DSPolypoint.mm in Sources */ = {isa = PBXBuildFile; fileRef = 978A5044155EB28C007E5F3A /* DSPolypoint.mm */; };
-		978A5048155ED0EB007E5F3A /* DSPolyline.mm in Sources */ = {isa = PBXBuildFile; fileRef = 978A5047155ED0EB007E5F3A /* DSPolyline.mm */; };
-		978B6B14156C503300C8613F /* DSEffect.mm in Sources */ = {isa = PBXBuildFile; fileRef = 978B6B13156C503300C8613F /* DSEffect.mm */; };
-		978BC3CB1559C0D500146B33 /* DSGeometry_New.mm in Sources */ = {isa = PBXBuildFile; fileRef = 978BC3CA1559C0D400146B33 /* DSGeometry_New.mm */; };
-		97904BF714CB24BE00497961 /* DSLight.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97904BF614CB24BE00497961 /* DSLight.mm */; };
-		97904BFB14CC36EF00497961 /* DSMeshReader.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97904BFA14CC36EF00497961 /* DSMeshReader.mm */; };
-		97904BFE14CC412B00497961 /* DSAxisMesh.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97904BFD14CC412B00497961 /* DSAxisMesh.mm */; };
-		9790B297154D3C9A003574C3 /* DSShaderManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9790B296154D3C9A003574C3 /* DSShaderManager.mm */; };
-		9790B29F154F1DCC003574C3 /* DSSpatial.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9790B29E154F1DCC003574C3 /* DSSpatial.mm */; };
-		9790B2A2154F1DDB003574C3 /* DSNode.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9790B2A1154F1DDB003574C3 /* DSNode.mm */; };
-		9790B2A5155079B8003574C3 /* DSTransformation.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9790B2A4155079B8003574C3 /* DSTransformation.mm */; };
-		9795840114F9602900A6E8A2 /* DSVectorHelper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9795840014F9602900A6E8A2 /* DSVectorHelper.mm */; };
-		97987F2414C2271500BCD73D /* DSSingleton.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97987F2214C2271400BCD73D /* DSSingleton.mm */; };
+		9789F3BB1558A3A1009A7DF1 /* DSBoundingVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 9789F3BA1558A3A1009A7DF1 /* DSBoundingVolume.m */; };
+		9789F3BF1558A7D4009A7DF1 /* DSPlane.m in Sources */ = {isa = PBXBuildFile; fileRef = 9789F3BE1558A7D4009A7DF1 /* DSPlane.m */; };
+		9789F3C21558AD0C009A7DF1 /* DSSphereBoundingVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 9789F3C11558AD0C009A7DF1 /* DSSphereBoundingVolume.m */; };
+		9789F3C51558AD27009A7DF1 /* DSBoxBoundingVolume.m in Sources */ = {isa = PBXBuildFile; fileRef = 9789F3C41558AD27009A7DF1 /* DSBoxBoundingVolume.m */; };
+		978A5045155EB28C007E5F3A /* DSPolypoint.m in Sources */ = {isa = PBXBuildFile; fileRef = 978A5044155EB28C007E5F3A /* DSPolypoint.m */; };
+		978A5048155ED0EB007E5F3A /* DSPolyline.m in Sources */ = {isa = PBXBuildFile; fileRef = 978A5047155ED0EB007E5F3A /* DSPolyline.m */; };
+		978B6B14156C503300C8613F /* DSEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 978B6B13156C503300C8613F /* DSEffect.m */; };
+		978BC3CB1559C0D500146B33 /* DSGeometry_New.m in Sources */ = {isa = PBXBuildFile; fileRef = 978BC3CA1559C0D400146B33 /* DSGeometry_New.m */; };
+		97904BF714CB24BE00497961 /* DSLight.m in Sources */ = {isa = PBXBuildFile; fileRef = 97904BF614CB24BE00497961 /* DSLight.m */; };
+		97904BFB14CC36EF00497961 /* DSMeshReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97904BFA14CC36EF00497961 /* DSMeshReader.m */; };
+		97904BFE14CC412B00497961 /* DSAxisMesh.m in Sources */ = {isa = PBXBuildFile; fileRef = 97904BFD14CC412B00497961 /* DSAxisMesh.m */; };
+		9790B297154D3C9A003574C3 /* DSShaderManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 9790B296154D3C9A003574C3 /* DSShaderManager.m */; };
+		9790B29F154F1DCC003574C3 /* DSSpatial.m in Sources */ = {isa = PBXBuildFile; fileRef = 9790B29E154F1DCC003574C3 /* DSSpatial.m */; };
+		9790B2A2154F1DDB003574C3 /* DSNode.m in Sources */ = {isa = PBXBuildFile; fileRef = 9790B2A1154F1DDB003574C3 /* DSNode.m */; };
+		9790B2A5155079B8003574C3 /* DSTransformation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9790B2A4155079B8003574C3 /* DSTransformation.m */; };
+		9795840114F9602900A6E8A2 /* DSVectorHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 9795840014F9602900A6E8A2 /* DSVectorHelper.m */; };
+		97987F2414C2271500BCD73D /* DSSingleton.m in Sources */ = {isa = PBXBuildFile; fileRef = 97987F2214C2271400BCD73D /* DSSingleton.m */; };
 		97987F5014C32DDA00BCD73D /* GLKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97987F4F14C32DDA00BCD73D /* GLKit.framework */; };
-		97987F6714C3720200BCD73D /* DSMeshSurface.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97987F6614C3720200BCD73D /* DSMeshSurface.mm */; };
-		97987F6A14C3836A00BCD73D /* DSTexture.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97987F6914C3836A00BCD73D /* DSTexture.mm */; };
-		97A3F7A414F2FB9D00F70626 /* DSParametricSurface.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97A3F7A314F2FB9D00F70626 /* DSParametricSurface.mm */; };
+		97987F6714C3720200BCD73D /* DSMeshSurface.m in Sources */ = {isa = PBXBuildFile; fileRef = 97987F6614C3720200BCD73D /* DSMeshSurface.m */; };
+		97987F6A14C3836A00BCD73D /* DSTexture.m in Sources */ = {isa = PBXBuildFile; fileRef = 97987F6914C3836A00BCD73D /* DSTexture.m */; };
+		97A3F7A414F2FB9D00F70626 /* DSParametricSurface.m in Sources */ = {isa = PBXBuildFile; fileRef = 97A3F7A314F2FB9D00F70626 /* DSParametricSurface.m */; };
 		97A6CEF815726FB100CB0B82 /* DSStack.m in Sources */ = {isa = PBXBuildFile; fileRef = 97A6CEF715726FB100CB0B82 /* DSStack.m */; };
 		97A6CEFB1572C30200CB0B82 /* DSCamera_New.m in Sources */ = {isa = PBXBuildFile; fileRef = 97A6CEFA1572C30200CB0B82 /* DSCamera_New.m */; };
-		97AB868514BA4E410016F85D /* DSOpenGLView.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97AB868414BA4E410016F85D /* DSOpenGLView.mm */; };
+		97AB868514BA4E410016F85D /* DSOpenGLView.m in Sources */ = {isa = PBXBuildFile; fileRef = 97AB868414BA4E410016F85D /* DSOpenGLView.m */; };
 		97AB868714BA4F600016F85D /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB868614BA4F600016F85D /* OpenGLES.framework */; };
 		97AB86A614BA5B730016F85D /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB86A514BA5B720016F85D /* QuartzCore.framework */; };
 		97AF943015E4B09B00B73D96 /* DSController.m in Sources */ = {isa = PBXBuildFile; fileRef = 97AF942F15E4B09B00B73D96 /* DSController.m */; };
-		97B38B431528A548009BCBBE /* DSSurface.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97B38B421528A548009BCBBE /* DSSurface.mm */; };
-		97CCE8D914F6F10700A82420 /* DSApplicationEngine.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97CCE8D814F6F10700A82420 /* DSApplicationEngine.mm */; };
-		97CFA1FA14DD9B2400B7D058 /* DSIcosahedron.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97CFA1F914DD9B2400B7D058 /* DSIcosahedron.mm */; };
-		97D4887714F5A6E700BC4878 /* DSParametricCone.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97D4887614F5A6E700BC4878 /* DSParametricCone.mm */; };
+		97B38B431528A548009BCBBE /* DSSurface.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B38B421528A548009BCBBE /* DSSurface.m */; };
+		97CCE8D914F6F10700A82420 /* DSApplicationEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 97CCE8D814F6F10700A82420 /* DSApplicationEngine.m */; };
+		97CFA1FA14DD9B2400B7D058 /* DSIcosahedron.m in Sources */ = {isa = PBXBuildFile; fileRef = 97CFA1F914DD9B2400B7D058 /* DSIcosahedron.m */; };
+		97D4887714F5A6E700BC4878 /* DSParametricCone.m in Sources */ = {isa = PBXBuildFile; fileRef = 97D4887614F5A6E700BC4878 /* DSParametricCone.m */; };
 		97DFEA2D14BA418C009E03BC /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97DFEA2C14BA418C009E03BC /* UIKit.framework */; };
 		97DFEA2F14BA418C009E03BC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97DFEA2E14BA418C009E03BC /* Foundation.framework */; };
 		97DFEA3114BA418C009E03BC /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97DFEA3014BA418C009E03BC /* CoreGraphics.framework */; };
 		97DFEA3914BA418C009E03BC /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 97DFEA3814BA418C009E03BC /* main.m */; };
-		97DFEA3D14BA418C009E03BC /* DSAppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97DFEA3C14BA418C009E03BC /* DSAppDelegate.mm */; };
-		97E7E54E14E7DE1400A315F1 /* DSShaderReader.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97E7E54D14E7DE1400A315F1 /* DSShaderReader.mm */; };
+		97DFEA3D14BA418C009E03BC /* DSAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 97DFEA3C14BA418C009E03BC /* DSAppDelegate.m */; };
+		97E7E54E14E7DE1400A315F1 /* DSShaderReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97E7E54D14E7DE1400A315F1 /* DSShaderReader.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -102,7 +102,7 @@
 		9705D48815279646008E8368 /* micronapalmv2.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = micronapalmv2.obj; sourceTree = "<group>"; };
 		9705D48915279646008E8368 /* Ninja.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Ninja.obj; sourceTree = "<group>"; };
 		9714683F150C9CE7004210F8 /* DSAnimation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSAnimation.h; sourceTree = "<group>"; };
-		97146840150C9CE7004210F8 /* DSAnimation.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSAnimation.mm; sourceTree = "<group>"; };
+		97146840150C9CE7004210F8 /* DSAnimation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSAnimation.m; sourceTree = "<group>"; };
 		971D85B215E4E73D00A1D751 /* DSObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSObject.h; sourceTree = "<group>"; };
 		971D85B315E4E73D00A1D751 /* DSObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSObject.m; sourceTree = "<group>"; };
 		971D85B615E5285B00A1D751 /* DSDiceController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSDiceController.h; path = CustomControllers/DSDiceController.h; sourceTree = "<group>"; };
@@ -123,115 +123,115 @@
 		9723F60E1531892800C6B3A2 /* DSResourceManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSResourceManager.h; sourceTree = "<group>"; };
 		9723F60F1531892800C6B3A2 /* DSResourceManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSResourceManager.mm; sourceTree = "<group>"; };
 		97292D3514EB097F00AA9209 /* DSQuaternionHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSQuaternionHelper.h; sourceTree = "<group>"; };
-		97292D3614EB097F00AA9209 /* DSQuaternionHelper.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSQuaternionHelper.mm; sourceTree = "<group>"; };
+		97292D3614EB097F00AA9209 /* DSQuaternionHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSQuaternionHelper.m; sourceTree = "<group>"; };
 		97292D4514EC6E0D00AA9209 /* DSTypes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSTypes.h; sourceTree = "<group>"; };
 		974350E514BBA05D009BD4BC /* DSGestureManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSGestureManager.h; sourceTree = "<group>"; };
 		974350E614BBA05D009BD4BC /* DSGestureManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSGestureManager.m; path = DaisyCore/Helpers/DSGestureManager.m; sourceTree = SOURCE_ROOT; };
 		974A19DF15C4121B00DDD67E /* earthTexture_2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = earthTexture_2.png; sourceTree = "<group>"; };
 		974FB8DA14FA69BC00D1DAF8 /* DSViewport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSViewport.h; sourceTree = "<group>"; };
-		974FB8DB14FA69BC00D1DAF8 /* DSViewport.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSViewport.mm; sourceTree = "<group>"; };
+		974FB8DB14FA69BC00D1DAF8 /* DSViewport.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSViewport.m; sourceTree = "<group>"; };
 		974FB8DE14FA6A0900D1DAF8 /* DSGeometry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSGeometry.h; sourceTree = "<group>"; };
-		974FB8DF14FA6A0900D1DAF8 /* DSGeometry.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSGeometry.mm; sourceTree = "<group>"; };
+		974FB8DF14FA6A0900D1DAF8 /* DSGeometry.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSGeometry.m; sourceTree = "<group>"; };
 		9758B1A2155F0382000A174D /* DSTriMesh.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSTriMesh.h; sourceTree = "<group>"; };
-		9758B1A3155F0382000A174D /* DSTriMesh.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSTriMesh.mm; sourceTree = "<group>"; };
+		9758B1A3155F0382000A174D /* DSTriMesh.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSTriMesh.m; sourceTree = "<group>"; };
 		9758B1A6155F068E000A174D /* DSParticles.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParticles.h; sourceTree = "<group>"; };
-		9758B1A7155F068E000A174D /* DSParticles.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSParticles.mm; sourceTree = "<group>"; };
+		9758B1A7155F068E000A174D /* DSParticles.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParticles.m; sourceTree = "<group>"; };
 		9758B1AA155FAA5E000A174D /* DSGlobalState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSGlobalState.h; sourceTree = "<group>"; };
-		9758B1AB155FAA5E000A174D /* DSGlobalState.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSGlobalState.mm; path = DaisyCore/RenderStates/DSGlobalState.mm; sourceTree = SOURCE_ROOT; };
+		9758B1AB155FAA5E000A174D /* DSGlobalState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSGlobalState.m; path = DaisyCore/RenderStates/DSGlobalState.m; sourceTree = SOURCE_ROOT; };
 		9758B1AD155FCFD7000A174D /* DSZBufferState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSZBufferState.h; sourceTree = "<group>"; };
-		9758B1AE155FCFD7000A174D /* DSZBufferState.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSZBufferState.mm; sourceTree = "<group>"; };
+		9758B1AE155FCFD7000A174D /* DSZBufferState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSZBufferState.m; sourceTree = "<group>"; };
 		9758B1B0155FCFF0000A174D /* DSAlphaState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSAlphaState.h; sourceTree = "<group>"; };
-		9758B1B1155FCFF0000A174D /* DSAlphaState.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSAlphaState.mm; sourceTree = "<group>"; };
+		9758B1B1155FCFF0000A174D /* DSAlphaState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSAlphaState.m; sourceTree = "<group>"; };
 		9758B1B3155FD00F000A174D /* DSMaterialState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSMaterialState.h; sourceTree = "<group>"; };
-		9758B1B4155FD00F000A174D /* DSMaterialState.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSMaterialState.mm; sourceTree = "<group>"; };
+		9758B1B4155FD00F000A174D /* DSMaterialState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSMaterialState.m; sourceTree = "<group>"; };
 		9758B1B6155FD142000A174D /* DSFogState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSFogState.h; sourceTree = "<group>"; };
-		9758B1B7155FD142000A174D /* DSFogState.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSFogState.mm; sourceTree = "<group>"; };
+		9758B1B7155FD142000A174D /* DSFogState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSFogState.m; sourceTree = "<group>"; };
 		9758B1B9155FD196000A174D /* DSCullState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSCullState.h; sourceTree = "<group>"; };
-		9758B1BA155FD196000A174D /* DSCullState.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSCullState.mm; sourceTree = "<group>"; };
+		9758B1BA155FD196000A174D /* DSCullState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSCullState.m; sourceTree = "<group>"; };
 		9758B1BF155FD21D000A174D /* DSShadingState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSShadingState.h; sourceTree = "<group>"; };
-		9758B1C0155FD21E000A174D /* DSShadingState.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSShadingState.mm; sourceTree = "<group>"; };
+		9758B1C0155FD21E000A174D /* DSShadingState.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSShadingState.m; sourceTree = "<group>"; };
 		9758B1C21562FC5D000A174D /* DSLight_New.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSLight_New.h; path = DaisyCore/SceneManagement/DSLight_New.h; sourceTree = SOURCE_ROOT; };
-		9758B1C31562FC5D000A174D /* DSLight_New.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSLight_New.mm; path = DaisyCore/SceneManagement/DSLight_New.mm; sourceTree = SOURCE_ROOT; };
+		9758B1C31562FC5D000A174D /* DSLight_New.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSLight_New.m; path = DaisyCore/SceneManagement/DSLight_New.m; sourceTree = SOURCE_ROOT; };
 		975AFE2714F5A76D0012AA64 /* DSParametricSphere.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricSphere.h; sourceTree = "<group>"; };
-		975AFE2814F5A76D0012AA64 /* DSParametricSphere.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSParametricSphere.mm; sourceTree = "<group>"; };
+		975AFE2814F5A76D0012AA64 /* DSParametricSphere.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricSphere.m; sourceTree = "<group>"; };
 		975AFE2B14F5A7950012AA64 /* DSParametricTorus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricTorus.h; sourceTree = "<group>"; };
-		975AFE2C14F5A7950012AA64 /* DSParametricTorus.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSParametricTorus.mm; sourceTree = "<group>"; };
+		975AFE2C14F5A7950012AA64 /* DSParametricTorus.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricTorus.m; sourceTree = "<group>"; };
 		975AFE2E14F5A7C30012AA64 /* DSParametricTrefoilKnot.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricTrefoilKnot.h; sourceTree = "<group>"; };
-		975AFE2F14F5A7C30012AA64 /* DSParametricTrefoilKnot.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSParametricTrefoilKnot.mm; sourceTree = "<group>"; };
-		975AFE3214F5A7DE0012AA64 /* DSParametricMobiusStrip.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSParametricMobiusStrip.mm; sourceTree = "<group>"; };
+		975AFE2F14F5A7C30012AA64 /* DSParametricTrefoilKnot.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricTrefoilKnot.m; sourceTree = "<group>"; };
+		975AFE3214F5A7DE0012AA64 /* DSParametricMobiusStrip.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricMobiusStrip.m; sourceTree = "<group>"; };
 		975AFE3414F5A7F30012AA64 /* DSParametricKleinBottle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricKleinBottle.h; sourceTree = "<group>"; };
-		975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSParametricKleinBottle.mm; sourceTree = "<group>"; };
+		975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricKleinBottle.m; sourceTree = "<group>"; };
 		9770C803153B082200E3FE11 /* PVRTTexture.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PVRTTexture.h; path = PowerVR/PVRTTexture.h; sourceTree = "<group>"; };
 		9770C804153B082200E3FE11 /* PVRTGlobal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PVRTGlobal.h; path = PowerVR/PVRTGlobal.h; sourceTree = "<group>"; };
 		97857E0015460A1D00D98D0F /* DSParametricQuad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricQuad.h; sourceTree = "<group>"; };
-		97857E0115460A1D00D98D0F /* DSParametricQuad.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSParametricQuad.mm; sourceTree = "<group>"; };
+		97857E0115460A1D00D98D0F /* DSParametricQuad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricQuad.m; sourceTree = "<group>"; };
 		97857E031548012300D98D0F /* DSScene.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSScene.h; path = DaisyCore/SceneManagement/DSScene.h; sourceTree = SOURCE_ROOT; };
-		97857E041548012300D98D0F /* DSScene.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSScene.mm; path = DaisyCore/SceneManagement/DSScene.mm; sourceTree = SOURCE_ROOT; };
+		97857E041548012300D98D0F /* DSScene.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSScene.m; path = DaisyCore/SceneManagement/DSScene.m; sourceTree = SOURCE_ROOT; };
 		97857E07154803A000D98D0F /* Chapter6Scene.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Chapter6Scene.h; sourceTree = "<group>"; };
 		97857E08154803A000D98D0F /* Chapter6Scene.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Chapter6Scene.m; sourceTree = "<group>"; };
 		97857E0B1548133C00D98D0F /* DSGlobalSettings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSGlobalSettings.h; sourceTree = "<group>"; };
-		97857E0C1548133C00D98D0F /* DSGlobalSettings.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSGlobalSettings.mm; sourceTree = "<group>"; };
+		97857E0C1548133C00D98D0F /* DSGlobalSettings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSGlobalSettings.m; sourceTree = "<group>"; };
 		9787DA731576B54100516027 /* DSRenderer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSRenderer.h; sourceTree = "<group>"; };
 		9787DA741576B54100516027 /* DSRenderer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSRenderer.m; sourceTree = "<group>"; };
 		9789F3B91558A3A1009A7DF1 /* DSBoundingVolume.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSBoundingVolume.h; path = DaisyCore/SceneManagement/DSBoundingVolume.h; sourceTree = SOURCE_ROOT; };
-		9789F3BA1558A3A1009A7DF1 /* DSBoundingVolume.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSBoundingVolume.mm; path = DaisyCore/SceneManagement/DSBoundingVolume.mm; sourceTree = SOURCE_ROOT; };
+		9789F3BA1558A3A1009A7DF1 /* DSBoundingVolume.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSBoundingVolume.m; path = DaisyCore/SceneManagement/DSBoundingVolume.m; sourceTree = SOURCE_ROOT; };
 		9789F3BD1558A7D4009A7DF1 /* DSPlane.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSPlane.h; sourceTree = "<group>"; };
-		9789F3BE1558A7D4009A7DF1 /* DSPlane.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSPlane.mm; sourceTree = "<group>"; };
+		9789F3BE1558A7D4009A7DF1 /* DSPlane.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSPlane.m; sourceTree = "<group>"; };
 		9789F3C01558AD0C009A7DF1 /* DSSphereBoundingVolume.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSSphereBoundingVolume.h; path = DaisyCore/SceneManagement/DSSphereBoundingVolume.h; sourceTree = SOURCE_ROOT; };
-		9789F3C11558AD0C009A7DF1 /* DSSphereBoundingVolume.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSSphereBoundingVolume.mm; path = DaisyCore/SceneManagement/DSSphereBoundingVolume.mm; sourceTree = SOURCE_ROOT; };
+		9789F3C11558AD0C009A7DF1 /* DSSphereBoundingVolume.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSSphereBoundingVolume.m; path = DaisyCore/SceneManagement/DSSphereBoundingVolume.m; sourceTree = SOURCE_ROOT; };
 		9789F3C31558AD27009A7DF1 /* DSBoxBoundingVolume.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSBoxBoundingVolume.h; path = DaisyCore/SceneManagement/DSBoxBoundingVolume.h; sourceTree = SOURCE_ROOT; };
-		9789F3C41558AD27009A7DF1 /* DSBoxBoundingVolume.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSBoxBoundingVolume.mm; path = DaisyCore/SceneManagement/DSBoxBoundingVolume.mm; sourceTree = SOURCE_ROOT; };
+		9789F3C41558AD27009A7DF1 /* DSBoxBoundingVolume.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSBoxBoundingVolume.m; path = DaisyCore/SceneManagement/DSBoxBoundingVolume.m; sourceTree = SOURCE_ROOT; };
 		978A5043155EB28C007E5F3A /* DSPolypoint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSPolypoint.h; sourceTree = "<group>"; };
-		978A5044155EB28C007E5F3A /* DSPolypoint.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSPolypoint.mm; sourceTree = "<group>"; };
+		978A5044155EB28C007E5F3A /* DSPolypoint.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSPolypoint.m; sourceTree = "<group>"; };
 		978A5046155ED0EB007E5F3A /* DSPolyline.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSPolyline.h; sourceTree = "<group>"; };
-		978A5047155ED0EB007E5F3A /* DSPolyline.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSPolyline.mm; sourceTree = "<group>"; };
+		978A5047155ED0EB007E5F3A /* DSPolyline.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSPolyline.m; sourceTree = "<group>"; };
 		978B6B12156C503300C8613F /* DSEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSEffect.h; path = DaisyCore/SceneManagement/DSEffect.h; sourceTree = SOURCE_ROOT; };
-		978B6B13156C503300C8613F /* DSEffect.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSEffect.mm; path = DaisyCore/SceneManagement/DSEffect.mm; sourceTree = SOURCE_ROOT; };
+		978B6B13156C503300C8613F /* DSEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSEffect.m; path = DaisyCore/SceneManagement/DSEffect.m; sourceTree = SOURCE_ROOT; };
 		978BC3C91559C0D400146B33 /* DSGeometry_New.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSGeometry_New.h; path = DaisyCore/SceneManagement/DSGeometry_New.h; sourceTree = SOURCE_ROOT; };
-		978BC3CA1559C0D400146B33 /* DSGeometry_New.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSGeometry_New.mm; path = DaisyCore/SceneManagement/DSGeometry_New.mm; sourceTree = SOURCE_ROOT; };
+		978BC3CA1559C0D400146B33 /* DSGeometry_New.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSGeometry_New.m; path = DaisyCore/SceneManagement/DSGeometry_New.m; sourceTree = SOURCE_ROOT; };
 		978D9E9B153F501900C8F46B /* Monochrome8-PVRTool.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Monochrome8-PVRTool.pvr"; sourceTree = "<group>"; };
 		978D9E9C153F501900C8F46B /* Grid16-PVRTool.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Grid16-PVRTool.pvr"; sourceTree = "<group>"; };
 		978EE073153AFA7500D73A35 /* Grid16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Grid16.png; sourceTree = "<group>"; };
 		97904BF514CB24BE00497961 /* DSLight.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSLight.h; sourceTree = "<group>"; };
-		97904BF614CB24BE00497961 /* DSLight.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSLight.mm; sourceTree = "<group>"; };
+		97904BF614CB24BE00497961 /* DSLight.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSLight.m; sourceTree = "<group>"; };
 		97904BF914CC36EF00497961 /* DSMeshReader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSMeshReader.h; sourceTree = "<group>"; };
-		97904BFA14CC36EF00497961 /* DSMeshReader.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSMeshReader.mm; sourceTree = "<group>"; };
+		97904BFA14CC36EF00497961 /* DSMeshReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSMeshReader.m; sourceTree = "<group>"; };
 		97904BFC14CC412B00497961 /* DSAxisMesh.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSAxisMesh.h; sourceTree = "<group>"; };
-		97904BFD14CC412B00497961 /* DSAxisMesh.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSAxisMesh.mm; sourceTree = "<group>"; };
+		97904BFD14CC412B00497961 /* DSAxisMesh.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSAxisMesh.m; sourceTree = "<group>"; };
 		9790B295154D3C9A003574C3 /* DSShaderManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSShaderManager.h; sourceTree = "<group>"; };
-		9790B296154D3C9A003574C3 /* DSShaderManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSShaderManager.mm; sourceTree = "<group>"; };
+		9790B296154D3C9A003574C3 /* DSShaderManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSShaderManager.m; sourceTree = "<group>"; };
 		9790B29D154F1DCC003574C3 /* DSSpatial.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSSpatial.h; path = DaisyCore/SceneManagement/DSSpatial.h; sourceTree = SOURCE_ROOT; };
-		9790B29E154F1DCC003574C3 /* DSSpatial.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSSpatial.mm; path = DaisyCore/SceneManagement/DSSpatial.mm; sourceTree = SOURCE_ROOT; };
+		9790B29E154F1DCC003574C3 /* DSSpatial.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSSpatial.m; path = DaisyCore/SceneManagement/DSSpatial.m; sourceTree = SOURCE_ROOT; };
 		9790B2A0154F1DDB003574C3 /* DSNode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSNode.h; path = DaisyCore/SceneManagement/DSNode.h; sourceTree = SOURCE_ROOT; };
-		9790B2A1154F1DDB003574C3 /* DSNode.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSNode.mm; path = DaisyCore/SceneManagement/DSNode.mm; sourceTree = SOURCE_ROOT; };
+		9790B2A1154F1DDB003574C3 /* DSNode.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSNode.m; path = DaisyCore/SceneManagement/DSNode.m; sourceTree = SOURCE_ROOT; };
 		9790B2A3155079B8003574C3 /* DSTransformation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSTransformation.h; path = DaisyCore/SceneManagement/DSTransformation.h; sourceTree = SOURCE_ROOT; };
-		9790B2A4155079B8003574C3 /* DSTransformation.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSTransformation.mm; path = DaisyCore/SceneManagement/DSTransformation.mm; sourceTree = SOURCE_ROOT; };
+		9790B2A4155079B8003574C3 /* DSTransformation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSTransformation.m; path = DaisyCore/SceneManagement/DSTransformation.m; sourceTree = SOURCE_ROOT; };
 		979583FF14F9602900A6E8A2 /* DSVectorHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSVectorHelper.h; sourceTree = "<group>"; };
-		9795840014F9602900A6E8A2 /* DSVectorHelper.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSVectorHelper.mm; sourceTree = "<group>"; };
-		97987F2214C2271400BCD73D /* DSSingleton.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSSingleton.mm; sourceTree = "<group>"; };
+		9795840014F9602900A6E8A2 /* DSVectorHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSVectorHelper.m; sourceTree = "<group>"; };
+		97987F2214C2271400BCD73D /* DSSingleton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSSingleton.m; sourceTree = "<group>"; };
 		97987F2314C2271400BCD73D /* DSSingleton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSSingleton.h; sourceTree = "<group>"; };
 		97987F4F14C32DDA00BCD73D /* GLKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GLKit.framework; path = System/Library/Frameworks/GLKit.framework; sourceTree = SDKROOT; };
 		97987F6514C3720200BCD73D /* DSMeshSurface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSMeshSurface.h; sourceTree = "<group>"; };
-		97987F6614C3720200BCD73D /* DSMeshSurface.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSMeshSurface.mm; sourceTree = "<group>"; };
+		97987F6614C3720200BCD73D /* DSMeshSurface.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSMeshSurface.m; sourceTree = "<group>"; };
 		97987F6814C3836A00BCD73D /* DSTexture.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSTexture.h; path = DaisyCore/SceneManagement/DSTexture.h; sourceTree = SOURCE_ROOT; };
-		97987F6914C3836A00BCD73D /* DSTexture.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = DSTexture.mm; path = DaisyCore/SceneManagement/DSTexture.mm; sourceTree = SOURCE_ROOT; };
+		97987F6914C3836A00BCD73D /* DSTexture.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSTexture.m; path = DaisyCore/SceneManagement/DSTexture.m; sourceTree = SOURCE_ROOT; };
 		97A3F7A214F2FB9D00F70626 /* DSParametricSurface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricSurface.h; sourceTree = "<group>"; };
-		97A3F7A314F2FB9D00F70626 /* DSParametricSurface.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSParametricSurface.mm; sourceTree = "<group>"; };
+		97A3F7A314F2FB9D00F70626 /* DSParametricSurface.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricSurface.m; sourceTree = "<group>"; };
 		97A6CEF615726FB100CB0B82 /* DSStack.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSStack.h; sourceTree = "<group>"; };
 		97A6CEF715726FB100CB0B82 /* DSStack.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSStack.m; sourceTree = "<group>"; };
 		97A6CEF91572C30200CB0B82 /* DSCamera_New.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSCamera_New.h; path = DaisyCore/SceneManagement/DSCamera_New.h; sourceTree = SOURCE_ROOT; };
 		97A6CEFA1572C30200CB0B82 /* DSCamera_New.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSCamera_New.m; path = DaisyCore/SceneManagement/DSCamera_New.m; sourceTree = SOURCE_ROOT; };
 		97AB868314BA4E410016F85D /* DSOpenGLView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSOpenGLView.h; sourceTree = "<group>"; };
-		97AB868414BA4E410016F85D /* DSOpenGLView.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSOpenGLView.mm; sourceTree = "<group>"; };
+		97AB868414BA4E410016F85D /* DSOpenGLView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSOpenGLView.m; sourceTree = "<group>"; };
 		97AB868614BA4F600016F85D /* OpenGLES.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGLES.framework; path = System/Library/Frameworks/OpenGLES.framework; sourceTree = SDKROOT; };
 		97AB86A514BA5B720016F85D /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		97AF942E15E4B09B00B73D96 /* DSController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSController.h; sourceTree = "<group>"; };
 		97AF942F15E4B09B00B73D96 /* DSController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSController.m; sourceTree = "<group>"; };
 		97B38B411528A548009BCBBE /* DSSurface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSSurface.h; sourceTree = "<group>"; };
-		97B38B421528A548009BCBBE /* DSSurface.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSSurface.mm; sourceTree = "<group>"; };
+		97B38B421528A548009BCBBE /* DSSurface.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSSurface.m; sourceTree = "<group>"; };
 		97BAD2A115E3873F00EC9FA6 /* Dice_Large.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Dice_Large.png; sourceTree = "<group>"; };
 		97CCE8D714F6F10700A82420 /* DSApplicationEngine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSApplicationEngine.h; sourceTree = "<group>"; };
-		97CCE8D814F6F10700A82420 /* DSApplicationEngine.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSApplicationEngine.mm; sourceTree = "<group>"; };
+		97CCE8D814F6F10700A82420 /* DSApplicationEngine.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSApplicationEngine.m; sourceTree = "<group>"; };
 		97CCE8DA14F6F73000A82420 /* DSParametricMobiusStrip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricMobiusStrip.h; sourceTree = "<group>"; };
 		97CFA1EC14DD612200B7D058 /* Dice.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Dice.png; path = /Users/Sotty/Documents/XCodeProjects/Videogames/Daisy_Engine/ApplicationEngine/Assets/Dice.png; sourceTree = "<absolute>"; };
 		97CFA1ED14DD612200B7D058 /* dado.mtl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = dado.mtl; sourceTree = "<group>"; };
@@ -240,9 +240,9 @@
 		97CFA1F014DD612200B7D058 /* Cube.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Cube.obj; sourceTree = "<group>"; };
 		97CFA1F614DD79D100B7D058 /* Sphere.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Sphere.obj; sourceTree = "<group>"; };
 		97CFA1F814DD9B2300B7D058 /* DSIcosahedron.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSIcosahedron.h; sourceTree = "<group>"; };
-		97CFA1F914DD9B2400B7D058 /* DSIcosahedron.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSIcosahedron.mm; sourceTree = "<group>"; };
+		97CFA1F914DD9B2400B7D058 /* DSIcosahedron.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSIcosahedron.m; sourceTree = "<group>"; };
 		97D4887514F5A6E700BC4878 /* DSParametricCone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricCone.h; sourceTree = "<group>"; };
-		97D4887614F5A6E700BC4878 /* DSParametricCone.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSParametricCone.mm; sourceTree = "<group>"; };
+		97D4887614F5A6E700BC4878 /* DSParametricCone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricCone.m; sourceTree = "<group>"; };
 		97DFEA2814BA418C009E03BC /* Daisy_Engine.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Daisy_Engine.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		97DFEA2C14BA418C009E03BC /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		97DFEA2E14BA418C009E03BC /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -251,10 +251,10 @@
 		97DFEA3814BA418C009E03BC /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = ../main.m; sourceTree = "<group>"; };
 		97DFEA3A14BA418C009E03BC /* Daisy_Engine-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Daisy_Engine-Prefix.pch"; path = "../Daisy_Engine-Prefix.pch"; sourceTree = "<group>"; };
 		97DFEA3B14BA418C009E03BC /* DSAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DSAppDelegate.h; sourceTree = "<group>"; };
-		97DFEA3C14BA418C009E03BC /* DSAppDelegate.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = DSAppDelegate.mm; sourceTree = "<group>"; };
+		97DFEA3C14BA418C009E03BC /* DSAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DSAppDelegate.m; sourceTree = "<group>"; };
 		97E79D8C15251870002EC37F /* SimpleLighting.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SimpleLighting.glsl; sourceTree = "<group>"; };
 		97E7E54C14E7DE1400A315F1 /* DSShaderReader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSShaderReader.h; sourceTree = "<group>"; };
-		97E7E54D14E7DE1400A315F1 /* DSShaderReader.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSShaderReader.mm; sourceTree = "<group>"; };
+		97E7E54D14E7DE1400A315F1 /* DSShaderReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSShaderReader.m; sourceTree = "<group>"; };
 		97E9C991153CB16F00EA749C /* Grid16.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = Grid16.pvr; sourceTree = "<group>"; };
 		97E9C993153CB1D100EA749C /* Monochrome8.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Monochrome8.png; sourceTree = "<group>"; };
 		97E9C995153CB21F00EA749C /* Monochrome8.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = Monochrome8.pvr; sourceTree = "<group>"; };
@@ -294,17 +294,17 @@
 			isa = PBXGroup;
 			children = (
 				97904BF514CB24BE00497961 /* DSLight.h */,
-				97904BF614CB24BE00497961 /* DSLight.mm */,
+				97904BF614CB24BE00497961 /* DSLight.m */,
 				97904BFC14CC412B00497961 /* DSAxisMesh.h */,
-				97904BFD14CC412B00497961 /* DSAxisMesh.mm */,
+				97904BFD14CC412B00497961 /* DSAxisMesh.m */,
 				97CFA1F814DD9B2300B7D058 /* DSIcosahedron.h */,
-				97CFA1F914DD9B2400B7D058 /* DSIcosahedron.mm */,
+				97CFA1F914DD9B2400B7D058 /* DSIcosahedron.m */,
 				9714683F150C9CE7004210F8 /* DSAnimation.h */,
-				97146840150C9CE7004210F8 /* DSAnimation.mm */,
+				97146840150C9CE7004210F8 /* DSAnimation.m */,
 				974FB8DE14FA6A0900D1DAF8 /* DSGeometry.h */,
-				974FB8DF14FA6A0900D1DAF8 /* DSGeometry.mm */,
+				974FB8DF14FA6A0900D1DAF8 /* DSGeometry.m */,
 				974FB8DA14FA69BC00D1DAF8 /* DSViewport.h */,
-				974FB8DB14FA69BC00D1DAF8 /* DSViewport.mm */,
+				974FB8DB14FA69BC00D1DAF8 /* DSViewport.m */,
 			);
 			path = Old;
 			sourceTree = "<group>";
@@ -356,19 +356,19 @@
 			isa = PBXGroup;
 			children = (
 				9758B1AA155FAA5E000A174D /* DSGlobalState.h */,
-				9758B1AB155FAA5E000A174D /* DSGlobalState.mm */,
+				9758B1AB155FAA5E000A174D /* DSGlobalState.m */,
 				9758B1AD155FCFD7000A174D /* DSZBufferState.h */,
-				9758B1AE155FCFD7000A174D /* DSZBufferState.mm */,
+				9758B1AE155FCFD7000A174D /* DSZBufferState.m */,
 				9758B1B0155FCFF0000A174D /* DSAlphaState.h */,
-				9758B1B1155FCFF0000A174D /* DSAlphaState.mm */,
+				9758B1B1155FCFF0000A174D /* DSAlphaState.m */,
 				9758B1B3155FD00F000A174D /* DSMaterialState.h */,
-				9758B1B4155FD00F000A174D /* DSMaterialState.mm */,
+				9758B1B4155FD00F000A174D /* DSMaterialState.m */,
 				9758B1B6155FD142000A174D /* DSFogState.h */,
-				9758B1B7155FD142000A174D /* DSFogState.mm */,
+				9758B1B7155FD142000A174D /* DSFogState.m */,
 				9758B1B9155FD196000A174D /* DSCullState.h */,
-				9758B1BA155FD196000A174D /* DSCullState.mm */,
+				9758B1BA155FD196000A174D /* DSCullState.m */,
 				9758B1BF155FD21D000A174D /* DSShadingState.h */,
-				9758B1C0155FD21E000A174D /* DSShadingState.mm */,
+				9758B1C0155FD21E000A174D /* DSShadingState.m */,
 			);
 			name = "Render States";
 			path = RenderStates;
@@ -398,29 +398,29 @@
 			isa = PBXGroup;
 			children = (
 				97857E031548012300D98D0F /* DSScene.h */,
-				97857E041548012300D98D0F /* DSScene.mm */,
+				97857E041548012300D98D0F /* DSScene.m */,
 				9790B29D154F1DCC003574C3 /* DSSpatial.h */,
-				9790B29E154F1DCC003574C3 /* DSSpatial.mm */,
+				9790B29E154F1DCC003574C3 /* DSSpatial.m */,
 				9790B2A0154F1DDB003574C3 /* DSNode.h */,
-				9790B2A1154F1DDB003574C3 /* DSNode.mm */,
+				9790B2A1154F1DDB003574C3 /* DSNode.m */,
 				978BC3C91559C0D400146B33 /* DSGeometry_New.h */,
-				978BC3CA1559C0D400146B33 /* DSGeometry_New.mm */,
+				978BC3CA1559C0D400146B33 /* DSGeometry_New.m */,
 				9790B2A3155079B8003574C3 /* DSTransformation.h */,
-				9790B2A4155079B8003574C3 /* DSTransformation.mm */,
+				9790B2A4155079B8003574C3 /* DSTransformation.m */,
 				9789F3B91558A3A1009A7DF1 /* DSBoundingVolume.h */,
-				9789F3BA1558A3A1009A7DF1 /* DSBoundingVolume.mm */,
+				9789F3BA1558A3A1009A7DF1 /* DSBoundingVolume.m */,
 				9789F3C01558AD0C009A7DF1 /* DSSphereBoundingVolume.h */,
-				9789F3C11558AD0C009A7DF1 /* DSSphereBoundingVolume.mm */,
+				9789F3C11558AD0C009A7DF1 /* DSSphereBoundingVolume.m */,
 				9789F3C31558AD27009A7DF1 /* DSBoxBoundingVolume.h */,
-				9789F3C41558AD27009A7DF1 /* DSBoxBoundingVolume.mm */,
+				9789F3C41558AD27009A7DF1 /* DSBoxBoundingVolume.m */,
 				9758B1C21562FC5D000A174D /* DSLight_New.h */,
-				9758B1C31562FC5D000A174D /* DSLight_New.mm */,
+				9758B1C31562FC5D000A174D /* DSLight_New.m */,
 				97A6CEF91572C30200CB0B82 /* DSCamera_New.h */,
 				97A6CEFA1572C30200CB0B82 /* DSCamera_New.m */,
 				978B6B12156C503300C8613F /* DSEffect.h */,
-				978B6B13156C503300C8613F /* DSEffect.mm */,
+				978B6B13156C503300C8613F /* DSEffect.m */,
 				97987F6814C3836A00BCD73D /* DSTexture.h */,
-				97987F6914C3836A00BCD73D /* DSTexture.mm */,
+				97987F6914C3836A00BCD73D /* DSTexture.m */,
 				97AF942E15E4B09B00B73D96 /* DSController.h */,
 				97AF942F15E4B09B00B73D96 /* DSController.m */,
 				971D85B215E4E73D00A1D751 /* DSObject.h */,
@@ -434,15 +434,15 @@
 			isa = PBXGroup;
 			children = (
 				9789F3BD1558A7D4009A7DF1 /* DSPlane.h */,
-				9789F3BE1558A7D4009A7DF1 /* DSPlane.mm */,
+				9789F3BE1558A7D4009A7DF1 /* DSPlane.m */,
 				978A5043155EB28C007E5F3A /* DSPolypoint.h */,
-				978A5044155EB28C007E5F3A /* DSPolypoint.mm */,
+				978A5044155EB28C007E5F3A /* DSPolypoint.m */,
 				978A5046155ED0EB007E5F3A /* DSPolyline.h */,
-				978A5047155ED0EB007E5F3A /* DSPolyline.mm */,
+				978A5047155ED0EB007E5F3A /* DSPolyline.m */,
 				9758B1A2155F0382000A174D /* DSTriMesh.h */,
-				9758B1A3155F0382000A174D /* DSTriMesh.mm */,
+				9758B1A3155F0382000A174D /* DSTriMesh.m */,
 				9758B1A6155F068E000A174D /* DSParticles.h */,
-				9758B1A7155F068E000A174D /* DSParticles.mm */,
+				9758B1A7155F068E000A174D /* DSParticles.m */,
 			);
 			name = "Geometry Types";
 			path = GeometryTypes;
@@ -452,7 +452,7 @@
 			isa = PBXGroup;
 			children = (
 				97987F2314C2271400BCD73D /* DSSingleton.h */,
-				97987F2214C2271400BCD73D /* DSSingleton.mm */,
+				97987F2214C2271400BCD73D /* DSSingleton.m */,
 			);
 			path = Templates;
 			sourceTree = "<group>";
@@ -461,25 +461,25 @@
 			isa = PBXGroup;
 			children = (
 				97B38B411528A548009BCBBE /* DSSurface.h */,
-				97B38B421528A548009BCBBE /* DSSurface.mm */,
+				97B38B421528A548009BCBBE /* DSSurface.m */,
 				97987F6514C3720200BCD73D /* DSMeshSurface.h */,
-				97987F6614C3720200BCD73D /* DSMeshSurface.mm */,
+				97987F6614C3720200BCD73D /* DSMeshSurface.m */,
 				97A3F7A214F2FB9D00F70626 /* DSParametricSurface.h */,
-				97A3F7A314F2FB9D00F70626 /* DSParametricSurface.mm */,
+				97A3F7A314F2FB9D00F70626 /* DSParametricSurface.m */,
 				97D4887514F5A6E700BC4878 /* DSParametricCone.h */,
-				97D4887614F5A6E700BC4878 /* DSParametricCone.mm */,
+				97D4887614F5A6E700BC4878 /* DSParametricCone.m */,
 				975AFE2714F5A76D0012AA64 /* DSParametricSphere.h */,
-				975AFE2814F5A76D0012AA64 /* DSParametricSphere.mm */,
+				975AFE2814F5A76D0012AA64 /* DSParametricSphere.m */,
 				975AFE2B14F5A7950012AA64 /* DSParametricTorus.h */,
-				975AFE2C14F5A7950012AA64 /* DSParametricTorus.mm */,
+				975AFE2C14F5A7950012AA64 /* DSParametricTorus.m */,
 				975AFE2E14F5A7C30012AA64 /* DSParametricTrefoilKnot.h */,
-				975AFE2F14F5A7C30012AA64 /* DSParametricTrefoilKnot.mm */,
+				975AFE2F14F5A7C30012AA64 /* DSParametricTrefoilKnot.m */,
 				97CCE8DA14F6F73000A82420 /* DSParametricMobiusStrip.h */,
-				975AFE3214F5A7DE0012AA64 /* DSParametricMobiusStrip.mm */,
+				975AFE3214F5A7DE0012AA64 /* DSParametricMobiusStrip.m */,
 				975AFE3414F5A7F30012AA64 /* DSParametricKleinBottle.h */,
-				975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.mm */,
+				975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.m */,
 				97857E0015460A1D00D98D0F /* DSParametricQuad.h */,
-				97857E0115460A1D00D98D0F /* DSParametricQuad.mm */,
+				97857E0115460A1D00D98D0F /* DSParametricQuad.m */,
 			);
 			path = Surfaces;
 			sourceTree = "<group>";
@@ -509,11 +509,11 @@
 			isa = PBXGroup;
 			children = (
 				97DFEA3B14BA418C009E03BC /* DSAppDelegate.h */,
-				97DFEA3C14BA418C009E03BC /* DSAppDelegate.mm */,
+				97DFEA3C14BA418C009E03BC /* DSAppDelegate.m */,
 				97AB868314BA4E410016F85D /* DSOpenGLView.h */,
-				97AB868414BA4E410016F85D /* DSOpenGLView.mm */,
+				97AB868414BA4E410016F85D /* DSOpenGLView.m */,
 				97CCE8D714F6F10700A82420 /* DSApplicationEngine.h */,
-				97CCE8D814F6F10700A82420 /* DSApplicationEngine.mm */,
+				97CCE8D814F6F10700A82420 /* DSApplicationEngine.m */,
 			);
 			name = "Game Initialization";
 			path = Initialization;
@@ -591,19 +591,19 @@
 				9723F60E1531892800C6B3A2 /* DSResourceManager.h */,
 				9723F60F1531892800C6B3A2 /* DSResourceManager.mm */,
 				9790B295154D3C9A003574C3 /* DSShaderManager.h */,
-				9790B296154D3C9A003574C3 /* DSShaderManager.mm */,
+				9790B296154D3C9A003574C3 /* DSShaderManager.m */,
 				9723943714CC88FB00F23407 /* DSGestureStatus.h */,
 				9723943814CC88FB00F23407 /* DSGestureStatus.m */,
 				97857E0B1548133C00D98D0F /* DSGlobalSettings.h */,
-				97857E0C1548133C00D98D0F /* DSGlobalSettings.mm */,
+				97857E0C1548133C00D98D0F /* DSGlobalSettings.m */,
 				97904BF914CC36EF00497961 /* DSMeshReader.h */,
-				97904BFA14CC36EF00497961 /* DSMeshReader.mm */,
+				97904BFA14CC36EF00497961 /* DSMeshReader.m */,
 				97E7E54C14E7DE1400A315F1 /* DSShaderReader.h */,
-				97E7E54D14E7DE1400A315F1 /* DSShaderReader.mm */,
+				97E7E54D14E7DE1400A315F1 /* DSShaderReader.m */,
 				97292D3514EB097F00AA9209 /* DSQuaternionHelper.h */,
-				97292D3614EB097F00AA9209 /* DSQuaternionHelper.mm */,
+				97292D3614EB097F00AA9209 /* DSQuaternionHelper.m */,
 				979583FF14F9602900A6E8A2 /* DSVectorHelper.h */,
-				9795840014F9602900A6E8A2 /* DSVectorHelper.mm */,
+				9795840014F9602900A6E8A2 /* DSVectorHelper.m */,
 				97A6CEF615726FB100CB0B82 /* DSStack.h */,
 				97A6CEF715726FB100CB0B82 /* DSStack.m */,
 			);
@@ -709,59 +709,59 @@
 			buildActionMask = 2147483647;
 			files = (
 				97DFEA3914BA418C009E03BC /* main.m in Sources */,
-				97DFEA3D14BA418C009E03BC /* DSAppDelegate.mm in Sources */,
-				97AB868514BA4E410016F85D /* DSOpenGLView.mm in Sources */,
+				97DFEA3D14BA418C009E03BC /* DSAppDelegate.m in Sources */,
+				97AB868514BA4E410016F85D /* DSOpenGLView.m in Sources */,
 				974350E714BBA05D009BD4BC /* DSGestureManager.m in Sources */,
-				97987F2414C2271500BCD73D /* DSSingleton.mm in Sources */,
-				97987F6714C3720200BCD73D /* DSMeshSurface.mm in Sources */,
-				97987F6A14C3836A00BCD73D /* DSTexture.mm in Sources */,
-				97904BF714CB24BE00497961 /* DSLight.mm in Sources */,
-				97904BFB14CC36EF00497961 /* DSMeshReader.mm in Sources */,
-				97904BFE14CC412B00497961 /* DSAxisMesh.mm in Sources */,
+				97987F2414C2271500BCD73D /* DSSingleton.m in Sources */,
+				97987F6714C3720200BCD73D /* DSMeshSurface.m in Sources */,
+				97987F6A14C3836A00BCD73D /* DSTexture.m in Sources */,
+				97904BF714CB24BE00497961 /* DSLight.m in Sources */,
+				97904BFB14CC36EF00497961 /* DSMeshReader.m in Sources */,
+				97904BFE14CC412B00497961 /* DSAxisMesh.m in Sources */,
 				9723943914CC88FB00F23407 /* DSGestureStatus.m in Sources */,
-				97CFA1FA14DD9B2400B7D058 /* DSIcosahedron.mm in Sources */,
-				97E7E54E14E7DE1400A315F1 /* DSShaderReader.mm in Sources */,
-				97292D3714EB097F00AA9209 /* DSQuaternionHelper.mm in Sources */,
-				97A3F7A414F2FB9D00F70626 /* DSParametricSurface.mm in Sources */,
-				97D4887714F5A6E700BC4878 /* DSParametricCone.mm in Sources */,
-				975AFE2914F5A76D0012AA64 /* DSParametricSphere.mm in Sources */,
-				975AFE2D14F5A7950012AA64 /* DSParametricTorus.mm in Sources */,
-				975AFE3014F5A7C30012AA64 /* DSParametricTrefoilKnot.mm in Sources */,
-				975AFE3314F5A7DE0012AA64 /* DSParametricMobiusStrip.mm in Sources */,
-				975AFE3614F5A7F30012AA64 /* DSParametricKleinBottle.mm in Sources */,
-				97CCE8D914F6F10700A82420 /* DSApplicationEngine.mm in Sources */,
-				9795840114F9602900A6E8A2 /* DSVectorHelper.mm in Sources */,
-				974FB8DC14FA69BC00D1DAF8 /* DSViewport.mm in Sources */,
-				974FB8E014FA6A0900D1DAF8 /* DSGeometry.mm in Sources */,
-				97146841150C9CE7004210F8 /* DSAnimation.mm in Sources */,
-				97B38B431528A548009BCBBE /* DSSurface.mm in Sources */,
+				97CFA1FA14DD9B2400B7D058 /* DSIcosahedron.m in Sources */,
+				97E7E54E14E7DE1400A315F1 /* DSShaderReader.m in Sources */,
+				97292D3714EB097F00AA9209 /* DSQuaternionHelper.m in Sources */,
+				97A3F7A414F2FB9D00F70626 /* DSParametricSurface.m in Sources */,
+				97D4887714F5A6E700BC4878 /* DSParametricCone.m in Sources */,
+				975AFE2914F5A76D0012AA64 /* DSParametricSphere.m in Sources */,
+				975AFE2D14F5A7950012AA64 /* DSParametricTorus.m in Sources */,
+				975AFE3014F5A7C30012AA64 /* DSParametricTrefoilKnot.m in Sources */,
+				975AFE3314F5A7DE0012AA64 /* DSParametricMobiusStrip.m in Sources */,
+				975AFE3614F5A7F30012AA64 /* DSParametricKleinBottle.m in Sources */,
+				97CCE8D914F6F10700A82420 /* DSApplicationEngine.m in Sources */,
+				9795840114F9602900A6E8A2 /* DSVectorHelper.m in Sources */,
+				974FB8DC14FA69BC00D1DAF8 /* DSViewport.m in Sources */,
+				974FB8E014FA6A0900D1DAF8 /* DSGeometry.m in Sources */,
+				97146841150C9CE7004210F8 /* DSAnimation.m in Sources */,
+				97B38B431528A548009BCBBE /* DSSurface.m in Sources */,
 				9723F6101531892800C6B3A2 /* DSResourceManager.mm in Sources */,
-				97857E0215460A1D00D98D0F /* DSParametricQuad.mm in Sources */,
-				97857E051548012300D98D0F /* DSScene.mm in Sources */,
+				97857E0215460A1D00D98D0F /* DSParametricQuad.m in Sources */,
+				97857E051548012300D98D0F /* DSScene.m in Sources */,
 				97857E09154803A000D98D0F /* Chapter6Scene.m in Sources */,
-				97857E0D1548133C00D98D0F /* DSGlobalSettings.mm in Sources */,
-				9790B297154D3C9A003574C3 /* DSShaderManager.mm in Sources */,
-				9790B29F154F1DCC003574C3 /* DSSpatial.mm in Sources */,
-				9790B2A2154F1DDB003574C3 /* DSNode.mm in Sources */,
-				9790B2A5155079B8003574C3 /* DSTransformation.mm in Sources */,
-				9789F3BB1558A3A1009A7DF1 /* DSBoundingVolume.mm in Sources */,
-				9789F3BF1558A7D4009A7DF1 /* DSPlane.mm in Sources */,
-				9789F3C21558AD0C009A7DF1 /* DSSphereBoundingVolume.mm in Sources */,
-				9789F3C51558AD27009A7DF1 /* DSBoxBoundingVolume.mm in Sources */,
-				978BC3CB1559C0D500146B33 /* DSGeometry_New.mm in Sources */,
-				978A5045155EB28C007E5F3A /* DSPolypoint.mm in Sources */,
-				978A5048155ED0EB007E5F3A /* DSPolyline.mm in Sources */,
-				9758B1A4155F0382000A174D /* DSTriMesh.mm in Sources */,
-				9758B1A8155F068E000A174D /* DSParticles.mm in Sources */,
-				9758B1AC155FAA5E000A174D /* DSGlobalState.mm in Sources */,
-				9758B1AF155FCFD7000A174D /* DSZBufferState.mm in Sources */,
-				9758B1B2155FCFF0000A174D /* DSAlphaState.mm in Sources */,
-				9758B1B5155FD00F000A174D /* DSMaterialState.mm in Sources */,
-				9758B1B8155FD142000A174D /* DSFogState.mm in Sources */,
-				9758B1BB155FD196000A174D /* DSCullState.mm in Sources */,
-				9758B1C1155FD21E000A174D /* DSShadingState.mm in Sources */,
-				9758B1C41562FC5D000A174D /* DSLight_New.mm in Sources */,
-				978B6B14156C503300C8613F /* DSEffect.mm in Sources */,
+				97857E0D1548133C00D98D0F /* DSGlobalSettings.m in Sources */,
+				9790B297154D3C9A003574C3 /* DSShaderManager.m in Sources */,
+				9790B29F154F1DCC003574C3 /* DSSpatial.m in Sources */,
+				9790B2A2154F1DDB003574C3 /* DSNode.m in Sources */,
+				9790B2A5155079B8003574C3 /* DSTransformation.m in Sources */,
+				9789F3BB1558A3A1009A7DF1 /* DSBoundingVolume.m in Sources */,
+				9789F3BF1558A7D4009A7DF1 /* DSPlane.m in Sources */,
+				9789F3C21558AD0C009A7DF1 /* DSSphereBoundingVolume.m in Sources */,
+				9789F3C51558AD27009A7DF1 /* DSBoxBoundingVolume.m in Sources */,
+				978BC3CB1559C0D500146B33 /* DSGeometry_New.m in Sources */,
+				978A5045155EB28C007E5F3A /* DSPolypoint.m in Sources */,
+				978A5048155ED0EB007E5F3A /* DSPolyline.m in Sources */,
+				9758B1A4155F0382000A174D /* DSTriMesh.m in Sources */,
+				9758B1A8155F068E000A174D /* DSParticles.m in Sources */,
+				9758B1AC155FAA5E000A174D /* DSGlobalState.m in Sources */,
+				9758B1AF155FCFD7000A174D /* DSZBufferState.m in Sources */,
+				9758B1B2155FCFF0000A174D /* DSAlphaState.m in Sources */,
+				9758B1B5155FD00F000A174D /* DSMaterialState.m in Sources */,
+				9758B1B8155FD142000A174D /* DSFogState.m in Sources */,
+				9758B1BB155FD196000A174D /* DSCullState.m in Sources */,
+				9758B1C1155FD21E000A174D /* DSShadingState.m in Sources */,
+				9758B1C41562FC5D000A174D /* DSLight_New.m in Sources */,
+				978B6B14156C503300C8613F /* DSEffect.m in Sources */,
 				97A6CEF815726FB100CB0B82 /* DSStack.m in Sources */,
 				97A6CEFB1572C30200CB0B82 /* DSCamera_New.m in Sources */,
 				9787DA751576B54100516027 /* DSRenderer.m in Sources */,
