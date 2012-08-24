@@ -52,6 +52,7 @@
 		975AFE3014F5A7C30012AA64 /* DSParametricTrefoilKnot.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE2F14F5A7C30012AA64 /* DSParametricTrefoilKnot.m */; };
 		975AFE3314F5A7DE0012AA64 /* DSParametricMobiusStrip.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE3214F5A7DE0012AA64 /* DSParametricMobiusStrip.m */; };
 		975AFE3614F5A7F30012AA64 /* DSParametricKleinBottle.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.m */; };
+		977BFB4415E69E0C0037C852 /* sfera.obj in Resources */ = {isa = PBXBuildFile; fileRef = 977BFB4315E69E0C0037C852 /* sfera.obj */; };
 		97857E0215460A1D00D98D0F /* DSParametricQuad.m in Sources */ = {isa = PBXBuildFile; fileRef = 97857E0115460A1D00D98D0F /* DSParametricQuad.m */; };
 		97857E051548012300D98D0F /* DSScene.m in Sources */ = {isa = PBXBuildFile; fileRef = 97857E041548012300D98D0F /* DSScene.m */; };
 		97857E09154803A000D98D0F /* Chapter6Scene.m in Sources */ = {isa = PBXBuildFile; fileRef = 97857E08154803A000D98D0F /* Chapter6Scene.m */; };
@@ -163,6 +164,7 @@
 		975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricKleinBottle.m; sourceTree = "<group>"; };
 		9770C803153B082200E3FE11 /* PVRTTexture.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PVRTTexture.h; path = PowerVR/PVRTTexture.h; sourceTree = "<group>"; };
 		9770C804153B082200E3FE11 /* PVRTGlobal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PVRTGlobal.h; path = PowerVR/PVRTGlobal.h; sourceTree = "<group>"; };
+		977BFB4315E69E0C0037C852 /* sfera.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = sfera.obj; sourceTree = "<group>"; };
 		97857E0015460A1D00D98D0F /* DSParametricQuad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricQuad.h; sourceTree = "<group>"; };
 		97857E0115460A1D00D98D0F /* DSParametricQuad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricQuad.m; sourceTree = "<group>"; };
 		97857E031548012300D98D0F /* DSScene.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSScene.h; path = DaisyCore/SceneManagement/DSScene.h; sourceTree = SOURCE_ROOT; };
@@ -341,6 +343,7 @@
 		973E45FC15D94B8C00E5C4FF /* 3DModels */ = {
 			isa = PBXGroup;
 			children = (
+				977BFB4315E69E0C0037C852 /* sfera.obj */,
 				97CFA1ED14DD612200B7D058 /* dado.mtl */,
 				97CFA1EF14DD612200B7D058 /* SimpleCube.obj */,
 				97CFA1F014DD612200B7D058 /* Cube.obj */,
@@ -678,6 +681,7 @@
 				971D85C615E63C8500A1D751 /* micronapalmv2.obj in Resources */,
 				971D85C715E63C8500A1D751 /* Ninja.obj in Resources */,
 				971D85C815E63C8500A1D751 /* Sphere.obj in Resources */,
+				977BFB4415E69E0C0037C852 /* sfera.obj in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

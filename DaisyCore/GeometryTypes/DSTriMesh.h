@@ -19,6 +19,6 @@
 
 - (id) initWithObjFile:(NSString*)filename;
 - (void) updateModelNormals;
-
+- (void) DrawMeshNormals_OpenGL11;
 
 @end

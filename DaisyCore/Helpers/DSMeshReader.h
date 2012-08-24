@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 #import <GLKit/GLKit.h>
 #import "DSMeshSurface.h"
+#import "DSTypes.h"
 #include "math.h"
 
 typedef enum tag_ObjLineType
@@ -42,15 +43,16 @@ typedef struct tag_ElementIndex
     NSMutableArray *m_vertexNormalArray;
         
     //...index array
-    NSMutableArray *m_singleIndexArray;    //..array di elementi interi
     NSMutableArray *m_elementIndexesArray; //..array di elementi elementIndex
-    NSMutableArray *m_interleavedArray;
+    NSMutableArray *m_commonVertexArray;
+    GLfloat *m_floatInterleavedArray;
     
     //...indexes definition
     GLuint m_nextIndex;
     GLuint m_maxIndex;
     
     //...texture data
+    DSGeometryFormat m_geometryFormat;
     void *m_textureData;
 }
 

@@ -15,9 +15,10 @@
 @interface DSMeshSurface : DSSurface
 {
     // Arrays size
-    GLuint m_interleavedArraySize;
     GLuint m_vertexCount;
+    GLuint m_interleavedArraySize;
     GLuint m_indexesArraySize;
+    GLuint m_textureUVArraySize;
     
     // Changes for iOS implementation
     NSString *m_textureName;
@@ -25,16 +26,19 @@
     
 @public
     GLuint *m_indexesArray;
-    GLfloat *m_interleavedArray; // [vx,vy,vz,nx,ny,nz,tx,ty];
+    GLfloat *m_interleavedArray; // [vx,vy,vz,nx,ny,nz];
+    GLfloat *m_textureUVArray;   // [tu, tv]
 }
 
-@property (nonatomic, readwrite) GLuint InterleavedArraySize;
 @property (nonatomic, readwrite) GLuint VertexCount;
+@property (nonatomic, readwrite) GLuint InterleavedArraySize;
+@property (nonatomic, readwrite) GLuint TextureUVArraySize;
 @property (nonatomic, readwrite) GLuint IndexesArraySize;
 @property (nonatomic, retain) NSString *TextureName;
 @property (nonatomic, readwrite) DS_TEXTURE_FILE_FORMAT TextureFormat;
 @property (nonatomic, readwrite) GLuint *IndexesArray;
 @property (nonatomic, readwrite) GLfloat *InterleavedArray;
+@property (nonatomic, readwrite) GLfloat *TextureUVArray;
 
 //..initialization method
 - (id) initWithName:(NSString*) name;

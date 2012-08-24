@@ -16,14 +16,14 @@
 
 - (DSSpatial *) getRootNode
 {
-    return (DSSpatial*)root;
+    return (DSSpatial*)m_root;
 }
 
 - (id) init
 {
     if (self = [super init]) 
     {
-        root = [[DSNode alloc] init];
+        m_root = [[DSNode alloc] init];
         [self buildScene];
     }
 
@@ -34,20 +34,23 @@
 {
 
     //....init light and light properties
-    light = [[DSLight_New alloc] init];
-    light.On = NO;
-    light.Type = DS_LT_AMBIENT;
-    light.LocalTransform.Translate = GLKVector3Make(0.0f, 0.0f, 0.0f);
-    light.AmbientColor = GLKVector4Make(1, 0, 0, 1);
-    light.SpecularColor = GLKVector4Make(1, 1, 1, 1);
-    light.DiffuseColor = GLKVector4Make(1, 1, 1, 1);
-    light.Intensity = 1.0;
+    m_light = [[DSLight_New alloc] init];
+    m_light.On = YES;
+    m_light.Type = DS_LT_DIRECTIONAL;
+    [m_light setLocation:GLKVector3Make(-100, 200, 100)];
+    [m_light setAxesDirection:GLKVector3Make(0, 0, -1) up:GLKVector3Make(0, 1, 0) right:GLKVector3Make(1, 0, 0)];
+    m_light.AmbientColor = GLKVector4Make(1, 0, 0, 1);
+    m_light.SpecularColor = GLKVector4Make(1, 1, 1, 1);
+    m_light.DiffuseColor = GLKVector4Make(1, 1, 1, 1);
+    m_light.SpotCutoff = 10;
+    m_light.SpotExponent = 3;
+    m_light.Intensity = 0.8;
     
     //...init dice and set dice properties
-    dice = [[DSTriMesh alloc] initWithObjFile:@"dado"];
-    dice.IsCachingEnabled = YES;
-    dice.IsCachingStatic = YES;
-    dice.LocalTransform.Translate = GLKVector3Make(0, 0, -10);
+    m_dice = [[DSTriMesh alloc] initWithObjFile:@"micronapalmv2"];
+    m_dice.IsCachingEnabled = NO;
+    m_dice.IsCachingStatic = YES;
+    m_dice.LocalTransform.Translate = GLKVector3Make(0, 0, -10);
     //....create the dice material state
     DSMaterialState *diceMaterial = [[DSMaterialState alloc] init];
     diceMaterial.AmbientColor = GLKVector4Make(1, 1, 1, 1);
@@ -56,29 +59,29 @@
     diceMaterial.EmissiveColor = GLKVector4Make(0, 0, 0, 0);
     diceMaterial.Shininess = 0.7f;
     //....attache the dice material to the dice geometry
-    [dice setCurrentGlobalState:diceMaterial];
+    [m_dice setCurrentGlobalState:diceMaterial];
     //....create the dice controller, then attach it to the dice geometry
     DSDiceController* diceController = [[DSDiceController alloc] init];
-    [dice setController:diceController];
+    [m_dice setController:diceController];
     
     //...update the input manager with new input controllers
     DSInputManager *inputManager = [DSInputManager getInstance];
     [inputManager setController:diceController];
     
     // build scene hierarchy
-    [root attachChild:dice];
-    [root setLight:light];
+    [m_root attachChild:m_dice];
+    [m_root setLight:m_light];
 
     [diceController release];
     [diceMaterial release];
-    [dice release];
-    [light release];
+    [m_dice release];
+    [m_light release];
 
 }
 
 - (void) dealloc
 {
-    [root release];
+    [m_root release];
     [super dealloc];
 }
 @end

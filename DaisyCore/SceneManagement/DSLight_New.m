@@ -37,7 +37,7 @@
         self.DiffuseColor = GLKVector4Make(0, 0, 0, 1);
         self.SpecularColor = GLKVector4Make(0, 0, 0, 1);
         self.Intensity = 1;
-        self.ConstantAttenuation = 1;
+        self.ConstantAttenuation = 0;
         self.LinearAttenuation = 0;
         self.QuadraticAttenuation = 0;
         

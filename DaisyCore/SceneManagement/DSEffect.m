@@ -25,6 +25,7 @@
         m_colorRGBAs = NULL;
         m_colorRGBs = NULL;
         m_colorsArraySize = 0;
+        m_textureVBOs = NULL;
         
         //...initialize the textures attached to this node
         m_textures = [[NSMutableArray alloc] init];
@@ -149,7 +150,16 @@
     GLfloat *destinationArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
     memcpy(destinationArray, textureUVs, arraySize*sizeof(GLfloat));
     [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)destinationArray]];
-
+    
+    //...allocate an array for texture VBOs, if exists, add one item
+    if (m_textureVBOs == NULL)
+        m_textureVBOs = malloc(sizeof(GLuint));
+    else
+        m_textureVBOs = realloc(m_textureVBOs, [m_textures count]*sizeof(GLuint));
+        
+    //...set the new VBO value to 0
+    m_textureVBOs[[m_textures count]-1] = 0;
+    
     return;
 }
 

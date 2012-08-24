@@ -15,15 +15,14 @@
     DSMeshReader *reader = [[DSMeshReader alloc] init];
     DSMeshSurface *surface = [reader CreateMeshFromObj:filename];
     
-    if (self = [super initWithArray:surface.InterleavedArray withIndexes:surface.IndexesArray elementsCount:surface.VertexCount indexesCount:surface.IndexesArraySize usingGeometryFormat:DS_GEOMETRYFORMAT_VNT usingGeometryType:DS_GEOMETRYTYPE_TRIMESH])
+    if (self = [super initWithArray:surface.InterleavedArray withIndexes:surface.IndexesArray elementsCount:surface.VertexCount indexesCount:surface.IndexesArraySize usingGeometryFormat:DS_GEOMETRYFORMAT_VN usingGeometryType:DS_GEOMETRYTYPE_TRIMESH])
     {
-        
         // attach effect object to DSTriMesh with a texture
         DSTexture* texture = [[DSTexture alloc] initWithImage:surface.TextureName usingFormat:surface.TextureFormat];
         DSEffect* effect = [[DSEffect alloc] init];
      
         // add texture to effect
-        [effect addTexture:texture];
+        [effect addTexture:texture withUVs:surface.TextureUVArray withArraySize:surface.TextureUVArraySize];
         
         // attach effect to DsTriMesh
         [self setEffect:effect];
@@ -35,7 +34,6 @@
     [reader release];
     return self;
 }
-
 
 - (void) updateModelNormals
 {
@@ -122,5 +120,51 @@
     //...free memory taken by the normals array
     free(m_vertexArray);
 }
+
+- (void) DrawMeshNormals_OpenGL11
+{
+    glColor4f(1, 1, 1, 1);
+    glDisable(GL_LIGHTING);
+    
+    GLfloat *normalsDefinition = (GLfloat *)malloc(m_elementsCount*6*sizeof(GLfloat));
+    GLint normalVerticesCount = 2*m_elementsCount;
+            
+    // for each vertex, add the corresponding vector (and vector + normal) to the array
+    for (int currentElement = 0; currentElement < m_elementsCount; currentElement++)
+    {
+        
+        /*
+        NSLog(@"Vertex: %f %f %f",
+              m_interleavedArray[8*currentElement+0],
+              m_interleavedArray[8*currentElement+1],
+              m_interleavedArray[8*currentElement+2]);
+        
+        NSLog(@"Normal: %f %f %f",
+              m_interleavedArray[8*currentElement+0] + m_interleavedArray[8*currentElement+3],
+              m_interleavedArray[8*currentElement+1] + m_interleavedArray[8*currentElement+4],
+              m_interleavedArray[8*currentElement+2] + m_interleavedArray[8*currentElement+5]);
+        */
+        
+        normalsDefinition[6*currentElement + 0] = m_interleavedArray[8*currentElement + 0];
+        normalsDefinition[6*currentElement + 1] = m_interleavedArray[8*currentElement + 1];
+        normalsDefinition[6*currentElement + 2] = m_interleavedArray[8*currentElement + 2];
+        normalsDefinition[6*currentElement + 3] = m_interleavedArray[8*currentElement + 0] + m_interleavedArray[8*currentElement+3];
+        normalsDefinition[6*currentElement + 4] = m_interleavedArray[8*currentElement + 1] + m_interleavedArray[8*currentElement+4];
+        normalsDefinition[6*currentElement + 5] = m_interleavedArray[8*currentElement + 2] + m_interleavedArray[8*currentElement+5];
+    }
+
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+    glDisableClientState(GL_NORMAL_ARRAY);
+    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+    glEnableClientState(GL_VERTEX_ARRAY);
+    glVertexPointer(3, GL_FLOAT, 0, normalsDefinition);
+    glDrawArrays(GL_LINES, 0, normalVerticesCount);
+    glDisableClientState(GL_VERTEX_ARRAY);
+
+    free(normalsDefinition);
+    glEnable(GL_LIGHTING);
+}
+
 
 @end

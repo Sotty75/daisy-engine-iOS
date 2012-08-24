@@ -22,7 +22,7 @@
 #pragma mark Initialization Methods
 - (id) init
 {
-    if (self == [super init])
+    if (self = [super init])
     {
         m_repeatTime = DS_ANIMATION_REPEAT_TIME_CLAMP;
         m_minTime = 0.0;

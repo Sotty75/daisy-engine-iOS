@@ -50,7 +50,7 @@
 {
     if (m_scene != nil)
     {
-        [m_renderer setBackgroundColor:GLKVector4Make(1.0, 1.0, 1.0, 1.0)];
+        [m_renderer setBackgroundColor:GLKVector4Make(0.4, 0.4, 0.4, 1.0)];
         [m_renderer clearAllRenderBuffers];
         
         if ([m_renderer beginScene]) 

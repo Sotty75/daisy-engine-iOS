@@ -247,22 +247,10 @@
         case DS_GEOMETRYFORMAT_V:
             floatsPerElement = 3;
             m_normalOffset = 0;
-            m_textureOffset = 0;
             break;
         case DS_GEOMETRYFORMAT_VN:
             floatsPerElement = 6;
             m_normalOffset = 3 * sizeof(GLfloat);
-            m_textureOffset = 0;
-            break;
-        case DS_GEOMETRYFORMAT_VT:
-            floatsPerElement = 5;
-            m_normalOffset = 0;
-            m_textureOffset = 3 * sizeof(GLfloat);
-            break;
-        case DS_GEOMETRYFORMAT_VNT:
-            floatsPerElement = 8;
-            m_normalOffset = 3 * sizeof(GLfloat);
-            m_textureOffset = 6 * sizeof(GLfloat);
             break;
         default:
             floatsPerElement = 0;

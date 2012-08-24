@@ -559,6 +559,19 @@
             glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
             glBufferData(GL_ARRAY_BUFFER, m_geometry.InterleavedArraySize * sizeof(GLfloat), &(m_geometry->m_interleavedArray[0]), bufferingMode);
 
+            // Textures UVs Caching Logic
+            if (m_geometry.Effect != NULL)
+            {
+                for (int i = 0; i < [m_geometry.Effect.Textures count]; i++)
+                {
+                    glGenBuffers(1, &(m_geometry.Effect->m_textureVBOs[i]));
+                    glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[i]);
+                    GLfloat* textureArrayPointer = [[m_geometry.Effect.TexturesUVs objectAtIndex:i] pointerValue];
+                    GLint textureArraySize = [[m_geometry.Effect.TexturesUVsArraySize objectAtIndex:i] intValue];
+                    glBufferData(GL_ARRAY_BUFFER, textureArraySize * sizeof(GLfloat), textureArrayPointer, bufferingMode);
+                }
+            }
+            
             // Indexes Array Caching logic
             glGenBuffers(1, &(m_geometry->m_indexesArrayVBO));
             glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
@@ -718,13 +731,13 @@
     // Temporary...To be modified when setting separately the texture coordinates array per each texture unit...
     if (m_geometry.IsCachingEnabled)
     {
-        const GLvoid* textureOffset = (const GLvoid*)(m_geometry.TextureOffset);
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-        glTexCoordPointer(2, GL_FLOAT, m_geometry.Stride, textureOffset);
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[texUnit]);
+        glTexCoordPointer(2, GL_FLOAT, 0, 0);
     }
     else
     {
-        glTexCoordPointer(2, GL_FLOAT, m_geometry.Stride, (GLvoid*)(&(m_geometry->m_interleavedArray[m_geometry.TextureOffset/sizeof(GLfloat)])));
+        GLfloat* textureArrayPointer = [[m_geometry.Effect.TexturesUVs objectAtIndex:texUnit] pointerValue];
+        glTexCoordPointer(2, GL_FLOAT, 0, textureArrayPointer);
     }
     
     return;
@@ -771,7 +784,11 @@
     {
         case DS_GEOMETRYTYPE_TRIMESH:
             if (m_geometry.IsCachingEnabled)
+            {
+                // glColor4f(0, 0, 0, 1);
                 glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, 0);
+                // [(DSTriMesh*)m_geometry DrawMeshNormals_OpenGL11];
+            }
             else
                 glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, m_geometry->m_indexesArray);
             break;

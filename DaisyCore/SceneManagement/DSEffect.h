@@ -21,6 +21,7 @@
 
 @public
     GLuint m_colorsArrayVBO;
+    GLuint* m_textureVBOs;
     GLfloat* m_colorRGBs;
     GLfloat* m_colorRGBAs;
 }

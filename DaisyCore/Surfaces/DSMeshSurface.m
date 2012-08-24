@@ -17,6 +17,8 @@
 @synthesize TextureFormat = m_textureFormat;
 @synthesize IndexesArray = m_indexesArray;
 @synthesize InterleavedArray = m_interleavedArray;
+@synthesize TextureUVArray = m_textureUVArray;
+@synthesize TextureUVArraySize = m_textureUVArraySize;
 
 - (id) initWithName:(NSString*) name
 {
@@ -34,21 +36,28 @@
 //...methods used to initialize our mesh data
 - (void) setInterleavedArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize
 {
-    //...free existing referenced memory in the heap
+    // ...free existing referenced memory in the heap
     free(m_interleavedArray);
     
-    //...set the input array size in bytes
-    GLuint arraySizeInBytes = arraySize * sizeof(GLfloat);
-    
     //...set the vertex count value
-    m_interleavedArraySize = arraySize;
-    m_vertexCount = m_interleavedArraySize / 8; //...we have 8 floats per vertex
+    m_interleavedArraySize = (arraySize / 8) * 6;
+    m_textureUVArraySize = (arraySize / 8) * 2;
+    
+    // ...set the input array size in bytes
+    GLuint arraySizeInBytes = (arraySize / 8) * 6 * sizeof(GLfloat);
+    GLuint textureArraySizeInBytes = (arraySize / 8) * 2 * sizeof(GLfloat);
+    
+    m_vertexCount = m_interleavedArraySize / 6; //...we have 6 floats per vertex
     
     //...reserve memory in the heap for the vertices of the mesh
     m_interleavedArray = (GLfloat*)malloc(arraySizeInBytes);
+    m_textureUVArray = (GLfloat*)malloc(textureArraySizeInBytes);
     
-    //...copy data from the source array to the mesh destination array
-    memcpy(m_interleavedArray, inputArray, arraySizeInBytes);
+    for (int i = 0; i < m_vertexCount; i++)
+    {
+        memcpy(m_interleavedArray+6*i, inputArray+8*i, 6*sizeof(GLfloat));
+        memcpy(m_textureUVArray+2*i, (inputArray+6)+8*i, 2*sizeof(GLfloat));
+    }
     
     return;
 }
@@ -128,6 +137,7 @@
 {
     free(m_indexesArray);
     free(m_interleavedArray);
+    free(m_textureUVArray);
     
     [super dealloc];
 }

@@ -67,7 +67,7 @@
 #pragma mark Initialization Methods
 - (id) init
 {
-    if (self == [super init])
+    if (self = [super init])
     {
         m_controllersList = [[NSMutableArray alloc] init];
     }

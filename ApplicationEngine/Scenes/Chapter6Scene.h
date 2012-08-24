@@ -27,9 +27,9 @@
 @interface Chapter6Scene : DSScene 
 {
     //...new scene;
-    DSNode *root;
-    DSLight_New *light;
-    DSTriMesh *dice;
+    DSNode *m_root;
+    DSLight_New *m_light;
+    DSTriMesh *m_dice;
 }
 
 - (void) buildScene;
