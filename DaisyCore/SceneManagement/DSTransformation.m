@@ -268,9 +268,18 @@
     
     if (A.IsUniformScale && B.IsUniformScale)
     {
-        float scaleFactor = A.getUniformScaleTransform * B.getUniformScaleTransform;
-        self.Rotate = GLKMatrix3Scale(GLKMatrix3Multiply(A.Rotate, B.Rotate), scaleFactor, scaleFactor, scaleFactor);
-        self.Translate = GLKVector3Add(GLKVector3MultiplyScalar(GLKMatrix3MultiplyVector3(A.Rotate, B.Translate), A.getUniformScaleTransform), A.Translate);
+        GLKMatrix3 rotate;
+        GLKVector3 translate;
+        float scaleFactor;
+        
+        scaleFactor = A.getUniformScaleTransform * B.getUniformScaleTransform;
+        rotate = GLKMatrix3Scale(GLKMatrix3Multiply(A.Rotate, B.Rotate), scaleFactor, scaleFactor, scaleFactor);
+        translate = GLKVector3Add(GLKVector3MultiplyScalar(GLKMatrix3MultiplyVector3(A.Rotate, B.Translate), A.getUniformScaleTransform), A.Translate);
+        
+        self.Translate = GLKVector3Make(translate.x, translate.y, translate.z);
+        self.Rotate = GLKMatrix3Make(rotate.m00, rotate.m01, rotate.m02,
+                                     rotate.m10, rotate.m11, rotate.m12,
+                                     rotate.m20, rotate.m21, rotate.m22);
         
         self.IsIdentity = NO;
         self.IsUniformScale = YES;

@@ -707,6 +707,7 @@
 }
 - (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
+    int texUnitId = GL_TEXTURE0 + texUnit;
     glEnableClientState(GL_TEXTURE_COORD_ARRAY);
     
     if (texture.IsTextureBuffered == NO)
@@ -714,15 +715,16 @@
         texture.IsTextureBuffered = YES;
         
         glGenTextures(1, &(texture->m_textureBufferName));
-        glActiveTexture([self getTextureUnitFromInteger:texUnit]);
+        glActiveTexture(texUnitId);
         glEnable(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
         [self setTextureUnitEnvironment];
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
+        glGenerateMipmap(GL_TEXTURE_2D);
     }
     else
     {
-        glActiveTexture([self getTextureUnitFromInteger:texUnit]);
+        glActiveTexture(texUnitId);
         glEnable(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
         [self setTextureUnitEnvironment];
@@ -790,7 +792,9 @@
                 // [(DSTriMesh*)m_geometry DrawMeshNormals_OpenGL11];
             }
             else
+            {
                 glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, m_geometry->m_indexesArray);
+            }
             break;
         default:
             break;
@@ -807,112 +811,5 @@
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 }
-
-- (int) getTextureUnitFromInteger:(int)unitNumber
-{
-    int textureUnit = GL_TEXTURE0;
-    
-    switch (unitNumber) {
-        case 0:
-            textureUnit = GL_TEXTURE0;
-            break;
-        case 1:
-            textureUnit = GL_TEXTURE1;
-            break;
-        case 2:
-            textureUnit = GL_TEXTURE2;
-            break;
-        case 3:
-            textureUnit = GL_TEXTURE3;
-            break;
-        case 4:
-            textureUnit = GL_TEXTURE4;
-            break;
-        case 5:
-            textureUnit = GL_TEXTURE5;
-            break;
-        case 6:
-            textureUnit = GL_TEXTURE6;
-            break;
-        case 7:
-            textureUnit = GL_TEXTURE7;
-            break;
-        case 8:
-            textureUnit = GL_TEXTURE8;
-            break;
-        case 9:
-            textureUnit = GL_TEXTURE9;
-            break;
-        case 10:
-            textureUnit = GL_TEXTURE10;
-            break;
-        case 11:
-            textureUnit = GL_TEXTURE11;
-            break;
-        case 12:
-            textureUnit = GL_TEXTURE12;
-            break;
-        case 13:
-            textureUnit = GL_TEXTURE13;
-            break;
-        case 14:
-            textureUnit = GL_TEXTURE14;
-            break;
-        case 15:
-            textureUnit = GL_TEXTURE15;
-            break;
-        case 16:
-            textureUnit = GL_TEXTURE16;
-            break;
-        case 17:
-            textureUnit = GL_TEXTURE17;
-            break;
-        case 18:
-            textureUnit = GL_TEXTURE18;
-            break;
-        case 19:
-            textureUnit = GL_TEXTURE19;
-            break;
-        case 20:
-            textureUnit = GL_TEXTURE20;
-            break;
-        case 21:
-            textureUnit = GL_TEXTURE21;
-            break;
-        case 22:
-            textureUnit = GL_TEXTURE22;
-            break;
-        case 23:
-            textureUnit = GL_TEXTURE23;
-            break;
-        case 24:
-            textureUnit = GL_TEXTURE24;
-            break;
-        case 25:
-            textureUnit = GL_TEXTURE25;
-            break;
-        case 26:
-            textureUnit = GL_TEXTURE26;
-            break;
-        case 27:
-            textureUnit = GL_TEXTURE27;
-            break;
-        case 28:
-            textureUnit = GL_TEXTURE28;
-            break;
-        case 29:
-            textureUnit = GL_TEXTURE29;
-            break;
-        case 30:
-            textureUnit = GL_TEXTURE30;
-            break;
-        default:
-            break;
-    }
-    
-    return textureUnit;
-}
-
-
 
 @end

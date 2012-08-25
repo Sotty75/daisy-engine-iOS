@@ -47,7 +47,7 @@
     m_light.Intensity = 0.8;
     
     //...init dice and set dice properties
-    m_dice = [[DSTriMesh alloc] initWithObjFile:@"micronapalmv2"];
+    m_dice = [[DSTriMesh alloc] initWithObjFile:@"sfera"];
     m_dice.IsCachingEnabled = NO;
     m_dice.IsCachingStatic = YES;
     m_dice.LocalTransform.Translate = GLKVector3Make(0, 0, -10);

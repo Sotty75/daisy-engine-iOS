@@ -8,8 +8,31 @@
 
 #import <UIKit/UIKit.h>
 #import <GLKit/GLKit.h>
-#import "DSTypes.h"
 #import "DSShaderReader.h"
+
+typedef struct tag_DSUniformHandles
+{
+    GLboolean IsLightingEnabled;
+    GLuint ModelView;
+    GLuint Projection;
+    GLuint NormalMatrix;
+    GLuint LightPosition;
+    GLuint TextureTransform;
+}
+DSUniformHandles;
+
+typedef struct tag_DSAttributeHandles
+{
+    GLint VertexPosition;
+    GLint VertexNormal;
+    GLint VertexTextureUVs;
+    GLint MaterialAmbientColor;
+    GLint MaterialDiffuseColor;
+    GLint MaterialEmissiveColor;
+    GLint MaterialSpecularColor;
+    GLint MaterialShininess;
+}
+DSAttributeHandles;
 
 @interface DSShaderManager : NSObject
 {
@@ -20,8 +43,8 @@
     DSUniformHandles m_uniforms;
 }
 
-@property (nonatomic, assign) DSAttributeHandles m_attributes;
-@property (nonatomic, assign) DSUniformHandles m_uniforms;
+@property (nonatomic, assign) DSAttributeHandles Attributes;
+@property (nonatomic, assign) DSUniformHandles Uniforms;
 
 // Singleton Instance
 + (DSShaderManager *) getInstance;

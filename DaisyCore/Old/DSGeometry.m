@@ -65,11 +65,11 @@
         
         // GLKMatrix2 trans = GLKMatrix4GetMatrix2(GLKMatrix4MakeTranslation(translation, 0, 0));
         GLKVector2 trans = GLKVector2Make(translation, translation);
-        glUniform2fv(m_shaderManager.m_uniforms.TextureTransform, 1, trans.v); //(m_uniforms.TextureTransform, 1, 0, trans.m);
+        glUniform2fv(m_shaderManager.Uniforms.TextureTransform, 1, trans.v); //(m_uniforms.TextureTransform, 1, 0, trans.m);
          
          //...set the light position
          GLKVector4 lightPosition = GLKVector4Make(20, 20, 20, 0);
-         glUniform3fv(m_shaderManager.m_uniforms.LightPosition, 1, lightPosition.v);
+         glUniform3fv(m_shaderManager.Uniforms.LightPosition, 1, lightPosition.v);
          
          //...set the model-view transform
          //GLKMatrix4 rotation = GLKMatrix4MakeWithQuaternion(settings.CurrentVisual->Orientation);
@@ -100,9 +100,9 @@
     }
     else if (m_rendererVersion == OpenGLES20)
     {
-        glVertexAttribPointer(m_shaderManager.m_attributes.Position, 3, GL_FLOAT, GL_FALSE, stride, 0);
-        glVertexAttribPointer(m_shaderManager.m_attributes.Normal, 3, GL_FLOAT, GL_FALSE, stride, normalOffset);
-        glVertexAttribPointer(m_shaderManager.m_attributes.TextureCoord, 2, GL_FLOAT, GL_FALSE, stride, textOffset);
+        glVertexAttribPointer(m_shaderManager.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, stride, 0);
+        glVertexAttribPointer(m_shaderManager.Attributes.VertexNormal, 3, GL_FLOAT, GL_FALSE, stride, normalOffset);
+        glVertexAttribPointer(m_shaderManager.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, stride, textOffset);
     }
     
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, IndexBuffer);
@@ -184,9 +184,9 @@
         glGenerateMipmap(GL_TEXTURE_2D);
         
         //...initialize various states
-        glEnableVertexAttribArray(m_shaderManager.m_attributes.Position);
-        glEnableVertexAttribArray(m_shaderManager.m_attributes.Normal);
-        glEnableVertexAttribArray(m_shaderManager.m_attributes.TextureCoord);
+        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexPosition);
+        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexNormal);
+        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexTextureUVs);
         glEnable(GL_DEPTH_TEST);
         
         
@@ -272,9 +272,9 @@
 
         
         //...initialize various states
-        glEnableVertexAttribArray(m_shaderManager.m_attributes.Position);
-        glEnableVertexAttribArray(m_shaderManager.m_attributes.Normal);
-        glEnableVertexAttribArray(m_shaderManager.m_attributes.TextureCoord);
+        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexPosition);
+        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexNormal);
+        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexTextureUVs);
         glEnable(GL_DEPTH_TEST);
         
         

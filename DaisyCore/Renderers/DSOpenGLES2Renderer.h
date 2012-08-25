@@ -9,6 +9,8 @@
 #import <GLKit/GLKit.h>
 #import "DSRenderer.h"
 #import "DSShaderManager.h"
+#import "DSStack.h"
+#import "DSTransformation.h"
 
 @interface DSOpenGLES2Renderer : DSRenderer
 {
@@ -22,6 +24,8 @@
     GLuint m_stencilRenderBuffer;
     
     DSShaderManager *m_shaderManager;
+    DSStack *m_matrixStack;
+    DSTransformation *m_currentTransform;
 }
 
 @end

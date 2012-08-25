@@ -67,28 +67,6 @@ typedef enum tag_DSDeviceOrientation
 }
 DSDeviceOrientation;
 
-typedef struct tag_DSUniformHandles
-{
-    GLuint ModelView;
-    GLuint Projection;
-    GLuint NormalMatrix;
-    GLuint LightPosition;
-    GLuint TextureTransform;
-}
-DSUniformHandles;
-
-typedef struct tag_DSAttributeHandles
-{
-    GLint Position;
-    GLint Normal;
-    GLint Ambient;
-    GLint Diffuse;
-    GLint Specular;
-    GLint Shininess;
-    GLint TextureCoord;
-}
-DSAttributeHandles;
-
 typedef enum tag_DSTextureFormat
 {
     TextureFormatGray,

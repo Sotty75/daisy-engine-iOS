@@ -10,8 +10,8 @@
 
 @implementation DSShaderManager
 
-@synthesize m_attributes;
-@synthesize m_uniforms;
+@synthesize Attributes = m_attributes;
+@synthesize Uniforms = m_uniforms;
 
 #pragma mark -
 #pragma mark Shaders program build methods
@@ -118,35 +118,36 @@ static DSShaderManager *instance = nil;
     glUseProgram(m_simpleProgram);
     
     //...extract handles to attributes and uniforms
-    m_attributes.Position = glGetAttribLocation(m_simpleProgram, "Position");
-    m_attributes.Normal = glGetAttribLocation(m_simpleProgram, "Normal");
-    m_attributes.Ambient = glGetAttribLocation(m_simpleProgram, "AmbientMaterial");
-    m_attributes.Diffuse = glGetAttribLocation(m_simpleProgram, "DiffuseMaterial");
-    m_attributes.Specular = glGetAttribLocation(m_simpleProgram, "SpecularMaterial");
-    m_attributes.Shininess = glGetAttribLocation(m_simpleProgram, "Shininess");
-    m_attributes.TextureCoord = glGetAttribLocation(m_simpleProgram, "TextureCoord");
+    m_attributes.VertexPosition = glGetAttribLocation(m_simpleProgram, "VertexPosition");
+    m_attributes.VertexNormal = glGetAttribLocation(m_simpleProgram, "VertexNormal");
+    m_attributes.VertexTextureUVs = glGetAttribLocation(m_simpleProgram, "VertexTextureUVs");
+    m_attributes.MaterialAmbientColor = glGetAttribLocation(m_simpleProgram, "MaterialAmbientColor");
+    m_attributes.MaterialDiffuseColor = glGetAttribLocation(m_simpleProgram, "MaterialDiffuseColor");
+    m_attributes.MaterialSpecularColor = glGetAttribLocation(m_simpleProgram, "MaterialSpecularColor");
+    m_attributes.MaterialEmissiveColor = glGetAttribLocation(m_simpleProgram, "MaterialEmissiveColor");
+    m_attributes.MaterialShininess = glGetAttribLocation(m_simpleProgram, "MaterialShininess");
+    
+    m_uniforms.IsLightingEnabled = glGetUniformLocation(m_simpleProgram, "IsLightingEnabled");
     m_uniforms.Projection = glGetUniformLocation(m_simpleProgram, "Projection");
     m_uniforms.ModelView = glGetUniformLocation(m_simpleProgram, "ModelView");
     m_uniforms.NormalMatrix = glGetUniformLocation(m_simpleProgram, "NormalMatrix");
     m_uniforms.LightPosition = glGetUniformLocation(m_simpleProgram, "LightPosition");
     m_uniforms.TextureTransform = glGetUniformLocation(m_simpleProgram, "TextureModifier");
      
-     //...setup some default material parameters
-     glVertexAttrib3f(m_attributes.Ambient, 0.07f, 0.07f, 1.0f);
-     glVertexAttrib3f(m_attributes.Specular, 0.8, 0.8, 1.0);
-     glVertexAttrib1f(m_attributes.Shininess, 160);
 }
 
 - (void) setBulkAttributes:(DSAttributeHandles)newAttributes
 {
     @synchronized(self) 
 	{
-        m_attributes.Ambient = newAttributes.Ambient;
-        m_attributes.Diffuse = newAttributes.Diffuse;
-        m_attributes.Normal = newAttributes.Normal;
-        m_attributes.Position = newAttributes.Position;
-        m_attributes.Shininess = newAttributes.Shininess;
-        m_attributes.Specular = newAttributes.Specular;
+        m_attributes.VertexPosition = newAttributes.VertexPosition;
+        m_attributes.VertexNormal = newAttributes.VertexNormal;
+        m_attributes.VertexTextureUVs = newAttributes.VertexTextureUVs;
+        m_attributes.MaterialAmbientColor = newAttributes.MaterialAmbientColor;
+        m_attributes.MaterialDiffuseColor = newAttributes.MaterialDiffuseColor;
+        m_attributes.MaterialShininess = newAttributes.MaterialShininess;
+        m_attributes.MaterialSpecularColor = newAttributes.MaterialSpecularColor;
+        m_attributes.MaterialEmissiveColor = newAttributes.MaterialEmissiveColor;
     }
 }
 
@@ -154,6 +155,7 @@ static DSShaderManager *instance = nil;
 {
     @synchronized(self) 
 	{
+        m_uniforms.IsLightingEnabled = newUniforms.IsLightingEnabled;
         m_uniforms.LightPosition = newUniforms.LightPosition;
         m_uniforms.ModelView = newUniforms.ModelView;
         m_uniforms.NormalMatrix = newUniforms.NormalMatrix;
