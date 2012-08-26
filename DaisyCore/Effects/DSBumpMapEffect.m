@@ -1,0 +1,24 @@
+//
+//  DSBumpMapEffect.m
+//  Daisy_Engine
+//
+//  Created by Luca Paolo Sotgiu on 8/26/12.
+//  Copyright (c) 2012 Sotty Systems. All rights reserved.
+//
+
+#import "DSBumpMapEffect.h"
+
+@implementation DSBumpMapEffect
+
+- (id) init
+{
+    if (self = [super init])
+    {
+        m_drawEffectSelector = @selector(drawBumpMap:);
+    }
+    
+    return self;
+}
+
+
+@end

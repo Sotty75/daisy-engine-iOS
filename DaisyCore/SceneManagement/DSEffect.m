@@ -100,12 +100,6 @@
     return self;
 }
 
-
-- (void) drawWithRenderer:(DSRenderer*)renderer
-{
-    [renderer drawEffect:self];
-}
-
 // Create a clone of the effect, which shares the same colors and textures of the 
 // original effect
 - (DSEffect*) clone
@@ -160,6 +154,12 @@
     //...set the new VBO value to 0
     m_textureVBOs[[m_textures count]-1] = 0;
     
+    return;
+}
+
+- (void) drawEffectUsingRenderer:(DSRenderer*)renderer
+{
+    [renderer performSelector:m_drawEffectSelector];
     return;
 }
 

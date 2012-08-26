@@ -242,9 +242,7 @@
         // A global effect might require multipass rendering, so
         // the node must be passed to the renderer for special
         // handling
-        
-        // TODO: inplement tha drawNode method for multipass
-        // [renderer drawGeometry:self];
+        [renderer drawNode:self];
     }
 }
 

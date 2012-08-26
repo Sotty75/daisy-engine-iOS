@@ -131,8 +131,8 @@
 
 //...object drawing
 - (void) drawScene:(DSSpatial*)scene;
+- (void) drawNode:(DSNode*)node;
 - (void) drawGeometry:(DSGeometry_New*)geometry;
-- (void) drawEffect:(DSEffect*)effect;
 - (void) drawPrimitive;
 - (void) drawDeferred;
 
@@ -165,6 +165,14 @@
 - (void) enableTextures;
 - (void) disableLighting;
 - (void) disableTextures;
+
+//...draw effects methods - pure virtual
+- (void) drawBumpMap;
+- (void) drawEnvironmentMap;
+- (void) drawGlossMap;
+- (void) drawPlanarReflection;
+- (void) drawPlanarShadow;
+- (void) drawProjectedTexture;
 
 //...pipeline - pure virtual methods...//
 - (void) enableLight:(DSLight_New*)light withId:(int)i;

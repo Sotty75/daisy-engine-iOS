@@ -87,6 +87,12 @@
 		97AB868714BA4F600016F85D /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB868614BA4F600016F85D /* OpenGLES.framework */; };
 		97AB86A614BA5B730016F85D /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB86A514BA5B720016F85D /* QuartzCore.framework */; };
 		97AF943015E4B09B00B73D96 /* DSController.m in Sources */ = {isa = PBXBuildFile; fileRef = 97AF942F15E4B09B00B73D96 /* DSController.m */; };
+		97B2081B15EABECA00DD8CB9 /* DSBumpMapEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B2081A15EABECA00DD8CB9 /* DSBumpMapEffect.m */; };
+		97B2081E15EABEE400DD8CB9 /* DSEnvironmentMapEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B2081D15EABEE400DD8CB9 /* DSEnvironmentMapEffect.m */; };
+		97B2082115EABEF400DD8CB9 /* DSGlossMapEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B2082015EABEF400DD8CB9 /* DSGlossMapEffect.m */; };
+		97B2082415EABF0700DD8CB9 /* DSPlanarReflectionEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B2082315EABF0700DD8CB9 /* DSPlanarReflectionEffect.m */; };
+		97B2082715EABF1600DD8CB9 /* DSPlanarShadowEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B2082615EABF1600DD8CB9 /* DSPlanarShadowEffect.m */; };
+		97B2082A15EABF2D00DD8CB9 /* DSProjectedTextureEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B2082915EABF2C00DD8CB9 /* DSProjectedTextureEffect.m */; };
 		97B38B431528A548009BCBBE /* DSSurface.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B38B421528A548009BCBBE /* DSSurface.m */; };
 		97CCE8D914F6F10700A82420 /* DSApplicationEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 97CCE8D814F6F10700A82420 /* DSApplicationEngine.m */; };
 		97CFA1FA14DD9B2400B7D058 /* DSIcosahedron.m in Sources */ = {isa = PBXBuildFile; fileRef = 97CFA1F914DD9B2400B7D058 /* DSIcosahedron.m */; };
@@ -231,6 +237,18 @@
 		97AB86A514BA5B720016F85D /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		97AF942E15E4B09B00B73D96 /* DSController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSController.h; sourceTree = "<group>"; };
 		97AF942F15E4B09B00B73D96 /* DSController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSController.m; sourceTree = "<group>"; };
+		97B2081915EABECA00DD8CB9 /* DSBumpMapEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSBumpMapEffect.h; sourceTree = "<group>"; };
+		97B2081A15EABECA00DD8CB9 /* DSBumpMapEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSBumpMapEffect.m; sourceTree = "<group>"; };
+		97B2081C15EABEE400DD8CB9 /* DSEnvironmentMapEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSEnvironmentMapEffect.h; sourceTree = "<group>"; };
+		97B2081D15EABEE400DD8CB9 /* DSEnvironmentMapEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSEnvironmentMapEffect.m; sourceTree = "<group>"; };
+		97B2081F15EABEF400DD8CB9 /* DSGlossMapEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSGlossMapEffect.h; sourceTree = "<group>"; };
+		97B2082015EABEF400DD8CB9 /* DSGlossMapEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSGlossMapEffect.m; sourceTree = "<group>"; };
+		97B2082215EABF0700DD8CB9 /* DSPlanarReflectionEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSPlanarReflectionEffect.h; sourceTree = "<group>"; };
+		97B2082315EABF0700DD8CB9 /* DSPlanarReflectionEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSPlanarReflectionEffect.m; sourceTree = "<group>"; };
+		97B2082515EABF1500DD8CB9 /* DSPlanarShadowEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSPlanarShadowEffect.h; sourceTree = "<group>"; };
+		97B2082615EABF1600DD8CB9 /* DSPlanarShadowEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSPlanarShadowEffect.m; sourceTree = "<group>"; };
+		97B2082815EABF2C00DD8CB9 /* DSProjectedTextureEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSProjectedTextureEffect.h; sourceTree = "<group>"; };
+		97B2082915EABF2C00DD8CB9 /* DSProjectedTextureEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSProjectedTextureEffect.m; sourceTree = "<group>"; };
 		97B38B411528A548009BCBBE /* DSSurface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSSurface.h; sourceTree = "<group>"; };
 		97B38B421528A548009BCBBE /* DSSurface.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSSurface.m; sourceTree = "<group>"; };
 		97BAD2A115E3873F00EC9FA6 /* Dice_Large.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Dice_Large.png; sourceTree = "<group>"; };
@@ -524,6 +542,25 @@
 			path = Initialization;
 			sourceTree = "<group>";
 		};
+		97B2081715EABB5600DD8CB9 /* Effects */ = {
+			isa = PBXGroup;
+			children = (
+				97B2081915EABECA00DD8CB9 /* DSBumpMapEffect.h */,
+				97B2081A15EABECA00DD8CB9 /* DSBumpMapEffect.m */,
+				97B2081C15EABEE400DD8CB9 /* DSEnvironmentMapEffect.h */,
+				97B2081D15EABEE400DD8CB9 /* DSEnvironmentMapEffect.m */,
+				97B2081F15EABEF400DD8CB9 /* DSGlossMapEffect.h */,
+				97B2082015EABEF400DD8CB9 /* DSGlossMapEffect.m */,
+				97B2082215EABF0700DD8CB9 /* DSPlanarReflectionEffect.h */,
+				97B2082315EABF0700DD8CB9 /* DSPlanarReflectionEffect.m */,
+				97B2082515EABF1500DD8CB9 /* DSPlanarShadowEffect.h */,
+				97B2082615EABF1600DD8CB9 /* DSPlanarShadowEffect.m */,
+				97B2082815EABF2C00DD8CB9 /* DSProjectedTextureEffect.h */,
+				97B2082915EABF2C00DD8CB9 /* DSProjectedTextureEffect.m */,
+			);
+			path = Effects;
+			sourceTree = "<group>";
+		};
 		97CFA1EA14DD5FDA00B7D058 /* Assets */ = {
 			isa = PBXGroup;
 			children = (
@@ -569,6 +606,7 @@
 		97DFEA3214BA418C009E03BC /* Daisy Core */ = {
 			isa = PBXGroup;
 			children = (
+				97B2081715EABB5600DD8CB9 /* Effects */,
 				973E45F915D9481200E5C4FF /* Old */,
 				9758B1A9155FAA44000A174D /* Render States */,
 				97A3F7A514F2FBAD00F70626 /* Surfaces */,
@@ -781,6 +819,12 @@
 				971D85B815E5285B00A1D751 /* DSDiceController.m in Sources */,
 				971D85BE15E52CDB00A1D751 /* DSInputController.m in Sources */,
 				971D85C115E52ED400A1D751 /* DSInputManager.m in Sources */,
+				97B2081B15EABECA00DD8CB9 /* DSBumpMapEffect.m in Sources */,
+				97B2081E15EABEE400DD8CB9 /* DSEnvironmentMapEffect.m in Sources */,
+				97B2082115EABEF400DD8CB9 /* DSGlossMapEffect.m in Sources */,
+				97B2082415EABF0700DD8CB9 /* DSPlanarReflectionEffect.m in Sources */,
+				97B2082715EABF1600DD8CB9 /* DSPlanarShadowEffect.m in Sources */,
+				97B2082A15EABF2D00DD8CB9 /* DSProjectedTextureEffect.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

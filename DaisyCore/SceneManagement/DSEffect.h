@@ -17,7 +17,9 @@
     GLuint m_colorsArraySize;
     NSMutableArray* m_textures;               // Array of texture objects
     NSMutableArray* m_texturesUVs;            // Array of (GLfloat*) arrays....each texture may have its own set of UV coordinates.
-    NSMutableArray* m_texturesUvsArraysSize;  // For each UV array, we need to know the number of coordinates (required for cloning by memcpy)
+    NSMutableArray* m_texturesUvsArraysSize;  // For each UV array, we need to know the number of coordinates
+                                              // (required for cloning by memcpy)
+    SEL m_drawEffectSelector;
 
 @public
     GLuint m_colorsArrayVBO;
@@ -36,6 +38,7 @@
 
 // ...maybe we will have to add a reference to the renderer to call the draw function from the renderer to render this objcet.
 - (void) drawWithRenderer:(DSRenderer*)renderer;
+- (void) drawEffectUsingRenderer:(DSRenderer*)renderer;
 - (DSEffect*) clone;
 
 - (void) addTexture:(DSTexture*)newTexture;

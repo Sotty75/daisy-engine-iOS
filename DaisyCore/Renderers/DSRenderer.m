@@ -137,6 +137,24 @@
     }
 }
 
+- (void) drawNode:(DSNode *)node
+{
+    if (!m_drawDeferred)
+    {
+        m_node = node;
+        m_globalEffect = node.Effect;
+        
+        [m_globalEffect drawWithRenderer:self];
+        
+        m_node = nil;
+        m_globalEffect = nil;
+    }
+    else
+    {
+        // TODO: discussed in section 4.2.4
+    }
+}
+
 - (void) drawGeometry:(DSGeometry_New*)geometry
 {
     if (!m_drawDeferred) 
@@ -158,11 +176,6 @@
     {
         // TODO when implementing deferred geometry
     }
-}
-
-- (void) drawEffect:(DSEffect*)effect
-{
-    return;
 }
 
 // ...drawPrimitive method, implemented in the inheriting classes
@@ -411,6 +424,15 @@
 - (void) drawElements { return; }
 - (void) setTextureUnitEnvironment { return; }
 - (void) getTextureUnitWithInt:(int)unitNumber { return; }
+
+//...draw effects methods - pure virtual
+- (void) drawBumpMap { return; }
+- (void) drawEnvironmentMap { return; }
+- (void) drawGlossMap { return; }
+- (void) drawPlanarReflection { return; }
+- (void) drawPlanarShadow { return; }
+- (void) drawProjectedTexture { return; }
+
 
 #pragma mark -
 #pragma mark Init Methods
