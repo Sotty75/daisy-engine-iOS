@@ -24,13 +24,22 @@
 {
     if (self = [super init])
     {
-        glGetIntegerv(GL_MAX_LIGHTS, &m_maxLights);
-        glGetIntegerv(GL_MAX_TEXTURE_UNITS, &m_maxTextures);
+        m_maxLights = 8;
+        glGetIntegerv(GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &m_maxTextures);
         
         m_matrixStack = [[DSStack alloc] init];
+        m_currentTransform = [[DSTransformation alloc] initWithIdentityMatrix];
     }
     
     return self;
+}
+
+- (void) dealloc
+{
+    [m_matrixStack release];
+    [m_currentTransform release];
+    
+    [super dealloc];
 }
 
 - (void) createRendererForContext:(EAGLContext *)context fromDrawable:(CAEAGLLayer*) eaglLayer
@@ -503,13 +512,9 @@
 // ...executed only if the camera frustum is changed
 - (void) updateCameraPosition
 {
-    glMatrixMode(GL_MODELVIEW);
-    glLoadIdentity();
-    glLoadMatrixf(m_camera.LookAtMatrix.m);
-    
-    [m_currentTransform makeIdentity];
-    glUniformMatrix4fv(m_shaderManager.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
-
+    [m_currentTransform makeFromHomogeneousMatrix:m_camera.LookAtMatrix];
+    glUniformMatrix4fv(m_shaderManager.Uniforms.ModelView, 1, 0, m_camera.LookAtMatrix.m);;
+    glUniformMatrix3fv(m_shaderManager.Uniforms.NormalMatrix, 1, 0, GLKMatrix4GetMatrix3(m_camera.LookAtMatrix).m);
     
     return;
 }
@@ -543,8 +548,6 @@
 
 - (void) enableVertices
 {
-    //...enable vertex array
-    glEnableVertexAttribArray(m_shaderManager.Attributes.VertexPosition);
     
     // ...if (is caching enabled) check for geometry in cache
     // if not present, load geometry in cache
@@ -606,18 +609,19 @@
             
             // Attached Effect >> Textures Caching Logic
         }
-        
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
-        glVertexPointer(3, GL_FLOAT, m_geometry.Stride, 0);
+        else
+        {
+            glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+        }
+        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexPosition);
         glVertexAttribPointer(m_shaderManager.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
     }
     else
     {
+        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexPosition);
         glVertexAttribPointer(m_shaderManager.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, m_geometry->m_interleavedArray);
     }
-    
-    return;
     
     return;
 }
@@ -673,7 +677,6 @@
         
         glGenTextures(1, &(texture->m_textureBufferName));
         glActiveTexture(texUnitId);
-        glEnable(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
         [self setTextureUnitEnvironment];
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
@@ -682,7 +685,6 @@
     else
     {
         glActiveTexture(texUnitId);
-        glEnable(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
         [self setTextureUnitEnvironment];
     }
@@ -691,7 +693,6 @@
     if (m_geometry.IsCachingEnabled)
     {
         glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[texUnit]);
-        glTexCoordPointer(2, GL_FLOAT, 0, 0);
         glVertexAttribPointer(m_shaderManager.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, 0, 0);
     }
     else
@@ -706,7 +707,7 @@
 
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
-    glEnableVertexAttribArray(m_shaderManager.Attributes.VertexTextureUVs);
+    glDisableVertexAttribArray(m_shaderManager.Attributes.VertexTextureUVs);
     return;
 }
 
@@ -717,6 +718,8 @@
     // Then load the world transformation from my geometry
     [m_matrixStack push:m_currentTransform];
     [m_currentTransform product:m_currentTransform by:m_geometry.WorldTransform];
+
+    glUniformMatrix3fv(m_shaderManager.Uniforms.NormalMatrix, 1, 0, m_currentTransform.Rotate.m);
     glUniformMatrix4fv(m_shaderManager.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
 
     return;

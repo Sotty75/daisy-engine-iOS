@@ -107,8 +107,8 @@ static DSShaderManager *instance = nil;
 - (void) createWithVertexShader:(NSString*)vShader andFragmentShader:(NSString*)fShader
 {
     //...read the shader files and put them into a string
-    const char* VertexShader = [m_shaderReader GetShaderFromFile:vShader];
-    const char* FragmentShader = [m_shaderReader GetShaderFromFile:fShader];
+    const char* VertexShader = [m_shaderReader GetVertexShaderFromFile:vShader];
+    const char* FragmentShader = [m_shaderReader GetFragmentShaderFromFile:fShader];
     
     //...compile the shaders and link them to the shader program
     //a shader program is a collection of shaders

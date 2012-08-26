@@ -47,6 +47,7 @@
 - (float) getMaximumScale;
 - (void) makeIdentity;
 - (void) makeUnitScale;
+- (void) makeFromHomogeneousMatrix:(GLKMatrix4)matrix;
 - (BOOL) isIdentity;
 - (BOOL) isUniformScale;
 

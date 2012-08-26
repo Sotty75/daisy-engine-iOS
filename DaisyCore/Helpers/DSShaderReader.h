@@ -14,6 +14,7 @@
     NSString *m_shaderString;
 }
 
-- (const char *) GetShaderFromFile:(NSString *)filename;
+- (const char *) GetVertexShaderFromFile:(NSString *)filename;
+- (const char *) GetFragmentShaderFromFile:(NSString *)filename;
 
 @end

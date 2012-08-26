@@ -34,7 +34,7 @@
     
     // attach the camera and attach it to the renderer
     [m_renderer setCamera:m_camera];
-    [m_camera setLocation:GLKVector3Make(0, 0, -2)];
+    [m_camera setLocation:GLKVector3Make(0, 0, 0)];
     [m_camera setAxesDirection:GLKVector3Make(0, 0, -1)
                             up:GLKVector3Make(0, 1, 0)
                          right:GLKVector3Make(1, 0, 0)];
@@ -131,7 +131,7 @@
     GLfloat h = 4.0f * size.y / size.x;
     
     //...update the camera status (viewport and frustum)
-    [m_camera setFrustumDMin:5 DMax:10 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
+    [m_camera setFrustumDMin:5 DMax:100 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
     [m_camera setViewPortOriginX:lowerLeft.x OriginY:lowerLeft.y Width:size.x Height:size.y];
 }
 
@@ -142,7 +142,7 @@
     m_renderer.AllowColors = NO;
     m_renderer.AllowFogState = NO;
     m_renderer.AllowGlobalState = YES;
-    m_renderer.AllowCullState = NO;
+    m_renderer.AllowCullState = YES;
     m_renderer.AllowLighting = YES;
     m_renderer.AllowMaterialState = YES;
     m_renderer.AllowNormals = YES;

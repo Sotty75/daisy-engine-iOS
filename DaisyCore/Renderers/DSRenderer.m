@@ -175,7 +175,9 @@
     
     [self enableVertices];
     
-    if (m_allowNormals && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
+    if (m_allowNormals
+        && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN
+            || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
         [self enableNormals];
     
     if (m_allowColors && m_localEffect != nil)  
@@ -197,8 +199,6 @@
     if (m_allowLighting)
         [self enableLighting];
     
-
-    
     [self drawElements];
     
     if (m_allowWorldTransform)  
@@ -217,7 +217,9 @@
             [self disableColorRGBs];
     }
     
-    if (m_allowNormals && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
+    if (m_allowNormals
+        && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN
+            || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
         [self disableNormals];
 
     [self disableVertices];

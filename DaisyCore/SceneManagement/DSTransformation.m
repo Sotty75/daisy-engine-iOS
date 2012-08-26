@@ -62,7 +62,12 @@
 - (void) setScaleTransform:(GLKVector3)scale
 {
     m_scale = scale;
-    m_isUniformScale = NO;
+
+    if (scale.x == scale.y == scale.z)
+        m_isUniformScale = YES;
+    else
+        m_isUniformScale = NO;
+    
     m_isIdentity = NO;
 }
 
@@ -323,6 +328,25 @@
     GLKMatrix3 inversionMatrix = GLKMatrix3Multiply(scaleMatrix, GLKMatrix3Transpose(self.Rotate));
     
     return GLKMatrix3MultiplyVector3(inversionMatrix, input);
+}
+
+- (void) makeFromHomogeneousMatrix:(GLKMatrix4)matrix
+{
+    //..set rotation matrix
+    self.Rotate = GLKMatrix3Make(matrix.m00, matrix.m01, matrix.m02,
+                                 matrix.m10, matrix.m11, matrix.m12,
+                                 matrix.m20, matrix.m21, matrix.m22);
+    
+    //..set translation vector
+    GLKVector4 translate = GLKMatrix4GetColumn(matrix, 3);
+    self.Translate = GLKVector3Make(translate.x, translate.y, translate.z);
+    
+    //..set scale vector
+    self.Scale = GLKVector3Make(1, 1, 1);
+    
+    //..set flags
+    self.IsIdentity = NO;
+    self.IsUniformScale = YES;
 }
 
 #pragma mark -

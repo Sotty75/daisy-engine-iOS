@@ -24,7 +24,12 @@
 
 - (void) push:(id)item
 {
-    [m_array addObject:item];
+    if (item != nil)
+    {
+        [m_array addObject:item];
+    }
+    
+    return;
 }
 
 - (id) pop

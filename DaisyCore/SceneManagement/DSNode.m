@@ -73,8 +73,8 @@
 // pointer is stored at the end of the array
 - (int) attachChild:(DSSpatial*)child
 {
-    //...a new slot will be definitely used
-    m_usedSlots++;
+    //...set the parent field of the child element
+    [child setParent:self];
     
     //...get the index of the first nil slot
     int firstNullSlotIndex = -1;
@@ -97,6 +97,9 @@
     }
     else 
     {
+        //...increase the counter of used slots
+        m_usedSlots++;
+
         [m_children addObject:child];
         childIndex = [m_children count] - 1;
     }
@@ -108,6 +111,9 @@
 /// the collection of children nodes
 - (int) detachChild:(DSSpatial*)child
 {
+    //...clear the parent setting of the child node
+    [child setParent:nil];
+    
     //...find the slot containing the referenced child node
     int childIndex = -1;
     for (int i = 0; i < [m_children count]; i++)
@@ -123,6 +129,8 @@
         }
     }
     
+    
+    
     return childIndex;
 }
 
@@ -135,6 +143,9 @@
     {
         //...get a refreence to the detached node
         replacedNode = [m_children objectAtIndex:i];
+
+        //...update the parent of the removed child node to nil
+        [replacedNode setParent:nil];
         
         //...detach the node
         [m_children replaceObjectAtIndex:i withObject:nil];
@@ -153,6 +164,12 @@
     //...gets a reference to the detached node, to be returned later on
     DSSpatial* replacedNode = [m_children objectAtIndex:i];
     
+    //...update the parent of the removed child node to nil
+    [replacedNode setParent:nil];
+
+    //...update the parent of the new child node to nil
+    [replacedNode setParent:self];
+
     //...replaces the old node with tne new child
     [m_children replaceObjectAtIndex:i withObject:child];
     
