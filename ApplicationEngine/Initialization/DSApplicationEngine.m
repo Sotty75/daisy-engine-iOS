@@ -34,7 +34,7 @@
     
     // attach the camera and attach it to the renderer
     [m_renderer setCamera:m_camera];
-    [m_camera setLocation:GLKVector3Make(0, 0, 0)];
+    [m_camera setLocation:GLKVector3Make(0, 0, -3.5)];
     [m_camera setAxesDirection:GLKVector3Make(0, 0, -1)
                             up:GLKVector3Make(0, 1, 0)
                          right:GLKVector3Make(1, 0, 0)];
@@ -139,7 +139,7 @@
 - (void) setupRendererFlags
 {
     m_renderer.AllowAlphaState = NO;
-    m_renderer.AllowColors = NO;
+    m_renderer.AllowColors = YES;
     m_renderer.AllowFogState = NO;
     m_renderer.AllowGlobalState = YES;
     m_renderer.AllowCullState = YES;

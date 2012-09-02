@@ -23,7 +23,7 @@
     GLuint m_stride;
     GLuint m_normalOffset;
     GLuint m_textureOffset;
-    GLuint m_elementsCount;
+    GLuint m_vertexCount;
     
     // Model Bound
     DSSphereBoundingVolume* m_modelBound;
@@ -56,7 +56,7 @@
 @property (nonatomic, readwrite) GLfloat* InterleavedArray;
 @property (nonatomic, readwrite) GLuint IndexesArraySize;
 @property (nonatomic, readwrite) GLuint InterleavedArraySize;
-@property (nonatomic, readwrite) GLuint ElementsCount;
+@property (nonatomic, readwrite) GLuint VertexCount;
 @property (nonatomic, readwrite) GLuint Stride;
 @property (nonatomic, readwrite) GLuint NormalOffset;
 @property (nonatomic, readwrite) GLuint TextureOffset;
@@ -70,7 +70,7 @@
 // Initialization methods
 - (id) init;
 - (id) initWithArray:(GLfloat*)array elementsCount:(GLuint)elmCount usingGeometryFormat:(DSGeometryFormat)format usingGeometryType:(DSGeometryType)type;
-- (id) initWithArray:(GLfloat *)array withIndexes:(GLuint*)indexes elementsCount:(GLuint)elmCount indexesCount:(GLuint)idxCount usingGeometryFormat:(DSGeometryFormat)format usingGeometryType:(DSGeometryType)type;
+- (id) initWithArray:(GLfloat *)array withIndexes:(GLuint*)indexes vertexCount:(GLuint)elmCount indexesCount:(GLuint)idxCount usingGeometryFormat:(DSGeometryFormat)format usingGeometryType:(DSGeometryType)type;
 
 // Model State Update
 - (void) updateMS;
@@ -86,5 +86,7 @@
 
 // Helpers
 - (GLushort) calculateOffsetsByFormat:(DSGeometryFormat)format;
+
+
 
 @end

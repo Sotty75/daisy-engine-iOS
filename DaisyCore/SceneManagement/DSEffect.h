@@ -12,8 +12,26 @@
 #import "DSRenderer.h"
 #import "DSTexture.h"
 
+typedef enum tag_DS_EFFECT_TYPE
+{
+    DS_EFFECT_TEXTURE,
+    DS_EFFECT_VERTEX_COLOR,
+    DS_EFFECT_BUMP_MAPPING,
+    DS_EFFECT_ENVIRONMENT_MAP,
+    DS_EFFECT_GLOSS_MAP,
+    DS_EFFECT_PLANAR_REFLECTION,
+    DS_EFFECT_PLANAR_SHADOW,
+    DS_EFFECT_PROJECTED_TEXTURE,
+    DS_EFFECT_QUANTITY,
+    DS_EFFECT_UNKNOWN
+}
+DS_EFFECT_TYPE;
+
 @interface DSEffect : DSObject
 {
+    DS_EFFECT_TYPE m_type;
+    GLboolean m_isReady;
+    
     GLuint m_colorsArraySize;
     NSMutableArray* m_textures;               // Array of texture objects
     NSMutableArray* m_texturesUVs;            // Array of (GLfloat*) arrays....each texture may have its own set of UV coordinates.
@@ -28,6 +46,8 @@
     GLfloat* m_colorRGBAs;
 }
 
+@property (nonatomic, readwrite) GLboolean IsReady;
+@property (nonatomic, readwrite) DS_EFFECT_TYPE Type;
 @property (nonatomic, readwrite) GLuint ColorsArraySize;
 @property (nonatomic, retain) NSMutableArray* Textures;
 @property (nonatomic, retain) NSMutableArray* TexturesUVs;
@@ -37,11 +57,9 @@
 - (id) initWithEffect:(DSEffect*)sourceEffect;
 
 // ...maybe we will have to add a reference to the renderer to call the draw function from the renderer to render this objcet.
-- (void) drawWithRenderer:(DSRenderer*)renderer;
-- (void) drawEffectUsingRenderer:(DSRenderer*)renderer;
+- (void) drawEffectWithRenderer:(DSRenderer*)renderer;
 - (DSEffect*) clone;
 
-- (void) addTexture:(DSTexture*)newTexture;
 - (void) addTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize;
 
 

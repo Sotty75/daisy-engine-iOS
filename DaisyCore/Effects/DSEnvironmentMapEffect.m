@@ -14,7 +14,8 @@
 {
     if (self = [super init])
     {
-        m_drawEffectSelector = @selector(drawEnvironmentMap:);
+        m_type = DS_EFFECT_ENVIRONMENT_MAP;
+        m_drawEffectSelector = @selector(drawEnvironmentMap);
     }
     
     return self;

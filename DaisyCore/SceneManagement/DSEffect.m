@@ -14,6 +14,7 @@
 @synthesize Textures = m_textures;
 @synthesize TexturesUVs = m_texturesUVs;
 @synthesize TexturesUVsArraySize = m_texturesUvsArraysSize;
+@synthesize IsReady = m_isReady;
 
 #pragma mark -
 #pragma mark Draw Scene Methods
@@ -22,6 +23,9 @@
 {
     if (self = [super init])
     {
+        m_type = DS_EFFECT_UNKNOWN;
+        
+        m_isReady = NO;
         m_colorRGBAs = NULL;
         m_colorRGBs = NULL;
         m_colorsArraySize = 0;
@@ -31,6 +35,8 @@
         m_textures = [[NSMutableArray alloc] init];
         m_texturesUVs = [[NSMutableArray alloc] init];
         m_texturesUvsArraysSize = [[NSMutableArray alloc] init];
+        
+        m_drawEffectSelector = @selector(drawPrimitive);
     }
     
     return self;
@@ -40,6 +46,8 @@
 {
     if (self = [super init])
     {
+        self.IsReady = sourceEffect.IsReady;
+        
         if (sourceEffect->m_colorRGBAs != NULL)
         {
             m_colorRGBs = NULL;
@@ -104,7 +112,45 @@
 // original effect
 - (DSEffect*) clone
 {
-    return (DSEffect*) [[[DSEffect alloc] initWithEffect:self] autorelease];
+    DSEffect *newEffect = [[[DSEffect alloc] init] autorelease];
+    
+    newEffect.Type = self.Type;
+    newEffect.IsReady = self.IsReady;
+    
+    //...clone color information
+    newEffect->m_colorRGBAs = self->m_colorRGBs;
+    newEffect->m_colorRGBs = self->m_colorRGBAs;
+    newEffect->m_colorsArraySize = self->m_colorsArraySize;
+    newEffect->m_colorsArrayVBO = self->m_colorsArrayVBO;
+    newEffect->m_textureVBOs = self->m_textureVBOs;
+        
+    // the information stored in NSMutableArray collections
+    // is cloned by first releasing the original object (the one created in the init method)
+    // then adding a reference to the collection of the originating effect.
+    if (m_textures != nil)
+    {
+        [newEffect->m_textures release];
+        
+        [m_textures retain];
+        newEffect->m_textures = self->m_textures;
+    }
+    
+    if (m_texturesUVs != nil)
+    {
+        [newEffect->m_texturesUVs release];
+        [m_texturesUVs retain];
+        newEffect->m_texturesUVs = self->m_texturesUVs;
+    }
+    
+    if (m_texturesUvsArraysSize != nil)
+    {
+        [newEffect->m_texturesUvsArraysSize release];
+        
+        [m_texturesUvsArraysSize retain];
+        newEffect->m_texturesUvsArraysSize = self->m_texturesUvsArraysSize;
+    }
+        
+    return newEffect;
 }
 
 - (void) dealloc
@@ -124,15 +170,6 @@
         free(m_colorRGBs);
     
     [super dealloc];
-}
-
-- (void) addTexture:(DSTexture*)newTexture
-{
-    [m_textures addObject:newTexture];
-    [self.TexturesUVsArraySize addObject:[NSNumber numberWithInt:0]];
-    [self.TexturesUVs addObject:[NSValue valueWithPointer:NULL]];
-
-    return;
 }
 
 - (void) addTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize
@@ -157,7 +194,7 @@
     return;
 }
 
-- (void) drawEffectUsingRenderer:(DSRenderer*)renderer
+- (void) drawEffectWithRenderer:(DSRenderer*)renderer
 {
     [renderer performSelector:m_drawEffectSelector];
     return;

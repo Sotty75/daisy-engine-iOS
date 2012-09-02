@@ -9,16 +9,29 @@
 #import "DSGeometry_New.h"
 #import "DSMeshReader.h"
 #import "DSMeshSurface.h"
+#import "DSTextureEffect.h"
 
 @interface DSTriMesh : DSGeometry_New
 {
     //...local arrays used for normals update logic
     GLfloat *m_vertexArray;
     GLfloat *m_normalsArray;
+ 
+@public
+    //...tangent space basis array
+    GLfloat *m_tangentArray;
+    GLuint m_trianglesCount;
+    GLuint m_tangentArraySize;
+    GLuint m_tangentArrayVBO;
+
+    
 }
 
 - (id) initWithObjFile:(NSString*)filename;
-- (void) updateModelNormals;
-- (void) DrawMeshNormals_OpenGL11;
+- (void) calculateTangentArrayForTextureUnit:(GLuint)unit;
+- (void) calculateNormalsArray;
 
+//...debug geometry methods
+- (void) dumpGeometryInfo;
+- (void) drawMeshNormalsWithOpenGL11;
 @end

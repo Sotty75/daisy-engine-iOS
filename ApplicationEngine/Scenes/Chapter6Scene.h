@@ -23,6 +23,8 @@
 #import "DSMaterialState.h"
 #import "DSDiceController.h"
 #import "DSInputManager.h"
+#import "DSTextureEffect.h"
+#import "DSBumpMapEffect.h"
 
 @interface Chapter6Scene : DSScene 
 {

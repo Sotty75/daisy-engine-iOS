@@ -75,8 +75,15 @@
     //...rebind the color buffer as current render buffer (it was replaced by the depth buffer
     glBindRenderbuffer(GL_RENDERBUFFER, m_colorRenderBuffer);
     
+    
+    //...initialize helper objects
+    //...shader manager initialization
     m_shaderManager = [DSShaderManager getInstance];
     [m_shaderManager createWithVertexShader:@"PixelLightingVert" andFragmentShader:@"PixelLightingFrag"];
+    
+    //...Normalization Cube Map
+    [self calculateNormalizationCubeMap];
+
     
     return;
 }
@@ -576,13 +583,24 @@
             // Textures UVs Caching Logic
             if (m_geometry.Effect != NULL)
             {
-                for (int i = 0; i < [m_geometry.Effect.Textures count]; i++)
+                // Depending on the effect type
+                // we will have different initialization codes
+                
+                switch (m_geometry.Effect.Type)
                 {
-                    glGenBuffers(1, &(m_geometry.Effect->m_textureVBOs[i]));
-                    glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[i]);
-                    GLfloat* textureArrayPointer = [[m_geometry.Effect.TexturesUVs objectAtIndex:i] pointerValue];
-                    GLint textureArraySize = [[m_geometry.Effect.TexturesUVsArraySize objectAtIndex:i] intValue];
-                    glBufferData(GL_ARRAY_BUFFER, textureArraySize * sizeof(GLfloat), textureArrayPointer, bufferingMode);
+                    case DS_EFFECT_TEXTURE:
+                        for (int i = 0; i < [m_geometry.Effect.Textures count]; i++)
+                        {
+                            glGenBuffers(1, &(m_geometry.Effect->m_textureVBOs[i]));
+                            glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[i]);
+                            GLfloat* textureArrayPointer = [[m_geometry.Effect.TexturesUVs objectAtIndex:i] pointerValue];
+                            GLint textureArraySize = [[m_geometry.Effect.TexturesUVsArraySize objectAtIndex:i] intValue];
+                            glBufferData(GL_ARRAY_BUFFER, textureArraySize * sizeof(GLfloat), textureArrayPointer, bufferingMode);
+                        }
+                        break;
+                        
+                    default:
+                        break;
                 }
             }
             
@@ -678,7 +696,6 @@
         glGenTextures(1, &(texture->m_textureBufferName));
         glActiveTexture(texUnitId);
         glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
-        [self setTextureUnitEnvironment];
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
         glGenerateMipmap(GL_TEXTURE_2D);
     }
@@ -686,10 +703,13 @@
     {
         glActiveTexture(texUnitId);
         glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
-        [self setTextureUnitEnvironment];
     }
+
+    [self setTextureParameters:texture];
+    [self setTextureEnvironment:texture];
     
-    // Temporary...To be modified when setting separately the texture coordinates array per each texture unit...
+    // Temporary...To be modified when setting separately the
+    // texture coordinates array per each texture unit...
     if (m_geometry.IsCachingEnabled)
     {
         glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[texUnit]);
@@ -707,6 +727,7 @@
 
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
+    glActiveTexture(GL_TEXTURE + texUnit);
     glDisableVertexAttribArray(m_shaderManager.Attributes.VertexTextureUVs);
     return;
 }
@@ -751,7 +772,8 @@
                 glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, 0);
             }
             else
-            {    glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, m_geometry->m_indexesArray);
+            {
+                glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, m_geometry->m_indexesArray);
             }
             break;
         default:
@@ -761,5 +783,219 @@
     return;
 }
 
+- (void) setTextureUnitEnvironment
+{
+    glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, GL_TRUE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+}
+
+#pragma mark -
+#pragma mark Effects Implementation
+
+//...draw effects methods - pure virtual
+- (void) drawBumpMap
+{
+    // if effect is not cached (textures and so on)
+    // cache it
+    
+    // create the normalization cube map
+    
+    // compute the light vector in tangent space for each vertex
+    
+    // 
+    
+    return;
+}
+
+- (void) drawEnvironmentMap { return; }
+
+- (void) drawGlossMap { return; }
+
+- (void) drawPlanarReflection { return; }
+
+- (void) drawPlanarShadow { return; }
+
+- (void) drawProjectedTexture { return; }
+
+
+#pragma mark -
+#pragma mark Helper Functions
+- (void) calculateNormalizationCubeMap
+{
+    glGenTextures(1, &m_normalizationCubeMap);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, m_normalizationCubeMap);
+    
+    // create the normalization cube map
+    unsigned char data[32*32*3];
+    
+    // variables holding some temporary data
+    int size=32;
+    float offset=0.5f;
+    float halfSize=16.0f;
+    GLKVector3 tempVector;
+    unsigned char * bytePtr;
+    
+    //positive x
+    bytePtr=data;
+    for(int j=0; j<size; j++)
+    {
+        for(int i=0; i<size; i++)
+        {
+            tempVector.x = halfSize;
+            tempVector.y = -(j+offset-halfSize);
+            tempVector.z = -(i+offset-halfSize);
+            tempVector = GLKVector3Normalize(tempVector);
+            
+            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
+            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
+            
+            bytePtr[0]=(unsigned char)(tempVector.x * 255);
+            bytePtr[1]=(unsigned char)(tempVector.y * 255);
+            bytePtr[2]=(unsigned char)(tempVector.z * 255);
+            
+            bytePtr+=3;
+        }
+    }
+    
+    glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X, 0, GL_RGB8_OES,
+                 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+    
+    //negative x
+    bytePtr=data;
+    
+    for(int j=0; j<size; j++)
+    {
+        for(int i=0; i<size; i++)
+        {
+            tempVector.x = -halfSize;
+            tempVector.y = -(j+offset-halfSize);
+            tempVector.z = i+offset-halfSize;
+            
+            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
+            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
+            
+            bytePtr[0]=(unsigned char)(tempVector.x * 255);
+            bytePtr[1]=(unsigned char)(tempVector.y * 255);
+            bytePtr[2]=(unsigned char)(tempVector.z * 255);
+            
+            bytePtr+=3;
+        }
+    }
+    
+    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_X,
+                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+    
+    //positive y
+    bytePtr=data;
+    
+    for(int j=0; j<size; j++)
+    {
+        for(int i=0; i<size; i++)
+        {
+            tempVector.x = i+offset-halfSize;
+            tempVector.y = halfSize;
+            tempVector.z = j+offset-halfSize;
+            
+            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
+            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
+            
+            bytePtr[0]=(unsigned char)(tempVector.x * 255);
+            bytePtr[1]=(unsigned char)(tempVector.y * 255);
+            bytePtr[2]=(unsigned char)(tempVector.z * 255);
+            
+            bytePtr+=3;
+        }
+    }
+    glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_Y,
+                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+    
+    //negative y
+    bytePtr=data;
+    
+    for(int j=0; j<size; j++)
+    {
+        for(int i=0; i<size; i++)
+        {
+            tempVector.x = i+offset-halfSize;
+            tempVector.y = -halfSize;
+            tempVector.z = -(j+offset-halfSize);
+            
+            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
+            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
+            
+            bytePtr[0]=(unsigned char)(tempVector.x * 255);
+            bytePtr[1]=(unsigned char)(tempVector.y * 255);
+            bytePtr[2]=(unsigned char)(tempVector.z * 255);
+            
+            NSLog(@"Negative Zeta: %hhu %hhu %hhu", bytePtr[0], bytePtr[1], bytePtr[2]);
+            
+            bytePtr+=3;
+        }
+    }
+    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_Y,
+                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+    
+    //positive z
+    bytePtr=data;
+    
+    for(int j=0; j<size; j++)
+    {
+        for(int i=0; i<size; i++)
+        {
+            tempVector.x = i+offset-halfSize;
+            tempVector.y = -(j+offset-halfSize);
+            tempVector.z = halfSize;
+            
+            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
+            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
+            
+            bytePtr[0]=(unsigned char)(tempVector.x * 255);
+            bytePtr[1]=(unsigned char)(tempVector.y * 255);
+            bytePtr[2]=(unsigned char)(tempVector.z * 255);
+            
+            NSLog(@"data %hhu %hhu %hhu", bytePtr[0], bytePtr[1], bytePtr[2]);
+            
+            bytePtr+=3;
+        }
+    }
+    glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_Z,
+                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+    
+    //negative z
+    bytePtr=data;
+    
+    for(int j=0; j<size; j++)
+    {
+        for(int i=0; i<size; i++)
+        {
+            tempVector.x = -(i+offset-halfSize);
+            tempVector.y = -(j+offset-halfSize);
+            tempVector.z = -halfSize;
+            
+            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
+            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
+            
+            bytePtr[0]=(unsigned char)(tempVector.x * 255);
+            bytePtr[1]=(unsigned char)(tempVector.y * 255);
+            bytePtr[2]=(unsigned char)(tempVector.z * 255);
+            
+            bytePtr+=3;
+        }
+    }
+    
+    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_Z,
+                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+    
+    
+    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    
+    return;
+}
 
 @end

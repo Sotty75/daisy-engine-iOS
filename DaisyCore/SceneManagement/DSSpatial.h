@@ -76,6 +76,9 @@
 - (void) removeLight:(DSLight_New*)light;
 - (void) removeAllLights;
 
+// Effects management methods
+- (void) setEffect:(DSEffect *)Effect;
+
 // Render state update
 - (void) updateRenderState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;
 - (void) propagateStateFromRoot:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;

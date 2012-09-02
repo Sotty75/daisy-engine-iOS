@@ -14,7 +14,9 @@
 {
     if (self = [super init])
     {
-        m_drawEffectSelector = @selector(drawPlanarReflection:);
+        m_type = DS_EFFECT_PLANAR_REFLECTION;
+        
+        m_drawEffectSelector = @selector(drawPlanarReflection);
     }
     
     return self;

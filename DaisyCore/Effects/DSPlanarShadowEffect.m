@@ -14,7 +14,9 @@
 {
     if (self = [super init])
     {
-        m_drawEffectSelector = @selector(drawPlanarShadow:);
+        m_type = DS_EFFECT_PLANAR_SHADOW;
+        
+        m_drawEffectSelector = @selector(drawPlanarShadow);
     }
     
     return self;

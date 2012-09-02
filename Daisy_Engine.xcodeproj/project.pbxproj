@@ -81,6 +81,11 @@
 		97987F6714C3720200BCD73D /* DSMeshSurface.m in Sources */ = {isa = PBXBuildFile; fileRef = 97987F6614C3720200BCD73D /* DSMeshSurface.m */; };
 		97987F6A14C3836A00BCD73D /* DSTexture.m in Sources */ = {isa = PBXBuildFile; fileRef = 97987F6914C3836A00BCD73D /* DSTexture.m */; };
 		97A3F7A414F2FB9D00F70626 /* DSParametricSurface.m in Sources */ = {isa = PBXBuildFile; fileRef = 97A3F7A314F2FB9D00F70626 /* DSParametricSurface.m */; };
+		97A66B2015F2442F0059C11B /* Dice_Large_OBJ_NRM.png in Resources */ = {isa = PBXBuildFile; fileRef = 97A66B1F15F2442F0059C11B /* Dice_Large_OBJ_NRM.png */; };
+		97A66B2315F3B9800059C11B /* earth_nasa.mtl in Resources */ = {isa = PBXBuildFile; fileRef = 97A66B2115F3B9800059C11B /* earth_nasa.mtl */; };
+		97A66B2415F3B9800059C11B /* earth_nasa.obj in Resources */ = {isa = PBXBuildFile; fileRef = 97A66B2215F3B9800059C11B /* earth_nasa.obj */; };
+		97A66B2715F3B9AA0059C11B /* earthTextureNASA_NRM.png in Resources */ = {isa = PBXBuildFile; fileRef = 97A66B2515F3B9AA0059C11B /* earthTextureNASA_NRM.png */; };
+		97A66B2815F3B9AA0059C11B /* earthTextureNASA.png in Resources */ = {isa = PBXBuildFile; fileRef = 97A66B2615F3B9AA0059C11B /* earthTextureNASA.png */; };
 		97A6CEF815726FB100CB0B82 /* DSStack.m in Sources */ = {isa = PBXBuildFile; fileRef = 97A6CEF715726FB100CB0B82 /* DSStack.m */; };
 		97A6CEFB1572C30200CB0B82 /* DSCamera_New.m in Sources */ = {isa = PBXBuildFile; fileRef = 97A6CEFA1572C30200CB0B82 /* DSCamera_New.m */; };
 		97AB868514BA4E410016F85D /* DSOpenGLView.m in Sources */ = {isa = PBXBuildFile; fileRef = 97AB868414BA4E410016F85D /* DSOpenGLView.m */; };
@@ -102,6 +107,9 @@
 		97DFEA3114BA418C009E03BC /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97DFEA3014BA418C009E03BC /* CoreGraphics.framework */; };
 		97DFEA3914BA418C009E03BC /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 97DFEA3814BA418C009E03BC /* main.m */; };
 		97DFEA3D14BA418C009E03BC /* DSAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 97DFEA3C14BA418C009E03BC /* DSAppDelegate.m */; };
+		97E350EE15EC0BF100FDB98D /* DSVertexColorEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97E350ED15EC0BF100FDB98D /* DSVertexColorEffect.m */; };
+		97E350F215EC0C0400FDB98D /* DSTextureEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97E350F115EC0C0400FDB98D /* DSTextureEffect.m */; };
+		97E350F415EC1A8300FDB98D /* Dice_Large_NRM.png in Resources */ = {isa = PBXBuildFile; fileRef = 97E350F315EC1A8300FDB98D /* Dice_Large_NRM.png */; };
 		97E7E54E14E7DE1400A315F1 /* DSShaderReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97E7E54D14E7DE1400A315F1 /* DSShaderReader.m */; };
 /* End PBXBuildFile section */
 
@@ -227,6 +235,11 @@
 		97987F6914C3836A00BCD73D /* DSTexture.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSTexture.m; path = DaisyCore/SceneManagement/DSTexture.m; sourceTree = SOURCE_ROOT; };
 		97A3F7A214F2FB9D00F70626 /* DSParametricSurface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricSurface.h; sourceTree = "<group>"; };
 		97A3F7A314F2FB9D00F70626 /* DSParametricSurface.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricSurface.m; sourceTree = "<group>"; };
+		97A66B1F15F2442F0059C11B /* Dice_Large_OBJ_NRM.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Dice_Large_OBJ_NRM.png; sourceTree = "<group>"; };
+		97A66B2115F3B9800059C11B /* earth_nasa.mtl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = earth_nasa.mtl; sourceTree = "<group>"; };
+		97A66B2215F3B9800059C11B /* earth_nasa.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = earth_nasa.obj; sourceTree = "<group>"; };
+		97A66B2515F3B9AA0059C11B /* earthTextureNASA_NRM.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = earthTextureNASA_NRM.png; sourceTree = "<group>"; };
+		97A66B2615F3B9AA0059C11B /* earthTextureNASA.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = earthTextureNASA.png; sourceTree = "<group>"; };
 		97A6CEF615726FB100CB0B82 /* DSStack.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSStack.h; sourceTree = "<group>"; };
 		97A6CEF715726FB100CB0B82 /* DSStack.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSStack.m; sourceTree = "<group>"; };
 		97A6CEF91572C30200CB0B82 /* DSCamera_New.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSCamera_New.h; path = DaisyCore/SceneManagement/DSCamera_New.h; sourceTree = SOURCE_ROOT; };
@@ -274,6 +287,11 @@
 		97DFEA3A14BA418C009E03BC /* Daisy_Engine-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Daisy_Engine-Prefix.pch"; path = "../Daisy_Engine-Prefix.pch"; sourceTree = "<group>"; };
 		97DFEA3B14BA418C009E03BC /* DSAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DSAppDelegate.h; sourceTree = "<group>"; };
 		97DFEA3C14BA418C009E03BC /* DSAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DSAppDelegate.m; sourceTree = "<group>"; };
+		97E350EC15EC0BF100FDB98D /* DSVertexColorEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSVertexColorEffect.h; sourceTree = "<group>"; };
+		97E350ED15EC0BF100FDB98D /* DSVertexColorEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSVertexColorEffect.m; sourceTree = "<group>"; };
+		97E350F015EC0C0400FDB98D /* DSTextureEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSTextureEffect.h; sourceTree = "<group>"; };
+		97E350F115EC0C0400FDB98D /* DSTextureEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSTextureEffect.m; sourceTree = "<group>"; };
+		97E350F315EC1A8300FDB98D /* Dice_Large_NRM.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Dice_Large_NRM.png; sourceTree = "<group>"; };
 		97E79D8C15251870002EC37F /* SimpleLighting.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SimpleLighting.glsl; sourceTree = "<group>"; };
 		97E7E54C14E7DE1400A315F1 /* DSShaderReader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSShaderReader.h; sourceTree = "<group>"; };
 		97E7E54D14E7DE1400A315F1 /* DSShaderReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSShaderReader.m; sourceTree = "<group>"; };
@@ -347,6 +365,10 @@
 		973E45FB15D94B8500E5C4FF /* Textures */ = {
 			isa = PBXGroup;
 			children = (
+				97A66B2515F3B9AA0059C11B /* earthTextureNASA_NRM.png */,
+				97A66B2615F3B9AA0059C11B /* earthTextureNASA.png */,
+				97A66B1F15F2442F0059C11B /* Dice_Large_OBJ_NRM.png */,
+				97E350F315EC1A8300FDB98D /* Dice_Large_NRM.png */,
 				97BAD2A115E3873F00EC9FA6 /* Dice_Large.png */,
 				97CFA1EC14DD612200B7D058 /* Dice.png */,
 				97E9C991153CB16F00EA749C /* Grid16.pvr */,
@@ -363,6 +385,8 @@
 		973E45FC15D94B8C00E5C4FF /* 3DModels */ = {
 			isa = PBXGroup;
 			children = (
+				97A66B2115F3B9800059C11B /* earth_nasa.mtl */,
+				97A66B2215F3B9800059C11B /* earth_nasa.obj */,
 				977BFB4315E69E0C0037C852 /* sfera.obj */,
 				97CFA1ED14DD612200B7D058 /* dado.mtl */,
 				97CFA1EF14DD612200B7D058 /* SimpleCube.obj */,
@@ -557,6 +581,10 @@
 				97B2082615EABF1600DD8CB9 /* DSPlanarShadowEffect.m */,
 				97B2082815EABF2C00DD8CB9 /* DSProjectedTextureEffect.h */,
 				97B2082915EABF2C00DD8CB9 /* DSProjectedTextureEffect.m */,
+				97E350F015EC0C0400FDB98D /* DSTextureEffect.h */,
+				97E350F115EC0C0400FDB98D /* DSTextureEffect.m */,
+				97E350EC15EC0BF100FDB98D /* DSVertexColorEffect.h */,
+				97E350ED15EC0BF100FDB98D /* DSVertexColorEffect.m */,
 			);
 			path = Effects;
 			sourceTree = "<group>";
@@ -724,6 +752,12 @@
 				971D85C615E63C8500A1D751 /* micronapalmv2.obj in Resources */,
 				971D85C815E63C8500A1D751 /* Sphere.obj in Resources */,
 				977BFB4415E69E0C0037C852 /* sfera.obj in Resources */,
+				97E350F415EC1A8300FDB98D /* Dice_Large_NRM.png in Resources */,
+				97A66B2015F2442F0059C11B /* Dice_Large_OBJ_NRM.png in Resources */,
+				97A66B2315F3B9800059C11B /* earth_nasa.mtl in Resources */,
+				97A66B2415F3B9800059C11B /* earth_nasa.obj in Resources */,
+				97A66B2715F3B9AA0059C11B /* earthTextureNASA_NRM.png in Resources */,
+				97A66B2815F3B9AA0059C11B /* earthTextureNASA.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -825,6 +859,8 @@
 				97B2082415EABF0700DD8CB9 /* DSPlanarReflectionEffect.m in Sources */,
 				97B2082715EABF1600DD8CB9 /* DSPlanarShadowEffect.m in Sources */,
 				97B2082A15EABF2D00DD8CB9 /* DSProjectedTextureEffect.m in Sources */,
+				97E350EE15EC0BF100FDB98D /* DSVertexColorEffect.m in Sources */,
+				97E350F215EC0C0400FDB98D /* DSTextureEffect.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

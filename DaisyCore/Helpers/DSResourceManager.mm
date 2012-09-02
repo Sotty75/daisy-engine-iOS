@@ -25,7 +25,17 @@
         m_textureDescription.Size.x = CGImageGetWidth(cgImage);
         m_textureDescription.Size.y = CGImageGetHeight(cgImage);
         
-        bool hasAlpha = CGImageGetAlphaInfo(cgImage) != kCGImageAlphaNone;
+        CGImageAlphaInfo test = CGImageGetAlphaInfo(cgImage);
+
+        bool hasAlpha = YES;
+        
+        if (test == kCGImageAlphaNone
+            || test == kCGImageAlphaNoneSkipFirst
+            || test == kCGImageAlphaNoneSkipLast)
+        {
+            hasAlpha = NO;
+        }
+
         CGColorSpaceRef colorSpace = CGImageGetColorSpace(cgImage);
         
         switch (CGColorSpaceGetModel(colorSpace))

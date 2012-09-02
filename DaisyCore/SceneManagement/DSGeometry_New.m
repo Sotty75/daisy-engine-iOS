@@ -19,7 +19,7 @@
 @synthesize InterleavedArray = m_interleavedArray;
 @synthesize IndexesArraySize = m_indexesArraySize;
 @synthesize InterleavedArraySize = m_interleavedArraySize;
-@synthesize ElementsCount = m_elementsCount;
+@synthesize VertexCount = m_vertexCount;
 @synthesize Stride = m_stride;
 @synthesize NormalOffset = m_normalOffset;
 @synthesize TextureOffset = m_textureOffset;
@@ -42,7 +42,7 @@
         self.InterleavedArray = NULL;
         self.IndexesArraySize = 0;
         self.InterleavedArraySize = 0;
-        self.ElementsCount = 0;
+        self.VertexCount = 0;
         self.Stride = 0;
         self.NormalOffset = 0;
         self.TextureOffset = 0;
@@ -80,7 +80,7 @@
         GLushort floatsPerElement = [self calculateOffsetsByFormat:format];
         
         self.InterleavedArraySize = floatsPerElement * elmCount;
-        self.ElementsCount = elmCount;
+        self.VertexCount = elmCount;
         self.Stride = floatsPerElement * sizeof(GLfloat);
         
         // Populate the vertices array
@@ -99,7 +99,7 @@
         self.Lights = [[NSMutableArray alloc] init];
 
         self.ModelBound = [[DSSphereBoundingVolume alloc] initWithCenter:GLKVector3Make(0, 0, 0) andRadius:1];
-        [self.ModelBound computeFromData:self.InterleavedArray withElementsCount:self.ElementsCount usingFormat:self.GeometryFormat];
+        [self.ModelBound computeFromData:self.InterleavedArray withElementsCount:self.VertexCount usingFormat:self.GeometryFormat];
         
         //...initialize GPU cache data
         self.IsCachingEnabled = NO;
@@ -112,7 +112,7 @@
     return self;
 }
 
-- (id) initWithArray:(GLfloat *)array withIndexes:(GLuint*)indexes elementsCount:(GLuint)elmCount indexesCount:(GLuint)idxCount usingGeometryFormat:(DSGeometryFormat)format usingGeometryType:(DSGeometryType)type
+- (id) initWithArray:(GLfloat *)array withIndexes:(GLuint*)indexes vertexCount:(GLuint)elmCount indexesCount:(GLuint)idxCount usingGeometryFormat:(DSGeometryFormat)format usingGeometryType:(DSGeometryType)type
 {
     if (self = [super init])
     {
@@ -123,7 +123,7 @@
                 
         self.InterleavedArraySize = floatsPerElement * elmCount;
         self.IndexesArraySize = idxCount;
-        self.ElementsCount = elmCount;
+        self.VertexCount = elmCount;
         self.Stride = floatsPerElement * sizeof(GLfloat);
         
         // Populate the vertices array
@@ -144,7 +144,7 @@
         self.Lights = [[NSMutableArray alloc] init];
         
         self.ModelBound = [[DSSphereBoundingVolume alloc] initWithCenter:GLKVector3Make(0, 0, 0) andRadius:1];
-        [self.ModelBound computeFromData:self.InterleavedArray withElementsCount:self.ElementsCount usingFormat:self.GeometryFormat];
+        [self.ModelBound computeFromData:self.InterleavedArray withElementsCount:self.VertexCount usingFormat:self.GeometryFormat];
         
         //...initialize GPU cache data
         self.IsCachingEnabled = NO;
@@ -181,7 +181,7 @@
 {
     if (self.InterleavedArray != NULL)
     {
-        [self.ModelBound computeFromData:self.InterleavedArray withElementsCount:self.ElementsCount usingFormat:self.GeometryFormat];
+        [self.ModelBound computeFromData:self.InterleavedArray withElementsCount:self.VertexCount usingFormat:self.GeometryFormat];
     }
     
     return;

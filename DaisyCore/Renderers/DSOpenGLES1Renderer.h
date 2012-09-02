@@ -22,6 +22,4 @@
     GLuint m_stencilRenderBuffer;
 }
 
-
-
 @end

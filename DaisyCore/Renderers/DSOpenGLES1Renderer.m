@@ -17,6 +17,8 @@
 #import "DSCullState.h"
 #import "DSShadingState.h"
 #import "DSTriMEsh.h"
+#import "DSTextureEffect.h"
+#import "DSBumpMapEffect.h"
 
 @implementation DSOpenGLES1Renderer
 
@@ -65,7 +67,7 @@
 
     //...rebind the color buffer as current render buffer (it was replaced by the depth buffer
     glBindRenderbufferOES(GL_RENDERBUFFER_OES, m_colorRenderBuffer);
-    
+        
     return;
 }
 
@@ -562,13 +564,24 @@
             // Textures UVs Caching Logic
             if (m_geometry.Effect != NULL)
             {
-                for (int i = 0; i < [m_geometry.Effect.Textures count]; i++)
+                // Depending on the effect type
+                // we will have different initialization codes
+                
+                switch (m_geometry.Effect.Type)
                 {
-                    glGenBuffers(1, &(m_geometry.Effect->m_textureVBOs[i]));
-                    glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[i]);
-                    GLfloat* textureArrayPointer = [[m_geometry.Effect.TexturesUVs objectAtIndex:i] pointerValue];
-                    GLint textureArraySize = [[m_geometry.Effect.TexturesUVsArraySize objectAtIndex:i] intValue];
-                    glBufferData(GL_ARRAY_BUFFER, textureArraySize * sizeof(GLfloat), textureArrayPointer, bufferingMode);
+                    case DS_EFFECT_TEXTURE:
+                        for (int i = 0; i < [m_geometry.Effect.Textures count]; i++)
+                        {
+                            glGenBuffers(1, &(m_geometry.Effect->m_textureVBOs[i]));
+                            glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[i]);
+                            GLfloat* textureArrayPointer = [[m_geometry.Effect.TexturesUVs objectAtIndex:i] pointerValue];
+                            GLint textureArraySize = [[m_geometry.Effect.TexturesUVsArraySize objectAtIndex:i] intValue];
+                            glBufferData(GL_ARRAY_BUFFER, textureArraySize * sizeof(GLfloat), textureArrayPointer, bufferingMode);
+                        }
+                        break;
+                        
+                    default:
+                        break;
                 }
             }
             
@@ -585,11 +598,11 @@
 
                 if (m_localEffect->m_colorRGBAs != NULL)
                 {
-                    glBufferData(GL_ARRAY_BUFFER, m_localEffect.ColorsArraySize*sizeof(GLfloat), &m_localEffect->m_colorRGBAs, bufferingMode);
+                    glBufferData(GL_ARRAY_BUFFER, m_localEffect.ColorsArraySize*sizeof(GLfloat), &(m_localEffect->m_colorRGBAs[0]), bufferingMode);
                 }
                 else
                 {
-                    glBufferData(GL_ARRAY_BUFFER, m_localEffect.ColorsArraySize*sizeof(GLfloat), &m_localEffect->m_colorRGBs, bufferingMode);
+                    glBufferData(GL_ARRAY_BUFFER, m_localEffect.ColorsArraySize*sizeof(GLfloat), &(m_localEffect->m_colorRGBs[0]), bufferingMode);
                 }
             }
    
@@ -650,8 +663,8 @@
 {
     if (m_localEffect->m_colorRGBAs != NULL)
     {
-        
         glEnableClientState(GL_COLOR_ARRAY);
+        glEnable(GL_COLOR_MATERIAL);
         
         if (m_geometry.IsCachingEnabled)
         {
@@ -671,6 +684,7 @@
     if (m_localEffect->m_colorRGBs != NULL)
     {
         glEnableClientState(GL_COLOR_ARRAY);
+        glEnable(GL_COLOR_MATERIAL);
 
         if (m_geometry.IsCachingEnabled)
         {
@@ -717,8 +731,7 @@
         glGenTextures(1, &(texture->m_textureBufferName));
         glActiveTexture(texUnitId);
         glEnable(GL_TEXTURE_2D);
-        glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
-        [self setTextureUnitEnvironment];
+        glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);        
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
         glGenerateMipmap(GL_TEXTURE_2D);
     }
@@ -727,8 +740,10 @@
         glActiveTexture(texUnitId);
         glEnable(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
-        [self setTextureUnitEnvironment];
     }
+
+    [self setTextureParameters:texture];
+    [self setTextureEnvironment:texture];
     
     // Temporary...To be modified when setting separately the texture coordinates array per each texture unit...
     if (m_geometry.IsCachingEnabled)
@@ -747,6 +762,8 @@
 
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
+    glActiveTexture(GL_TEXTURE + texUnit);
+    glDisable(GL_TEXTURE_2D);
     glDisableClientState(GL_TEXTURE_COORD_ARRAY);
     return;
 }
@@ -803,13 +820,599 @@
     return;
 }
 
-- (void) setTextureUnitEnvironment
+
+#pragma mark -
+#pragma mark Effects Implementation
+
+//...draw effects methods - pure virtual
+- (void) drawBumpMap
 {
-    glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, GL_TRUE);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    if (m_allowGlobalState)
+        [self setGlobalState:m_geometry.States];
+
+    [self enableVertices];
+    
+    if (m_allowNormals
+        && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN
+            || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
+        [self enableNormals];
+    
+    if (m_allowWorldTransform)
+        [self setWorldTransformation];
+    else
+        [self setScreenTransformation];
+    
+    if (m_allowColors && m_localEffect != nil)
+    {
+        if (m_localEffect->m_colorRGBAs != NULL)
+            [self enableColorRGBAs];
+    }
+    
+    glDisable(GL_COLOR_MATERIAL);
+    
+    GLKVector3 worldSpaceLightLocation = [((DSBumpMapEffect*)m_localEffect).Light getLocation];
+
+    bool isInverted;
+    GLKMatrix3 inverseModelMatrix = GLKMatrix3Invert([m_geometry.WorldTransform getRotateTransform], &isInverted);
+    GLKVector3 objectSpaceLightLocation = GLKMatrix3MultiplyVector3(inverseModelMatrix, worldSpaceLightLocation);
+        
+    if (isInverted)
+    {
+        //Loop through vertices, calculate the tangent space transform of the light vector
+        DSTriMesh * trimeshPointer = (DSTriMesh*) m_geometry;
+        GLuint strideByFloat = m_geometry.Stride / sizeof(GLfloat);
+        
+        for(int i=0; i < m_geometry.VertexCount; i++)
+        {
+            GLKVector3 lightVector = GLKVector3Make(objectSpaceLightLocation.x - m_geometry->m_interleavedArray[strideByFloat*i+0],
+                                                    objectSpaceLightLocation.y - m_geometry->m_interleavedArray[strideByFloat*i+1],
+                                                    objectSpaceLightLocation.z - m_geometry->m_interleavedArray[strideByFloat*i+2]);
+            
+            lightVector = GLKVector3Add(lightVector, GLKVector3Make(1, 1, 1));
+            lightVector = GLKVector3MultiplyScalar(lightVector, 0.5);
+            
+            GLfloat tangent_w = trimeshPointer->m_tangentArray[4*i+3];
+            
+            GLKVector3 tangent = GLKVector3Make(trimeshPointer->m_tangentArray[4*i+0],
+                                                trimeshPointer->m_tangentArray[4*i+1],
+                                                trimeshPointer->m_tangentArray[4*i+2]);
+            
+            GLKVector3 normal = GLKVector3Make(m_geometry->m_interleavedArray[strideByFloat*i+3],
+                                               m_geometry->m_interleavedArray[strideByFloat*i+4],
+                                               m_geometry->m_interleavedArray[strideByFloat*i+5]);
+                                               
+            GLKVector3 binormal = GLKVector3MultiplyScalar(GLKVector3CrossProduct(normal, tangent), tangent_w);
+                        
+            
+            //Calculate tangent space light vector
+            GLKVector3 tangentSpaceLightVector = GLKVector3Normalize(GLKVector3Make(GLKVector3DotProduct(lightVector, tangent),
+                                                                                    GLKVector3DotProduct(lightVector, binormal),
+                                                                                    GLKVector3DotProduct(lightVector, normal)));
+            m_localEffect->m_colorRGBAs[4*i+0] = tangentSpaceLightVector.x;
+            m_localEffect->m_colorRGBAs[4*i+1] = tangentSpaceLightVector.y;
+            m_localEffect->m_colorRGBAs[4*i+2] = tangentSpaceLightVector.z;
+            m_localEffect->m_colorRGBAs[4*i+3] = 0;
+        }
+        
+        glBufferSubData(GL_ARRAY_BUFFER, 0, m_localEffect.ColorsArraySize*sizeof(GLfloat), m_localEffect->m_colorRGBAs);
+    }
+    
+    //Bind normal map to texture unit 0
+    DSTexture *normalMap = [m_localEffect.Textures objectAtIndex:0];
+
+    glActiveTexture(GL_TEXTURE0);
+    glEnable(GL_TEXTURE_2D);
+    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+
+    if (normalMap.IsTextureBuffered == NO)
+    {
+        normalMap.IsTextureBuffered = YES;
+        
+        glGenTextures(1, &(normalMap->m_textureBufferName));
+        glBindTexture(GL_TEXTURE_2D, normalMap->m_textureBufferName);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, normalMap->m_textureWidth, normalMap->m_textureHeight, 0, GL_RGBA,
+                     GL_UNSIGNED_BYTE, normalMap->m_textureData);
+        glGenerateMipmap(GL_TEXTURE_2D);
+    }
+    else
+        glBindTexture(GL_TEXTURE_2D, normalMap->m_textureBufferName);
+    
+    if (m_geometry.IsCachingEnabled)
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_textureVBOs[0]);
+        glTexCoordPointer(2, GL_FLOAT, 0, 0);
+    }
+    else
+    {
+        GLfloat* normalMapArrayPointer = [[m_localEffect.TexturesUVs objectAtIndex:0] pointerValue];
+        glTexCoordPointer(2, GL_FLOAT, 0, normalMapArrayPointer);
+    }
+    
+    [self setTextureParameters:normalMap];
+    [self setTextureEnvironment:normalMap];
+    
+    [self drawElements];
+  
+    DSTexture *decal = [m_localEffect.Textures objectAtIndex:1];
+    glActiveTexture(GL_TEXTURE0);
+    glEnable(GL_TEXTURE_2D);
+    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    
+    if (decal.IsTextureBuffered == NO)
+    {
+        decal.IsTextureBuffered = YES;
+        glGenTextures(1, &(decal->m_textureBufferName));
+        glBindTexture(GL_TEXTURE_2D, decal->m_textureBufferName);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, decal->m_textureWidth, decal->m_textureHeight, 0, GL_RGBA,
+                     GL_UNSIGNED_BYTE, decal->m_textureData);
+        glGenerateMipmap(GL_TEXTURE_2D);
+    }
+    else
+        glBindTexture(GL_TEXTURE_2D, decal->m_textureBufferName);
+    
+    [self setTextureParameters:decal];
+    [self setTextureEnvironment:decal];
+    
+    if (m_geometry.IsCachingEnabled)
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_textureVBOs[1]);
+        glTexCoordPointer(2, GL_FLOAT, 0, 0);
+    }
+    else
+    {
+        GLfloat* decalArrayPointer = [[m_localEffect.TexturesUVs objectAtIndex:1] pointerValue];
+        glTexCoordPointer(2, GL_FLOAT, 0, decalArrayPointer);
+    }
+    
+    glBlendFunc(GL_DST_COLOR, GL_SRC_COLOR);
+    glEnable(GL_BLEND);
+    
+    [self drawElements];
+    
+    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+    
+    if (m_allowColors && m_localEffect != nil)
+    {
+        if (m_localEffect->m_colorRGBAs != NULL)
+            [self disableColorRGBAs];
+    }
+        
+    if (m_allowWorldTransform)
+        [self restoreWorldTransformation];
+    else
+        [self restoreScreenTransformation];
+    
+    [self disableVertices];
+    
+    if (m_allowNormals
+        && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN
+            || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
+        [self disableNormals];
+    
+    return;
+}
+
+- (void) drawEnvironmentMap { return; }
+
+- (void) drawGlossMap { return; }
+
+- (void) drawPlanarReflection { return; }
+
+- (void) drawPlanarShadow { return; }
+
+- (void) drawProjectedTexture { return; }
+
+#pragma mark -
+#pragma mark Helper Methods
+
+- (void) setTextureEnvironment:(DSTexture*)texture
+{
+    switch (texture.Apply)
+    {
+        case DS_TAM_ADD:
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_ADD);
+            break;
+        case DS_TAM_BLEND:
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_BLEND);
+            break;
+        case DS_TAM_COMBINE:
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_COMBINE);
+            break;
+        case DS_TAM_DECAL:
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_DECAL);
+            break;
+        case DS_TAM_MODULATE:
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+            break;
+        case DS_TAM_REPLACE:
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+            break;
+        default:
+            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+            break;
+    }
+    
+    if (texture.Apply == DS_TAM_COMBINE)
+    {
+        switch (texture.CombineFuncRGB)
+        {
+            case DS_TACF_ADD:
+                 glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_ADD);
+                break;
+            case DS_TACF_ADD_SIGNED:
+                 glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_ADD_SIGNED);
+                break;
+            case DS_TACF_DOT3_RGBA:
+                 glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_DOT3_RGBA);
+                break;
+            case DS_TACF_DOT3_RGB:
+                 glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_DOT3_RGB);
+                break;
+            case DS_TACF_INTERPOLATE:
+                 glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_INTERPOLATE);
+                break;
+            case DS_TACF_MODULATE:
+                 glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_MODULATE);
+                break;
+            case DS_TACF_REPLACE:
+                 glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_REPLACE);
+                break;
+            case DS_TACF_SUBTRACT:
+                 glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_SUBTRACT);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_RGB, GL_REPLACE);
+                break;
+        }
+        
+        switch (texture.CombineFuncAlpha) {
+            case DS_TACF_ADD:
+                glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, GL_ADD);
+                break;
+            case DS_TACF_ADD_SIGNED:
+                glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, GL_ADD_SIGNED);
+                break;
+            case DS_TACF_INTERPOLATE:
+                glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, GL_INTERPOLATE);
+                break;
+            case DS_TACF_MODULATE:
+                glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, GL_MODULATE);
+                break;
+            case DS_TACF_REPLACE:
+                glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, GL_REPLACE);
+                break;
+            case DS_TACF_SUBTRACT:
+                glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, GL_SUBTRACT);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_COMBINE_ALPHA, GL_REPLACE);
+                break;
+        }
+        
+        switch (texture.CombineSrc0_RGB)
+        {
+            case DS_TACS_CONSTANT:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_RGB, GL_CONSTANT);
+                break;
+            case DS_TACS_PREVIOUS:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_RGB, GL_PREVIOUS);
+                break;
+            case DS_TACS_PRIMARY_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_RGB, GL_PRIMARY_COLOR);
+                break;
+            case DS_TACS_TEXTURE:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_RGB, GL_TEXTURE);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_RGB, GL_PREVIOUS);
+                break;
+        }
+        
+        switch (texture.CombineSrc1_RGB)
+        {
+            case DS_TACS_CONSTANT:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_RGB, GL_CONSTANT);
+                break;
+            case DS_TACS_PREVIOUS:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_RGB, GL_PREVIOUS);
+                break;
+            case DS_TACS_PRIMARY_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_RGB, GL_PRIMARY_COLOR);
+                break;
+            case DS_TACS_TEXTURE:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_RGB, GL_TEXTURE);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_RGB, GL_PREVIOUS);
+                break;
+        }
+        
+        switch (texture.CombineSrc2_RGB)
+        {
+            case DS_TACS_CONSTANT:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_RGB, GL_CONSTANT);
+                break;
+            case DS_TACS_PREVIOUS:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_RGB, GL_PREVIOUS);
+                break;
+            case DS_TACS_PRIMARY_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_RGB, GL_PRIMARY_COLOR);
+                break;
+            case DS_TACS_TEXTURE:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_RGB, GL_TEXTURE);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_RGB, GL_PREVIOUS);
+                break;
+
+        }
+        
+        switch (texture.CombineSrc0_ALPHA)
+        {
+            case DS_TACS_CONSTANT:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_ALPHA, GL_CONSTANT);
+                break;
+            case DS_TACS_PREVIOUS:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_ALPHA, GL_PREVIOUS);
+                break;
+            case DS_TACS_PRIMARY_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_ALPHA, GL_PRIMARY_COLOR);
+                break;
+            case DS_TACS_TEXTURE:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_ALPHA, GL_TEXTURE);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC0_ALPHA, GL_PREVIOUS);
+                break;
+        }
+        
+        switch (texture.CombineSrc1_ALPHA)
+        {
+            case DS_TACS_CONSTANT:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_ALPHA, GL_CONSTANT);
+                break;
+            case DS_TACS_PREVIOUS:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_ALPHA, GL_PREVIOUS);
+                break;
+            case DS_TACS_PRIMARY_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_ALPHA, GL_PRIMARY_COLOR);
+                break;
+            case DS_TACS_TEXTURE:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_ALPHA, GL_TEXTURE);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC1_ALPHA, GL_PREVIOUS);
+                break;
+        }
+        
+        switch (texture.CombineSrc2_ALPHA)
+        {
+            case DS_TACS_CONSTANT:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_ALPHA, GL_CONSTANT);
+                break;
+            case DS_TACS_PREVIOUS:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_ALPHA, GL_PREVIOUS);
+                break;
+            case DS_TACS_PRIMARY_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_ALPHA, GL_PRIMARY_COLOR);
+                break;
+            case DS_TACS_TEXTURE:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_ALPHA, GL_TEXTURE);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_SRC2_ALPHA, GL_PREVIOUS);
+                break;
+        }
+        
+        switch (texture.CombineOp0_RGB)
+        {
+            case DS_TACO_ONE_MINUS_SRC_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_RGB, GL_ONE_MINUS_SRC_COLOR);
+                break;
+            case DS_TACO_ONE_MINUS_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_RGB, GL_ONE_MINUS_SRC_ALPHA);
+                break;
+            case DS_TACO_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_RGB, GL_SRC_ALPHA);
+                break;
+            case DS_TACO_SRC_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_RGB, GL_SRC_COLOR);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_RGB, GL_ONE_MINUS_SRC_COLOR);
+                break;
+        }
+        
+        switch (texture.CombineOp1_RGB)
+        {
+            case DS_TACO_ONE_MINUS_SRC_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_RGB, GL_ONE_MINUS_SRC_COLOR);
+                break;
+            case DS_TACO_ONE_MINUS_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_RGB, GL_ONE_MINUS_SRC_ALPHA);
+                break;
+            case DS_TACO_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_RGB, GL_SRC_ALPHA);
+                break;
+            case DS_TACO_SRC_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_RGB, GL_SRC_COLOR);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_RGB, GL_ONE_MINUS_SRC_COLOR);
+                break;
+        }
+        
+        switch (texture.CombineOp2_RGB)
+        {
+            case DS_TACO_ONE_MINUS_SRC_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_RGB, GL_ONE_MINUS_SRC_COLOR);
+                break;
+            case DS_TACO_ONE_MINUS_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_RGB, GL_ONE_MINUS_SRC_ALPHA);
+                break;
+            case DS_TACO_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_RGB, GL_SRC_ALPHA);
+                break;
+            case DS_TACO_SRC_COLOR:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_RGB, GL_SRC_COLOR);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_RGB, GL_ONE_MINUS_SRC_COLOR);
+            break;}
+        
+        switch (texture.CombineOp0_ALPHA)
+        {
+            case DS_TACO_ONE_MINUS_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+                break;
+            case DS_TACO_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_ALPHA, GL_SRC_ALPHA);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND0_ALPHA, GL_SRC_ALPHA);
+            break;
+        }
+        
+        switch (texture.CombineOp1_ALPHA)
+        {
+            case DS_TACO_ONE_MINUS_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+                break;
+            case DS_TACO_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_ALPHA, GL_SRC_ALPHA);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND1_ALPHA, GL_SRC_ALPHA);
+                break;
+        }
+        
+        switch (texture.CombineOp2_ALPHA)
+        {
+            case DS_TACO_ONE_MINUS_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+                break;
+            case DS_TACO_SRC_ALPHA:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_ALPHA, GL_SRC_ALPHA);
+                break;
+            default:
+                glTexEnvi(GL_TEXTURE_ENV, GL_OPERAND2_ALPHA, GL_SRC_ALPHA);
+            break;
+        }
+        
+        switch (texture.CombineScale_RGB)
+        {
+            case DS_TACSC_ONE:
+                glTexEnvf(GL_TEXTURE_ENV, GL_RGB_SCALE, 1.0f);
+                break;
+            case DS_TACSC_TWO:
+                glTexEnvf(GL_TEXTURE_ENV, GL_RGB_SCALE, 2.0f);
+                break;
+            case DS_TACSC_FOUR:
+                glTexEnvf(GL_TEXTURE_ENV, GL_RGB_SCALE, 4.0f);
+                break;
+            default:
+                glTexEnvf(GL_TEXTURE_ENV, GL_RGB_SCALE, 1.0f);
+                break;
+        }
+
+        switch (texture.CombineScale_ALPHA)
+        {
+            case DS_TACSC_ONE:
+                glTexEnvf(GL_TEXTURE_ENV, GL_ALPHA_SCALE, 1.0f);
+                break;
+            case DS_TACSC_TWO:
+                glTexEnvf(GL_TEXTURE_ENV, GL_ALPHA_SCALE, 2.0f);
+                break;
+            case DS_TACSC_FOUR:
+                glTexEnvf(GL_TEXTURE_ENV, GL_ALPHA_SCALE, 4.0f);
+                break;
+            default:
+                glTexEnvf(GL_TEXTURE_ENV, GL_ALPHA_SCALE, 1.0f);
+                break;
+        }
+
+    }
+
+    return;
+}
+
+
+- (void) setTextureParameters:(DSTexture*)texture
+{
+    switch (texture.Filter)
+    {
+        case DS_TF_LINEAR:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            break;
+        case DS_TF_NEAREST:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            break;
+        break;
+        default:
+            break;
+    }
+    
+    switch (texture.Mipmap)
+    {
+        case DS_TMM_LINEAR:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            break;
+        case DS_TMM_LINEAR_LINEAR:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+            break;
+        case DS_TMM_LINEAR_NEAREST:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
+            break;
+        case DS_TMM_NEAREST:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            break;
+        case DS_TMM_NEAREST_LINEAR:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_LINEAR);
+            break;
+        case DS_TMM_NEAREST_NEAREST:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
+            break;
+        default:
+            break;
+    }
+    
+    switch (texture.CoordU)
+    {
+        case DS_TCM_CLAMP:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            break;
+        case DS_TCM_MIRRORED_REPEAT:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
+            break;
+        case DS_TCM_CLAMP_EDGE:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            break;
+        case DS_TCM_REPEAT:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+            break;
+        default:
+            break;
+    }
+    
+    switch (texture.CoordV)
+    {
+        case DS_TCM_CLAMP:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            break;
+        case DS_TCM_MIRRORED_REPEAT:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
+            break;
+        case DS_TCM_CLAMP_EDGE:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            break;
+        case DS_TCM_REPEAT:
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+            break;
+        default:
+            break;
+    }
+    
+    return;
 }
 
 @end

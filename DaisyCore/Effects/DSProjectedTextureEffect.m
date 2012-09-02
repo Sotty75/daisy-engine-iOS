@@ -14,7 +14,9 @@
 {
     if (self = [super init])
     {
-        m_drawEffectSelector = @selector(drawProjectedTexture:);
+        m_type = DS_EFFECT_PROJECTED_TEXTURE;
+        
+        m_drawEffectSelector = @selector(drawProjectedTexture);
     }
     
     return self;

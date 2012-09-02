@@ -144,7 +144,7 @@
         m_node = node;
         m_globalEffect = node.Effect;
         
-        [m_globalEffect drawWithRenderer:self];
+        [m_globalEffect drawEffectWithRenderer:self];
         
         m_node = nil;
         m_globalEffect = nil;
@@ -159,15 +159,19 @@
 {
     if (!m_drawDeferred) 
     {
+        [self updateCameraPosition];
+        
         m_geometry = geometry;
         m_localEffect = geometry.Effect;
         
         if (m_localEffect != nil)
         {
-            [m_localEffect drawWithRenderer:self];
+            [m_localEffect drawEffectWithRenderer:self];
         }
-        
-        [self drawPrimitive];
+        else
+        {
+            [self drawPrimitive];
+        }
         
         m_localEffect = nil;
         m_geometry = nil;
@@ -181,7 +185,7 @@
 // ...drawPrimitive method, implemented in the inheriting classes
 - (void) drawPrimitive
 {
-    [self updateCameraPosition];
+    
     
     if (m_allowGlobalState)
         [self setGlobalState:m_geometry.States];
@@ -386,7 +390,6 @@
     }
 }
 
-
 #pragma mark -
 #pragma marks Renderer Stubbed Methods
 
@@ -422,7 +425,8 @@
 - (void) restoreWorldTransformation { return; }
 - (void) restoreScreenTransformation { return; }
 - (void) drawElements { return; }
-- (void) setTextureUnitEnvironment { return; }
+- (void) setTextureEnvironment:(DSTexture*)texture { return; }
+- (void) setTextureParameters:(DSTexture *)texture { return; }
 - (void) getTextureUnitWithInt:(int)unitNumber { return; }
 
 //...draw effects methods - pure virtual

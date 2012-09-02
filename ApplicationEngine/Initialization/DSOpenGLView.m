@@ -8,7 +8,7 @@
 
 #import "DSOpenGLView.h"
 
-const BOOL ForceES1 = NO;
+const BOOL ForceES1 = YES;
 
 @implementation DSOpenGLView
 

@@ -194,7 +194,8 @@
 - (void) drawElements;
 
 //...texture units setup methods
-- (void) setTextureUnitEnvironment;
+- (void) setTextureEnvironment:(DSTexture*)texture;
+- (void) setTextureParameters:(DSTexture *)texture;
 - (void) getTextureUnitWithInt:(int)unitNumber;
 
 

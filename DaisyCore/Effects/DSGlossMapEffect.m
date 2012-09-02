@@ -14,7 +14,9 @@
 {
     if (self = [super init])
     {
-        m_drawEffectSelector = @selector(drawGlossMap:);
+        m_type = DS_EFFECT_GLOSS_MAP;
+        
+        m_drawEffectSelector = @selector(drawGlossMap);
     }
     
     return self;

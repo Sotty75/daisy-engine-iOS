@@ -18,14 +18,15 @@
     GLuint m_frameBuffer;
     GLuint m_colorRenderBuffer;
     GLuint m_depthstencilRenderBuffer;
-    
-    //...for compatibility with the simulator
-    GLuint m_depthRenderBuffer;
-    GLuint m_stencilRenderBuffer;
+        
+    //...helper geometries
+    GLuint m_normalizationCubeMap;
     
     DSShaderManager *m_shaderManager;
     DSStack *m_matrixStack;
     DSTransformation *m_currentTransform;
 }
+
+- (void) calculateNormalizationCubeMap;
 
 @end

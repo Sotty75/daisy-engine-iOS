@@ -230,6 +230,16 @@
     [m_lightsList removeAllObjects];
 }
 
+//...rendering camera
+- (void) setEffect:(DSEffect *)effect
+{
+    if (m_effect != nil)
+        [m_effect release];
+
+    [effect retain];
+    m_effect = effect;
+}
+
 #pragma mark -
 #pragma mark Render State Update Methods
 
