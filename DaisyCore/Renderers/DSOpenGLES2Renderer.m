@@ -798,6 +798,8 @@
 //...draw effects methods - pure virtual
 - (void) drawBumpMap
 {
+    [self drawPrimitive];
+    
     // if effect is not cached (textures and so on)
     // cache it
     

@@ -72,7 +72,7 @@
                                                                      usingFormat:DS_FORMAT_PNG];
                                     
     diceBumpMap.Light = m_light;
-    [m_dice setEffect:diceBumpMap];
+    //[m_dice setEffect:diceBumpMap];
     
     [diceBumpMap release];
     

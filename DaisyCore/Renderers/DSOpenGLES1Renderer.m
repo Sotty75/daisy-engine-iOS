@@ -969,6 +969,12 @@
     
     [self drawElements];
     
+    glActiveTexture(GL_TEXTURE1);
+    glDisable(GL_TEXTURE_2D);
+
+    glActiveTexture(GL_TEXTURE0);
+    glDisable(GL_TEXTURE_2D);
+    
     glDisableClientState(GL_TEXTURE_COORD_ARRAY);
     
     if (m_allowColors && m_localEffect != nil)

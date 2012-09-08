@@ -1,0 +1,66 @@
+//
+//  DSEffect.h
+//  Chapter6
+//
+//  Created by Luca Paolo Sotgiu on 5/23/12.
+//  Copyright (c) 2012 Sotty Systems. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+#import <GLKit/GLKit.h>
+#import "DSObject.h"
+#import "DSRenderer.h"
+#import "DSTexture.h"
+
+typedef enum tag_DS_EFFECT_TYPE
+{
+    DS_EFFECT_TEXTURE,
+    DS_EFFECT_VERTEX_COLOR,
+    DS_EFFECT_BUMP_MAPPING,
+    DS_EFFECT_ENVIRONMENT_MAP,
+    DS_EFFECT_GLOSS_MAP,
+    DS_EFFECT_PLANAR_REFLECTION,
+    DS_EFFECT_PLANAR_SHADOW,
+    DS_EFFECT_PROJECTED_TEXTURE,
+    DS_EFFECT_QUANTITY,
+    DS_EFFECT_UNKNOWN
+}
+DS_EFFECT_TYPE;
+
+@interface DSEffect : DSObject
+{
+    DS_EFFECT_TYPE m_type;
+    GLboolean m_isReady;
+    
+    GLuint m_colorsArraySize;
+    NSMutableArray* m_textures;               // Array of texture objects
+    NSMutableArray* m_texturesUVs;            // Array of (GLfloat*) arrays....each texture may have its own set of UV coordinates.
+    NSMutableArray* m_texturesUvsArraysSize;  // For each UV array, we need to know the number of coordinates
+                                              // (required for cloning by memcpy)
+    SEL m_drawEffectSelector;
+
+@public
+    GLuint m_colorsArrayVBO;
+    GLuint* m_textureVBOs;
+    GLfloat* m_colorRGBs;
+    GLfloat* m_colorRGBAs;
+}
+
+@property (nonatomic, readwrite) GLboolean IsReady;
+@property (nonatomic, readwrite) DS_EFFECT_TYPE Type;
+@property (nonatomic, readwrite) GLuint ColorsArraySize;
+@property (nonatomic, retain) NSMutableArray* Textures;
+@property (nonatomic, retain) NSMutableArray* TexturesUVs;
+@property (nonatomic, retain) NSMutableArray* TexturesUVsArraySize;
+
+- (id) init;
+- (id) initWithEffect:(DSEffect*)sourceEffect;
+
+// ...maybe we will have to add a reference to the renderer to call the draw function from the renderer to render this objcet.
+- (void) drawEffectWithRenderer:(DSRenderer*)renderer;
+- (DSEffect*) clone;
+
+- (void) addTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize;
+
+
+@end
