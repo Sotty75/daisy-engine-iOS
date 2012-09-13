@@ -24,6 +24,7 @@
 @class DSCullState;
 @class DSShadingState;
 @class DSTexture;
+@class DSProgramShader;
 
 @interface DSRenderer : DSObject
 {
@@ -46,6 +47,7 @@
     DSNode* m_node;
     DSGeometry_New* m_geometry;
     DSEffect* m_localEffect;
+    DSProgramShader* m_localShader;
     DSEffect* m_globalEffect;
     GLboolean m_drawDeferred;
     GLint m_deferredQuantity;
@@ -70,6 +72,7 @@
 
 @property (nonatomic, retain) DSCamera_New *Camera;
 @property (nonatomic, retain) DSEffect *LocalEffect;
+@property (nonatomic, retain) DSProgramShader *LocalShader;
 @property (nonatomic, retain) DSGeometry_New *Geometry;
 
 //..draw primitive flags properties
@@ -173,6 +176,9 @@
 - (void) drawPlanarReflection;
 - (void) drawPlanarShadow;
 - (void) drawProjectedTexture;
+
+//...draw shaders methods - pure virtual
+- (void) drawShader;
 
 //...pipeline - pure virtual methods...//
 - (void) enableLight:(DSLight_New*)light withId:(int)i;

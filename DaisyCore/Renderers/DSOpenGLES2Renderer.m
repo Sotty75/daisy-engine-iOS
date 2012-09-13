@@ -84,7 +84,6 @@
     //...Normalization Cube Map
     [self calculateNormalizationCubeMap];
 
-    
     return;
 }
 
@@ -335,15 +334,15 @@
 
 - (void) setMaterialState:(DSMaterialState*)state
 {
-    glVertexAttrib3f(m_shaderManager.Attributes.MaterialAmbientColor,
+    glVertexAttrib3f(m_localShader.Attributes.MaterialAmbientColor,
                      state.AmbientColor.x, state.AmbientColor.y, state.AmbientColor.z);
-    glVertexAttrib3f(m_shaderManager.Attributes.MaterialSpecularColor,
+    glVertexAttrib3f(m_localShader.Attributes.MaterialSpecularColor,
                      state.SpecularColor.x, state.SpecularColor.y, state.SpecularColor.z);
-    glVertexAttrib3f(m_shaderManager.Attributes.MaterialEmissiveColor,
+    glVertexAttrib3f(m_localShader.Attributes.MaterialEmissiveColor,
                      state.EmissiveColor.x, state.EmissiveColor.y, state.EmissiveColor.z);
-    glVertexAttrib3f(m_shaderManager.Attributes.MaterialDiffuseColor,
+    glVertexAttrib3f(m_localShader.Attributes.MaterialDiffuseColor,
                      state.DiffuseColor.x, state.DiffuseColor.y, state.DiffuseColor.z);
-    glVertexAttrib1f(m_shaderManager.Attributes.MaterialShininess, state.Shininess);
+    glVertexAttrib1f(m_localShader.Attributes.MaterialShininess, state.Shininess);
     
     return;
 }
@@ -511,7 +510,7 @@
 - (void) updateFrustumTransform
 {
     GLKMatrix4 projection = GLKMatrix4MakeFrustum(self.Camera.RMin, self.Camera.RMax, self.Camera.UMin, self.Camera.UMax, self.Camera.DMin, self.Camera.DMax);
-    glUniformMatrix4fv(m_shaderManager.Uniforms.Projection, 1, 0, projection.m);
+    glUniformMatrix4fv(m_localShader.Uniforms.Projection, 1, 0, projection.m);
     
     return;
 }
@@ -520,8 +519,8 @@
 - (void) updateCameraPosition
 {
     [m_currentTransform makeFromHomogeneousMatrix:m_camera.LookAtMatrix];
-    glUniformMatrix4fv(m_shaderManager.Uniforms.ModelView, 1, 0, m_camera.LookAtMatrix.m);;
-    glUniformMatrix3fv(m_shaderManager.Uniforms.NormalMatrix, 1, 0, GLKMatrix4GetMatrix3(m_camera.LookAtMatrix).m);
+    glUniformMatrix4fv(m_localShader.Uniforms.ModelView, 1, 0, m_camera.LookAtMatrix.m);;
+    glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, GLKMatrix4GetMatrix3(m_camera.LookAtMatrix).m);
     
     return;
 }
@@ -538,17 +537,17 @@
     // our basic shader.
     
     // Enable light calculation
-    glUniform1i(m_shaderManager.Uniforms.IsLightingEnabled, 1);
+    glUniform1i(m_localShader.Uniforms.LightsEnabled, 1);
     
     // Set loght Position
-    glUniform3fv(m_shaderManager.Uniforms.LightPosition, 1, ([light getLocation]).v);
+    glUniform3fv(m_localShader.Uniforms.LightPosition, 1, ([light getLocation]).v);
     
     return;
 }
 - (void) disableLight:(DSLight_New*)light withId:(int)i
 {
     // Disable light calculation
-    glUniform1i(m_shaderManager.Uniforms.IsLightingEnabled, 0);
+    glUniform1i(m_localShader.Uniforms.LightsEnabled, 0);
     
     return;
 }
@@ -632,13 +631,13 @@
             glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
             glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
         }
-        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexPosition);
-        glVertexAttribPointer(m_shaderManager.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
+        glEnableVertexAttribArray(m_localShader.Attributes.VertexPosition);
+        glVertexAttribPointer(m_localShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
     }
     else
     {
-        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexPosition);
-        glVertexAttribPointer(m_shaderManager.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, m_geometry->m_interleavedArray);
+        glEnableVertexAttribArray(m_localShader.Attributes.VertexPosition);
+        glVertexAttribPointer(m_localShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, m_geometry->m_interleavedArray);
     }
     
     return;
@@ -646,7 +645,7 @@
 
 - (void) disableVertices
 {
-    glDisableVertexAttribArray(m_shaderManager.Attributes.VertexPosition);
+    glDisableVertexAttribArray(m_localShader.Attributes.VertexPosition);
     return;
 }
 
@@ -655,17 +654,17 @@
     if (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT)
     {
         // not required...
-        glEnableVertexAttribArray(m_shaderManager.Attributes.VertexNormal);
+        glEnableVertexAttribArray(m_localShader.Attributes.VertexNormal);
         
         if (m_geometry.IsCachingEnabled)
         {
             const GLvoid* normalOffset = (const GLvoid*)(m_geometry.NormalOffset);
             glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-            glVertexAttribPointer(m_shaderManager.Attributes.VertexNormal, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, normalOffset);
+            glVertexAttribPointer(m_localShader.Attributes.VertexNormal, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, normalOffset);
         }
         else
         {
-            glVertexAttribPointer(m_shaderManager.Attributes.VertexNormal, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, (GLvoid*)(&(m_geometry->m_interleavedArray[m_geometry.NormalOffset/sizeof(GLfloat)])));
+            glVertexAttribPointer(m_localShader.Attributes.VertexNormal, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, (GLvoid*)(&(m_geometry->m_interleavedArray[m_geometry.NormalOffset/sizeof(GLfloat)])));
         }
     }
     
@@ -674,7 +673,7 @@
 
 - (void) disableNormals
 {
-    glDisableVertexAttribArray(m_shaderManager.Attributes.VertexNormal);
+    glDisableVertexAttribArray(m_localShader.Attributes.VertexNormal);
     return;
 }
 
@@ -687,7 +686,7 @@
 {
     int texUnitId = GL_TEXTURE0 + texUnit;
     
-    glEnableVertexAttribArray(m_shaderManager.Attributes.VertexTextureUVs);
+    glEnableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
     
     if (texture.IsTextureBuffered == NO)
     {
@@ -713,12 +712,12 @@
     if (m_geometry.IsCachingEnabled)
     {
         glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[texUnit]);
-        glVertexAttribPointer(m_shaderManager.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, 0, 0);
+        glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, 0, 0);
     }
     else
     {
         GLfloat* textureArrayPointer = [[m_geometry.Effect.TexturesUVs objectAtIndex:texUnit] pointerValue];
-        glVertexAttribPointer(m_shaderManager.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, 0, textureArrayPointer);
+        glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, 0, textureArrayPointer);
     }
     
     return;
@@ -728,7 +727,7 @@
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
     glActiveTexture(GL_TEXTURE + texUnit);
-    glDisableVertexAttribArray(m_shaderManager.Attributes.VertexTextureUVs);
+    glDisableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
     return;
 }
 
@@ -740,8 +739,8 @@
     [m_matrixStack push:m_currentTransform];
     [m_currentTransform product:m_currentTransform by:m_geometry.WorldTransform];
 
-    glUniformMatrix3fv(m_shaderManager.Uniforms.NormalMatrix, 1, 0, m_currentTransform.Rotate.m);
-    glUniformMatrix4fv(m_shaderManager.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
+    glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, m_currentTransform.Rotate.m);
+    glUniformMatrix4fv(m_localShader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
 
     return;
 }
@@ -799,16 +798,12 @@
 - (void) drawBumpMap
 {
     [self drawPrimitive];
-    
-    // if effect is not cached (textures and so on)
-    // cache it
-    
-    // create the normalization cube map
-    
-    // compute the light vector in tangent space for each vertex
-    
-    // 
-    
+    return;
+}
+
+- (void) drawShader
+{
+    [self drawPrimitive];
     return;
 }
 
@@ -932,7 +927,7 @@
             bytePtr[1]=(unsigned char)(tempVector.y * 255);
             bytePtr[2]=(unsigned char)(tempVector.z * 255);
             
-            NSLog(@"Negative Zeta: %hhu %hhu %hhu", bytePtr[0], bytePtr[1], bytePtr[2]);
+            // NSLog(@"Negative Zeta: %hhu %hhu %hhu", bytePtr[0], bytePtr[1], bytePtr[2]);
             
             bytePtr+=3;
         }
@@ -958,7 +953,7 @@
             bytePtr[1]=(unsigned char)(tempVector.y * 255);
             bytePtr[2]=(unsigned char)(tempVector.z * 255);
             
-            NSLog(@"data %hhu %hhu %hhu", bytePtr[0], bytePtr[1], bytePtr[2]);
+            // NSLog(@"data %hhu %hhu %hhu", bytePtr[0], bytePtr[1], bytePtr[2]);
             
             bytePtr+=3;
         }

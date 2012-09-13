@@ -7,7 +7,6 @@
 //
 
 #import "DSObject.h"
-#import "DSShaderConstant.h"
 
 typedef enum tag_DSShaderType
 {
@@ -20,21 +19,21 @@ DSShaderType;
 
 @interface DSShader : DSObject
 {
-    const char* m_program;
-    NSMutableArray* m_shaderConstants;
-    
+    DSShaderType m_shaderType;
+    const char* m_shaderSource;
+    GLuint m_shaderHandle;
 }
 
+@property (nonatomic, readwrite) GLuint Handle;
+@property (nonatomic, readwrite) DSShaderType Type;
+
+// Initialization / Release Methodss
+
+- (id) initWithProgram:(NSString*)programName;
+- (void) buildShaderFromSource:(const char**)sourceCode;
+
+// Getter / Setter Methods
 - (DSShaderType) getShaderType;
-
-// Shader Program Getter/Setter
-- (void) setProgram:(const char**)program;
-- (const char*) getProgram;
-
-// Shader Constants Management Methods
-- (int) getConstantQuantity;
-- (DSShaderConstant*) getConstantAtIndex:(int)index;
-- (void) addConstant:(DSShaderConstant*)constant;
 
 
 @end

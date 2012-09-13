@@ -25,6 +25,7 @@
 #import "DSInputManager.h"
 #import "DSTextureEffect.h"
 #import "DSBumpMapEffect.h"
+#import "DSProgramShader.h"
 
 @interface Chapter6Scene : DSScene 
 {
@@ -32,6 +33,7 @@
     DSNode *m_root;
     DSLight_New *m_light;
     DSTriMesh *m_dice;
+    DSProgramShader *m_standardShader;
 }
 
 - (void) buildScene;

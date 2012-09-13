@@ -127,7 +127,7 @@ static DSShaderManager *instance = nil;
     m_attributes.MaterialEmissiveColor = glGetAttribLocation(m_simpleProgram, "MaterialEmissiveColor");
     m_attributes.MaterialShininess = glGetAttribLocation(m_simpleProgram, "MaterialShininess");
     
-    m_uniforms.IsLightingEnabled = glGetUniformLocation(m_simpleProgram, "IsLightingEnabled");
+    m_uniforms.LightsEnabled = glGetUniformLocation(m_simpleProgram, "IsLightingEnabled");
     m_uniforms.Projection = glGetUniformLocation(m_simpleProgram, "Projection");
     m_uniforms.ModelView = glGetUniformLocation(m_simpleProgram, "ModelView");
     m_uniforms.NormalMatrix = glGetUniformLocation(m_simpleProgram, "NormalMatrix");
@@ -155,7 +155,7 @@ static DSShaderManager *instance = nil;
 {
     @synchronized(self) 
 	{
-        m_uniforms.IsLightingEnabled = newUniforms.IsLightingEnabled;
+        m_uniforms.LightsEnabled = newUniforms.LightsEnabled;
         m_uniforms.LightPosition = newUniforms.LightPosition;
         m_uniforms.ModelView = newUniforms.ModelView;
         m_uniforms.NormalMatrix = newUniforms.NormalMatrix;

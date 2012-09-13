@@ -9,6 +9,4 @@
 #import "DSShader.h"
 
 @interface DSVertexShader : DSShader
-{}
-
 @end

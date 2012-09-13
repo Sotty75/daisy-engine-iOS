@@ -9,6 +9,4 @@
 #import "DSShader.h"
 
 @interface DSFragmentShader : DSShader
-{}
-
 @end

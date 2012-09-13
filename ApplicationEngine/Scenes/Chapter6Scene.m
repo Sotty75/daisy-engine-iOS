@@ -32,7 +32,8 @@
 
 - (void) buildScene
 {
-
+    //...init shaders effects
+    
     //....init light and light properties
     m_light = [[DSLight_New alloc] init];
     m_light.On = YES;
@@ -71,10 +72,12 @@
                                                                    withArraySize:uvArraySize
                                                                      usingFormat:DS_FORMAT_PNG];
                                     
-    diceBumpMap.Light = m_light;
-    //[m_dice setEffect:diceBumpMap];
     
+    diceBumpMap.Light = m_light;
+    [m_standardShader release];
     [diceBumpMap release];
+    
+    
     
     //....create the dice controller, then attach it to the dice geometry
     DSDiceController* diceController = [[DSDiceController alloc] init];

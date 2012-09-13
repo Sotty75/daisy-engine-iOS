@@ -11,6 +11,7 @@
 #import "DSObject.h"
 #import "DSRenderer.h"
 #import "DSTexture.h"
+#import "DSProgramShader.h"
 
 typedef enum tag_DS_EFFECT_TYPE
 {
@@ -22,6 +23,7 @@ typedef enum tag_DS_EFFECT_TYPE
     DS_EFFECT_PLANAR_REFLECTION,
     DS_EFFECT_PLANAR_SHADOW,
     DS_EFFECT_PROJECTED_TEXTURE,
+    DS_EFFECT_SHADER,
     DS_EFFECT_QUANTITY,
     DS_EFFECT_UNKNOWN
 }
@@ -37,6 +39,8 @@ DS_EFFECT_TYPE;
     NSMutableArray* m_texturesUVs;            // Array of (GLfloat*) arrays....each texture may have its own set of UV coordinates.
     NSMutableArray* m_texturesUvsArraysSize;  // For each UV array, we need to know the number of coordinates
                                               // (required for cloning by memcpy)
+    
+    DSProgramShader *m_shader;
     SEL m_drawEffectSelector;
 
 @public
@@ -52,6 +56,7 @@ DS_EFFECT_TYPE;
 @property (nonatomic, retain) NSMutableArray* Textures;
 @property (nonatomic, retain) NSMutableArray* TexturesUVs;
 @property (nonatomic, retain) NSMutableArray* TexturesUVsArraySize;
+@property (nonatomic, retain) DSProgramShader* Shader;
 
 - (id) init;
 - (id) initWithEffect:(DSEffect*)sourceEffect;

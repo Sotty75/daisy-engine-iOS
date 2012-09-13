@@ -7,21 +7,27 @@
 //
 
 #import "DSFragmentShader.h"
+#import "DSShaderReader.h"
 
 @implementation DSFragmentShader
 
-- (DSShaderType) getShaderType
-{
-    return DS_ST_FRAGMENT_SHADER;
-}
+#pragma mark -
+#pragma mark Initialization / Release Methods
 
-- (id) init
+- (id) initWithProgram:(NSString*)programName
 {
     if (self = [super init])
     {
+        m_shaderType = DS_ST_FRAGMENT_SHADER;
+        
+        DSShaderReader* reader = [[DSShaderReader alloc] init];
+        m_shaderSource = [reader GetFragmentShaderFromFile:programName];
+        [self buildShaderFromSource:&m_shaderSource];
+        [reader release];
     }
     
     return self;
 }
+
 
 @end

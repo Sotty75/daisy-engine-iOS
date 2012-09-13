@@ -19,6 +19,7 @@
 
 @synthesize Camera = m_camera;
 @synthesize LocalEffect = m_localEffect;
+@synthesize LocalShader = m_localShader;
 @synthesize Geometry = m_geometry;
 
 @synthesize AllowGlobalState = m_allowGlobalState;
@@ -166,6 +167,7 @@
         
         if (m_localEffect != nil)
         {
+            m_localShader = m_localEffect.Shader;
             [m_localEffect drawEffectWithRenderer:self];
         }
         else
@@ -437,6 +439,8 @@
 - (void) drawPlanarShadow { return; }
 - (void) drawProjectedTexture { return; }
 
+//...draw shaders methods - pure virtual
+- (void) drawShader { return; }
 
 #pragma mark -
 #pragma mark Init Methods

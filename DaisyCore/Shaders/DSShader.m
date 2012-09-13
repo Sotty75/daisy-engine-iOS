@@ -10,31 +10,75 @@
 
 @implementation DSShader
 
+@synthesize Handle = m_shaderHandle;
+@synthesize Type = m_shaderType;
+
+#pragma mark -
+#pragma mark Initialization / Release Methods
+
 - (id) init
 {
     if (self = [super init])
     {
-        m_program = NULL;
-        m_shaderConstants = nil;
+        m_shaderHandle = 0;
+        m_shaderSource = NULL;
+        m_shaderType = DS_ST_UNDEFINED;
     }
     
     return self;
 }
 
-- (DSShaderType) getShaderType
+- (id) initWithProgram:(NSString*)programName
 {
-    return DS_ST_UNDEFINED;
+    if (self = [super init])
+    {
+        m_shaderHandle = 0;
+        m_shaderSource = NULL;
+        m_shaderType = DS_ST_UNDEFINED;
+    }
+    
+    return self;
+}
+
+- (void) buildShaderFromSource:(const char**)sourceCode
+{
+    if (m_shaderType == DS_ST_VERTEX_SHADER)
+    {
+        m_shaderHandle = glCreateShader(GL_VERTEX_SHADER);
+    }
+    else if (m_shaderType == DS_ST_FRAGMENT_SHADER)
+    {
+        m_shaderHandle = glCreateShader(GL_FRAGMENT_SHADER);
+    }
+    else
+    {
+        return;
+    }
+    
+    glShaderSource(m_shaderHandle, 1, sourceCode, 0);
+    glCompileShader(m_shaderHandle);
+    
+    GLint compileSuccess;
+    glGetShaderiv(m_shaderHandle, GL_COMPILE_STATUS, &compileSuccess);
+    
+    if (compileSuccess == GL_FALSE)
+    {
+        GLchar messages[256];
+        glGetShaderInfoLog(m_shaderHandle, sizeof(messages), 0, &messages[0]);
+        NSLog(@"%s", messages);
+        exit(1);
+    }
+    
+    return;
 }
 
 #pragma mark -
-#pragma mark Shader Program Setter/Getter
-- (void) setProgram:(const char**)program { return; }
-- (const char*) getProgram { return NULL; }
+#pragma mark Setter / Getter Methods
 
-#pragma mark -
-#pragma mark Shader Constants Management Methods
-- (void) addConstant:(DSShaderConstant*)constant { return; }
-- (DSShaderConstant*) getConstantAtIndex:(int)index { return nil; }
-- (int) getConstantQuantity{ return -1; };
+- (DSShaderType) getShaderType
+{
+    return m_shaderType;
+}
+
 
 @end

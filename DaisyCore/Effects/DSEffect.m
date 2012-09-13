@@ -15,6 +15,7 @@
 @synthesize TexturesUVs = m_texturesUVs;
 @synthesize TexturesUVsArraySize = m_texturesUvsArraysSize;
 @synthesize IsReady = m_isReady;
+@synthesize Shader = m_shader;
 
 #pragma mark -
 #pragma mark Draw Scene Methods
@@ -35,6 +36,7 @@
         m_textures = [[NSMutableArray alloc] init];
         m_texturesUVs = [[NSMutableArray alloc] init];
         m_texturesUvsArraysSize = [[NSMutableArray alloc] init];
+        m_shader = nil;
         
         m_drawEffectSelector = @selector(drawPrimitive);
     }

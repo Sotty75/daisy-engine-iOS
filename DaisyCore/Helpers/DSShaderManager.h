@@ -9,10 +9,11 @@
 #import <UIKit/UIKit.h>
 #import <GLKit/GLKit.h>
 #import "DSShaderReader.h"
-
+#import "DSProgramShader.h"
+/*
 typedef struct tag_DSUniformHandles
 {
-    GLboolean IsLightingEnabled;
+    GLboolean LightsEnabled;
     GLuint ModelView;
     GLuint Projection;
     GLuint NormalMatrix;
@@ -33,7 +34,7 @@ typedef struct tag_DSAttributeHandles
     GLint MaterialShininess;
 }
 DSAttributeHandles;
-
+*/
 @interface DSShaderManager : NSObject
 {
     DSShaderReader *m_shaderReader;

@@ -7,18 +7,23 @@
 //
 
 #import "DSVertexShader.h"
+#import "DSShaderReader.h"
 
 @implementation DSVertexShader
 
-- (DSShaderType) getShaderType
-{
-    return DS_ST_VERTEX_SHADER;
-}
+#pragma mark -
+#pragma mark Initialization / Release Methods
 
-- (id) init
+- (id) initWithProgram:(NSString*)programName
 {
     if (self = [super init])
     {
+        m_shaderType = DS_ST_VERTEX_SHADER;
+
+        DSShaderReader* reader = [[DSShaderReader alloc] init];
+        m_shaderSource = [reader GetVertexShaderFromFile:programName];
+        [self buildShaderFromSource:&m_shaderSource];
+        [reader release];
     }
     
     return self;

@@ -15,7 +15,8 @@
     if (self = [super init])
     {
         m_type = DS_EFFECT_TEXTURE;
-        
+        m_drawEffectSelector = @selector(drawPrimitive);
+   
         [m_textures addObject:newTexture];
         [self.TexturesUVsArraySize addObject:[NSNumber numberWithInt:arraySize]];
         
@@ -32,10 +33,24 @@
         
         //...set the new VBO value to 0
         m_textureVBOs[[m_textures count]-1] = 0;
-
+        
+        DSVertexShader *vs = [[DSVertexShader alloc] initWithProgram:@"PixelLightingVert"];
+        DSFragmentShader *fs = [[DSFragmentShader alloc] initWithProgram:@"PixelLightingFrag"];
+        
+        //...initialize the shader program of the effect
+        m_shader = [[DSProgramShader alloc] initWithVertexShader:vs andFragmentShader:fs];
+        
+        [vs release];
+        [fs release];
     }
     
     return self;
+}
+
+- (void) dealloc
+{
+    [m_shader release];
+    [super dealloc];
 }
 
 @end
