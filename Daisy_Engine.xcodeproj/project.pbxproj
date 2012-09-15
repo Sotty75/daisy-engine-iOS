@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		9701050915E92145002D916F /* PixelLightingVert.vertex in Resources */ = {isa = PBXBuildFile; fileRef = 9705D48315276014008E8368 /* PixelLightingVert.vertex */; };
-		9701050A15E92145002D916F /* PixelLightingFrag.fragment in Resources */ = {isa = PBXBuildFile; fileRef = 9705D4861527605F008E8368 /* PixelLightingFrag.fragment */; };
+		9701050915E92145002D916F /* PixelLighting.vertex in Resources */ = {isa = PBXBuildFile; fileRef = 9705D48315276014008E8368 /* PixelLighting.vertex */; };
+		9701050A15E92145002D916F /* PixelLighting.fragment in Resources */ = {isa = PBXBuildFile; fileRef = 9705D4861527605F008E8368 /* PixelLighting.fragment */; };
 		97146841150C9CE7004210F8 /* DSAnimation.m in Sources */ = {isa = PBXBuildFile; fileRef = 97146840150C9CE7004210F8 /* DSAnimation.m */; };
 		971D85B415E4E73D00A1D751 /* DSObject.m in Sources */ = {isa = PBXBuildFile; fileRef = 971D85B315E4E73D00A1D751 /* DSObject.m */; };
 		971D85B815E5285B00A1D751 /* DSDiceController.m in Sources */ = {isa = PBXBuildFile; fileRef = 971D85B715E5285B00A1D751 /* DSDiceController.m */; };
@@ -122,8 +122,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		9705D48315276014008E8368 /* PixelLightingVert.vertex */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = PixelLightingVert.vertex; sourceTree = "<group>"; };
-		9705D4861527605F008E8368 /* PixelLightingFrag.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = PixelLightingFrag.fragment; sourceTree = "<group>"; };
+		9705D48315276014008E8368 /* PixelLighting.vertex */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = PixelLighting.vertex; sourceTree = "<group>"; };
+		9705D4861527605F008E8368 /* PixelLighting.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = PixelLighting.fragment; sourceTree = "<group>"; };
 		9705D48815279646008E8368 /* micronapalmv2.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = micronapalmv2.obj; sourceTree = "<group>"; };
 		9705D48915279646008E8368 /* Ninja.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Ninja.obj; sourceTree = "<group>"; };
 		9714683F150C9CE7004210F8 /* DSAnimation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSAnimation.h; sourceTree = "<group>"; };
@@ -589,8 +589,8 @@
 			isa = PBXGroup;
 			children = (
 				97E79D8C15251870002EC37F /* SimpleLighting.glsl */,
-				9705D48315276014008E8368 /* PixelLightingVert.vertex */,
-				9705D4861527605F008E8368 /* PixelLightingFrag.fragment */,
+				9705D48315276014008E8368 /* PixelLighting.vertex */,
+				9705D4861527605F008E8368 /* PixelLighting.fragment */,
 				9799F4CB160291DE006E8D88 /* VertexLighting.fragment */,
 				9799F4CC160291DE006E8D88 /* VertexLighting.vertex */,
 			);
@@ -803,8 +803,8 @@
 			files = (
 				972DDBBE160473A2005962C9 /* VertexLighting.fragment in Resources */,
 				972DDBBF160473A2005962C9 /* VertexLighting.vertex in Resources */,
-				9701050915E92145002D916F /* PixelLightingVert.vertex in Resources */,
-				9701050A15E92145002D916F /* PixelLightingFrag.fragment in Resources */,
+				9701050915E92145002D916F /* PixelLighting.vertex in Resources */,
+				9701050A15E92145002D916F /* PixelLighting.fragment in Resources */,
 				971D85C915E63C9000A1D751 /* Dice_Large.png in Resources */,
 				971D85CA15E63C9000A1D751 /* Dice.png in Resources */,
 				971D85CB15E63C9000A1D751 /* Grid16.pvr in Resources */,
