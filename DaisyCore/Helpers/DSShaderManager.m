@@ -121,11 +121,6 @@ static DSShaderManager *instance = nil;
     m_attributes.VertexPosition = glGetAttribLocation(m_simpleProgram, "VertexPosition");
     m_attributes.VertexNormal = glGetAttribLocation(m_simpleProgram, "VertexNormal");
     m_attributes.VertexTextureUVs = glGetAttribLocation(m_simpleProgram, "VertexTextureUVs");
-    m_attributes.MaterialAmbientColor = glGetAttribLocation(m_simpleProgram, "MaterialAmbientColor");
-    m_attributes.MaterialDiffuseColor = glGetAttribLocation(m_simpleProgram, "MaterialDiffuseColor");
-    m_attributes.MaterialSpecularColor = glGetAttribLocation(m_simpleProgram, "MaterialSpecularColor");
-    m_attributes.MaterialEmissiveColor = glGetAttribLocation(m_simpleProgram, "MaterialEmissiveColor");
-    m_attributes.MaterialShininess = glGetAttribLocation(m_simpleProgram, "MaterialShininess");
     
     m_uniforms.LightsEnabled = glGetUniformLocation(m_simpleProgram, "IsLightingEnabled");
     m_uniforms.Projection = glGetUniformLocation(m_simpleProgram, "Projection");
@@ -133,6 +128,11 @@ static DSShaderManager *instance = nil;
     m_uniforms.NormalMatrix = glGetUniformLocation(m_simpleProgram, "NormalMatrix");
     m_uniforms.LightPosition = glGetUniformLocation(m_simpleProgram, "LightPosition");
     m_uniforms.TextureTransform = glGetUniformLocation(m_simpleProgram, "TextureModifier");
+    m_uniforms.MaterialAmbientColor = glGetUniformLocation(m_simpleProgram, "MaterialAmbientColor");
+    m_uniforms.MaterialDiffuseColor = glGetUniformLocation(m_simpleProgram, "MaterialDiffuseColor");
+    m_uniforms.MaterialSpecularColor = glGetUniformLocation(m_simpleProgram, "MaterialSpecularColor");
+    m_uniforms.MaterialEmissiveColor = glGetUniformLocation(m_simpleProgram, "MaterialEmissiveColor");
+    m_uniforms.MaterialShininess = glGetUniformLocation(m_simpleProgram, "MaterialShininess");
      
 }
 
@@ -143,11 +143,6 @@ static DSShaderManager *instance = nil;
         m_attributes.VertexPosition = newAttributes.VertexPosition;
         m_attributes.VertexNormal = newAttributes.VertexNormal;
         m_attributes.VertexTextureUVs = newAttributes.VertexTextureUVs;
-        m_attributes.MaterialAmbientColor = newAttributes.MaterialAmbientColor;
-        m_attributes.MaterialDiffuseColor = newAttributes.MaterialDiffuseColor;
-        m_attributes.MaterialShininess = newAttributes.MaterialShininess;
-        m_attributes.MaterialSpecularColor = newAttributes.MaterialSpecularColor;
-        m_attributes.MaterialEmissiveColor = newAttributes.MaterialEmissiveColor;
     }
 }
 
@@ -161,6 +156,12 @@ static DSShaderManager *instance = nil;
         m_uniforms.NormalMatrix = newUniforms.NormalMatrix;
         m_uniforms.Projection = newUniforms.Projection;
         m_uniforms.TextureTransform = newUniforms.TextureTransform;
+        m_uniforms.MaterialAmbientColor = newUniforms.MaterialAmbientColor;
+        m_uniforms.MaterialDiffuseColor = newUniforms.MaterialDiffuseColor;
+        m_uniforms.MaterialShininess = newUniforms.MaterialShininess;
+        m_uniforms.MaterialSpecularColor = newUniforms.MaterialSpecularColor;
+        m_uniforms.MaterialEmissiveColor = newUniforms.MaterialEmissiveColor;
+
     }
 }
 

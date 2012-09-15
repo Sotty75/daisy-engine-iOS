@@ -334,15 +334,11 @@
 
 - (void) setMaterialState:(DSMaterialState*)state
 {
-    glVertexAttrib3f(m_localShader.Attributes.MaterialAmbientColor,
-                     state.AmbientColor.x, state.AmbientColor.y, state.AmbientColor.z);
-    glVertexAttrib3f(m_localShader.Attributes.MaterialSpecularColor,
-                     state.SpecularColor.x, state.SpecularColor.y, state.SpecularColor.z);
-    glVertexAttrib3f(m_localShader.Attributes.MaterialEmissiveColor,
-                     state.EmissiveColor.x, state.EmissiveColor.y, state.EmissiveColor.z);
-    glVertexAttrib3f(m_localShader.Attributes.MaterialDiffuseColor,
-                     state.DiffuseColor.x, state.DiffuseColor.y, state.DiffuseColor.z);
-    glVertexAttrib1f(m_localShader.Attributes.MaterialShininess, state.Shininess);
+    glUniform3f(m_localShader.Uniforms.MaterialAmbientColor, state.AmbientColor.x, state.AmbientColor.y, state.AmbientColor.z);
+    glUniform3f(m_localShader.Uniforms.MaterialSpecularColor, state.SpecularColor.x, state.SpecularColor.y, state.SpecularColor.z);
+    glUniform3f(m_localShader.Uniforms.MaterialEmissiveColor, state.EmissiveColor.x, state.EmissiveColor.y, state.EmissiveColor.z);
+    glUniform3f(m_localShader.Uniforms.MaterialDiffuseColor, state.DiffuseColor.x, state.DiffuseColor.y, state.DiffuseColor.z);
+    glUniform1f(m_localShader.Uniforms.MaterialShininess, state.Shininess);
     
     return;
 }

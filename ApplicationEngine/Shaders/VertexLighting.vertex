@@ -1,11 +1,11 @@
 attribute vec4 VertexPosition;
 attribute vec3 VertexNormal;
 attribute vec2 VertexTextureUVs;
-attribute vec3 MaterialDiffuseColor;
-attribute vec3 MaterialSpecularColor;
-attribute vec3 MaterialAmbientColor;
-attribute vec3 MaterialEmissiveColor;
-attribute float MaterialShininess;
+uniform vec3 MaterialDiffuseColor;
+uniform vec3 MaterialSpecularColor;
+uniform vec3 MaterialAmbientColor;
+uniform vec3 MaterialEmissiveColor;
+uniform float MaterialShininess;
 
 uniform bool IsLightingEnabled;
 uniform mat4 Projection;

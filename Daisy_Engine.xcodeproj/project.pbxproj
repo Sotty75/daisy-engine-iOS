@@ -107,6 +107,8 @@
 		97BF228015FBE844005389B8 /* DSFragmentShader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97BF227915FBE844005389B8 /* DSFragmentShader.m */; };
 		97BF228115FBE844005389B8 /* DSShader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97BF227B15FBE844005389B8 /* DSShader.m */; };
 		97BF228315FBE844005389B8 /* DSVertexShader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97BF227F15FBE844005389B8 /* DSVertexShader.m */; };
+		97CB65A416049B0A00ACF9F1 /* DSVertexLightingShader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97CB65A316049B0A00ACF9F1 /* DSVertexLightingShader.m */; };
+		97CB65A716049D8500ACF9F1 /* DSPixelLightingShader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97CB65A616049D8500ACF9F1 /* DSPixelLightingShader.m */; };
 		97CCE8D914F6F10700A82420 /* DSApplicationEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 97CCE8D814F6F10700A82420 /* DSApplicationEngine.m */; };
 		97CFA1FA14DD9B2400B7D058 /* DSIcosahedron.m in Sources */ = {isa = PBXBuildFile; fileRef = 97CFA1F914DD9B2400B7D058 /* DSIcosahedron.m */; };
 		97D4887714F5A6E700BC4878 /* DSParametricCone.m in Sources */ = {isa = PBXBuildFile; fileRef = 97D4887614F5A6E700BC4878 /* DSParametricCone.m */; };
@@ -122,8 +124,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		9705D48315276014008E8368 /* PixelLighting.vertex */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = PixelLighting.vertex; sourceTree = "<group>"; };
-		9705D4861527605F008E8368 /* PixelLighting.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = PixelLighting.fragment; sourceTree = "<group>"; };
+		9705D48315276014008E8368 /* PixelLighting.vertex */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = PixelLighting.vertex; path = ../../../../ApplicationEngine/Shaders/PixelLighting.vertex; sourceTree = "<group>"; };
+		9705D4861527605F008E8368 /* PixelLighting.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = PixelLighting.fragment; path = ../../../../ApplicationEngine/Shaders/PixelLighting.fragment; sourceTree = "<group>"; };
 		9705D48815279646008E8368 /* micronapalmv2.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = micronapalmv2.obj; sourceTree = "<group>"; };
 		9705D48915279646008E8368 /* Ninja.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Ninja.obj; sourceTree = "<group>"; };
 		9714683F150C9CE7004210F8 /* DSAnimation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSAnimation.h; sourceTree = "<group>"; };
@@ -243,8 +245,8 @@
 		97987F6614C3720200BCD73D /* DSMeshSurface.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSMeshSurface.m; sourceTree = "<group>"; };
 		97987F6814C3836A00BCD73D /* DSTexture.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSTexture.h; path = DaisyCore/SceneManagement/DSTexture.h; sourceTree = SOURCE_ROOT; };
 		97987F6914C3836A00BCD73D /* DSTexture.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSTexture.m; path = DaisyCore/SceneManagement/DSTexture.m; sourceTree = SOURCE_ROOT; };
-		9799F4CB160291DE006E8D88 /* VertexLighting.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = VertexLighting.fragment; sourceTree = "<group>"; };
-		9799F4CC160291DE006E8D88 /* VertexLighting.vertex */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; path = VertexLighting.vertex; sourceTree = "<group>"; };
+		9799F4CB160291DE006E8D88 /* VertexLighting.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = VertexLighting.fragment; path = ../../../../ApplicationEngine/Shaders/VertexLighting.fragment; sourceTree = "<group>"; };
+		9799F4CC160291DE006E8D88 /* VertexLighting.vertex */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = VertexLighting.vertex; path = ../../../../ApplicationEngine/Shaders/VertexLighting.vertex; sourceTree = "<group>"; };
 		97A3F7A214F2FB9D00F70626 /* DSParametricSurface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricSurface.h; sourceTree = "<group>"; };
 		97A3F7A314F2FB9D00F70626 /* DSParametricSurface.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricSurface.m; sourceTree = "<group>"; };
 		97A66B1F15F2442F0059C11B /* Dice_Large_OBJ_NRM.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Dice_Large_OBJ_NRM.png; sourceTree = "<group>"; };
@@ -283,6 +285,11 @@
 		97BF227B15FBE844005389B8 /* DSShader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSShader.m; sourceTree = "<group>"; };
 		97BF227E15FBE844005389B8 /* DSVertexShader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSVertexShader.h; sourceTree = "<group>"; };
 		97BF227F15FBE844005389B8 /* DSVertexShader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSVertexShader.m; sourceTree = "<group>"; };
+		97CB65A216049B0A00ACF9F1 /* DSVertexLightingShader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSVertexLightingShader.h; sourceTree = "<group>"; };
+		97CB65A316049B0A00ACF9F1 /* DSVertexLightingShader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSVertexLightingShader.m; sourceTree = "<group>"; };
+		97CB65A516049D8500ACF9F1 /* DSPixelLightingShader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSPixelLightingShader.h; sourceTree = "<group>"; };
+		97CB65A616049D8500ACF9F1 /* DSPixelLightingShader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSPixelLightingShader.m; sourceTree = "<group>"; };
+		97CB65A816049E2800ACF9F1 /* DSShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DSShaderTypes.h; sourceTree = "<group>"; };
 		97CCE8D714F6F10700A82420 /* DSApplicationEngine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSApplicationEngine.h; sourceTree = "<group>"; };
 		97CCE8D814F6F10700A82420 /* DSApplicationEngine.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSApplicationEngine.m; sourceTree = "<group>"; };
 		97CCE8DA14F6F73000A82420 /* DSParametricMobiusStrip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricMobiusStrip.h; sourceTree = "<group>"; };
@@ -358,6 +365,7 @@
 				97BF227915FBE844005389B8 /* DSFragmentShader.m */,
 				9771723815FCA089006BD38C /* DSProgramShader.h */,
 				9771723915FCA089006BD38C /* DSProgramShader.m */,
+				97CB65A816049E2800ACF9F1 /* DSShaderTypes.h */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -374,6 +382,10 @@
 		972DDBC316048C6D005962C9 /* VertexLighting */ = {
 			isa = PBXGroup;
 			children = (
+				9799F4CB160291DE006E8D88 /* VertexLighting.fragment */,
+				9799F4CC160291DE006E8D88 /* VertexLighting.vertex */,
+				97CB65A216049B0A00ACF9F1 /* DSVertexLightingShader.h */,
+				97CB65A316049B0A00ACF9F1 /* DSVertexLightingShader.m */,
 			);
 			path = VertexLighting;
 			sourceTree = "<group>";
@@ -381,6 +393,10 @@
 		972DDBC416048C7B005962C9 /* PixelLighting */ = {
 			isa = PBXGroup;
 			children = (
+				9705D48315276014008E8368 /* PixelLighting.vertex */,
+				9705D4861527605F008E8368 /* PixelLighting.fragment */,
+				97CB65A516049D8500ACF9F1 /* DSPixelLightingShader.h */,
+				97CB65A616049D8500ACF9F1 /* DSPixelLightingShader.m */,
 			);
 			name = PixelLighting;
 			path = PixelLigthing;
@@ -588,10 +604,6 @@
 		97AB86A414BA5AA20016F85D /* Shaders */ = {
 			isa = PBXGroup;
 			children = (
-				9705D48315276014008E8368 /* PixelLighting.vertex */,
-				9705D4861527605F008E8368 /* PixelLighting.fragment */,
-				9799F4CB160291DE006E8D88 /* VertexLighting.fragment */,
-				9799F4CC160291DE006E8D88 /* VertexLighting.vertex */,
 			);
 			path = Shaders;
 			sourceTree = "<group>";
@@ -936,6 +948,8 @@
 				9771723A15FCA089006BD38C /* DSProgramShader.m in Sources */,
 				9799F4CD160291DE006E8D88 /* VertexLighting.fragment in Sources */,
 				9799F4CE160291DE006E8D88 /* VertexLighting.vertex in Sources */,
+				97CB65A416049B0A00ACF9F1 /* DSVertexLightingShader.m in Sources */,
+				97CB65A716049D8500ACF9F1 /* DSPixelLightingShader.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

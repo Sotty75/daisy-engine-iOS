@@ -12,6 +12,7 @@
 #import "DSRenderer.h"
 #import "DSTexture.h"
 #import "DSProgramShader.h"
+#import "DSShaderTypes.h"
 
 typedef enum tag_DS_EFFECT_TYPE
 {

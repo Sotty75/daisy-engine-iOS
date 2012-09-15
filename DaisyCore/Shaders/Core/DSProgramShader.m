@@ -22,47 +22,54 @@
 - (id) initWithVertexShader:(DSVertexShader*)vs andFragmentShader:(DSFragmentShader*)fs
 {
     if (self = [super init])
-    {        
-        m_programHandle = glCreateProgram();
+    {
+        m_vertexShader = vs;
+        m_fragmentShader = fs;
         
-        glAttachShader(m_programHandle, vs.Handle);
-        glAttachShader(m_programHandle, fs.Handle);
-        glLinkProgram(m_programHandle);
-        
-        GLint linkSuccess;
-        glGetProgramiv(m_programHandle, GL_LINK_STATUS, &linkSuccess);
-        if (linkSuccess == GL_FALSE)
-        {
-            GLchar messages[256];
-            glGetProgramInfoLog(m_programHandle, sizeof(messages), 0, &messages[0]);
-            NSLog(@"%s", messages);
-            exit(1);
-        }
-        
-        //...make the current program active
-        glUseProgram(m_programHandle);
-        
-        //...bind inputs to shader attributes
-        m_attributes.VertexPosition = glGetAttribLocation(m_programHandle, "VertexPosition");
-        m_attributes.VertexNormal = glGetAttribLocation(m_programHandle, "VertexNormal");
-        m_attributes.VertexTextureUVs = glGetAttribLocation(m_programHandle, "VertexTextureUVs");
-        m_attributes.MaterialAmbientColor = glGetAttribLocation(m_programHandle, "MaterialAmbientColor");
-        m_attributes.MaterialDiffuseColor = glGetAttribLocation(m_programHandle, "MaterialDiffuseColor");
-        m_attributes.MaterialSpecularColor = glGetAttribLocation(m_programHandle, "MaterialSpecularColor");
-        m_attributes.MaterialEmissiveColor = glGetAttribLocation(m_programHandle, "MaterialEmissiveColor");
-        m_attributes.MaterialShininess = glGetAttribLocation(m_programHandle, "MaterialShininess");
-
-        //...bind uniforms to shader attributes
-        m_uniforms.LightsEnabled = glGetUniformLocation(m_programHandle, "IsLightingEnabled");
-        m_uniforms.Projection = glGetUniformLocation(m_programHandle, "Projection");
-        m_uniforms.ModelView = glGetUniformLocation(m_programHandle, "ModelView");
-        m_uniforms.NormalMatrix = glGetUniformLocation(m_programHandle, "NormalMatrix");
-        m_uniforms.LightPosition = glGetUniformLocation(m_programHandle, "LightPosition");
-        m_uniforms.TextureTransform = glGetUniformLocation(m_programHandle, "TextureModifier");
+        [self createProgram];
     }
     
     return self;
 }
 
+- (void) createProgram
+{
+    m_programHandle = glCreateProgram();
+    
+    glAttachShader(m_programHandle, m_vertexShader.Handle);
+    glAttachShader(m_programHandle, m_fragmentShader.Handle);
+    glLinkProgram(m_programHandle);
+    
+    GLint linkSuccess;
+    glGetProgramiv(m_programHandle, GL_LINK_STATUS, &linkSuccess);
+    if (linkSuccess == GL_FALSE)
+    {
+        GLchar messages[256];
+        glGetProgramInfoLog(m_programHandle, sizeof(messages), 0, &messages[0]);
+        NSLog(@"%s", messages);
+        exit(1);
+    }
+    
+    //...make the current program active
+    glUseProgram(m_programHandle);
+    
+    //...bind inputs to shader attributes
+    m_attributes.VertexPosition = glGetAttribLocation(m_programHandle, "VertexPosition");
+    m_attributes.VertexNormal = glGetAttribLocation(m_programHandle, "VertexNormal");
+    m_attributes.VertexTextureUVs = glGetAttribLocation(m_programHandle, "VertexTextureUVs");
+    
+    //...bind uniforms to shader attributes
+    m_uniforms.LightsEnabled = glGetUniformLocation(m_programHandle, "IsLightingEnabled");
+    m_uniforms.Projection = glGetUniformLocation(m_programHandle, "Projection");
+    m_uniforms.ModelView = glGetUniformLocation(m_programHandle, "ModelView");
+    m_uniforms.NormalMatrix = glGetUniformLocation(m_programHandle, "NormalMatrix");
+    m_uniforms.LightPosition = glGetUniformLocation(m_programHandle, "LightPosition");
+    m_uniforms.TextureTransform = glGetUniformLocation(m_programHandle, "TextureModifier");
+    m_uniforms.MaterialAmbientColor = glGetUniformLocation(m_programHandle, "MaterialAmbientColor");
+    m_uniforms.MaterialDiffuseColor = glGetUniformLocation(m_programHandle, "MaterialDiffuseColor");
+    m_uniforms.MaterialSpecularColor = glGetUniformLocation(m_programHandle, "MaterialSpecularColor");
+    m_uniforms.MaterialEmissiveColor = glGetUniformLocation(m_programHandle, "MaterialEmissiveColor");
+    m_uniforms.MaterialShininess = glGetUniformLocation(m_programHandle, "MaterialShininess");
+}
 
 @end

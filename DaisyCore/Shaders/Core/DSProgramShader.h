@@ -18,6 +18,11 @@ typedef struct tag_DSUniformHandles
     GLuint NormalMatrix;
     GLuint LightPosition;
     GLuint TextureTransform;
+    GLint MaterialAmbientColor;
+    GLint MaterialDiffuseColor;
+    GLint MaterialEmissiveColor;
+    GLint MaterialSpecularColor;
+    GLint MaterialShininess;
 }
 DSUniformHandles;
 
@@ -26,11 +31,6 @@ typedef struct tag_DSAttributeHandles
     GLint VertexPosition;
     GLint VertexNormal;
     GLint VertexTextureUVs;
-    GLint MaterialAmbientColor;
-    GLint MaterialDiffuseColor;
-    GLint MaterialEmissiveColor;
-    GLint MaterialSpecularColor;
-    GLint MaterialShininess;
 }
 DSAttributeHandles;
 
@@ -52,5 +52,6 @@ DSAttributeHandles;
 
 // Initialization / Release Methods
 - (id) initWithVertexShader:(DSVertexShader*)vs andFragmentShader:(DSFragmentShader*)fs;
+- (void) createProgram;
 
 @end
