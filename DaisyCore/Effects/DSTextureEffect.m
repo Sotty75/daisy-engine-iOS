@@ -34,8 +34,8 @@
         //...set the new VBO value to 0
         m_textureVBOs[[m_textures count]-1] = 0;
         
-        DSVertexShader *vs = [[DSVertexShader alloc] initWithProgram:@"PixelLightingVert"];
-        DSFragmentShader *fs = [[DSFragmentShader alloc] initWithProgram:@"PixelLightingFrag"];
+        DSVertexShader *vs = [[DSVertexShader alloc] initWithProgram:@"VertexLighting"];
+        DSFragmentShader *fs = [[DSFragmentShader alloc] initWithProgram:@"VertexLighting"];
         
         //...initialize the shader program of the effect
         m_shader = [[DSProgramShader alloc] initWithVertexShader:vs andFragmentShader:fs];
