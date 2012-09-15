@@ -310,7 +310,6 @@
 		97E350F015EC0C0400FDB98D /* DSTextureEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSTextureEffect.h; sourceTree = "<group>"; };
 		97E350F115EC0C0400FDB98D /* DSTextureEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSTextureEffect.m; sourceTree = "<group>"; };
 		97E350F315EC1A8300FDB98D /* Dice_Large_NRM.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Dice_Large_NRM.png; sourceTree = "<group>"; };
-		97E79D8C15251870002EC37F /* SimpleLighting.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = SimpleLighting.glsl; sourceTree = "<group>"; };
 		97E7E54C14E7DE1400A315F1 /* DSShaderReader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSShaderReader.h; sourceTree = "<group>"; };
 		97E7E54D14E7DE1400A315F1 /* DSShaderReader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSShaderReader.m; sourceTree = "<group>"; };
 		97E9C991153CB16F00EA749C /* Grid16.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = Grid16.pvr; sourceTree = "<group>"; };
@@ -360,7 +359,7 @@
 				9771723815FCA089006BD38C /* DSProgramShader.h */,
 				9771723915FCA089006BD38C /* DSProgramShader.m */,
 			);
-			name = Core;
+			path = Core;
 			sourceTree = "<group>";
 		};
 		972DDBC216048C59005962C9 /* Programs */ = {
@@ -369,14 +368,14 @@
 				972DDBC316048C6D005962C9 /* VertexLighting */,
 				972DDBC416048C7B005962C9 /* PixelLighting */,
 			);
-			name = Programs;
+			path = Programs;
 			sourceTree = "<group>";
 		};
 		972DDBC316048C6D005962C9 /* VertexLighting */ = {
 			isa = PBXGroup;
 			children = (
 			);
-			name = VertexLighting;
+			path = VertexLighting;
 			sourceTree = "<group>";
 		};
 		972DDBC416048C7B005962C9 /* PixelLighting */ = {
@@ -384,6 +383,7 @@
 			children = (
 			);
 			name = PixelLighting;
+			path = PixelLigthing;
 			sourceTree = "<group>";
 		};
 		973E45F915D9481200E5C4FF /* Old */ = {
@@ -588,7 +588,6 @@
 		97AB86A414BA5AA20016F85D /* Shaders */ = {
 			isa = PBXGroup;
 			children = (
-				97E79D8C15251870002EC37F /* SimpleLighting.glsl */,
 				9705D48315276014008E8368 /* PixelLighting.vertex */,
 				9705D4861527605F008E8368 /* PixelLighting.fragment */,
 				9799F4CB160291DE006E8D88 /* VertexLighting.fragment */,
