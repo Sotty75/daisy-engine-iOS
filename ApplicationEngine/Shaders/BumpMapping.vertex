@@ -1,0 +1,26 @@
+attribute vec4 VertexPosition;
+attribute vec3 VertexNormal;
+attribute vec2 VertexTextureUVs;
+attribute vec4 VertexTangent;
+
+uniform mat4 Projection;
+uniform mat4 ModelView;
+uniform mat3 NormalMatrix;
+
+varying vec2 TextureCoord;
+varying vec3 ObjectSpaceNormal;
+varying vec3 ObjectSpaceTangent;
+varying float Handedness;
+
+void main(void)
+{
+    // The normal and tangent vectors will be transformed
+    // inside the fragment shader program
+    
+    ObjectSpaceNormal = VertexNormal;
+    ObjectSpaceTangent = vec3(VertexTangent.x, VertexTangent.y, VertexTangent.z);
+    TextureCoord = VertexTextureUVs;
+    Handedness = VertexTangent.w;
+    
+    gl_Position = Projection * ModelView * VertexPosition;
+}
