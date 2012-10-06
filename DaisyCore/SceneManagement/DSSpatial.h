@@ -90,5 +90,8 @@
 - (void) onDrawWithRenderer:(DSRenderer*)renderer noCullEnabled:(BOOL)noCull;
 - (void) drawWithRenderer:(DSRenderer*)renderer noCullEnabled:(BOOL)noCull;
 
+// Cache Scene Methods
+- (void) onCacheWithRenderer:(DSRenderer*)renderer;
+- (void) cacheWithRenderer:(DSRenderer*)renderer;
 
 @end

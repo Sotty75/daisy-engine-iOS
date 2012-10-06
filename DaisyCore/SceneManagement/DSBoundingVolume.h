@@ -13,6 +13,8 @@
 #import "DSTypes.h"
 #import "DSObject.h"
 
+@class DSGeometry_New;
+
 @interface DSBoundingVolume : DSObject
 {
     GLKVector3 m_center;
@@ -30,7 +32,7 @@
 - (id) initWithCenter:(GLKVector3)center andRadius:(GLfloat)radius;
 
 //...instance methods
-- (void) computeFromData:(GLfloat*)interleavedArray withElementsCount:(GLuint)elmCount usingFormat:(DSGeometryFormat)format;
+- (void) computeFromGeometry:(DSGeometry_New*)geometry;
 - (void) transformBy:(DSTransformation*)transform toVolume:(DSBoundingVolume**)result;
 - (int) wichSideOfPlane:(DSPlane*)input;
 - (BOOL) testIntersectionWithRayHavingOrigin:(GLKVector3)origin andDirection:(GLKVector3)direction;

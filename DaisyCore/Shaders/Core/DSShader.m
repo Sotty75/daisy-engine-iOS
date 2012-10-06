@@ -63,6 +63,8 @@
     
     if (compileSuccess == GL_FALSE)
     {
+        NSLog(@"Error Compiling Shader: %@", m_shaderName);
+        NSLog(@"--------------------------");
         GLchar messages[256];
         glGetShaderInfoLog(m_shaderHandle, sizeof(messages), 0, &messages[0]);
         NSLog(@"%s", messages);

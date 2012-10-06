@@ -12,8 +12,13 @@
 
 - (id) initWithLocations:(GLKVector3*)locations withSizes:(GLfloat*)sizes wantNormalsFlag:(BOOL)wantNormals
 {
-    if (self = [super init]) {
-        ;
+    if (self = [super init])
+    {
+        #pragma mark -
+        #pragma mark TODO: Initialize the interleaved array of points
+        
+        // Initialize the geometry state and the bounding volumes
+        [self initializeGeometryState];
     }
     
     return self;

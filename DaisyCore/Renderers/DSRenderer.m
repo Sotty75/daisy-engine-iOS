@@ -135,6 +135,7 @@
             [self drawDeferred];
             m_deferredQuantity = 0;
         }
+        
     }
 }
 
@@ -160,10 +161,15 @@
 {
     if (!m_drawDeferred) 
     {
-        [self updateCameraPosition];
         
         m_geometry = geometry;
         m_localEffect = geometry.Effect;
+    
+        //...enable current shader (which will get the camera projection/orientation transforms)
+        [m_localEffect enableShader];
+        
+        //...update the camera status
+        [self updateCameraPosition];
         
         if (m_localEffect != nil)
         {
@@ -184,19 +190,16 @@
     }
 }
 
+
 // ...drawPrimitive method, implemented in the inheriting classes
 - (void) drawPrimitive
-{
-    
-    
+{    
     if (m_allowGlobalState)
         [self setGlobalState:m_geometry.States];
     
     [self enableVertices];
     
-    if (m_allowNormals
-        && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN
-            || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
+    if (m_allowNormals && (m_geometry.GeometryFormat != DS_GEOMETRYFORMAT_V3))
         [self enableNormals];
     
     if (m_allowColors && m_localEffect != nil)  
@@ -236,9 +239,7 @@
             [self disableColorRGBs];
     }
     
-    if (m_allowNormals
-        && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN
-            || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
+    if (m_allowNormals && (m_geometry.GeometryFormat != DS_GEOMETRYFORMAT_V3))
         [self disableNormals];
 
     [self disableVertices];
@@ -249,6 +250,58 @@
     return;
 }
 
+
+//...object caching methods
+- (void) cacheScene:(DSSpatial*)scene
+{
+    if (scene != nil)
+        [scene onCacheWithRenderer:self];
+        
+    return;
+}
+
+
+- (void) cacheGeometry:(DSGeometry_New*)geometry
+{
+    m_geometry = geometry;
+    m_localEffect = geometry.Effect;
+    
+    [self cachePrimitive];
+    [self cacheColors];
+    
+    //...cache the local effect texture units
+    GLint tMax, i;
+    GLint unit = 0;
+    
+    if (m_localEffect != nil)
+    {
+        //...check the number of units required is not larger than the maximum number of supported units
+        tMax = [m_localEffect.Textures count];
+        if (tMax >= m_maxTextures)
+            tMax = m_maxTextures;
+        
+        for (i = 0; i < tMax; i++)
+            [self cacheTexture:[m_localEffect.Textures objectAtIndex:i] forUnit:unit++];
+    }
+    
+    //...cache the global effect texture units
+    if (m_globalEffect != nil)
+    {
+        //...check the number of units required is not larger than the maximum number of supported units
+        tMax = [m_globalEffect.Textures count];
+        if (tMax >= m_maxTextures)
+            tMax = m_maxTextures;
+        
+        for (i = 0; i < tMax; i++)
+            [self cacheTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
+    }
+    
+    return;
+}
+
+- (void) cacheTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
+
+- (void) cachePrimitive { return; }
 
 //...draw primitive methods
 - (void) setGlobalState:(NSMutableArray*)states
@@ -359,7 +412,6 @@
         for (i = 0; i < tMax; i++)
             [self enableTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
     }
-
 }
 
 - (void) disableTextures
@@ -410,12 +462,16 @@
 - (void) updateFrustumTransform { return; }
 
 //...pipeline - pure virtual methods...all stubbed for implementation in derived class...//
+- (void) enableShader { return; }
+- (void) disableShader { return; }
 - (void) enableLight:(DSLight_New*)light withId:(int)i { return; }
 - (void) disableLight:(DSLight_New*)light withId:(int)i { return; }
 - (void) enableVertices { return; }
 - (void) enableNormals { return; }
+- (void) enableTangents { return; }
 - (void) disableVertices { return; }
 - (void) disableNormals { return; }
+- (void) disableTangents { return; }
 - (void) enableColorRGBAs { return; }
 - (void) enableColorRGBs { return; }
 - (void) disableColorRGBAs { return; }
@@ -438,6 +494,7 @@
 - (void) drawPlanarReflection { return; }
 - (void) drawPlanarShadow { return; }
 - (void) drawProjectedTexture { return; }
+- (void) drawDebugInfo { return; }
 
 //...draw shaders methods - pure virtual
 - (void) drawShader { return; }

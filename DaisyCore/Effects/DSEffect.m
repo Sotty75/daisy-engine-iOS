@@ -7,6 +7,7 @@
 //
 
 #import "DSEffect.h"
+#import "DSTriMesh.h"
 
 @implementation DSEffect
 
@@ -14,30 +15,35 @@
 @synthesize Textures = m_textures;
 @synthesize TexturesUVs = m_texturesUVs;
 @synthesize TexturesUVsArraySize = m_texturesUvsArraysSize;
-@synthesize IsReady = m_isReady;
+@synthesize IsCached = m_isCached;
 @synthesize Shader = m_shader;
 
 #pragma mark -
-#pragma mark Draw Scene Methods
-
+#pragma mark Initialization Methods
 - (id) init
 {
     if (self = [super init])
     {
         m_type = DS_EFFECT_UNKNOWN;
         
-        m_isReady = NO;
+        m_isCached = NO;
+        
+        //...initialize the colors array structures
         m_colorRGBAs = NULL;
         m_colorRGBs = NULL;
         m_colorsArraySize = 0;
-        m_textureVBOs = NULL;
         
         //...initialize the textures attached to this node
         m_textures = [[NSMutableArray alloc] init];
         m_texturesUVs = [[NSMutableArray alloc] init];
         m_texturesUvsArraysSize = [[NSMutableArray alloc] init];
-        m_shader = nil;
         
+        //...if using OpenGL ES 2.0 initialize the effect shader
+        DSGlobalSettings* settings = [DSGlobalSettings getInstance];
+        if (!settings.ForceES1)
+            [self initializeShader];
+        
+        //...define the draw effect selector (a method in the renderer class)
         m_drawEffectSelector = @selector(drawPrimitive);
     }
     
@@ -50,6 +56,9 @@
     {
         self.IsReady = sourceEffect.IsReady;
         
+        /////////////////////////////////////////////////
+        //...copy colors information from source effect
+        /////////////////////////////////////////////////
         if (sourceEffect->m_colorRGBAs != NULL)
         {
             m_colorRGBs = NULL;
@@ -71,10 +80,9 @@
             m_colorRGBAs = NULL;
         }
         
-        // copy references to textures
-        // ... Textures Data
-        // ... Textures UVs
-
+        /////////////////////////////////////////////////
+        //...copy texture information from source effect
+        /////////////////////////////////////////////////
         m_textures = [[NSMutableArray alloc] init];
         for (DSTexture* currentTexture in sourceEffect.Textures)
         {
@@ -124,7 +132,6 @@
     newEffect->m_colorRGBs = self->m_colorRGBAs;
     newEffect->m_colorsArraySize = self->m_colorsArraySize;
     newEffect->m_colorsArrayVBO = self->m_colorsArrayVBO;
-    newEffect->m_textureVBOs = self->m_textureVBOs;
         
     // the information stored in NSMutableArray collections
     // is cloned by first releasing the original object (the one created in the init method)
@@ -132,7 +139,6 @@
     if (m_textures != nil)
     {
         [newEffect->m_textures release];
-        
         [m_textures retain];
         newEffect->m_textures = self->m_textures;
     }
@@ -147,11 +153,11 @@
     if (m_texturesUvsArraysSize != nil)
     {
         [newEffect->m_texturesUvsArraysSize release];
-        
         [m_texturesUvsArraysSize retain];
         newEffect->m_texturesUvsArraysSize = self->m_texturesUvsArraysSize;
     }
-        
+    
+    
     return newEffect;
 }
 
@@ -184,23 +190,30 @@
     memcpy(destinationArray, textureUVs, arraySize*sizeof(GLfloat));
     [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)destinationArray]];
     
-    //...allocate an array for texture VBOs, if exists, add one item
-    if (m_textureVBOs == NULL)
-        m_textureVBOs = malloc(sizeof(GLuint));
-    else
-        m_textureVBOs = realloc(m_textureVBOs, [m_textures count]*sizeof(GLuint));
-        
-    //...set the new VBO value to 0
-    m_textureVBOs[[m_textures count]-1] = 0;
-    
     return;
 }
 
+- (void) updateFromSpatial:(DSSpatial*)entity { return; }
+
+#pragma mark -
+#pragma mark Rendering Methods
 - (void) drawEffectWithRenderer:(DSRenderer*)renderer
 {
     [renderer performSelector:m_drawEffectSelector];
     return;
 }
 
+#pragma mark -
+#pragma mark Setup Effect Shader Methods
+- (void) enableShader
+{
+    if (m_shader != nil)
+        [m_shader enable];
+}
+
+- (void) initializeShader
+{
+    return;
+}
 
 @end

@@ -8,7 +8,8 @@ uniform highp vec3 MaterialSpecularColor;
 uniform highp vec3 MaterialEmissiveColor;
 uniform highp float MaterialShininess;
 
-uniform sampler2D Sampler;
+uniform bool IsTextureEnabled;
+uniform sampler2D Sampler0;
 
 void main(void)
 {
@@ -22,6 +23,10 @@ void main(void)
     sf = pow(sf, MaterialShininess);
     
     highp vec3 color = MaterialAmbientColor+ df*MaterialDiffuseColor + sf*MaterialSpecularColor + MaterialEmissiveColor;
-    highp vec4 destColor = vec4(color, 1);
-    gl_FragColor = texture2D(Sampler, TextureCoordOut)*destColor;
+    highp vec4 DestinationColor = vec4(color, 1);
+    
+    if (IsTextureEnabled)
+        gl_FragColor = texture2D(Sampler0, TextureCoordOut)*DestinationColor;
+    else
+        gl_FragColor = DestinationColor;
 }

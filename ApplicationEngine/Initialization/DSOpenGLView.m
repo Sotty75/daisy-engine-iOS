@@ -23,6 +23,8 @@ const BOOL ForceES1 = NO;
     
     if (self) 
     {
+        DSGlobalSettings *settings = [DSGlobalSettings getInstance];
+        settings.ForceES1 = ForceES1;
         
         //...initialize OpenGL context
         CAEAGLLayer* eaglLayer = (CAEAGLLayer*) super.layer;
@@ -44,7 +46,7 @@ const BOOL ForceES1 = NO;
         }
 
         m_applicationEngine = (DSApplicationEngine *)[[DSApplicationEngine alloc] init];
-        DSGlobalSettings *settings = [DSGlobalSettings getInstance];
+
         if (api == kEAGLRenderingAPIOpenGLES1)
         {
             settings.RendererVersion = OpenGLES11;
@@ -91,6 +93,7 @@ const BOOL ForceES1 = NO;
 
         [m_applicationEngine updateAnimation:m_timeStamp];
         [m_applicationEngine render];
+        
         [m_context presentRenderbuffer:GL_RENDERBUFFER];
     }
  

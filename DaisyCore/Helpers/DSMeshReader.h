@@ -45,7 +45,11 @@ typedef struct tag_ElementIndex
     //...index array
     NSMutableArray *m_elementIndexesArray; //..array di elementi elementIndex
     NSMutableArray *m_commonVertexArray;
-    GLfloat *m_floatInterleavedArray;
+    
+    //...vertex and normals data
+    GLfloat *m_cStyleVertexArray;
+    GLfloat *m_cStyleNormalsArray;
+    GLfloat *m_cStyleTextureUVArray;
     
     //...indexes definition
     GLuint m_nextIndex;

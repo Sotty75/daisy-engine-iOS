@@ -15,6 +15,7 @@
 @synthesize ScreenWidth = m_screenWidth;
 @synthesize ScreenHeight = m_screenHeight;
 @synthesize ElapsedSeconds = m_elapsedSeconds;
+@synthesize ForceES1 = m_forceES1;
 
 #pragma mark -
 #pragma mark Singleton Instance Management

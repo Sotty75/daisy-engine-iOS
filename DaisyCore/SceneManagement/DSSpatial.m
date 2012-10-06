@@ -237,7 +237,9 @@
         [m_effect release];
 
     [effect retain];
+
     m_effect = effect;
+    [m_effect updateFromSpatial:self];
 }
 
 #pragma mark -
@@ -366,7 +368,21 @@
 
 - (void) drawWithRenderer:(DSRenderer*)renderer noCullEnabled:(BOOL)noCull
 {
+    return;
 }
+
+#pragma mark -
+#pragma mark Draw Scene methods
+- (void) onCacheWithRenderer:(DSRenderer*)renderer
+{
+    [self cacheWithRenderer:renderer];
+}
+
+- (void) cacheWithRenderer:(DSRenderer*)renderer
+{
+    return;
+}
+
 
 #pragma mark -
 #pragma mark Initialization Methods

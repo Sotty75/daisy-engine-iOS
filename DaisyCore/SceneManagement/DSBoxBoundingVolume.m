@@ -7,11 +7,12 @@
 //
 
 #import "DSBoxBoundingVolume.h"
+#import "DSGeometry_New.h"
 
 @implementation DSBoxBoundingVolume
 
 //...instance methods for box bounding volumes
-- (void) computeFromData:(GLfloat*)interleavedArray withElementsCount:(GLuint)elmCount usingFormat:(DSGeometryFormat)format
+- (void) computeFromGeometry:(DSGeometry_New *)geometry
 {
     return;
 }

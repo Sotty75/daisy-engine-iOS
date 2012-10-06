@@ -1,8 +1,13 @@
 varying lowp vec4 DestinationColor;
 varying mediump vec2 TextureCoordOut;
-uniform sampler2D Sampler;
+
+uniform bool IsTextureEnabled;
+uniform sampler2D Sampler0;
 
 void main(void)
 {
-    gl_FragColor = texture2D(Sampler, TextureCoordOut)*DestinationColor;
+    if (IsTextureEnabled)
+        gl_FragColor = texture2D(Sampler0, TextureCoordOut)*DestinationColor;
+    else
+        gl_FragColor = DestinationColor;
 }

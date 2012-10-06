@@ -10,6 +10,18 @@
 #import "DSTypes.h"
 #import "DSGlobalState.h"
 #import "DSBoundingVolume.h"
+#import "DSMeshSurface.h"
+#import "DSTextureEffect.h"
+
+typedef struct tag_DS_GEOMETRY_OFFSETS
+{
+    GLuint VertexOffset;
+    GLuint NormalOffset;
+    GLuint ColorOffset;
+    GLuint *TangentOffset;
+    GLuint *TextureOffset;
+    
+} DSGeometryOffsets;
 
 @interface DSGeometry_New : DSSpatial
 {
@@ -18,12 +30,13 @@
     DSGeometryFormat m_geometryFormat;
      
     // Geometry array size and elements count
-    GLuint m_indexesArraySize;
-    GLuint m_interleavedArraySize;
-    GLuint m_stride;
-    GLuint m_normalOffset;
-    GLuint m_textureOffset;
+    //...local arrays used for normals update logic
+    GLuint m_interleavedArraySizeInFloats;
     GLuint m_vertexCount;
+    GLuint m_indexesCount;
+    GLuint m_stride;
+    GLuint m_vertexSize;
+    DSGeometryOffsets m_offsets;
     
     // Model Bound
     DSSphereBoundingVolume* m_modelBound;
@@ -33,13 +46,12 @@
     NSMutableArray* m_lights;
     
     // VBO Data
-    GLboolean m_isCachingEnabled;
     GLboolean m_isGeometryCached;
     GLboolean m_isCachingStatic;
-    
-    // Geometry Information for Mesh Rendering,
-    // data is interleaved (vertices, normals and texture) depending on the geometry format
-    // Format depends on the Geometry Format value
+
+// Geometry Information for Mesh Rendering,
+// data is interleaved (vertices, normals and texture) depending on the geometry format
+// Format depends on the Geometry Format value
 @public
     GLuint *m_indexesArray;
     GLfloat *m_interleavedArray;
@@ -52,15 +64,13 @@
 @property (nonatomic, retain) NSMutableArray* Lights;
 @property (nonatomic, readwrite) DSGeometryType GeometryType;
 @property (nonatomic, readwrite) DSGeometryFormat GeometryFormat;
-@property (nonatomic, readwrite) GLuint* IndexesArray;
-@property (nonatomic, readwrite) GLfloat* InterleavedArray;
-@property (nonatomic, readwrite) GLuint IndexesArraySize;
-@property (nonatomic, readwrite) GLuint InterleavedArraySize;
+@property (nonatomic, readwrite) DSGeometryOffsets Offsets;
 @property (nonatomic, readwrite) GLuint VertexCount;
+@property (nonatomic, readwrite) GLuint IndexesCount;
+@property (nonatomic, readwrite) GLfloat* InterleavedArray;
+@property (nonatomic, readwrite) GLuint* IndexesArray;
+@property (nonatomic, readwrite) GLuint InterleavedArraySizeInFloats;
 @property (nonatomic, readwrite) GLuint Stride;
-@property (nonatomic, readwrite) GLuint NormalOffset;
-@property (nonatomic, readwrite) GLuint TextureOffset;
-@property (nonatomic, readwrite) GLboolean IsCachingEnabled;
 @property (nonatomic, readwrite) GLboolean IsCachingStatic;
 @property (nonatomic, readwrite) GLboolean IsGeometryCached;
 @property (nonatomic, readwrite) GLuint InterleavedArrayVBO;
@@ -68,9 +78,7 @@
 
 
 // Initialization methods
-- (id) init;
-- (id) initWithArray:(GLfloat*)array elementsCount:(GLuint)elmCount usingGeometryFormat:(DSGeometryFormat)format usingGeometryType:(DSGeometryType)type;
-- (id) initWithArray:(GLfloat *)array withIndexes:(GLuint*)indexes vertexCount:(GLuint)elmCount indexesCount:(GLuint)idxCount usingGeometryFormat:(DSGeometryFormat)format usingGeometryType:(DSGeometryType)type;
+- (void) initializeGeometryState;
 
 // Model State Update
 - (void) updateMS;
@@ -78,15 +86,19 @@
 - (void) updateModelNormals;
 - (void) updateWorldBound;
 
+// Model Texture Update from Effect
+- (void) updateModelColors;
+- (void) updateModelTextures;
+- (void) updateModelTangentsForUnit:(GLuint)textureUnit;
+
 // Render State Update
 - (void) applyRenderState:(NSMutableArray *)globalStateStack andLightStack:(DSStack *)lightStack;
 
 // Draw Scene Methods
 - (void) drawWithRenderer:(DSRenderer*)renderer noCullEnabled:(BOOL)noCull;
+- (void) cacheWithRenderer:(DSRenderer *)renderer;
 
 // Helpers
-- (GLushort) calculateOffsetsByFormat:(DSGeometryFormat)format;
-
-
+- (void) calculateOffsetsAndStrideByFormat:(DSGeometryFormat)format;
 
 @end

@@ -18,12 +18,17 @@
 - (id) initWithArray:(GLfloat *)array withPointsCount:(GLint)pointsCount isClosed:(BOOL)isClosedFlag isContiguous:(BOOL)isContiguous;
 {
     
-    if (self = [super initWithArray:array elementsCount:pointsCount usingGeometryFormat:DS_GEOMETRYFORMAT_V usingGeometryType:DS_GEOMETRYTYPE_UNDEFINED])
+    if (self = [super init])
     {
-        [self setGeometryType];
-        
         m_activePoints = pointsCount;
-        m_interleavedArraySize = 3 * pointsCount;
+        m_interleavedArraySizeInFloats = 3 * pointsCount;
+        
+        #pragma mark -
+        #pragma mark TODO: Initialize the interleaved array of points
+        
+        // Initialize the geometry state and the bounding volumes
+        [self initializeGeometryState];
+
     }
     
     return self;
@@ -33,13 +38,13 @@
 #pragma mark Instance Methods
 - (void) setActivePoints:(GLuint)activePoints
 {
-    if (activePoints <= m_interleavedArraySize / 3)
+    if (activePoints <= m_interleavedArraySizeInFloats / 3)
     {
         m_activePoints = activePoints;
     }
     else
     {
-        m_activePoints = m_interleavedArraySize / 3;
+        m_activePoints = m_interleavedArraySizeInFloats / 3;
     }
     
     return;

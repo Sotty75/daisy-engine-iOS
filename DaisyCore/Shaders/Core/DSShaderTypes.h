@@ -11,5 +11,7 @@
 
 #import "DSPixelLightingShader.h"
 #import "DSVertexLightingShader.h"
+#import "DSBumpMappingShader.h"
+#import "DSUniformColorShader.h"
 
 #endif

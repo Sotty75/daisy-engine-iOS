@@ -10,19 +10,24 @@
 #import "DSVertexShader.h"
 #import "DSFragmentShader.h"
 
+#define DS_TEXTURE_UNITS 8
+
 typedef struct tag_DSUniformHandles
 {
-    GLboolean LightsEnabled;
-    GLuint ModelView;
-    GLuint Projection;
-    GLuint NormalMatrix;
-    GLuint LightPosition;
-    GLuint TextureTransform;
+    GLint LightsEnabled;
+    GLint TexturesEnabled;
+    GLint ModelView;
+    GLint Projection;
+    GLint NormalMatrix;
+    GLint LightPosition;
+    GLint TextureTransform;
     GLint MaterialAmbientColor;
     GLint MaterialDiffuseColor;
     GLint MaterialEmissiveColor;
     GLint MaterialSpecularColor;
     GLint MaterialShininess;
+    GLint LightVector;
+    GLint EyeVector;
 }
 DSUniformHandles;
 
@@ -30,28 +35,36 @@ typedef struct tag_DSAttributeHandles
 {
     GLint VertexPosition;
     GLint VertexNormal;
+    GLint VertexColor;
     GLint VertexTextureUVs;
+    GLint VertexTangent;
 }
 DSAttributeHandles;
 
 @interface DSProgramShader : DSObject
 {
+    GLuint m_programHandle;
+    NSString *m_programName;
+    
     DSVertexShader* m_vertexShader;
     DSFragmentShader* m_fragmentShader;
-    
-    GLuint m_programHandle;
+
     DSAttributeHandles m_attributes;
     DSUniformHandles m_uniforms;
+    
+@public
+    GLint Textures[DS_TEXTURE_UNITS];
 }
 
-@property (nonatomic, assign) DSAttributeHandles Attributes;
-@property (nonatomic, assign) DSUniformHandles Uniforms;
+@property (nonatomic, readwrite) GLuint Handle;
+@property (nonatomic, readwrite) DSAttributeHandles Attributes;
+@property (nonatomic, readwrite) DSUniformHandles Uniforms;
 @property (nonatomic, retain) DSVertexShader* VertexShader;
 @property (nonatomic, retain) DSFragmentShader* FragmentShader;
-@property (nonatomic, readwrite) GLuint Handle;
 
 // Initialization / Release Methods
 - (id) initWithVertexShader:(DSVertexShader*)vs andFragmentShader:(DSFragmentShader*)fs;
 - (void) createProgram;
+- (void) enable;
 
 @end

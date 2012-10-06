@@ -15,37 +15,47 @@
 @interface DSMeshSurface : DSSurface
 {
     // Arrays size
-    GLuint m_vertexCount;
-    GLuint m_interleavedArraySize;
     GLuint m_indexesArraySize;
+    GLuint m_vertexCount;
+    GLuint m_vertexArraySize;
+    GLuint m_normalsArraySize;
     GLuint m_textureUVArraySize;
-    
-    // Changes for iOS implementation
+
+    // Texture Info
+    BOOL m_isTextured;
     NSString *m_textureName;
     DS_TEXTURE_FILE_FORMAT m_textureFormat;
     
+    // Geometry Info
+    DSGeometryFormat m_geometryFormat;
+    
 @public
     GLuint *m_indexesArray;
-    GLfloat *m_interleavedArray; // [vx,vy,vz,nx,ny,nz];
+    GLfloat *m_vertexArray;
+    GLfloat *m_normalsArray;
     GLfloat *m_textureUVArray;   // [tu, tv]
 }
 
+@property (nonatomic, retain) NSString *TextureName;
+@property (nonatomic, readwrite) BOOL IsTextured;
+@property (nonatomic, readwrite) DSGeometryFormat GeometryFormat;
 @property (nonatomic, readwrite) GLuint VertexCount;
 @property (nonatomic, readwrite) GLuint InterleavedArraySize;
 @property (nonatomic, readwrite) GLuint TextureUVArraySize;
 @property (nonatomic, readwrite) GLuint IndexesArraySize;
-@property (nonatomic, retain) NSString *TextureName;
-@property (nonatomic, readwrite) DS_TEXTURE_FILE_FORMAT TextureFormat;
 @property (nonatomic, readwrite) GLuint *IndexesArray;
 @property (nonatomic, readwrite) GLfloat *InterleavedArray;
 @property (nonatomic, readwrite) GLfloat *TextureUVArray;
+@property (nonatomic, readwrite) DS_TEXTURE_FILE_FORMAT TextureFormat;
 
 //..initialization method
 - (id) initWithName:(NSString*) name;
 
-//..mesh creation methods
+// Mesh Setter / Getter Methods
 - (void) setIndexesArrayWithArray:(const GLuint *)inputArray withSize:(const GLuint) arraySize;
-- (void) setInterleavedArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize;
+- (void) setVertexArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize;
+- (void) setNormalArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize;
+- (void) setTextureArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize;
 - (void) setTextureName:(NSString*)filename withFormat:(DS_TEXTURE_FILE_FORMAT)format;
 - (NSString*) getTextureName;
 

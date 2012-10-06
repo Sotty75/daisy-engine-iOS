@@ -10,12 +10,20 @@
 
 @implementation DSPolypoint
 
+
 - (id) initWithArray:(GLfloat*)array withPointsCount:(GLuint)pointsCount
 {
-    if (self = [super initWithArray:array elementsCount:pointsCount usingGeometryFormat:DS_GEOMETRYFORMAT_V usingGeometryType:DS_GEOMETRYTYPE_POLYPOINT])
+    if (self = [super init])
     {
-        m_interleavedArraySize = 3 * pointsCount;
+        m_interleavedArraySizeInFloats = 3 * pointsCount;
         m_activePoints = pointsCount;
+        
+        #pragma mark -
+        #pragma mark TODO: Initialize the interleaved array of points
+        
+        // Initialize the geometry state and the bounding volumes
+        [self initializeGeometryState];
+
     }
     
     return self;
@@ -23,13 +31,13 @@
 
 - (void) setActivePoints:(GLuint)activePoints
 {
-    if (activePoints <= m_interleavedArraySize / 3)
+    if (activePoints <= m_interleavedArraySizeInFloats / 3)
     {
         m_activePoints = activePoints;
     }
     else
     {
-        m_activePoints = m_interleavedArraySize / 3;
+        m_activePoints = m_interleavedArraySizeInFloats / 3;
     }
     
     return;

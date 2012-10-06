@@ -10,56 +10,84 @@
 
 @implementation DSMeshSurface
 
-@synthesize InterleavedArraySize = m_interleavedArraySize;
 @synthesize VertexCount = m_vertexCount;
 @synthesize IndexesArraySize = m_indexesArraySize;
 @synthesize TextureName = m_textureName;
 @synthesize TextureFormat = m_textureFormat;
 @synthesize IndexesArray = m_indexesArray;
-@synthesize InterleavedArray = m_interleavedArray;
 @synthesize TextureUVArray = m_textureUVArray;
 @synthesize TextureUVArraySize = m_textureUVArraySize;
+@synthesize IsTextured = m_isTextured;
+@synthesize GeometryFormat = m_geometryFormat;
 
 - (id) initWithName:(NSString*) name
 {
     if ((self = [super init]))
     {
         m_name = name;
+        m_isTextured = NO;
+        m_geometryFormat = DS_GEOMETRYFORMAT_UNKOWN;
         
-        m_interleavedArray = NULL;
+        m_vertexArray = NULL;
+        m_normalsArray = NULL;
+        m_textureUVArray = NULL;
         m_indexesArray = NULL;
+        
+        m_vertexCount = 0;
+        m_indexesArraySize = 0;
+        m_vertexArraySize = 0;
+        m_normalsArraySize = 0;
+        m_textureUVArraySize = 0;
     }
     
     return self;
 }
 
-//...methods used to initialize our mesh data
-- (void) setInterleavedArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize
+- (void) setVertexArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize
 {
     // ...free existing referenced memory in the heap
-    free(m_interleavedArray);
+    free(m_vertexArray);
     
     //...set the vertex count value
-    m_interleavedArraySize = (arraySize / 8) * 6;
-    m_textureUVArraySize = (arraySize / 8) * 2;
-    
-    // ...set the input array size in bytes
-    GLuint arraySizeInBytes = (arraySize / 8) * 6 * sizeof(GLfloat);
-    GLuint textureArraySizeInBytes = (arraySize / 8) * 2 * sizeof(GLfloat);
-    
-    m_vertexCount = m_interleavedArraySize / 6; //...we have 6 floats per vertex
+    m_vertexArraySize = arraySize;
     
     //...reserve memory in the heap for the vertices of the mesh
-    m_interleavedArray = (GLfloat*)malloc(arraySizeInBytes);
-    m_textureUVArray = (GLfloat*)malloc(textureArraySizeInBytes);
+    m_vertexArray = (GLfloat*)malloc(arraySize * sizeof(GLfloat));
+    memcpy(m_vertexArray, inputArray, arraySize * sizeof(GLfloat));
+
+    return;
+}
+
+- (void) setNormalArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize
+{
+    // ...free existing referenced memory in the heap
+    free(m_normalsArray);
     
-    for (int i = 0; i < m_vertexCount; i++)
-    {
-        memcpy(m_interleavedArray+6*i, inputArray+8*i, 6*sizeof(GLfloat));
-        memcpy(m_textureUVArray+2*i, (inputArray+6)+8*i, 2*sizeof(GLfloat));
-    }
+    //...set the vertex count value
+    m_normalsArraySize = arraySize;
+    m_vertexCount = arraySize / 3;
+    
+    //...reserve memory in the heap for the vertices of the mesh
+    m_normalsArray = (GLfloat*)malloc(arraySize * sizeof(GLfloat));
+    memcpy(m_normalsArray, inputArray, arraySize * sizeof(GLfloat));
     
     return;
+}
+
+- (void) setTextureArrayWithArray:(const GLfloat *)inputArray withSize:(const GLuint) arraySize
+{
+    // ...free existing referenced memory in the heap
+    free(m_textureUVArray);
+    
+    //...set the vertex count value
+    m_textureUVArraySize = arraySize;
+    
+    //...reserve memory in the heap for the vertices of the mesh
+    m_textureUVArray = (GLfloat*)malloc(arraySize * sizeof(GLfloat));
+    memcpy(m_textureUVArray, inputArray, arraySize * sizeof(GLfloat));
+    
+    return;
+
 }
 
 - (void) setIndexesArrayWithArray:(const GLuint *)inputArray withSize:(const GLuint)arraySize
@@ -70,14 +98,11 @@
     //...set the elements count
     m_indexesArraySize = arraySize;
     
-    //...set the input array size in bytes
-    GLuint arraySizeInBytes = arraySize * sizeof(GLuint);
-    
     //...reserve memory in the heap for the texture coordinates of the mesh
-    m_indexesArray = (GLuint*)malloc(arraySizeInBytes);
+    m_indexesArray = (GLuint*)malloc(arraySize * sizeof(GLuint));
     
     //...copy data from the source array to the mesh destination array
-    memcpy(m_indexesArray, inputArray, arraySizeInBytes);
+    memcpy(m_indexesArray, inputArray, arraySize * sizeof(GLuint));
     
     return;
 }
@@ -93,50 +118,11 @@
     return m_textureName;
 }
 
-- (GLint) getVertexBufferSize
-{
-    return m_interleavedArraySize;
-}
-
-- (GLint) getIndexBufferSize
-{
-    return m_indexesArraySize;
-}
-
-- (GLvoid) generateVertices:(GLfloat **)vertices withFlag:(GLchar)flags
-{
-    *vertices = (GLfloat *)malloc(m_interleavedArraySize*sizeof(GLfloat));
-    
-    for (int i = 0; i < m_interleavedArraySize; i++)
-    {
-        (*vertices)[i] = m_interleavedArray[i];
-    }
-    
-    return;
-}
-
-- (GLvoid) generateTriangleIndices:(GLushort **)indices
-{
-    *indices = (GLushort *)malloc(m_indexesArraySize*sizeof(GLushort));
-    
-    for (int i = 0; i < m_indexesArraySize; i++)
-    {
-        (*indices)[i] = m_indexesArray[i];
-    }
-    
-    
-    return;
-}
-
-- (GLint) getTriangleIndexCount
-{
-    return m_indexesArraySize;
-}
-
 - (void) dealloc
 {
     free(m_indexesArray);
-    free(m_interleavedArray);
+    free(m_vertexArray);
+    free(m_normalsArray);
     free(m_textureUVArray);
     
     [super dealloc];

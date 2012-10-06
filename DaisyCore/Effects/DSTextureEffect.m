@@ -17,25 +17,16 @@
         m_type = DS_EFFECT_TEXTURE;
         m_drawEffectSelector = @selector(drawPrimitive);
    
+        //...store DSTexture object in the effect texture unit 0
         [m_textures addObject:newTexture];
+        
+        //...store texture array size in the effect texture unit 0
         [self.TexturesUVsArraySize addObject:[NSNumber numberWithInt:arraySize]];
         
-        //...allocate memory to put UVs coordinates for current texture
+        //...store texture UV array in the effect texture unit 0
         GLfloat *destinationArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
         memcpy(destinationArray, textureUVs, arraySize*sizeof(GLfloat));
         [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)destinationArray]];
-        
-        //...allocate an array for texture VBOs, if exists, add one item
-        if (m_textureVBOs == NULL)
-            m_textureVBOs = malloc(sizeof(GLuint));
-        else
-            m_textureVBOs = realloc(m_textureVBOs, [m_textures count]*sizeof(GLuint));
-        
-        //...set the new VBO value to 0
-        m_textureVBOs[[m_textures count]-1] = 0;
-                
-        //...initialize the shader program of the effect
-        m_shader = [[DSVertexLightingShader alloc] init];
     }
     
     return self;
@@ -46,5 +37,14 @@
     [m_shader release];
     [super dealloc];
 }
+
+- (void) initializeShader
+{
+    //...initialize the shader program of the effect
+    m_shader = [[DSVertexLightingShader alloc] init];
+
+    return;
+}
+
 
 @end

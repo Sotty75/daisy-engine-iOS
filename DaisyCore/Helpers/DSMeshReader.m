@@ -25,14 +25,16 @@
         m_vertexNormalArray = nil;
         m_vertexTextureArray = nil;
         m_elementIndexesArray  = nil;
-        m_floatInterleavedArray = NULL;
-        
+
         m_vertexArray = [[NSMutableArray alloc] init];
         m_vertexTextureArray = [[NSMutableArray alloc] init];
         m_vertexNormalArray = [[NSMutableArray alloc] init];
         m_elementIndexesArray = [[NSMutableArray alloc] init];
         m_commonVertexArray = [[NSMutableArray alloc] init];
 
+        m_cStyleVertexArray = NULL;
+        m_cStyleNormalsArray = NULL;
+        m_cStyleTextureUVArray = NULL;
     }
     
     return self;
@@ -212,11 +214,12 @@
                     {
                         if ([m_vertexTextureArray count] == 0)
                         {
-                            m_geometryFormat = DS_GEOMETRYFORMAT_V;
+                            m_geometryFormat = DS_GEOMETRYFORMAT_V3_N3;
                         }
                         else
                         {
-                            m_geometryFormat = DS_GEOMETRYFORMAT_VT;
+                            m_geometryFormat = DS_GEOMETRYFORMAT_V3_N3_TAN4_TEX2_X1;
+                            m_isTextured = YES;
                         }
                     }
                     
@@ -250,15 +253,9 @@
             [lineElements removeAllObjects];
     }
     
-    
-    // check if another element like this one exists, if so, reuse it
-    for (int i = 0; i  < [m_elementIndexesArray count]; ++i)
-    {
-        ElementIndex element;
-        [[m_elementIndexesArray objectAtIndex:i] getValue:&element];
-    }
-    
-    m_floatInterleavedArray = (GLfloat*)malloc(8*(m_maxIndex+1)*sizeof(GLfloat));
+    m_cStyleVertexArray = (GLfloat*)malloc(3 * (m_maxIndex + 1) * sizeof(GLfloat));
+    m_cStyleNormalsArray = (GLfloat*)malloc(3 * (m_maxIndex + 1) * sizeof(GLfloat));
+    m_cStyleTextureUVArray = (GLfloat*)malloc(2 * (m_maxIndex + 1) * sizeof(GLfloat));
     
     for (int i = 0; i  < [m_elementIndexesArray count]; ++i)
     {
@@ -268,25 +265,25 @@
         if (currentElement.occurrence == 0)
         {
             // Copy vertex data
-            m_floatInterleavedArray[8*currentElement.mainIndex+0] = [[m_vertexArray objectAtIndex:3*currentElement.vertexIndex+0] floatValue];
-            m_floatInterleavedArray[8*currentElement.mainIndex+1] = [[m_vertexArray objectAtIndex:3*currentElement.vertexIndex+1] floatValue];
-            m_floatInterleavedArray[8*currentElement.mainIndex+2] = [[m_vertexArray objectAtIndex:3*currentElement.vertexIndex+2] floatValue];
+            m_cStyleVertexArray[3*currentElement.mainIndex+0] = [[m_vertexArray objectAtIndex:3*currentElement.vertexIndex+0] floatValue];
+            m_cStyleVertexArray[3*currentElement.mainIndex+1] = [[m_vertexArray objectAtIndex:3*currentElement.vertexIndex+1] floatValue];
+            m_cStyleVertexArray[3*currentElement.mainIndex+2] = [[m_vertexArray objectAtIndex:3*currentElement.vertexIndex+2] floatValue];
             
             // Set normals data to 0
-            m_floatInterleavedArray[8*currentElement.mainIndex+3] = 0;
-            m_floatInterleavedArray[8*currentElement.mainIndex+4] = 0;
-            m_floatInterleavedArray[8*currentElement.mainIndex+5] = 0;
+            m_cStyleNormalsArray[3*currentElement.mainIndex+0] = 0;
+            m_cStyleNormalsArray[3*currentElement.mainIndex+1] = 0;
+            m_cStyleNormalsArray[3*currentElement.mainIndex+2] = 0;
             
             // Set texture data if present in the input file
-            if (m_geometryFormat == DS_GEOMETRYFORMAT_VT)
+            if (m_geometryFormat == DS_GEOMETRYFORMAT_V3_N3_TAN4_TEX2_X1)
             {
-                m_floatInterleavedArray[8*currentElement.mainIndex+6] = [[m_vertexTextureArray objectAtIndex:2*currentElement.textureIndex+0] floatValue];
-                m_floatInterleavedArray[8*currentElement.mainIndex+7] = [[m_vertexTextureArray objectAtIndex:2*currentElement.textureIndex+1] floatValue];
+                m_cStyleTextureUVArray[2*currentElement.mainIndex+0] = [[m_vertexTextureArray objectAtIndex:2*currentElement.textureIndex+0] floatValue];
+                m_cStyleTextureUVArray[2*currentElement.mainIndex+1] = [[m_vertexTextureArray objectAtIndex:2*currentElement.textureIndex+1] floatValue];
             }
             else
             {
-                m_floatInterleavedArray[8*currentElement.mainIndex+6] = 0;
-                m_floatInterleavedArray[8*currentElement.mainIndex+7] = 0;
+                m_cStyleTextureUVArray[2*currentElement.mainIndex+0] = 0;
+                m_cStyleTextureUVArray[2*currentElement.mainIndex+1] = 0;
             }
         }
     }
@@ -318,10 +315,14 @@
         cStyleIndexesArray[i] = (GLint)currentElement.mainIndex;
     }
     
+    // Update Mesh Surface
+    newMesh.IsTextured = m_isTextured;
     
+    [newMesh setGeometryFormat:m_geometryFormat];
     [newMesh setIndexesArrayWithArray:cStyleIndexesArray withSize:(GLuint)[m_elementIndexesArray count]];
-    [newMesh setInterleavedArrayWithArray:m_floatInterleavedArray withSize:8*(m_maxIndex+1)];
-    
+    [newMesh setVertexArrayWithArray:m_cStyleVertexArray withSize:3*(m_maxIndex+1)];
+    [newMesh setNormalArrayWithArray:m_cStyleNormalsArray withSize:3*(m_maxIndex+1)];
+    [newMesh setTextureArrayWithArray:m_cStyleTextureUVArray withSize:2*(m_maxIndex+1)];
     
     return newMesh;
 }
@@ -424,17 +425,17 @@
         surfaceNormal = GLKVector3Normalize(surfaceNormal);
             
         GLKVector3 v1_oldNormal, v2_oldNormal, v3_oldNormal;
-        v1_oldNormal= GLKVector3Make(m_floatInterleavedArray[(8*v1_Element.mainIndex+3)],
-                                     m_floatInterleavedArray[(8*v1_Element.mainIndex+4)],
-                                     m_floatInterleavedArray[(8*v1_Element.mainIndex+5)]);
+        v1_oldNormal= GLKVector3Make(m_cStyleNormalsArray[(3*v1_Element.mainIndex+0)],
+                                     m_cStyleNormalsArray[(3*v1_Element.mainIndex+1)],
+                                     m_cStyleNormalsArray[(3*v1_Element.mainIndex+2)]);
 
-        v2_oldNormal= GLKVector3Make(m_floatInterleavedArray[(8*v2_Element.mainIndex+3)],
-                                     m_floatInterleavedArray[(8*v2_Element.mainIndex+4)],
-                                     m_floatInterleavedArray[(8*v2_Element.mainIndex+5)]);
+        v2_oldNormal= GLKVector3Make(m_cStyleNormalsArray[(3*v2_Element.mainIndex+0)],
+                                     m_cStyleNormalsArray[(3*v2_Element.mainIndex+1)],
+                                     m_cStyleNormalsArray[(3*v2_Element.mainIndex+2)]);
 
-        v3_oldNormal= GLKVector3Make(m_floatInterleavedArray[(8*v3_Element.mainIndex+3)],
-                                     m_floatInterleavedArray[(8*v3_Element.mainIndex+4)],
-                                     m_floatInterleavedArray[(8*v3_Element.mainIndex+5)]);
+        v3_oldNormal= GLKVector3Make(m_cStyleNormalsArray[(3*v3_Element.mainIndex+0)],
+                                     m_cStyleNormalsArray[(3*v3_Element.mainIndex+1)],
+                                     m_cStyleNormalsArray[(3*v3_Element.mainIndex+2)]);
 
 
         GLKVector3 v1_newNormal = GLKVector3Normalize(GLKVector3Add(v1_oldNormal, surfaceNormal));
@@ -442,17 +443,17 @@
         GLKVector3 v3_newNormal = GLKVector3Normalize(GLKVector3Add(v3_oldNormal, surfaceNormal));
         
         // update current vertex normals
-        m_floatInterleavedArray[(8*v1_Element.mainIndex+3)] = v1_newNormal.x;
-        m_floatInterleavedArray[(8*v1_Element.mainIndex+4)] = v1_newNormal.y;
-        m_floatInterleavedArray[(8*v1_Element.mainIndex+5)] = v1_newNormal.z;
+        m_cStyleNormalsArray[(3*v1_Element.mainIndex+0)] = v1_newNormal.x;
+        m_cStyleNormalsArray[(3*v1_Element.mainIndex+1)] = v1_newNormal.y;
+        m_cStyleNormalsArray[(3*v1_Element.mainIndex+2)] = v1_newNormal.z;
 
-        m_floatInterleavedArray[(8*v2_Element.mainIndex+3)] = v2_newNormal.x;
-        m_floatInterleavedArray[(8*v2_Element.mainIndex+4)] = v2_newNormal.y;
-        m_floatInterleavedArray[(8*v2_Element.mainIndex+5)] = v2_newNormal.z;
+        m_cStyleNormalsArray[(3*v2_Element.mainIndex+0)] = v2_newNormal.x;
+        m_cStyleNormalsArray[(3*v2_Element.mainIndex+1)] = v2_newNormal.y;
+        m_cStyleNormalsArray[(3*v2_Element.mainIndex+2)] = v2_newNormal.z;
 
-        m_floatInterleavedArray[(8*v3_Element.mainIndex+3)] = v3_newNormal.x;
-        m_floatInterleavedArray[(8*v3_Element.mainIndex+4)] = v3_newNormal.y;
-        m_floatInterleavedArray[(8*v3_Element.mainIndex+5)] = v3_newNormal.z;
+        m_cStyleNormalsArray[(3*v3_Element.mainIndex+0)] = v3_newNormal.x;
+        m_cStyleNormalsArray[(3*v3_Element.mainIndex+1)] = v3_newNormal.y;
+        m_cStyleNormalsArray[(3*v3_Element.mainIndex+2)] = v3_newNormal.z;
         
         // update shared vertex normals
         NSMutableArray *v1_sharedElements = [m_commonVertexArray objectAtIndex:(j+0)];
@@ -464,9 +465,9 @@
             ElementIndex sharedElement;
             [[m_elementIndexesArray objectAtIndex:[sharedVertex intValue]] getValue:&sharedElement];
 
-            m_floatInterleavedArray[(8*sharedElement.mainIndex+3)] = v1_newNormal.x;
-            m_floatInterleavedArray[(8*sharedElement.mainIndex+4)] = v1_newNormal.y;
-            m_floatInterleavedArray[(8*sharedElement.mainIndex+5)] = v1_newNormal.z;
+            m_cStyleNormalsArray[(3*sharedElement.mainIndex+0)] = v1_newNormal.x;
+            m_cStyleNormalsArray[(3*sharedElement.mainIndex+1)] = v1_newNormal.y;
+            m_cStyleNormalsArray[(3*sharedElement.mainIndex+2)] = v1_newNormal.z;
         }
         
         for (NSNumber* sharedVertex in v2_sharedElements)
@@ -474,9 +475,9 @@
             ElementIndex sharedElement;
             [[m_elementIndexesArray objectAtIndex:[sharedVertex intValue]] getValue:&sharedElement];
             
-            m_floatInterleavedArray[(8*sharedElement.mainIndex+3)] = v2_newNormal.x;
-            m_floatInterleavedArray[(8*sharedElement.mainIndex+4)] = v2_newNormal.y;
-            m_floatInterleavedArray[(8*sharedElement.mainIndex+5)] = v2_newNormal.z;
+            m_cStyleNormalsArray[(3*sharedElement.mainIndex+0)] = v2_newNormal.x;
+            m_cStyleNormalsArray[(3*sharedElement.mainIndex+1)] = v2_newNormal.y;
+            m_cStyleNormalsArray[(3*sharedElement.mainIndex+2)] = v2_newNormal.z;
         }
 
         for (NSNumber* sharedVertex in v3_sharedElements)
@@ -484,9 +485,9 @@
             ElementIndex sharedElement;
             [[m_elementIndexesArray objectAtIndex:[sharedVertex intValue]] getValue:&sharedElement];
             
-            m_floatInterleavedArray[(8*sharedElement.mainIndex+3)] = v3_newNormal.x;
-            m_floatInterleavedArray[(8*sharedElement.mainIndex+4)] = v3_newNormal.y;
-            m_floatInterleavedArray[(8*sharedElement.mainIndex+5)] = v3_newNormal.z;
+            m_cStyleNormalsArray[(3*sharedElement.mainIndex+0)] = v3_newNormal.x;
+            m_cStyleNormalsArray[(3*sharedElement.mainIndex+1)] = v3_newNormal.y;
+            m_cStyleNormalsArray[(3*sharedElement.mainIndex+2)] = v3_newNormal.z;
         }
     }
 }
@@ -563,9 +564,9 @@
             newVertexNormal = GLKVector3Normalize(newVertexNormal);
         
         GLuint normalIndex = pivotElement.mainIndex;
-        m_floatInterleavedArray[(8*normalIndex+3)] = newVertexNormal.x;
-        m_floatInterleavedArray[(8*normalIndex+4)] = newVertexNormal.y;
-        m_floatInterleavedArray[(8*normalIndex+5)] = newVertexNormal.z;
+        m_cStyleNormalsArray[(3*normalIndex+0)] = newVertexNormal.x;
+        m_cStyleNormalsArray[(3*normalIndex+1)] = newVertexNormal.y;
+        m_cStyleNormalsArray[(3*normalIndex+2)] = newVertexNormal.z;
     }
     
     return;

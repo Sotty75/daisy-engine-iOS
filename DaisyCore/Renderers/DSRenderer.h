@@ -42,6 +42,7 @@
     
     //...current camera
     DSCamera_New *m_camera;
+    GLKMatrix4 m_projectionMatrix;
     
     //...single-pass / multi-pass drawing
     DSNode* m_node;
@@ -139,6 +140,13 @@
 - (void) drawPrimitive;
 - (void) drawDeferred;
 
+//...object caching
+- (void) cacheScene:(DSSpatial*)scene;
+- (void) cacheGeometry:(DSGeometry_New*)geometry;
+- (void) cachePrimitive;
+- (void) cacheColors;
+- (void) cacheTexture:(DSTexture*)texture forUnit:(int)texUnit;
+
 //...number of supported textures and lights
 - (GLint) getMaxTextures;
 - (GLint) getMaxLights;
@@ -176,17 +184,22 @@
 - (void) drawPlanarReflection;
 - (void) drawPlanarShadow;
 - (void) drawProjectedTexture;
+- (void) drawDebugInfo;
 
 //...draw shaders methods - pure virtual
 - (void) drawShader;
 
 //...pipeline - pure virtual methods...//
+- (void) enableShader;
+- (void) disableShader;
 - (void) enableLight:(DSLight_New*)light withId:(int)i;
 - (void) disableLight:(DSLight_New*)light withId:(int)i;
 - (void) enableVertices;
 - (void) enableNormals;
+- (void) enableTangents;
 - (void) disableVertices;
 - (void) disableNormals;
+- (void) disableTangents;
 - (void) enableColorRGBAs;
 - (void) enableColorRGBs;
 - (void) disableColorRGBAs;

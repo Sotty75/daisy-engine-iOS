@@ -7,54 +7,47 @@
 //
 
 #import "DSSphereBoundingVolume.h"
+#import "DSGeometry_New.h"
 
 @implementation DSSphereBoundingVolume
 
 //...instance methods for sphere bounding volumes
-- (void) computeFromData:(GLfloat*)interleavedArray withElementsCount:(GLuint)elmCount usingFormat:(DSGeometryFormat)format
+- (void) computeFromGeometry:(DSGeometry_New*)geometry
 {
     self.Center = GLKVector3Make(0, 0, 0);
     self.Radius = 0.0f;
     
     //...go through each vertex in the interleaved array
     int interleavedArrayIndex = 0;
-    for (int currentElement = 0; currentElement < elmCount; ++currentElement)
+    for (int currentElement = 0; currentElement < geometry.VertexCount; ++currentElement)
     {
         self.Center = GLKVector3Add(self.Center,
-                                             GLKVector3Make(interleavedArray[interleavedArrayIndex],
-                                                            interleavedArray[interleavedArrayIndex + 1],
-                                                            interleavedArray[interleavedArrayIndex + 2]));
+                                             GLKVector3Make(geometry.InterleavedArray[interleavedArrayIndex + 0],
+                                                            geometry.InterleavedArray[interleavedArrayIndex + 1],
+                                                            geometry.InterleavedArray[interleavedArrayIndex + 2]));
+  
         
-        switch (format)
+        switch (geometry.GeometryFormat)
         {
-            case DS_GEOMETRYFORMAT_V:
-                interleavedArrayIndex = interleavedArrayIndex + 3;
-                break;
-            case DS_GEOMETRYFORMAT_VN:
-                interleavedArrayIndex = interleavedArrayIndex + 6;
-                break;
-            case DS_GEOMETRYFORMAT_VT:
-                interleavedArrayIndex = interleavedArrayIndex + 5;
-                break;
-            case DS_GEOMETRYFORMAT_VNT:
-                interleavedArrayIndex = interleavedArrayIndex + 8;
+            case DS_GEOMETRYFORMAT_V3:
+                interleavedArrayIndex += 3;
                 break;
             default:
-                interleavedArrayIndex = interleavedArrayIndex + 3;
+                interleavedArrayIndex += geometry.Stride / sizeof(GLfloat);
                 break;
         }
     }
     
     // calculate the center
-    self.Center = GLKVector3DivideScalar(self.Center, elmCount);
+    self.Center = GLKVector3DivideScalar(self.Center, geometry.VertexCount);
     
     // go through each vertex a second time and for each vertex calculate the distance from the center
     interleavedArrayIndex = 0;
-    for (int currentElement = 0; currentElement < elmCount; ++currentElement)
+    for (int currentElement = 0; currentElement < geometry.VertexCount; ++currentElement)
     {
-        GLKVector3 currentVertex = GLKVector3Make(interleavedArray[interleavedArrayIndex],
-                                                  interleavedArray[interleavedArrayIndex + 1],
-                                                  interleavedArray[interleavedArrayIndex + 2]);
+        GLKVector3 currentVertex = GLKVector3Make(geometry.InterleavedArray[interleavedArrayIndex + 0],
+                                                  geometry.InterleavedArray[interleavedArrayIndex + 1],
+                                                  geometry.InterleavedArray[interleavedArrayIndex + 2]);
         
         GLfloat currentVertexDistanceFromCenter = fabsf(GLKVector3Distance(currentVertex, self.Center));
         if (currentVertexDistanceFromCenter > self.Radius)
@@ -62,22 +55,13 @@
             self.Radius = currentVertexDistanceFromCenter;
         }
         
-        switch (format)
+        switch (geometry.GeometryFormat)
         {
-            case DS_GEOMETRYFORMAT_V:
-                interleavedArrayIndex = interleavedArrayIndex + 3;
-                break;
-            case DS_GEOMETRYFORMAT_VN:
-                interleavedArrayIndex = interleavedArrayIndex + 6;
-                break;
-            case DS_GEOMETRYFORMAT_VT:
-                interleavedArrayIndex = interleavedArrayIndex + 5;
-                break;
-            case DS_GEOMETRYFORMAT_VNT:
-                interleavedArrayIndex = interleavedArrayIndex + 8;
+            case DS_GEOMETRYFORMAT_V3:
+                interleavedArrayIndex += 3;
                 break;
             default:
-                interleavedArrayIndex = interleavedArrayIndex + 3;
+                interleavedArrayIndex += geometry.Stride / sizeof(GLfloat);
                 break;
         }
     }

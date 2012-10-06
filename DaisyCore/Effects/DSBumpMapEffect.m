@@ -31,7 +31,7 @@
     {
         m_type = DS_EFFECT_BUMP_MAPPING;        
         m_drawEffectSelector = @selector(drawBumpMap);
-
+        
         // initiaize the colors array used to store the tangent space lights.
         // we can infer it from the number of UV coordinates, color values will be twice as
         m_colorsArraySize =  2 * arraySize;
@@ -72,22 +72,17 @@
         //...store pointers to both the UVs arrays in the texture pointers collection
         [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)normalMapArray]];
         [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)primaryArray]];
-        
-        //...allocate an array for texture VBOs, if exists, add one item
-        if (m_textureVBOs == NULL)
-            m_textureVBOs = malloc(2*sizeof(GLuint));
-        else
-        {
-            free(m_textureVBOs);
-            m_textureVBOs = malloc(2*sizeof(GLuint));
-        }
-        
-        //...set the new VBO value to 0
-        m_textureVBOs[0] = 0;
-        m_textureVBOs[1] = 0;
     }
     
     return self;
+}
+
+- (void) initializeShader
+{
+    //...initialize the shader program of the effect
+    m_shader = [[DSBumpMappingShader alloc] init];
+    
+    return;
 }
 
 

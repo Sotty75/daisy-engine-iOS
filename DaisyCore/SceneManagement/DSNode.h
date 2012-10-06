@@ -34,6 +34,7 @@
 
 // Draw Scene Methods
 - (void) drawWithRenderer:(DSRenderer*)renderer noCullEnabled:(BOOL)noCull;
+- (void) cacheWithRenderer:(DSRenderer*)renderer;
 
 // Debug information
 - (void) dumpNodes;

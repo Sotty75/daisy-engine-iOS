@@ -117,11 +117,12 @@ static DSShaderManager *instance = nil;
     //...make out compile shader program the current used program during the rendering
     glUseProgram(m_simpleProgram);
     
-    //...extract handles to attributes and uniforms
+    //...extract handles to attributes
     m_attributes.VertexPosition = glGetAttribLocation(m_simpleProgram, "VertexPosition");
     m_attributes.VertexNormal = glGetAttribLocation(m_simpleProgram, "VertexNormal");
     m_attributes.VertexTextureUVs = glGetAttribLocation(m_simpleProgram, "VertexTextureUVs");
     
+    //...extract handles to uniforms    
     m_uniforms.LightsEnabled = glGetUniformLocation(m_simpleProgram, "IsLightingEnabled");
     m_uniforms.Projection = glGetUniformLocation(m_simpleProgram, "Projection");
     m_uniforms.ModelView = glGetUniformLocation(m_simpleProgram, "ModelView");
@@ -133,7 +134,6 @@ static DSShaderManager *instance = nil;
     m_uniforms.MaterialSpecularColor = glGetUniformLocation(m_simpleProgram, "MaterialSpecularColor");
     m_uniforms.MaterialEmissiveColor = glGetUniformLocation(m_simpleProgram, "MaterialEmissiveColor");
     m_uniforms.MaterialShininess = glGetUniformLocation(m_simpleProgram, "MaterialShininess");
-     
 }
 
 - (void) setBulkAttributes:(DSAttributeHandles)newAttributes

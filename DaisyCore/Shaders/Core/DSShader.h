@@ -22,6 +22,7 @@ DSShaderType;
     DSShaderType m_shaderType;
     const char* m_shaderSource;
     GLuint m_shaderHandle;
+    NSString* m_shaderName;
 }
 
 @property (nonatomic, readwrite) GLuint Handle;

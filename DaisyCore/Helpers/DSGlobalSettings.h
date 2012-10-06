@@ -19,6 +19,8 @@
     GLuint m_screenHeight;
     
     GLfloat m_elapsedSeconds;
+    
+    BOOL m_forceES1;
 }
 
 @property (nonatomic) DSOpenGLVersion RendererVersion;
@@ -26,6 +28,7 @@
 @property (nonatomic, readwrite) GLuint ScreenWidth;
 @property (nonatomic, readwrite) GLuint ScreenHeight;
 @property (nonatomic, readwrite) GLfloat ElapsedSeconds;
+@property (nonatomic, readwrite) BOOL ForceES1;
 
 // Singleton Instance
 + (DSGlobalSettings *) getInstance;

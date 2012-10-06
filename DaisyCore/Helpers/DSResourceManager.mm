@@ -19,8 +19,8 @@
         NSString *filePath = [[NSBundle mainBundle] pathForResource:fileName ofType:@"png"];
         UIImage *uiImage = [UIImage imageWithContentsOfFile:filePath];
         CGImageRef cgImage =  uiImage.CGImage;
-        CFDataRef dataRef = CGDataProviderCopyData(CGImageGetDataProvider(cgImage));
-        m_imageData = [NSMutableData dataWithData:(NSData*) dataRef];
+        CFMutableDataRef dataRef = CFDataCreateMutableCopy(0, 0, CGDataProviderCopyData(CGImageGetDataProvider(cgImage)));
+        m_imageData = [NSMutableData dataWithData:(NSMutableData*) dataRef];
         CFRelease(dataRef);
         m_textureDescription.Size.x = CGImageGetWidth(cgImage);
         m_textureDescription.Size.y = CGImageGetHeight(cgImage);

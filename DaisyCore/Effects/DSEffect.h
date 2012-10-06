@@ -13,6 +13,7 @@
 #import "DSTexture.h"
 #import "DSProgramShader.h"
 #import "DSShaderTypes.h"
+#import "DSGlobalSettings.h"
 
 typedef enum tag_DS_EFFECT_TYPE
 {
@@ -25,6 +26,7 @@ typedef enum tag_DS_EFFECT_TYPE
     DS_EFFECT_PLANAR_SHADOW,
     DS_EFFECT_PROJECTED_TEXTURE,
     DS_EFFECT_SHADER,
+    DS_EFFECT_DEBUG,
     DS_EFFECT_QUANTITY,
     DS_EFFECT_UNKNOWN
 }
@@ -33,40 +35,47 @@ DS_EFFECT_TYPE;
 @interface DSEffect : DSObject
 {
     DS_EFFECT_TYPE m_type;
-    GLboolean m_isReady;
-    
+    GLboolean m_isCached;
     GLuint m_colorsArraySize;
-    NSMutableArray* m_textures;               // Array of texture objects
+    NSMutableArray* m_textures;             // Array of texture objects
+
     NSMutableArray* m_texturesUVs;            // Array of (GLfloat*) arrays....each texture may have its own set of UV coordinates.
     NSMutableArray* m_texturesUvsArraysSize;  // For each UV array, we need to know the number of coordinates
-                                              // (required for cloning by memcpy)
     
     DSProgramShader *m_shader;
     SEL m_drawEffectSelector;
 
 @public
     GLuint m_colorsArrayVBO;
-    GLuint* m_textureVBOs;
     GLfloat* m_colorRGBs;
     GLfloat* m_colorRGBAs;
 }
 
-@property (nonatomic, readwrite) GLboolean IsReady;
 @property (nonatomic, readwrite) DS_EFFECT_TYPE Type;
+@property (nonatomic, readwrite) GLboolean IsReady;
+@property (nonatomic, readwrite) GLboolean IsCached;
 @property (nonatomic, readwrite) GLuint ColorsArraySize;
 @property (nonatomic, retain) NSMutableArray* Textures;
 @property (nonatomic, retain) NSMutableArray* TexturesUVs;
 @property (nonatomic, retain) NSMutableArray* TexturesUVsArraySize;
+
 @property (nonatomic, retain) DSProgramShader* Shader;
 
+//...initialization methods
 - (id) init;
 - (id) initWithEffect:(DSEffect*)sourceEffect;
+- (DSEffect*) clone;
 
 // ...maybe we will have to add a reference to the renderer to call the draw function from the renderer to render this objcet.
 - (void) drawEffectWithRenderer:(DSRenderer*)renderer;
-- (DSEffect*) clone;
+- (void) initializeShader;
+- (void) enableShader;
 
+//...setters / getters
 - (void) addTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize;
 
+// ...when the setEffect message is sent to an entity
+// the geometry texture data is updated with details from the effect
+- (void) updateFromSpatial:(DSSpatial*)entity;
 
 @end

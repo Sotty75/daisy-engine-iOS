@@ -19,6 +19,7 @@
     if (self = [super init])
     {
         m_shaderType = DS_ST_FRAGMENT_SHADER;
+        m_shaderName = [NSString stringWithFormat:@"%@ - fragment", programName];
         
         DSShaderReader* reader = [[DSShaderReader alloc] init];
         m_shaderSource = [reader GetFragmentShaderFromFile:programName];

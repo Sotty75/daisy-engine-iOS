@@ -28,7 +28,10 @@ void main(void)
     float sf = max(0.0, dot(N, H));
     sf = pow(sf, MaterialShininess);
 
-    vec3 color = MaterialAmbientColor+ df*MaterialDiffuseColor + sf*MaterialSpecularColor + MaterialEmissiveColor;
+    vec3 color = vec3(0, 0, 0);
+    
+    if (IsLightingEnabled)
+        color = MaterialAmbientColor+ df*MaterialDiffuseColor + sf*MaterialSpecularColor + MaterialEmissiveColor;
             
     DestinationColor = vec4(color, 1);
     gl_Position = Projection * ModelView * VertexPosition;

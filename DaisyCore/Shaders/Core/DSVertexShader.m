@@ -19,7 +19,8 @@
     if (self = [super init])
     {
         m_shaderType = DS_ST_VERTEX_SHADER;
-
+        m_shaderName = [NSString stringWithFormat:@"%@ - vertex", programName];
+        
         DSShaderReader* reader = [[DSShaderReader alloc] init];
         m_shaderSource = [reader GetVertexShaderFromFile:programName];
         [self buildShaderFromSource:&m_shaderSource];

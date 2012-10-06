@@ -14,6 +14,7 @@
 {
     if (self = [super init])
     {
+        m_programName = @"VertexLighting";
         m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"VertexLighting"];
         m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"VertexLighting"];
         

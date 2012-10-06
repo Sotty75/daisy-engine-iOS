@@ -7,7 +7,7 @@
 //
 
 #import "DSBoundingVolume.h"
-
+#import "DSGeometry_New.h"
 
 @implementation DSBoundingVolume
 
@@ -23,7 +23,7 @@
     return NULL;
 }
 
-- (void) computeFromData:(GLfloat*)interleavedArray withElementsCount:(GLuint)elmCount usingFormat:(DSGeometryFormat)format
+- (void) computeFromGeometry:(DSGeometry_New*)geometry
 {
     return;
 }

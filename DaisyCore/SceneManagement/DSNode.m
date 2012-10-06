@@ -246,6 +246,20 @@
     }
 }
 
+#pragma mark -
+#pragma mark Cache Scene Methods
+- (void) cacheWithRenderer:(DSRenderer*)renderer
+{
+    for (DSSpatial *child in m_children)
+    {
+        if (child != nil)
+        {
+                [child onCacheWithRenderer:renderer];
+        }
+    }
+    
+    return;
+}
 
 #pragma mark -
 #pragma mark initalization methods

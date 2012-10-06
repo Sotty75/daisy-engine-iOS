@@ -72,6 +72,85 @@
 }
 
 #pragma mark -
+#pragma mark OpenGL Geometry Caching Methods
+- (void) cachePrimitive
+{
+    // ...if (is caching enabled) check for geometry in cache
+    // if not present, load geometry in cache
+    if (m_geometry.IsGeometryCached == NO)
+    {
+        m_geometry.IsGeometryCached = YES;
+        
+        GLuint bufferingMode;
+            
+        if (m_geometry.IsCachingStatic)
+        {
+            bufferingMode = GL_STATIC_DRAW;
+        }
+        else
+        {
+            bufferingMode = GL_DYNAMIC_DRAW;
+        }
+            
+        // Interleaved Array Caching logic
+        glGenBuffers(1, &(m_geometry->m_interleavedArrayVBO));
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        glBufferData(GL_ARRAY_BUFFER, m_geometry.InterleavedArraySizeInFloats * sizeof(GLfloat), &(m_geometry->m_interleavedArray[0]), bufferingMode);
+            
+        // Indexes Array Caching logic
+        glGenBuffers(1, &(m_geometry->m_indexesArrayVBO));
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_geometry.IndexesCount * sizeof(GLuint), &(m_geometry->m_indexesArray[0]), bufferingMode);
+    }
+    
+    return;
+}
+
+- (void) cacheColors
+{
+    if (m_localEffect.IsCached == NO)
+    {
+        m_localEffect.IsCached = YES;
+        
+        
+        if (m_localEffect->m_colorRGBAs != NULL || m_localEffect->m_colorRGBAs != NULL)
+        {
+            glGenBuffers(1, &(m_localEffect->m_colorsArrayVBO));
+            glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
+            
+            if (m_localEffect->m_colorRGBAs != NULL)
+                glBufferData(GL_ARRAY_BUFFER,
+                             m_localEffect.ColorsArraySize * sizeof(GLfloat),
+                             &(m_localEffect->m_colorRGBAs[0]), GL_DYNAMIC_DRAW);
+            else
+                glBufferData(GL_ARRAY_BUFFER,
+                             m_localEffect.ColorsArraySize * sizeof(GLfloat),
+                             &(m_localEffect->m_colorRGBs[0]), GL_DYNAMIC_DRAW);
+        }
+        
+    }
+}
+
+- (void) cacheTexture:(DSTexture*)texture forUnit:(int)texUnit
+{
+    int texUnitId = GL_TEXTURE0 + texUnit;
+    
+    if (texture.IsTextureBuffered == NO)
+    {
+        texture.IsTextureBuffered = YES;
+        
+        glGenTextures(1, &(texture->m_textureBufferName));
+        glActiveTexture(texUnitId);
+        glEnable(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
+        glGenerateMipmap(GL_TEXTURE_2D);
+    }
+    
+    return;
+}
+
+#pragma mark -
 #pragma mark OpenGL Buffers Clear/Present Methods
 //...full window buffer operations
 - (void) clearColorRenderBuffer
@@ -357,7 +436,6 @@
         glFogf(GL_FOG_START, state.Start);
         glFogf(GL_FOG_END, state.End);
         glFogfv(GL_FOG_COLOR, state.Color.v);
-
     }
     else
     {
@@ -451,11 +529,9 @@
 // ...executed only if the camera frustum is changed
 - (void) updateFrustumTransform
 {
-    GLKMatrix4 projection = GLKMatrix4MakeFrustum(self.Camera.RMin, self.Camera.RMax, 
+    m_projectionMatrix = GLKMatrix4MakeFrustum(self.Camera.RMin, self.Camera.RMax,
                                                   self.Camera.UMin, self.Camera.UMax, 
                                                   self.Camera.DMin, self.Camera.DMax);
-    glMatrixMode(GL_PROJECTION);
-    glLoadMatrixf(projection.m);
     
     return;
 }
@@ -463,6 +539,9 @@
 // ...executed only if the camera frustum is changed
 - (void) updateCameraPosition
 {
+    glMatrixMode(GL_PROJECTION);
+    glLoadMatrixf(m_projectionMatrix.m);
+
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
     glLoadMatrixf(m_camera.LookAtMatrix.m);
@@ -533,91 +612,11 @@
 
 - (void) enableVertices
 {
-    
     //...set vertex array
     glEnableClientState(GL_VERTEX_ARRAY);
-
-    // ...if (is caching enabled) check for geometry in cache
-    // if not present, load geometry in cache
-    if (m_geometry.IsCachingEnabled)
-    {
-        if (!m_geometry.IsGeometryCached)
-        {
-            m_geometry.IsGeometryCached = YES;
-            
-            GLuint bufferingMode;
-            
-            if (m_geometry.IsCachingStatic)
-            {
-                bufferingMode = GL_STATIC_DRAW;
-            }
-            else
-            {
-                bufferingMode = GL_DYNAMIC_DRAW;
-            }
-
-            // Interleaved Array Caching logic
-            glGenBuffers(1, &(m_geometry->m_interleavedArrayVBO));
-            glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-            glBufferData(GL_ARRAY_BUFFER, m_geometry.InterleavedArraySize * sizeof(GLfloat), &(m_geometry->m_interleavedArray[0]), bufferingMode);
-
-            // Textures UVs Caching Logic
-            if (m_geometry.Effect != NULL)
-            {
-                // Depending on the effect type
-                // we will have different initialization codes
-                
-                switch (m_geometry.Effect.Type)
-                {
-                    case DS_EFFECT_TEXTURE:
-                        for (int i = 0; i < [m_geometry.Effect.Textures count]; i++)
-                        {
-                            glGenBuffers(1, &(m_geometry.Effect->m_textureVBOs[i]));
-                            glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[i]);
-                            GLfloat* textureArrayPointer = [[m_geometry.Effect.TexturesUVs objectAtIndex:i] pointerValue];
-                            GLint textureArraySize = [[m_geometry.Effect.TexturesUVsArraySize objectAtIndex:i] intValue];
-                            glBufferData(GL_ARRAY_BUFFER, textureArraySize * sizeof(GLfloat), textureArrayPointer, bufferingMode);
-                        }
-                        break;
-                        
-                    default:
-                        break;
-                }
-            }
-            
-            // Indexes Array Caching logic
-            glGenBuffers(1, &(m_geometry->m_indexesArrayVBO));
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
-            glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_geometry.IndexesArraySize * sizeof(GLuint), &(m_geometry->m_indexesArray[0]), bufferingMode);
-            
-            // Attached Effect >> Colors Array Caching Logic
-            if ((m_localEffect->m_colorRGBAs != NULL) || (m_localEffect->m_colorRGBs != NULL))
-            {
-                glGenBuffers(1, &(m_localEffect->m_colorsArrayVBO));
-                glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
-
-                if (m_localEffect->m_colorRGBAs != NULL)
-                {
-                    glBufferData(GL_ARRAY_BUFFER, m_localEffect.ColorsArraySize*sizeof(GLfloat), &(m_localEffect->m_colorRGBAs[0]), bufferingMode);
-                }
-                else
-                {
-                    glBufferData(GL_ARRAY_BUFFER, m_localEffect.ColorsArraySize*sizeof(GLfloat), &(m_localEffect->m_colorRGBs[0]), bufferingMode);
-                }
-            }
-   
-            // Attached Effect >> Textures Caching Logic
-        }
-        
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
-        glVertexPointer(3, GL_FLOAT, m_geometry.Stride, 0);
-    }
-    else
-    {
-        glVertexPointer(3, GL_FLOAT, m_geometry.Stride, m_geometry->m_interleavedArray);
-    }
-
+    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    glVertexPointer(3, GL_FLOAT, m_geometry.Stride, 0);
+ 
     return;
 }
 
@@ -629,29 +628,21 @@
 
 - (void) enableNormals
 {
-    if (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT)
+    if (m_geometry.GeometryFormat != DS_GEOMETRYFORMAT_V3)
     {
+        const GLvoid* normalOffset = (const GLvoid*)(m_geometry.Offsets.NormalOffset);
+    
         glEnableClientState(GL_NORMAL_ARRAY);
-        
-        if (m_geometry.IsCachingEnabled)
-        {
-            const GLvoid* normalOffset = (const GLvoid*)(m_geometry.NormalOffset);
-            glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-            glNormalPointer(GL_FLOAT, m_geometry.Stride, normalOffset);
-        }
-        else
-        {
-            glNormalPointer(GL_FLOAT, m_geometry.Stride, (GLvoid*)(&(m_geometry->m_interleavedArray[m_geometry.NormalOffset/sizeof(GLfloat)])));
-        }
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        glNormalPointer(GL_FLOAT, m_geometry.Stride, normalOffset);
     }
     
     return;
 }
 
-
 - (void) disableNormals
 {
-    if (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT)
+    if (m_geometry.GeometryFormat != DS_GEOMETRYFORMAT_V3)
     {
         glDisableClientState(GL_NORMAL_ARRAY);
     }
@@ -663,40 +654,28 @@
 {
     if (m_localEffect->m_colorRGBAs != NULL)
     {
-        glEnableClientState(GL_COLOR_ARRAY);
-        glEnable(GL_COLOR_MATERIAL);
+        const GLvoid* colorOffset = (const GLvoid*)(m_geometry.Offsets.ColorOffset);
         
-        if (m_geometry.IsCachingEnabled)
-        {
-            glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
-            glColorPointer(4, GL_FLOAT, 0, 0);
-        }
-        else
-        {
-            glColorPointer(4, GL_FLOAT, 0, m_localEffect->m_colorRGBAs);
-        }
+        glEnableClientState(GL_COLOR_ARRAY);
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        glColorPointer(4, GL_FLOAT, m_geometry.Stride, colorOffset);
     }
+    
     return;
 }
 
 - (void) enableColorRGBs
 {
+    
     if (m_localEffect->m_colorRGBs != NULL)
     {
+        const GLvoid* colorOffset = (const GLvoid*)(m_geometry.Offsets.ColorOffset);
+
         glEnableClientState(GL_COLOR_ARRAY);
-        glEnable(GL_COLOR_MATERIAL);
-
-        if (m_geometry.IsCachingEnabled)
-        {
-            glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
-            glColorPointer(3, GL_FLOAT, 0, 0);
-        }
-        else
-        {
-            glColorPointer(3, GL_FLOAT, 0, m_localEffect->m_colorRGBs);
-        }
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        glColorPointer(3, GL_FLOAT, m_geometry.Stride, colorOffset);
     }
-
+    
     return;
 }
 
@@ -722,47 +701,23 @@
 - (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
     int texUnitId = GL_TEXTURE0 + texUnit;
-    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[texUnit]);
     
-    if (texture.IsTextureBuffered == NO)
-    {
-        texture.IsTextureBuffered = YES;
-        
-        glGenTextures(1, &(texture->m_textureBufferName));
-        glActiveTexture(texUnitId);
-        glEnable(GL_TEXTURE_2D);
-        glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);        
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-    {
-        glActiveTexture(texUnitId);
-        glEnable(GL_TEXTURE_2D);
-        glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
-    }
-
+    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    glActiveTexture(texUnitId);
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
     [self setTextureParameters:texture];
     [self setTextureEnvironment:texture];
-    
-    // Temporary...To be modified when setting separately the texture coordinates array per each texture unit...
-    if (m_geometry.IsCachingEnabled)
-    {
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry.Effect->m_textureVBOs[texUnit]);
-        glTexCoordPointer(2, GL_FLOAT, 0, 0);
-    }
-    else
-    {
-        GLfloat* textureArrayPointer = [[m_geometry.Effect.TexturesUVs objectAtIndex:texUnit] pointerValue];
-        glTexCoordPointer(2, GL_FLOAT, 0, textureArrayPointer);
-    }
+    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    glTexCoordPointer(2, GL_FLOAT, m_geometry.Stride, textureOffset);
     
     return;
 }
 
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
-    glActiveTexture(GL_TEXTURE + texUnit);
+    glActiveTexture(GL_TEXTURE0 + texUnit);
     glDisable(GL_TEXTURE_2D);
     glDisableClientState(GL_TEXTURE_COORD_ARRAY);
     return;
@@ -802,16 +757,7 @@
     switch (m_geometry.GeometryType)
     {
         case DS_GEOMETRYTYPE_TRIMESH:
-            if (m_geometry.IsCachingEnabled)
-            {
-                // glColor4f(0, 0, 0, 1);
-                glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, 0);
-                // [(DSTriMesh*)m_geometry DrawMeshNormals_OpenGL11];
-            }
-            else
-            {
-                glDrawElements(GL_TRIANGLES, m_geometry.IndexesArraySize, GL_UNSIGNED_INT, m_geometry->m_indexesArray);
-            }
+            glDrawElements(GL_TRIANGLES, m_geometry.IndexesCount, GL_UNSIGNED_INT, 0);
             break;
         default:
             break;
@@ -823,7 +769,6 @@
 
 #pragma mark -
 #pragma mark Effects Implementation
-
 //...draw effects methods - pure virtual
 - (void) drawBumpMap
 {
@@ -831,36 +776,26 @@
         [self setGlobalState:m_geometry.States];
 
     [self enableVertices];
-    
-    if (m_allowNormals
-        && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN
-            || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
-        [self enableNormals];
+
+    [self enableNormals];
     
     if (m_allowWorldTransform)
         [self setWorldTransformation];
     else
         [self setScreenTransformation];
     
-    if (m_allowColors && m_localEffect != nil)
-    {
-        if (m_localEffect->m_colorRGBAs != NULL)
-            [self enableColorRGBAs];
-    }
-    
-    glDisable(GL_COLOR_MATERIAL);
-    
-    GLKVector3 worldSpaceLightLocation = [((DSBumpMapEffect*)m_localEffect).Light getLocation];
-
     bool isInverted;
+    GLKVector3 worldSpaceLightLocation = [((DSBumpMapEffect*)m_localEffect).Light getLocation];
     GLKMatrix3 inverseModelMatrix = GLKMatrix3Invert([m_geometry.WorldTransform getRotateTransform], &isInverted);
-    GLKVector3 objectSpaceLightLocation = GLKMatrix3MultiplyVector3(inverseModelMatrix, worldSpaceLightLocation);
-        
+
     if (isInverted)
     {
+        //Calculate the object space light location
+        GLKVector3 objectSpaceLightLocation = GLKMatrix3MultiplyVector3(inverseModelMatrix, worldSpaceLightLocation);
+        
         //Loop through vertices, calculate the tangent space transform of the light vector
-        DSTriMesh * trimeshPointer = (DSTriMesh*) m_geometry;
         GLuint strideByFloat = m_geometry.Stride / sizeof(GLfloat);
+        GLuint tangentsOffsetByFloat = m_geometry.Offsets.TangentOffset[0] / sizeof(GLfloat);
         
         for(int i=0; i < m_geometry.VertexCount; i++)
         {
@@ -871,12 +806,11 @@
             lightVector = GLKVector3Add(lightVector, GLKVector3Make(1, 1, 1));
             lightVector = GLKVector3MultiplyScalar(lightVector, 0.5);
             
-            GLfloat tangent_w = trimeshPointer->m_tangentArray[4*i+3];
+            GLfloat* currentTangent = &(m_geometry->m_interleavedArray[strideByFloat*i + tangentsOffsetByFloat]);
             
-            GLKVector3 tangent = GLKVector3Make(trimeshPointer->m_tangentArray[4*i+0],
-                                                trimeshPointer->m_tangentArray[4*i+1],
-                                                trimeshPointer->m_tangentArray[4*i+2]);
+            GLfloat tangent_w = currentTangent[3];
             
+            GLKVector3 tangent = GLKVector3Make(currentTangent[0], currentTangent[1], currentTangent[2]);
             GLKVector3 normal = GLKVector3Make(m_geometry->m_interleavedArray[strideByFloat*i+3],
                                                m_geometry->m_interleavedArray[strideByFloat*i+4],
                                                m_geometry->m_interleavedArray[strideByFloat*i+5]);
@@ -894,106 +828,53 @@
             m_localEffect->m_colorRGBAs[4*i+3] = 0;
         }
         
+        glEnableClientState(GL_COLOR_ARRAY);
+        glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
         glBufferSubData(GL_ARRAY_BUFFER, 0, m_localEffect.ColorsArraySize*sizeof(GLfloat), m_localEffect->m_colorRGBAs);
+        glColorPointer(4, GL_FLOAT, 0, 0);
     }
+    
+    const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[0]);
     
     //Bind normal map to texture unit 0
     DSTexture *normalMap = [m_localEffect.Textures objectAtIndex:0];
 
     glActiveTexture(GL_TEXTURE0);
     glEnable(GL_TEXTURE_2D);
-    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-
-    if (normalMap.IsTextureBuffered == NO)
-    {
-        normalMap.IsTextureBuffered = YES;
-        
-        glGenTextures(1, &(normalMap->m_textureBufferName));
-        glBindTexture(GL_TEXTURE_2D, normalMap->m_textureBufferName);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, normalMap->m_textureWidth, normalMap->m_textureHeight, 0, GL_RGBA,
-                     GL_UNSIGNED_BYTE, normalMap->m_textureData);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-        glBindTexture(GL_TEXTURE_2D, normalMap->m_textureBufferName);
-    
-    if (m_geometry.IsCachingEnabled)
-    {
-        glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_textureVBOs[0]);
-        glTexCoordPointer(2, GL_FLOAT, 0, 0);
-    }
-    else
-    {
-        GLfloat* normalMapArrayPointer = [[m_localEffect.TexturesUVs objectAtIndex:0] pointerValue];
-        glTexCoordPointer(2, GL_FLOAT, 0, normalMapArrayPointer);
-    }
-    
+    glBindTexture(GL_TEXTURE_2D, normalMap->m_textureBufferName);
     [self setTextureParameters:normalMap];
     [self setTextureEnvironment:normalMap];
-    
+    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    glTexCoordPointer(2, GL_FLOAT, m_geometry.Stride, textureOffset);    
     [self drawElements];
   
+    // Bind decal texture to unit 0
     DSTexture *decal = [m_localEffect.Textures objectAtIndex:1];
     glActiveTexture(GL_TEXTURE0);
     glEnable(GL_TEXTURE_2D);
     glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-    
-    if (decal.IsTextureBuffered == NO)
-    {
-        decal.IsTextureBuffered = YES;
-        glGenTextures(1, &(decal->m_textureBufferName));
-        glBindTexture(GL_TEXTURE_2D, decal->m_textureBufferName);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, decal->m_textureWidth, decal->m_textureHeight, 0, GL_RGBA,
-                     GL_UNSIGNED_BYTE, decal->m_textureData);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-        glBindTexture(GL_TEXTURE_2D, decal->m_textureBufferName);
-    
+    glBindTexture(GL_TEXTURE_2D, decal->m_textureBufferName);
     [self setTextureParameters:decal];
     [self setTextureEnvironment:decal];
-    
-    if (m_geometry.IsCachingEnabled)
-    {
-        glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_textureVBOs[1]);
-        glTexCoordPointer(2, GL_FLOAT, 0, 0);
-    }
-    else
-    {
-        GLfloat* decalArrayPointer = [[m_localEffect.TexturesUVs objectAtIndex:1] pointerValue];
-        glTexCoordPointer(2, GL_FLOAT, 0, decalArrayPointer);
-    }
-    
+    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    glTexCoordPointer(2, GL_FLOAT, m_geometry.Stride, textureOffset);
     glBlendFunc(GL_DST_COLOR, GL_SRC_COLOR);
     glEnable(GL_BLEND);
-    
     [self drawElements];
-    
-    glActiveTexture(GL_TEXTURE1);
-    glDisable(GL_TEXTURE_2D);
 
     glActiveTexture(GL_TEXTURE0);
     glDisable(GL_TEXTURE_2D);
-    
     glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+    glDisableClientState(GL_COLOR_ARRAY);
     
-    if (m_allowColors && m_localEffect != nil)
-    {
-        if (m_localEffect->m_colorRGBAs != NULL)
-            [self disableColorRGBAs];
-    }
-        
     if (m_allowWorldTransform)
         [self restoreWorldTransformation];
     else
         [self restoreScreenTransformation];
     
     [self disableVertices];
-    
-    if (m_allowNormals
-        && (m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VN
-            || m_geometry.GeometryFormat == DS_GEOMETRYFORMAT_VNT))
-        [self disableNormals];
+    [self disableNormals];
     
     return;
 }
