@@ -36,7 +36,6 @@
 		971EE0F315A8D97B00D85CAB /* DSOpenGLES1Renderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 971EE0F215A8D97B00D85CAB /* DSOpenGLES1Renderer.m */; };
 		971EE0F615A8D9FD00D85CAB /* DSOpenGLES2Renderer.m in Sources */ = {isa = PBXBuildFile; fileRef = 971EE0F515A8D9FD00D85CAB /* DSOpenGLES2Renderer.m */; };
 		971EE0F915A8E1A200D85CAB /* SolarSystemScene.m in Sources */ = {isa = PBXBuildFile; fileRef = 971EE0F815A8E1A200D85CAB /* SolarSystemScene.m */; };
-		9721B3A11606E58A0052C301 /* DSDebugEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 9721B3A01606E5890052C301 /* DSDebugEffect.m */; };
 		9723943914CC88FB00F23407 /* DSGestureStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 9723943814CC88FB00F23407 /* DSGestureStatus.m */; };
 		9723F6101531892800C6B3A2 /* DSResourceManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9723F60F1531892800C6B3A2 /* DSResourceManager.mm */; };
 		97292D3714EB097F00AA9209 /* DSQuaternionHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 97292D3614EB097F00AA9209 /* DSQuaternionHelper.m */; };
@@ -155,8 +154,6 @@
 		971EE0F515A8D9FD00D85CAB /* DSOpenGLES2Renderer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSOpenGLES2Renderer.m; sourceTree = "<group>"; };
 		971EE0F715A8E1A200D85CAB /* SolarSystemScene.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SolarSystemScene.h; sourceTree = "<group>"; };
 		971EE0F815A8E1A200D85CAB /* SolarSystemScene.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SolarSystemScene.m; sourceTree = "<group>"; };
-		9721B39F1606E5880052C301 /* DSDebugEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSDebugEffect.h; sourceTree = "<group>"; };
-		9721B3A01606E5890052C301 /* DSDebugEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSDebugEffect.m; sourceTree = "<group>"; };
 		9723943714CC88FB00F23407 /* DSGestureStatus.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSGestureStatus.h; sourceTree = "<group>"; };
 		9723943814CC88FB00F23407 /* DSGestureStatus.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSGestureStatus.m; sourceTree = "<group>"; };
 		9723F60E1531892800C6B3A2 /* DSResourceManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSResourceManager.h; sourceTree = "<group>"; };
@@ -676,8 +673,6 @@
 				97E350F115EC0C0400FDB98D /* DSTextureEffect.m */,
 				97E350EC15EC0BF100FDB98D /* DSVertexColorEffect.h */,
 				97E350ED15EC0BF100FDB98D /* DSVertexColorEffect.m */,
-				9721B39F1606E5880052C301 /* DSDebugEffect.h */,
-				9721B3A01606E5890052C301 /* DSDebugEffect.m */,
 			);
 			path = Effects;
 			sourceTree = "<group>";
@@ -990,7 +985,6 @@
 				97CB65A416049B0A00ACF9F1 /* DSVertexLightingShader.m in Sources */,
 				97CB65A716049D8500ACF9F1 /* DSPixelLightingShader.m in Sources */,
 				97CB65AF1604AE4500ACF9F1 /* DSBumpMappingShader.m in Sources */,
-				9721B3A11606E58A0052C301 /* DSDebugEffect.m in Sources */,
 				97101C8E16091980009878B8 /* DSUniformColorShader.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

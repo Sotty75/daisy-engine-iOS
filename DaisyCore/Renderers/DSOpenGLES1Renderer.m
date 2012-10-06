@@ -150,6 +150,27 @@
     return;
 }
 
+- (void) cacheDebugInfo
+{
+    
+    // Cache normals debug info
+    glGenBuffers(1, &(m_localEffect->m_normalsDebugArrayVBO));
+    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_normalsDebugArrayVBO);
+    glBufferData(GL_ARRAY_BUFFER, m_localEffect.DebugArraySizeInFloats * sizeof(GLfloat), &(m_localEffect->m_normalsDebugArray[0]), GL_STATIC_DRAW);
+    
+    // Caching tangents debug info
+    glGenBuffers(1, &(m_localEffect->m_tangentsDebugArrayVBO));
+    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_tangentsDebugArrayVBO);
+    glBufferData(GL_ARRAY_BUFFER, m_localEffect.DebugArraySizeInFloats * sizeof(GLfloat), &(m_localEffect->m_tangentsDebugArray[0]), GL_STATIC_DRAW);
+
+    // Caching binormal debug info
+    glGenBuffers(1, &(m_localEffect->m_binormalDebugArrayVBO));
+    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_binormalDebugArrayVBO);
+    glBufferData(GL_ARRAY_BUFFER, m_localEffect.DebugArraySizeInFloats * sizeof(GLfloat), &(m_localEffect->m_binormalDebugArray[0]), GL_STATIC_DRAW);
+
+}
+
+
 #pragma mark -
 #pragma mark OpenGL Buffers Clear/Present Methods
 //...full window buffer operations

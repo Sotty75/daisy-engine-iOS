@@ -146,6 +146,7 @@
     m_renderer.AllowMaterialState = YES;
     m_renderer.AllowNormals = YES;
     m_renderer.AllowShadingState = YES;
+    m_renderer.AllowTangents = YES;
     m_renderer.AllowTextures = YES;
     m_renderer.AllowWorldTransform = YES;
     m_renderer.AllowZBufferState = YES;

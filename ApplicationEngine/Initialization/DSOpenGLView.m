@@ -91,9 +91,11 @@ const BOOL ForceES1 = NO;
         settings.ElapsedSeconds = displayLink.timestamp - m_timeStamp;
         m_timeStamp = displayLink.timestamp;
 
+        // Animate and rendering
         [m_applicationEngine updateAnimation:m_timeStamp];
         [m_applicationEngine render];
         
+        // Present rendering to user
         [m_context presentRenderbuffer:GL_RENDERBUFFER];
     }
  

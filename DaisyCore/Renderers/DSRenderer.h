@@ -53,12 +53,12 @@
     GLboolean m_drawDeferred;
     GLint m_deferredQuantity;
     
-    
     //...draw primitive flags
     GLboolean m_allowGlobalState;
     GLboolean m_allowLighting;
     GLboolean m_allowNormals;
     GLboolean m_allowColors;
+    GLboolean m_allowTangents;
     GLboolean m_allowTextures;
     GLboolean m_allowWorldTransform;
     
@@ -81,6 +81,7 @@
 @property (nonatomic, readwrite) GLboolean AllowLighting;
 @property (nonatomic, readwrite) GLboolean AllowNormals;
 @property (nonatomic, readwrite) GLboolean AllowColors;
+@property (nonatomic, readwrite) GLboolean AllowTangents;
 @property (nonatomic, readwrite) GLboolean AllowTextures;
 @property (nonatomic, readwrite) GLboolean AllowWorldTransform;
 
@@ -145,6 +146,7 @@
 - (void) cacheGeometry:(DSGeometry_New*)geometry;
 - (void) cachePrimitive;
 - (void) cacheColors;
+- (void) cacheDebugInfo;
 - (void) cacheTexture:(DSTexture*)texture forUnit:(int)texUnit;
 
 //...number of supported textures and lights
@@ -192,8 +194,6 @@
 //...pipeline - pure virtual methods...//
 - (void) enableShader;
 - (void) disableShader;
-- (void) enableLight:(DSLight_New*)light withId:(int)i;
-- (void) disableLight:(DSLight_New*)light withId:(int)i;
 - (void) enableVertices;
 - (void) enableNormals;
 - (void) enableTangents;
@@ -204,6 +204,10 @@
 - (void) enableColorRGBs;
 - (void) disableColorRGBAs;
 - (void) disableColorRGBs;
+- (void) enableLight:(DSLight_New*)light withId:(int)i;
+- (void) disableLight:(DSLight_New*)light withId:(int)i;
+- (void) enableTangentForUnit:(int)texUnit;
+- (void) disableTangentForUnit:(int)texUnit;
 - (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit;
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit;
 - (void) setWorldTransformation;

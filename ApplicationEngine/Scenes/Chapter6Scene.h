@@ -26,7 +26,6 @@
 #import "DSTextureEffect.h"
 #import "DSBumpMapEffect.h"
 #import "DSProgramShader.h"
-#import "DSDebugEffect.h"
 
 @interface Chapter6Scene : DSScene 
 {

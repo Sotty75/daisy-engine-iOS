@@ -210,6 +210,9 @@
             [self enableColorRGBs];
     }
     
+    if (m_allowTangents)
+        [self enableTangents];
+    
     if (m_allowTextures)
         [self enableTextures];
 
@@ -230,6 +233,9 @@
     
     if (m_allowTextures)
         [self disableTextures];
+    
+    if (m_allowTangents)
+        [self disableTangents];
 
     if (m_allowColors && m_localEffect != nil)
     {
@@ -251,7 +257,8 @@
 }
 
 
-//...object caching methods
+#pragma mark -
+#pragma mark Geometry Caching Methods
 - (void) cacheScene:(DSSpatial*)scene
 {
     if (scene != nil)
@@ -263,47 +270,57 @@
 
 - (void) cacheGeometry:(DSGeometry_New*)geometry
 {
-    m_geometry = geometry;
-    m_localEffect = geometry.Effect;
-    
-    [self cachePrimitive];
-    [self cacheColors];
-    
-    //...cache the local effect texture units
-    GLint tMax, i;
-    GLint unit = 0;
-    
-    if (m_localEffect != nil)
+    if (geometry.IsGeometryCached == NO)
     {
-        //...check the number of units required is not larger than the maximum number of supported units
-        tMax = [m_localEffect.Textures count];
-        if (tMax >= m_maxTextures)
-            tMax = m_maxTextures;
+        m_geometry = geometry;
+        m_localEffect = geometry.Effect;
         
-        for (i = 0; i < tMax; i++)
-            [self cacheTexture:[m_localEffect.Textures objectAtIndex:i] forUnit:unit++];
-    }
-    
-    //...cache the global effect texture units
-    if (m_globalEffect != nil)
-    {
-        //...check the number of units required is not larger than the maximum number of supported units
-        tMax = [m_globalEffect.Textures count];
-        if (tMax >= m_maxTextures)
-            tMax = m_maxTextures;
+        [self cachePrimitive];
+        [self cacheColors];
         
-        for (i = 0; i < tMax; i++)
-            [self cacheTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
+        //...cache the local effect texture units
+        GLint tMax, i;
+        GLint unit = 0;
+        
+        if (m_localEffect != nil)
+        {
+            // If we are rendering the denug details, we need to cache the relevant arrays
+            if (m_localEffect.ShowDebugInfo)
+                [self cacheDebugInfo];
+            
+            //...check the number of units required is not larger than the maximum number of supported units
+            tMax = [m_localEffect.Textures count];
+            if (tMax >= m_maxTextures)
+                tMax = m_maxTextures;
+            
+            for (i = 0; i < tMax; i++)
+                [self cacheTexture:[m_localEffect.Textures objectAtIndex:i] forUnit:unit++];
+        }
+        
+        //...cache the global effect texture units
+        if (m_globalEffect != nil)
+        {
+            //...check the number of units required is not larger than the maximum number of supported units
+            tMax = [m_globalEffect.Textures count];
+            if (tMax >= m_maxTextures)
+                tMax = m_maxTextures;
+            
+            for (i = 0; i < tMax; i++)
+                [self cacheTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
+        }
+        
+        m_geometry.IsGeometryCached = YES;
     }
     
     return;
 }
 
 - (void) cacheTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
-
 - (void) cachePrimitive { return; }
+- (void) cacheDebugInfo { return; }
 
-//...draw primitive methods
+#pragma mark -
+#pragma mark Draw Primitive Methods
 - (void) setGlobalState:(NSMutableArray*)states
 {
     DSGlobalState *currentState;
@@ -383,6 +400,43 @@
         }
     }
 }
+
+- (void) enableTangents
+{
+    GLint tMax, i;
+    GLint unit = 0;
+    
+    //...set the local effect texture units
+    if (m_localEffect != nil)
+    {
+        //...check the number of units required is not larger than the maximum number of supported units
+        tMax = [m_localEffect.Textures count];
+        if (tMax >= m_maxTextures)
+            tMax = m_maxTextures;
+        
+        for (i = 0; i < tMax; i++)
+            [self enableTangentForUnit:unit++];
+    }
+}
+
+- (void) disableTangents
+{
+    GLint tMax, i;
+    GLint unit = 0;
+    
+    //...set the local effect texture units
+    if (m_localEffect != nil)
+    {
+        //...check the number of units required is not larger than the maximum number of supported units
+        tMax = [m_localEffect.Textures count];
+        if (tMax >= m_maxTextures)
+            tMax = m_maxTextures;
+        
+        for (i = 0; i < tMax; i++)
+            [self disableTangentForUnit:unit++];
+    }
+}
+
 
 - (void) enableTextures
 {
@@ -468,10 +522,8 @@
 - (void) disableLight:(DSLight_New*)light withId:(int)i { return; }
 - (void) enableVertices { return; }
 - (void) enableNormals { return; }
-- (void) enableTangents { return; }
 - (void) disableVertices { return; }
 - (void) disableNormals { return; }
-- (void) disableTangents { return; }
 - (void) enableColorRGBAs { return; }
 - (void) enableColorRGBs { return; }
 - (void) disableColorRGBAs { return; }

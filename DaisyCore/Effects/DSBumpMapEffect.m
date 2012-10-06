@@ -79,6 +79,9 @@
 
 - (void) initializeShader
 {
+    //...we need this call to eventually enable debug mode
+    [super initializeShader];
+    
     //...initialize the shader program of the effect
     m_shader = [[DSBumpMappingShader alloc] init];
     

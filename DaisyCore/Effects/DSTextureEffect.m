@@ -41,7 +41,7 @@
 - (void) initializeShader
 {
     //...initialize the shader program of the effect
-    m_shader = [[DSVertexLightingShader alloc] init];
+    m_shader = [[DSPixelLightingShader alloc] init];
 
     return;
 }

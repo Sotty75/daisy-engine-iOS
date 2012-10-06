@@ -17,6 +17,9 @@
 @synthesize TexturesUVsArraySize = m_texturesUvsArraysSize;
 @synthesize IsCached = m_isCached;
 @synthesize Shader = m_shader;
+@synthesize ShowDebugInfo = m_showDebugInfo;
+@synthesize DebugArraySizeInFloats = m_debugArraySizeInFloats;
+@synthesize UniformColorShader = m_uniformColorShader;
 
 #pragma mark -
 #pragma mark Initialization Methods
@@ -25,8 +28,8 @@
     if (self = [super init])
     {
         m_type = DS_EFFECT_UNKNOWN;
-        
         m_isCached = NO;
+        m_showDebugInfo = NO;
         
         //...initialize the colors array structures
         m_colorRGBAs = NULL;
@@ -45,6 +48,7 @@
         
         //...define the draw effect selector (a method in the renderer class)
         m_drawEffectSelector = @selector(drawPrimitive);
+        m_drawDebugSelector = @selector(drawDebugInfo);
     }
     
     return self;
@@ -54,7 +58,16 @@
 {
     if (self = [super init])
     {
-        self.IsReady = sourceEffect.IsReady;
+        
+        //...if using OpenGL ES 2.0 initialize the effect shader
+        DSGlobalSettings* settings = [DSGlobalSettings getInstance];
+        if (!settings.ForceES1)
+            [self initializeShader];
+
+        m_isCached = NO;
+        m_showDebugInfo = sourceEffect->m_showDebugInfo;
+        m_drawEffectSelector = sourceEffect->m_drawEffectSelector;
+        m_drawDebugSelector = sourceEffect->m_drawDebugSelector;
         
         /////////////////////////////////////////////////
         //...copy colors information from source effect
@@ -123,9 +136,10 @@
 - (DSEffect*) clone
 {
     DSEffect *newEffect = [[[DSEffect alloc] init] autorelease];
-    
     newEffect.Type = self.Type;
-    newEffect.IsReady = self.IsReady;
+    newEffect->m_showDebugInfo = m_showDebugInfo;
+    newEffect->m_drawEffectSelector = m_drawEffectSelector;
+    newEffect->m_drawDebugSelector = m_drawDebugSelector;
     
     //...clone color information
     newEffect->m_colorRGBAs = self->m_colorRGBs;
@@ -177,6 +191,12 @@
     if (m_colorRGBs != NULL)
         free(m_colorRGBs);
     
+    if (m_normalsDebugArray != NULL)
+        free(m_normalsDebugArray);
+    
+    if (m_tangentsDebugArray != NULL)
+        free(m_tangentsDebugArray);
+    
     [super dealloc];
 }
 
@@ -193,13 +213,15 @@
     return;
 }
 
-- (void) updateFromSpatial:(DSSpatial*)entity { return; }
-
 #pragma mark -
 #pragma mark Rendering Methods
 - (void) drawEffectWithRenderer:(DSRenderer*)renderer
 {
     [renderer performSelector:m_drawEffectSelector];
+    
+    if (m_showDebugInfo)
+        [renderer performSelector:m_drawDebugSelector];
+
     return;
 }
 
@@ -211,9 +233,94 @@
         [m_shader enable];
 }
 
+- (void) enableDebugShader
+{
+    if (m_uniformColorShader != nil)
+        [m_uniformColorShader enable];
+}
+
 - (void) initializeShader
 {
     return;
 }
+
+
+#pragma mark -
+#pragma mark Debug Info Setup
+- (void) updateFromSpatial:(DSSpatial *)entity
+{
+    if (m_showDebugInfo)
+    {
+        //..alloc program shader for debug rendering
+        m_uniformColorShader = [[DSUniformColorShader alloc] init];
+        
+        // cast spatial to geometry object only if DSTriMesh
+        if (![entity isKindOfClass:[DSTriMesh class]])
+            return;
+        
+        DSTriMesh *geometry = (DSTriMesh*)entity;
+        
+        if (geometry.GeometryFormat == DS_GEOMETRYFORMAT_V3)
+            return;
+        
+        m_debugArraySizeInFloats = geometry.VertexCount * 6;
+        
+        GLfloat  *sourceArray = geometry->m_interleavedArray;
+        GLuint stride = geometry.Stride / sizeof(GLfloat);
+        
+        m_normalsDebugArray = malloc(m_debugArraySizeInFloats * sizeof(GLfloat));
+        // for each vertex, add the corresponding vector (and vector + normal) to the array
+        for (int currentElement = 0; currentElement < geometry.VertexCount; currentElement++)
+        {
+            m_normalsDebugArray[6*currentElement + 0] = sourceArray[stride * currentElement + 0];
+            m_normalsDebugArray[6*currentElement + 1] = sourceArray[stride * currentElement + 1];
+            m_normalsDebugArray[6*currentElement + 2] = sourceArray[stride * currentElement + 2];
+            m_normalsDebugArray[6*currentElement + 3] = sourceArray[stride * currentElement + 0] + sourceArray[stride * currentElement+3] / 10;
+            m_normalsDebugArray[6*currentElement + 4] = sourceArray[stride * currentElement + 1] + sourceArray[stride * currentElement+4] / 10;
+            m_normalsDebugArray[6*currentElement + 5] = sourceArray[stride * currentElement + 2] + sourceArray[stride * currentElement+5] / 10;
+        }
+        
+        if (geometry.GeometryFormat > DS_GEOMETRYFORMAT_V3_N3_RGBA4)
+        {
+            m_tangentsDebugArray = malloc(m_debugArraySizeInFloats * sizeof(GLfloat));
+            
+            // for each vertex, add the corresponding vector (and vector + normal) to the array
+            for (int currentElement = 0; currentElement < geometry.VertexCount; currentElement++)
+            {
+                m_tangentsDebugArray[6*currentElement + 0] = sourceArray[stride * currentElement + 0];
+                m_tangentsDebugArray[6*currentElement + 1] = sourceArray[stride * currentElement + 1];
+                m_tangentsDebugArray[6*currentElement + 2] = sourceArray[stride * currentElement + 2];
+                m_tangentsDebugArray[6*currentElement + 3] = sourceArray[stride * currentElement + 0] + sourceArray[stride * currentElement+6] / 10;
+                m_tangentsDebugArray[6*currentElement + 4] = sourceArray[stride * currentElement + 1] + sourceArray[stride * currentElement+7] / 10;
+                m_tangentsDebugArray[6*currentElement + 5] = sourceArray[stride * currentElement + 2] + sourceArray[stride * currentElement+8] / 10;
+            }
+            
+            m_binormalDebugArray = malloc(m_debugArraySizeInFloats * sizeof(GLfloat));
+            for (int currentElement = 0; currentElement < geometry.VertexCount; currentElement++)
+            {
+                GLKVector3 normal = GLKVector3Make(sourceArray[stride * currentElement+3],
+                                                   sourceArray[stride * currentElement+4],
+                                                   sourceArray[stride * currentElement+5]);
+
+                GLKVector3 tangent = GLKVector3Make(sourceArray[stride * currentElement+6],
+                                                    sourceArray[stride * currentElement+7],
+                                                    sourceArray[stride * currentElement+8]);
+                
+                GLKVector3 binormal = GLKVector3CrossProduct(normal, tangent);
+                binormal = GLKVector3MultiplyScalar(binormal, 0.1);
+                
+                m_binormalDebugArray[6*currentElement + 0] = sourceArray[stride * currentElement + 0];
+                m_binormalDebugArray[6*currentElement + 1] = sourceArray[stride * currentElement + 1];
+                m_binormalDebugArray[6*currentElement + 2] = sourceArray[stride * currentElement + 2];
+                m_binormalDebugArray[6*currentElement + 3] = sourceArray[stride * currentElement + 0] + binormal.x;
+                m_binormalDebugArray[6*currentElement + 4] = sourceArray[stride * currentElement + 1] + binormal.y;
+                m_binormalDebugArray[6*currentElement + 5] = sourceArray[stride * currentElement + 2] + binormal.z;
+
+            }
+        }
+    }
+}
+
+
 
 @end

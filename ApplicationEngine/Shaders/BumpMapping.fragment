@@ -17,21 +17,21 @@ uniform sampler2D Sampler1;
 void main(void)
 {
     // Extract the perturbed normal from the texture
-    highp vec3 tangentSpaceNormal = texture2D(Sampler0, TextureCoord).yxz * 2.0 - 1.0;
+    highp vec3 tangentSpaceNormal = texture2D(Sampler0, TextureCoord).zxy * 2.0 - 1.0;
     
     // Create a set of basis vectors
     highp vec3 n = normalize(ObjectSpaceNormal);
     highp vec3 t = normalize(ObjectSpaceTangent);
-    highp vec3 b = normalize(cross(n, t))*Handedness;
+    highp vec3 b = normalize(cross(t, n))*(-1.0);
     
     // Change the perturbed normal from tangent space to object space
     highp mat3 basis = mat3(n, t, b);
     highp vec3 N = basis * tangentSpaceNormal;
     
     // Perform standard lighting math
-    highp vec3 L = -LightVector;
+    highp vec3 L = LightVector * 0.15;
     highp vec3 E = EyeVector;
-    highp vec3 H = normalize(L + E);
+    highp vec3 H = normalize(L - E);
     highp float df = max(0.0, dot(N, L));
     highp float sf = max(0.0, dot(N, H));
     sf = pow(sf, MaterialShininess);

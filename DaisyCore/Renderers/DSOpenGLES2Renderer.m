@@ -18,7 +18,6 @@
 #import "DSShadingState.h"
 #import "DSTriMEsh.h"
 #import "DSBumpMapEffect.h"
-#import "DSDebugEffect.h"
 
 @implementation DSOpenGLES2Renderer
 
@@ -90,31 +89,27 @@
 {
     // ...if (is caching enabled) check for geometry in cache
     // if not present, load geometry in cache
-    if (m_geometry.IsGeometryCached == NO)
+    
+    GLuint bufferingMode;
+    
+    if (m_geometry.IsCachingStatic)
     {
-        m_geometry.IsGeometryCached = YES;
-        
-        GLuint bufferingMode;
-        
-        if (m_geometry.IsCachingStatic)
-        {
-            bufferingMode = GL_STATIC_DRAW;
-        }
-        else
-        {
-            bufferingMode = GL_DYNAMIC_DRAW;
-        }
-        
-        // Interleaved Array Caching logic
-        glGenBuffers(1, &(m_geometry->m_interleavedArrayVBO));
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-        glBufferData(GL_ARRAY_BUFFER, m_geometry.InterleavedArraySizeInFloats * sizeof(GLfloat), &(m_geometry->m_interleavedArray[0]), bufferingMode);
-        
-        // Indexes Array Caching logic
-        glGenBuffers(1, &(m_geometry->m_indexesArrayVBO));
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_geometry.IndexesCount * sizeof(GLuint), &(m_geometry->m_indexesArray[0]), bufferingMode);
+        bufferingMode = GL_STATIC_DRAW;
     }
+    else
+    {
+        bufferingMode = GL_DYNAMIC_DRAW;
+    }
+    
+    // Interleaved Array Caching logic
+    glGenBuffers(1, &(m_geometry->m_interleavedArrayVBO));
+    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    glBufferData(GL_ARRAY_BUFFER, m_geometry.InterleavedArraySizeInFloats * sizeof(GLfloat), &(m_geometry->m_interleavedArray[0]), bufferingMode);
+    
+    // Indexes Array Caching logic
+    glGenBuffers(1, &(m_geometry->m_indexesArrayVBO));
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_geometry.IndexesCount * sizeof(GLuint), &(m_geometry->m_indexesArray[0]), bufferingMode);
     
     return;
 }
@@ -122,27 +117,22 @@
 
 - (void) cacheColors
 {
-    if (m_localEffect.IsCached == NO)
+    if (m_localEffect->m_colorRGBAs != NULL || m_localEffect->m_colorRGBAs != NULL)
     {
-        m_localEffect.IsCached = YES;
+        glGenBuffers(1, &(m_localEffect->m_colorsArrayVBO));
+        glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
         
-        
-        if (m_localEffect->m_colorRGBAs != NULL || m_localEffect->m_colorRGBAs != NULL)
-        {
-            glGenBuffers(1, &(m_localEffect->m_colorsArrayVBO));
-            glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
-            
-            if (m_localEffect->m_colorRGBAs != NULL)
-                glBufferData(GL_ARRAY_BUFFER,
-                             m_localEffect.ColorsArraySize * sizeof(GLfloat),
-                             &(m_localEffect->m_colorRGBAs[0]), GL_DYNAMIC_DRAW);
-            else
-                glBufferData(GL_ARRAY_BUFFER,
-                             m_localEffect.ColorsArraySize * sizeof(GLfloat),
-                             &(m_localEffect->m_colorRGBs[0]), GL_DYNAMIC_DRAW);
-        }
-        
+        if (m_localEffect->m_colorRGBAs != NULL)
+            glBufferData(GL_ARRAY_BUFFER,
+                         m_localEffect.ColorsArraySize * sizeof(GLfloat),
+                         &(m_localEffect->m_colorRGBAs[0]), GL_DYNAMIC_DRAW);
+        else
+            glBufferData(GL_ARRAY_BUFFER,
+                         m_localEffect.ColorsArraySize * sizeof(GLfloat),
+                         &(m_localEffect->m_colorRGBs[0]), GL_DYNAMIC_DRAW);
     }
+    
+    return;
 }
 
 - (void) cacheTexture:(DSTexture*)texture forUnit:(int)texUnit
@@ -161,6 +151,25 @@
     }
     
     return;
+}
+
+- (void) cacheDebugInfo
+{
+    // Cache normals debug info
+    glGenBuffers(1, &(m_localEffect->m_normalsDebugArrayVBO));
+    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_normalsDebugArrayVBO);
+    glBufferData(GL_ARRAY_BUFFER, m_localEffect.DebugArraySizeInFloats * sizeof(GLfloat), &(m_localEffect->m_normalsDebugArray[0]), GL_STATIC_DRAW);
+    
+    // Caching tangents debug info
+    glGenBuffers(1, &(m_localEffect->m_tangentsDebugArrayVBO));
+    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_tangentsDebugArrayVBO);
+    glBufferData(GL_ARRAY_BUFFER, m_localEffect.DebugArraySizeInFloats * sizeof(GLfloat), &(m_localEffect->m_tangentsDebugArray[0]), GL_STATIC_DRAW);
+    
+    // Caching tangents debug info
+    glGenBuffers(1, &(m_localEffect->m_binormalDebugArrayVBO));
+    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_binormalDebugArrayVBO);
+    glBufferData(GL_ARRAY_BUFFER, m_localEffect.DebugArraySizeInFloats * sizeof(GLfloat), &(m_localEffect->m_binormalDebugArray[0]), GL_STATIC_DRAW);
+
 }
 
 #pragma mark -
@@ -633,6 +642,7 @@
     glEnableVertexAttribArray(m_localShader.Attributes.VertexPosition);
     
     //...bind the vertices VBO to the Vertex Position array of the shader
+    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
     glVertexAttribPointer(m_localShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
     
     return;
@@ -650,7 +660,11 @@
     {
         const GLvoid* normalOffset = (const GLvoid*)(m_geometry.Offsets.NormalOffset);
         
+        //...enable the vertex position array of the shader
         glEnableVertexAttribArray(m_localShader.Attributes.VertexNormal);
+    
+        //...bind the vertices VBO to the Vertex Position array of the shader
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
         glVertexAttribPointer(m_localShader.Attributes.VertexNormal, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, normalOffset);
     }
     
@@ -663,32 +677,25 @@
     return;
 }
 
-- (void) enableTangents
+#pragma mark -
+#pragma mark TODO: Eneble multitexturing in shaders
+- (void) enableTangentForUnit:(int)texUnit
 {
-    /*
-    DSTriMesh *mesh = (DSTriMesh*) m_geometry;
+    const GLvoid* tangentOffset = (const GLvoid*)(m_geometry.Offsets.TangentOffset[texUnit]);
     
-    if ([mesh.Effect.Tangents count] > 0)
-    {
-        if (m_geometry.IsCachingEnabled)
-        {
-            glVertexAttribPointer(m_localShader.Attributes.VertexTangent, 4, GL_FLOAT, GL_FALSE, 0, 0);
-            glEnableVertexAttribArray(m_localShader.Attributes.VertexTangent);
-     
-        }
-        else
-        {
-     
-            glVertexAttribPointer(m_localShader.Attributes.VertexNormal, 4, GL_FLOAT, GL_FALSE, 0, (GLvoid*)(&(mesh->m_tangentArray[0])));
-            glEnableVertexAttribArray(m_localShader.Attributes.VertexTangent);
-        }
-    }
-    */
+    //...enable the vertex position array of the shader
+    glEnableVertexAttribArray(m_localShader.Attributes.VertexTangent);
+    
+    //...bind the vertices VBO to the Vertex Position array of the shader
+    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    glVertexAttribPointer(m_localShader.Attributes.VertexTangent, 4, GL_FLOAT, GL_FALSE, m_geometry.Stride, tangentOffset);
     
     return;
 }
 
-- (void) disableTangents
+#pragma mark -
+#pragma mark TODO: Eneble multitexturing in shaders
+- (void) disableTangentForUnit:(int)texUnit
 {
     glDisableVertexAttribArray(m_localShader.Attributes.VertexTangent);
 }
@@ -700,6 +707,7 @@
         const GLvoid* colorOffset = (const GLvoid*)(m_geometry.Offsets.ColorOffset);
         
         glEnableVertexAttribArray(m_localShader.Attributes.VertexColor);
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
         glVertexAttribPointer(m_localShader.Attributes.VertexColor, 4, GL_FLOAT, GL_FALSE, m_geometry.Stride, colorOffset);
     }
     
@@ -714,6 +722,7 @@
         const GLvoid* colorOffset = (const GLvoid*)(m_geometry.Offsets.ColorOffset);
         
         glEnableVertexAttribArray(m_localShader.Attributes.VertexColor);
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
         glVertexAttribPointer(m_localShader.Attributes.VertexColor, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, colorOffset);
     }
     
@@ -746,6 +755,7 @@
     glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
     [self setTextureParameters:texture];
     [self setTextureEnvironment:texture];
+    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
     glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
     
     return;
@@ -809,7 +819,6 @@
     switch (m_geometry.GeometryType)
     {
         case DS_GEOMETRYTYPE_TRIMESH:
-            glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
             glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
             glDrawElements(GL_TRIANGLES, m_geometry.IndexesCount, GL_UNSIGNED_INT, 0);
             break;
@@ -842,16 +851,13 @@
 // - perform the bump map calculation and rendering
 - (void) drawBumpMap
 {
-    if (m_localEffect != nil)
-        [m_localEffect enableShader];
+    [m_localEffect enableShader];
     
     if (m_allowGlobalState)
         [self setGlobalState:m_geometry.States];
         
     [self enableVertices];
-    
     [self enableNormals];
-    
     [self enableTangents];
     
     if (m_allowWorldTransform)
@@ -868,45 +874,19 @@
     
     //...activate the normal map texture
     DSTexture *normalMapTexture = [m_localEffect.Textures objectAtIndex:0];
-    
-    if (normalMapTexture.IsTextureBuffered == NO)
-    {
-        normalMapTexture.IsTextureBuffered = YES;
-        
-        glGenTextures(1, &(normalMapTexture->m_textureBufferName));
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, normalMapTexture->m_textureBufferName);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, normalMapTexture->m_textureWidth, normalMapTexture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, normalMapTexture->m_textureData);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-    {
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, normalMapTexture->m_textureBufferName);
-    }
-
-    const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[0]);
-    glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, normalMapTexture->m_textureBufferName);
     
     //...activate the decal texture
     DSTexture *decalTexture = [m_localEffect.Textures objectAtIndex:1];
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, decalTexture->m_textureBufferName);
     
-    if (decalTexture.IsTextureBuffered == NO)
-    {
-        decalTexture.IsTextureBuffered = YES;
-        
-        glGenTextures(1, &(decalTexture->m_textureBufferName));
-        glActiveTexture(GL_TEXTURE1);
-        glBindTexture(GL_TEXTURE_2D, decalTexture->m_textureBufferName);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, decalTexture->m_textureWidth, decalTexture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, decalTexture->m_textureData);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-    {
-        glActiveTexture(GL_TEXTURE1);
-        glBindTexture(GL_TEXTURE_2D, decalTexture->m_textureBufferName);
-    }
-        
+    //...set the texture UVs coordinates
+    const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[0]);
+    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
+    
     //...calculate the object space light and eye vector as it is used by the shader
     bool isInverted;
     GLKMatrix3 inverseModelMatrix = GLKMatrix3Invert([m_geometry.WorldTransform getRotateTransform], &isInverted);
@@ -925,30 +905,14 @@
     }
 
     [self drawElements];
-    
-    // Draw normal mapp effect
-    
-    // Perform rendering of the decal
-    
-    // Draw decal using blend effect
-    
-    // [self drawElements];
-    
+        
     if (m_allowWorldTransform)
         [self restoreWorldTransformation];
     else
         [self restoreScreenTransformation];
-    
-    if (m_allowColors && m_localEffect != nil)
-    {
-        if (m_localEffect->m_colorRGBAs != NULL)
-            [self disableColorRGBAs];
-        else if (m_localEffect->m_colorRGBs != NULL)
-            [self disableColorRGBs];
-    }
-    
+        
+    [self disableTangents];
     [self disableNormals];
-    
     [self disableVertices];
         
     return;
@@ -972,83 +936,46 @@
 
 - (void) drawDebugInfo
 {
-    //...we need to cast local effect to specialized effect
-    //in order to access specialized members
-    DSDebugEffect *effect = (DSDebugEffect*)m_localEffect;
-    
-    if (!effect.IsCached)
-    {
-        effect.IsCached = YES;
-     
-        GLuint bufferingMode = m_geometry.IsCachingStatic?GL_STATIC_DRAW:GL_DYNAMIC_DRAW;
-        
-        glGenBuffers(1, &(effect->m_normalsDebugArrayVBO));
-        glBindBuffer(GL_ARRAY_BUFFER, effect->m_normalsDebugArrayVBO);
-        glBufferData(GL_ARRAY_BUFFER, effect.NormalsDebugArraySizeInFloats,
-                     &(effect->m_normalsDebugArray[0]), bufferingMode);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 
-        glGenBuffers(1, &(effect->m_tangentsDebugArrayVBO));
-        glBindBuffer(GL_ARRAY_BUFFER, effect->m_tangentsDebugArrayVBO);
-        glBufferData(GL_ARRAY_BUFFER, effect.TangentsDebugArraySizeInFloats,
-                     &(effect->m_tangentsDebugArray[0]), bufferingMode);
-
-    }
-    
-    // draw pass for solid geometry
-    
-     
-    if (m_allowGlobalState)
-        [self setGlobalState:m_geometry.States];
-    
-    [self enableVertices];
-    
-    [self enableNormals];
-    
-    if (m_allowWorldTransform)
-        [self setWorldTransformation];
-    else
-        [self setScreenTransformation];
-    
-    [self enableLighting];
-    
-    [self drawElements];
-    
-    if (m_allowWorldTransform)
-        [self restoreWorldTransformation];
-    else
-        [self restoreScreenTransformation];
-    
-    [self disableNormals];
-    
-    [self disableVertices];
-    
-    [self disableLighting];
-    
-    
-    // enable the shader to render monochromatic lines
-    [effect enableUniformColorShader];
+    [m_localEffect enableDebugShader];
+    //...apply the projection/modelview transform
+    glUniformMatrix4fv(m_localEffect.UniformColorShader.Uniforms.Projection, 1, 0, m_projectionMatrix.m);
+    glUniformMatrix4fv(m_localEffect.UniformColorShader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
     
     // pass normals vertices to shader
-
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-    glBindBuffer(GL_ARRAY_BUFFER, effect->m_normalsDebugArrayVBO);
-    glEnableVertexAttribArray(effect.UniformColorShader.Attributes.VertexPosition);
-    glVertexAttribPointer(effect.UniformColorShader.Attributes.VertexPosition,
-                          3, GL_FLOAT, GL_FALSE, 0, 0);
-    
+    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_normalsDebugArrayVBO);
+    glEnableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
+    glVertexAttribPointer(m_localEffect.UniformColorShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, 0, 0);
     // set normals color
-    glUniform3f(effect.UniformColorShader.Uniforms.MaterialDiffuseColor,
-                0.0, 0.0, 0.0);
-    
-    //...apply the projection/modelview transform
-    glUniformMatrix4fv(effect.UniformColorShader.Uniforms.Projection, 1, 0, m_projectionMatrix.m);
-    glUniformMatrix4fv(effect.UniformColorShader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
-    
+    glUniform3f(m_localEffect.UniformColorShader.Uniforms.MaterialDiffuseColor, 1.0, 1.0, 1.0);
     // draw normal lines
-    glDrawArrays(GL_LINES, 0, 2 * m_geometry.VertexCount);
-
-    glDisableVertexAttribArray(effect.UniformColorShader.Attributes.VertexPosition);
+    glDrawArrays(GL_LINES, 0, 2*m_geometry.VertexCount - 1);
+    
+    // pass tangents vertices to shader
+    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_tangentsDebugArrayVBO);
+    glEnableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
+    glVertexAttribPointer(m_localEffect.UniformColorShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, 0, 0);
+    // set tangents color
+    glUniform3f(m_localEffect.UniformColorShader.Uniforms.MaterialDiffuseColor, 0.0, 1.0, 1.0);
+    // draw tangents lines
+    glDrawArrays(GL_LINES, 0, 2*m_geometry.VertexCount - 1);
+    
+    
+    // pass binormal vertices to shader
+    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_binormalDebugArrayVBO);
+    glEnableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
+    glVertexAttribPointer(m_localEffect.UniformColorShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, 0, 0);
+    // set binormal color
+    glUniform3f(m_localEffect.UniformColorShader.Uniforms.MaterialDiffuseColor, 1.0, 0.0, 1.0);
+    // draw binormal lines
+    glDrawArrays(GL_LINES, 0, 2*m_geometry.VertexCount - 1);
+    
+    
     glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glDisableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
+
+    return;
 }
 
 
