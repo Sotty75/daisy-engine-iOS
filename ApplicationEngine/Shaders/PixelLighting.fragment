@@ -2,6 +2,7 @@ varying mediump vec3 EyeSpaceNormal;
 varying mediump vec2 TextureCoordOut;
 
 uniform highp vec3 LightPosition;
+uniform highp vec3 EyeVector;
 uniform highp vec3 MaterialAmbientColor;
 uniform highp vec3 MaterialDiffuseColor;
 uniform highp vec3 MaterialSpecularColor;
@@ -15,8 +16,8 @@ void main(void)
 {
     highp vec3 N = normalize(EyeSpaceNormal);
     highp vec3 L = normalize(LightPosition);
-    highp vec3 E = vec3(0, 0, 1);
-    highp vec3 H = normalize(L + E);
+    highp vec3 E = EyeVector;
+    highp vec3 H = normalize(L - E);
     
     highp float df = max(0.0, dot(N, L));
     highp float sf = max(0.0, dot(N, H));

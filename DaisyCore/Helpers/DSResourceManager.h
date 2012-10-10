@@ -10,6 +10,7 @@
 #import "DSTypes.h"
 #import "GLKit/GLKit.h"
 
+
 @interface DSResourceManager : NSObject
 {
     NSMutableData* m_imageData;
@@ -19,8 +20,7 @@
 
 
 // Singleton Instance
-+ (DSResourceManager *) getInstance;
-
++ (DSResourceManager *)  getInstance;
 - (DSTextureDescription) loadPvrImage:(NSString *)fileName;
 - (DSTextureDescription) loadPngImage:(NSString *)fileName;
 - (DSTextureDescription) loadQuartzImage:(NSString *)fileName;
@@ -29,6 +29,8 @@
 - (void *) getImageDataPointer;
 - (void) getImageData:(GLubyte **)destPointer;
 - (GLKVector2) getImageSize;
+- (GLenum) getCompressionFormat;
+- (GLint) getBitsPerPixel;
 - (void) unloadImage;
 - (unsigned int) NextPot:(unsigned int )n;
 - (void) reverseImageData;

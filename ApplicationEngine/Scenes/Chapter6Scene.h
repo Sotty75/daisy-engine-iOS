@@ -26,13 +26,17 @@
 #import "DSTextureEffect.h"
 #import "DSBumpMapEffect.h"
 #import "DSProgramShader.h"
+#import "DSLightController.h"
 
 @interface Chapter6Scene : DSScene 
 {
     //...new scene;
     DSNode *m_root;
+    DSNode *m_earthNode;
+    DSNode *m_moonNode;
     DSLight_New *m_light;
-    DSTriMesh *m_dice;
+    DSTriMesh *m_earthMesh;
+    DSTriMesh *m_moonMesh;
     DSProgramShader *m_standardShader;
 }
 

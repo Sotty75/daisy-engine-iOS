@@ -90,7 +90,6 @@
     {
         [controller onFingerDown:location];
     }
-   
 }
 
 - (void) onFingerMoveFrom:(GLKVector2)oldLocation to:(GLKVector2)newLocation
@@ -130,7 +129,7 @@
     GLfloat h = 4.0f * size.y / size.x;
     
     //...update the camera status (viewport and frustum)
-    [m_camera setFrustumDMin:5 DMax:100 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
+    [m_camera setFrustumDMin:4 DMax:40 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
     [m_camera setViewPortOriginX:lowerLeft.x OriginY:lowerLeft.y Width:size.x Height:size.y];
 }
 

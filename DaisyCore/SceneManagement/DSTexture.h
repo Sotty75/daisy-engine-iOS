@@ -151,6 +151,9 @@ DS_TEXTURE_FILE_FORMAT;
     DS_TEXTURE_APPLY_COMBINE_SCALE m_combineScale_ALPHA;
     GLKVector4 m_blendColor;
     GLboolean m_isTextureBuffered;
+    GLboolean m_isTextureCompressed;
+    GLenum m_textureCompressionFormat;
+    GLint m_bitsPerPixel;
 }
 
 @property (nonatomic, assign) DS_TEXTURE_FILTER Filter;
@@ -177,6 +180,9 @@ DS_TEXTURE_FILE_FORMAT;
 @property (nonatomic, assign) DS_TEXTURE_APPLY_COMBINE_SCALE CombineScale_ALPHA;
 @property (nonatomic, assign) GLKVector4 BlendColor;
 @property (nonatomic, readwrite) GLboolean IsTextureBuffered;
+@property (nonatomic, readwrite) GLboolean IsTextureCompressed;
+@property (nonatomic, readwrite) GLenum CompressionFormat;
+@property (nonatomic, readwrite) GLint BitsPerPixel;
 
 - (id) initWithImage:(NSString*)fileName usingFormat:(DS_TEXTURE_FILE_FORMAT)fileFormat;
 

@@ -146,8 +146,28 @@
         glGenTextures(1, &(texture->m_textureBufferName));
         glActiveTexture(texUnitId);
         glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
-        glGenerateMipmap(GL_TEXTURE_2D);
+        
+        if (texture.IsTextureCompressed)
+        {
+            int width = texture->m_textureWidth;
+            int height = texture->m_textureHeight;
+            GLvoid *data = texture->m_textureData;
+            
+            for (int level = 0; width > 0 && height > 0; level++)
+            {
+                GLsizei size = MAX(32, width * height* texture.BitsPerPixel / 8);
+                glCompressedTexImage2D(GL_TEXTURE_2D, level, texture.CompressionFormat, width, height, 0, size, data);
+                
+                data += size;
+                width >>=1;
+                height >>=1;
+            }
+        }   
+        else
+        {
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
+            glGenerateMipmap(GL_TEXTURE_2D);
+        }
     }
     
     return;
@@ -624,6 +644,8 @@
     {
         glUniform1i(m_localShader.Uniforms.LightsEnabled, 1);
         glUniform3fv(m_localShader.Uniforms.LightPosition, 1, ([light getLocation]).v);
+        glUniform3fv(m_localShader.Uniforms.LightVector, 1, ([light getLocation]).v);
+
     }
     
     return;

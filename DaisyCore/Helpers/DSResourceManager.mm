@@ -69,33 +69,26 @@
         m_imageData = [NSMutableData dataWithContentsOfFile:filePath];
         m_hasPvrHeader = YES;
         
+        PVRTextureHeaderV3 *headerv3 = (PVRTextureHeaderV3*)[m_imageData bytes];
         PVR_Texture_Header *header = (PVR_Texture_Header*)[m_imageData bytes];
-        bool hasAlpha = header->dwAlphaBitMask ? YES : NO;
         
-        m_textureDescription.Size.x = header->dwWidth;
-        m_textureDescription.Size.y = header->dwHeight;
-        m_textureDescription.MipCount = header->dwMipMapCount;
+        m_textureDescription.Size.x = headerv3->u32Width;
+        m_textureDescription.Size.y = headerv3->u32Height;
+        m_textureDescription.MipCount = headerv3->u32MIPMapCount;
         
-        switch (header->dwpfFlags & PVRTEX_PIXELTYPE)
+        switch (headerv3->u64PixelFormat)
         {
-            case OGL_RGB_565:
-                m_textureDescription.Format = TextureFormat565;
-                m_textureDescription.BytesPerPixel = 2;
+            case ePVRTPF_PVRTCI_2bpp_RGB:
+                m_textureDescription.Format = TextureFormatPvrtcRgb2;
                 break;
-            case OGL_RGBA_5551:
-                m_textureDescription.Format = TextureFormat5551;
-                m_textureDescription.BytesPerPixel = 2;
+            case ePVRTPF_PVRTCI_2bpp_RGBA:
+                m_textureDescription.Format = TextureFormatPvrtcRgba2;
                 break;
-            case OGL_RGBA_4444:
-                m_textureDescription.Format = TextureFormatRGBA;
-                m_textureDescription.BitsPerComponent = 4;
-                m_textureDescription.BytesPerPixel = 2;
+            case ePVRTPF_PVRTCI_4bpp_RGB:
+                m_textureDescription.Format = TextureFormatPvrtcRgb4;
                 break;
-            case OGL_PVRTC2:
-                m_textureDescription.Format = hasAlpha ? TextureFormatPvrtcRgba2 : TextureFormatPvrtcRgb2;
-                break;
-            case OGL_PVRTC4:
-                m_textureDescription.Format = hasAlpha ? TextureFormatPvrtcRgba4 : TextureFormatPvrtcRgb4;
+            case ePVRTPF_PVRTCI_4bpp_RGBA:
+                m_textureDescription.Format = TextureFormatPvrtcRgba4;
                 break;
             default:
                 NSLog(@"Unsupported PVR Image: %@", fileName);
@@ -238,10 +231,9 @@
             return (void*)[m_imageData bytes];
         }
         
-        PVR_Texture_Header* header = (PVR_Texture_Header*)[m_imageData bytes];
+        PVRTextureHeaderV3 *headerv3 = (PVRTextureHeaderV3*)[m_imageData bytes];
         char *data = (char*)[m_imageData bytes];
-        unsigned int headerSize = header->dwHeaderSize;
-        return data + headerSize;
+        return data + PVRTEX3_HEADERSIZE + headerv3->u32MetaDataSize;
     }
 }
 
@@ -259,8 +251,8 @@
         }
         else
         {
-            PVR_Texture_Header* header = (PVR_Texture_Header*)[m_imageData bytes];
-            unsigned int headerSize = header->dwHeaderSize;
+            PVRTextureHeaderV3 *headerv3 = (PVRTextureHeaderV3*)[m_imageData bytes];
+            GLuint headerSize = PVRTEX3_HEADERSIZE + (GLuint)headerv3->u32MetaDataSize;
             (*destPointer) = (GLubyte*)malloc(m_imageData.length - headerSize);
             memcpy(*destPointer, (GLubyte*)[m_imageData bytes] + headerSize, m_imageData.length - headerSize);
         }
@@ -284,6 +276,56 @@
     {
         m_imageData = nil;
     }
+}
+
+- (GLenum) getCompressionFormat
+{
+    GLenum glFormat = 0;
+    
+    switch (m_textureDescription.Format)
+    {
+        case TextureFormatPvrtcRgb2:
+            glFormat = GL_COMPRESSED_RGB_PVRTC_2BPPV1_IMG;
+            break;
+        case TextureFormatPvrtcRgba2:
+            glFormat = GL_COMPRESSED_RGBA_PVRTC_2BPPV1_IMG;
+            break;
+        case TextureFormatPvrtcRgb4:
+            glFormat = GL_COMPRESSED_RGB_PVRTC_4BPPV1_IMG;
+            break;
+        case TextureFormatPvrtcRgba4:
+            glFormat = GL_COMPRESSED_RGBA_PVRTC_4BPPV1_IMG;
+            break;
+        default:
+            break;
+    }
+    
+    return glFormat;
+}
+
+- (GLint) getBitsPerPixel
+{
+    GLenum bitsPerPixel = 0;
+    
+    switch (m_textureDescription.Format)
+    {
+        case TextureFormatPvrtcRgb2:
+            bitsPerPixel = 2;
+            break;
+        case TextureFormatPvrtcRgba2:
+            bitsPerPixel = 2;
+            break;
+        case TextureFormatPvrtcRgb4:
+            bitsPerPixel = 4;
+            break;
+        case TextureFormatPvrtcRgba4:
+            bitsPerPixel = 4;
+            break;
+        default:
+            break;
+    }
+    
+    return bitsPerPixel;
 }
 
 - (unsigned int) NextPot:(unsigned int )n

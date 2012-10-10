@@ -34,6 +34,9 @@
 @synthesize CombineScale_RGB = m_combineScale_RGB;
 @synthesize CombineScale_ALPHA = m_combineScale_ALPHA;
 @synthesize IsTextureBuffered = m_isTextureBuffered;
+@synthesize IsTextureCompressed = m_isTextureCompressed;
+@synthesize CompressionFormat = m_textureCompressionFormat;
+@synthesize BitsPerPixel = m_bitsPerPixel;
 
 - (id) init
 {
@@ -65,6 +68,8 @@
         self.CombineScale_RGB = DS_TACSC_ONE;
         self.CombineScale_ALPHA = DS_TACSC_ONE;
         self.IsTextureBuffered = NO;
+        self.IsTextureCompressed = NO;
+        self.BitsPerPixel = 0;
         
         m_textureData = NULL;
         m_textureWidth = 0;
@@ -106,6 +111,7 @@
         self.CombineScale_RGB = DS_TACSC_ONE;
         self.CombineScale_ALPHA = DS_TACSC_ONE;
         self.IsTextureBuffered = NO;
+        self.BitsPerPixel = 0;
         
         switch (fileFormat)
         {
@@ -116,13 +122,18 @@
                 [m_resourceManager getImageData:(&m_textureData)];
                 m_textureWidth = (GLuint)[m_resourceManager getImageSize].x;
                 m_textureHeight = (GLuint)[m_resourceManager getImageSize].y;
+                m_bitsPerPixel = [m_resourceManager getBitsPerPixel];
                 [m_resourceManager unloadImage];
+                m_isTextureCompressed = NO;
                 break;
             case DS_FORMAT_PVR:
                 [m_resourceManager loadPvrImage:fileName];
                 [m_resourceManager getImageData:(&m_textureData)];
                 m_textureWidth = (GLuint)[m_resourceManager getImageSize].x;
                 m_textureHeight = (GLuint)[m_resourceManager getImageSize].y;
+                m_bitsPerPixel = [m_resourceManager getBitsPerPixel];
+                m_textureCompressionFormat = [m_resourceManager getCompressionFormat];
+                m_isTextureCompressed = YES;
                 [m_resourceManager unloadImage];
                 break;
             default:

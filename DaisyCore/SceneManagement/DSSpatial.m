@@ -58,8 +58,27 @@
 // downward pass. To be implemented in the hinerited Node class
 - (void) updateWorldDataWithTime:(double)appTime
 {
+    // Update spatial entity controllers
     [self updateControllersWithTime:appTime];
- 
+    
+    // Update current effect controllers
+    if (m_effect != nil)
+        [m_effect updateControllersWithTime:appTime];
+    
+    // Update attached lights controllers
+    if ([m_lightsList count] > 0)
+    {
+        for (DSLight_New* light in m_lightsList)
+            [light updateControllersWithTime:appTime];
+    }
+    
+    // Update global state controllers
+    if ([m_globalStatesList count] > 0)
+    {
+        for (DSGlobalState* state in m_globalStatesList)
+            [state updateControllersWithTime:appTime];
+    }
+    
     // The WorldIsCurrent flag may be set to YES by the updateControllers method
     // if the controllers are updating the transform by themselves
     if (!self.WorldIsCurrent)

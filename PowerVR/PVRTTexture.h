@@ -235,7 +235,8 @@ struct MetaDataBlock
 //Standard header alone.
 
 #pragma pack(push,4)
-struct PVRTextureHeaderV3{
+struct PVRTextureHeaderV3
+{
 	PVRTuint32	u32Version;			//Version of the file header, used to identify it.
 	PVRTuint32	u32Flags;			//Various format flags.
 	PVRTuint64	u64PixelFormat;		//The pixel format, 8cc value storing the 4 channel identifiers and their respective sizes.

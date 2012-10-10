@@ -31,7 +31,12 @@
 }
 
 - (void) buildScene
-{   
+{
+    m_earthNode = [[DSNode alloc] init];
+    m_moonNode = [[DSNode alloc] init];
+    [m_earthNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 0, -7)];
+    [m_moonNode.LocalTransform setTranslateTransform:GLKVector3Make(2, 0, 0)];
+
     //....init light and light properties
     m_light = [[DSLight_New alloc] init];
     m_light.On = YES;
@@ -46,48 +51,82 @@
     m_light.Intensity = 0.5;
     
     //...init dice and set dice properties
-    m_dice = [[DSTriMesh alloc] initWithObjFile:@"earth_nasa" applyTexture:YES];
-    // m_dice = [[DSTriMesh alloc] initWithObjFile:@"dado"];
-    m_dice.IsCachingStatic = YES;
-    m_dice.LocalTransform.Translate = GLKVector3Make(0, 0, -10);
-
+    m_earthMesh = [[DSTriMesh alloc] initWithObjFile:@"earth_nasa" applyTexture:YES];
+    m_earthMesh.IsCachingStatic = YES;
     //....create the dice material state
-    DSMaterialState *diceMaterial = [[DSMaterialState alloc] init];
-    diceMaterial.AmbientColor = GLKVector4Make(0.2, 0.2, 0.2, 1);
-    diceMaterial.SpecularColor = GLKVector4Make(0.7, 0.7, 0.7, 1);
-    diceMaterial.DiffuseColor = GLKVector4Make(0.5, 0.5, 0.5, 1);
-    diceMaterial.EmissiveColor = GLKVector4Make(0, 0, 0, 0);
-    diceMaterial.Shininess = 0.5f;
-    [m_dice setCurrentGlobalState:diceMaterial];
+    DSMaterialState *earthMaterial = [[DSMaterialState alloc] init];
+    earthMaterial.AmbientColor = GLKVector4Make(0.55, 0.55, 0.55, 1);
+    earthMaterial.SpecularColor = GLKVector4Make(0.7, 0.7, 0.7, 1);
+    earthMaterial.DiffuseColor = GLKVector4Make(0.5, 0.5, 0.5, 1);
+    earthMaterial.EmissiveColor = GLKVector4Make(0, 0, 0, 0);
+    earthMaterial.Shininess = 0.5f;
+    [m_earthMesh setCurrentGlobalState:earthMaterial];
+    [m_earthMesh.LocalTransform setUniformScaleTransform:0.9];
     
     //...create the bump map effect
-    DSEffect *sourceEffect = m_dice.Effect;
+    DSEffect *sourceEffect = m_earthMesh.Effect;
     GLfloat *uvPointer = [[sourceEffect.TexturesUVs objectAtIndex:0] pointerValue];
     GLint uvArraySize = [[sourceEffect.TexturesUVsArraySize objectAtIndex:0] intValue];
-    
-    DSBumpMapEffect *diceBumpMap = [[DSBumpMapEffect alloc] initWithPrimaryImage:@"earthTextureNASA" withUVs:uvPointer
-                                                                   withNormalMap:@"earthTextureNASA_NRM" withNormalUVs:uvPointer
-                                                                   withArraySize:uvArraySize
-                                                                   usingFormat:DS_FORMAT_PNG];
+    DSBumpMapEffect *diceBumpMap = [[DSBumpMapEffect alloc] initWithPrimaryImage:@"earthTextureNASA" withUVs:uvPointer withNormalMap:@"earthTextureNASA_NRM" withNormalUVs:uvPointer withArraySize:uvArraySize usingFormat:DS_FORMAT_PVR];
     diceBumpMap.Light = m_light;
-    [m_dice setEffect:diceBumpMap];
+    [m_earthMesh setEffect:diceBumpMap];
     [diceBumpMap release];
+    
+    //...init dice and set dice properties
+    m_moonMesh = [[DSTriMesh alloc] initWithObjFile:@"moon" applyTexture:YES];
+    m_moonMesh.IsCachingStatic = YES;
+    DSMaterialState *moonMaterial = [[DSMaterialState alloc] init];
+    moonMaterial.AmbientColor = GLKVector4Make(0.25, 0.25, 0.25, 1);
+    moonMaterial.SpecularColor = GLKVector4Make(0.01, 0.01, 0.01, 1);
+    moonMaterial.DiffuseColor = GLKVector4Make(0.1, 0.1, 0.1, 1);
+    moonMaterial.EmissiveColor = GLKVector4Make(0, 0, 0, 0);
+    moonMaterial.Shininess = 0.0f;
+    [m_moonMesh setCurrentGlobalState:moonMaterial];
+    [m_moonMesh.LocalTransform setUniformScaleTransform:0.02];
+    
+    //...create the bump map effect
+    DSEffect *moonTextureEffect = m_moonMesh.Effect;
+    GLfloat *uvPointer1 = [[moonTextureEffect.TexturesUVs objectAtIndex:0] pointerValue];
+    GLint uvArraySize1 = [[moonTextureEffect.TexturesUVsArraySize objectAtIndex:0] intValue];
+
+    
+    DSBumpMapEffect *moonBumbMap= [[DSBumpMapEffect alloc] initWithPrimaryImage:@"moon-4k" withUVs:uvPointer1
+                                                                   withNormalMap:@"moon-4k_NRM" withNormalUVs:uvPointer1
+                                                                   withArraySize:uvArraySize1
+                                                                     usingFormat:DS_FORMAT_PVR];
+    moonBumbMap.Light = m_light;
+    [m_moonMesh setEffect:moonBumbMap];
+    [moonBumbMap release];
+    
     
     //....create the dice controller, then attach it to the dice geometry
     DSDiceController* diceController = [[DSDiceController alloc] init];
-    [m_dice setController:diceController];
+    [m_earthNode setController:diceController];
+    
+    DSLightController* lightController = [[DSLightController alloc] init];
+    lightController.Frequency = 0.1;
+    [m_light setController:lightController];
     
     //...update the input manager with new input controllers
-    DSInputManager *inputManager = [DSInputManager getInstance];
+    DSInputManager* inputManager = [DSInputManager getInstance];
     [inputManager setController:diceController];
     
     // build scene hierarchy
-    [m_root attachChild:m_dice];
+    [m_root attachChild:m_earthNode];
+    
+    // attach lights to scene
     [m_root setLight:m_light];
-
+    
+    // attach geometries
+    [m_earthNode attachChild:m_earthMesh];
+    [m_earthNode attachChild:m_moonNode];
+    [m_moonNode attachChild:m_moonMesh];
+    
     [diceController release];
-    [diceMaterial release];
-    [m_dice release];
+    [earthMaterial release];
+    [lightController release];
+    [m_moonMesh release];
+    [m_earthMesh release];
     [m_light release];
 
 }

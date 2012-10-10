@@ -9,6 +9,11 @@
 /* Begin PBXBuildFile section */
 		9701050915E92145002D916F /* PixelLighting.vertex in Resources */ = {isa = PBXBuildFile; fileRef = 9705D48315276014008E8368 /* PixelLighting.vertex */; };
 		9701050A15E92145002D916F /* PixelLighting.fragment in Resources */ = {isa = PBXBuildFile; fileRef = 9705D4861527605F008E8368 /* PixelLighting.fragment */; };
+		970CBCDE16217F9200D0D02B /* DSLightController.m in Sources */ = {isa = PBXBuildFile; fileRef = 970CBCDD16217F9200D0D02B /* DSLightController.m */; };
+		970CBCE21621A71F00D0D02B /* moon-4k_NRM.png in Resources */ = {isa = PBXBuildFile; fileRef = 970CBCE01621A71F00D0D02B /* moon-4k_NRM.png */; };
+		970CBCE31621A71F00D0D02B /* moon-4k.png in Resources */ = {isa = PBXBuildFile; fileRef = 970CBCE11621A71F00D0D02B /* moon-4k.png */; };
+		970CBCE61621A73C00D0D02B /* moon.mtl in Resources */ = {isa = PBXBuildFile; fileRef = 970CBCE41621A73C00D0D02B /* moon.mtl */; };
+		970CBCE71621A73C00D0D02B /* moon.obj in Resources */ = {isa = PBXBuildFile; fileRef = 970CBCE51621A73C00D0D02B /* moon.obj */; };
 		97101C8E16091980009878B8 /* DSUniformColorShader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97101C8D16091980009878B8 /* DSUniformColorShader.m */; };
 		97101C9316091E89009878B8 /* UniformColor.fragment in Resources */ = {isa = PBXBuildFile; fileRef = 97101C8F1609199F009878B8 /* UniformColor.fragment */; };
 		97101C9416091E89009878B8 /* UniformColor.vertex in Resources */ = {isa = PBXBuildFile; fileRef = 97101C901609199F009878B8 /* UniformColor.vertex */; };
@@ -125,6 +130,10 @@
 		97E350F215EC0C0400FDB98D /* DSTextureEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97E350F115EC0C0400FDB98D /* DSTextureEffect.m */; };
 		97E350F415EC1A8300FDB98D /* Dice_Large_NRM.png in Resources */ = {isa = PBXBuildFile; fileRef = 97E350F315EC1A8300FDB98D /* Dice_Large_NRM.png */; };
 		97E7E54E14E7DE1400A315F1 /* DSShaderReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97E7E54D14E7DE1400A315F1 /* DSShaderReader.m */; };
+		97F33EF41624C95000417D14 /* earthTextureNASA_NRM.pvr in Resources */ = {isa = PBXBuildFile; fileRef = 97F33EF01624C95000417D14 /* earthTextureNASA_NRM.pvr */; };
+		97F33EF51624C95000417D14 /* earthTextureNASA.pvr in Resources */ = {isa = PBXBuildFile; fileRef = 97F33EF11624C95000417D14 /* earthTextureNASA.pvr */; };
+		97F33EF61624C95000417D14 /* moon-4k_NRM.pvr in Resources */ = {isa = PBXBuildFile; fileRef = 97F33EF21624C95000417D14 /* moon-4k_NRM.pvr */; };
+		97F33EF71624C95000417D14 /* moon-4k.pvr in Resources */ = {isa = PBXBuildFile; fileRef = 97F33EF31624C95000417D14 /* moon-4k.pvr */; };
 		97F6EBD6160A79EF009A031A /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 97F6EBD5160A79EF009A031A /* Default-568h@2x.png */; };
 /* End PBXBuildFile section */
 
@@ -133,6 +142,12 @@
 		9705D4861527605F008E8368 /* PixelLighting.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = PixelLighting.fragment; path = ../../../../ApplicationEngine/Shaders/PixelLighting.fragment; sourceTree = "<group>"; };
 		9705D48815279646008E8368 /* micronapalmv2.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = micronapalmv2.obj; sourceTree = "<group>"; };
 		9705D48915279646008E8368 /* Ninja.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Ninja.obj; sourceTree = "<group>"; };
+		970CBCDC16217F9200D0D02B /* DSLightController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSLightController.h; path = CustomControllers/DSLightController.h; sourceTree = "<group>"; };
+		970CBCDD16217F9200D0D02B /* DSLightController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSLightController.m; path = CustomControllers/DSLightController.m; sourceTree = "<group>"; };
+		970CBCE01621A71F00D0D02B /* moon-4k_NRM.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "moon-4k_NRM.png"; sourceTree = "<group>"; };
+		970CBCE11621A71F00D0D02B /* moon-4k.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "moon-4k.png"; sourceTree = "<group>"; };
+		970CBCE41621A73C00D0D02B /* moon.mtl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = moon.mtl; sourceTree = "<group>"; };
+		970CBCE51621A73C00D0D02B /* moon.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = moon.obj; sourceTree = "<group>"; };
 		97101C8C16091980009878B8 /* DSUniformColorShader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSUniformColorShader.h; path = UniformColor/DSUniformColorShader.h; sourceTree = "<group>"; };
 		97101C8D16091980009878B8 /* DSUniformColorShader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSUniformColorShader.m; path = UniformColor/DSUniformColorShader.m; sourceTree = "<group>"; };
 		97101C8F1609199F009878B8 /* UniformColor.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = UniformColor.fragment; path = ApplicationEngine/Shaders/UniformColor.fragment; sourceTree = SOURCE_ROOT; };
@@ -335,6 +350,10 @@
 		97E9C991153CB16F00EA749C /* Grid16.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = Grid16.pvr; sourceTree = "<group>"; };
 		97E9C993153CB1D100EA749C /* Monochrome8.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Monochrome8.png; sourceTree = "<group>"; };
 		97E9C995153CB21F00EA749C /* Monochrome8.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = Monochrome8.pvr; sourceTree = "<group>"; };
+		97F33EF01624C95000417D14 /* earthTextureNASA_NRM.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = earthTextureNASA_NRM.pvr; sourceTree = "<group>"; };
+		97F33EF11624C95000417D14 /* earthTextureNASA.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = earthTextureNASA.pvr; sourceTree = "<group>"; };
+		97F33EF21624C95000417D14 /* moon-4k_NRM.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = "moon-4k_NRM.pvr"; sourceTree = "<group>"; };
+		97F33EF31624C95000417D14 /* moon-4k.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = "moon-4k.pvr"; sourceTree = "<group>"; };
 		97F6EBD5160A79EF009A031A /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -463,8 +482,14 @@
 		973E45FB15D94B8500E5C4FF /* Textures */ = {
 			isa = PBXGroup;
 			children = (
+				97F33EF01624C95000417D14 /* earthTextureNASA_NRM.pvr */,
+				97F33EF11624C95000417D14 /* earthTextureNASA.pvr */,
+				97F33EF21624C95000417D14 /* moon-4k_NRM.pvr */,
+				97F33EF31624C95000417D14 /* moon-4k.pvr */,
 				97A66B2515F3B9AA0059C11B /* earthTextureNASA_NRM.png */,
 				97A66B2615F3B9AA0059C11B /* earthTextureNASA.png */,
+				970CBCE01621A71F00D0D02B /* moon-4k_NRM.png */,
+				970CBCE11621A71F00D0D02B /* moon-4k.png */,
 				97A66B1F15F2442F0059C11B /* Dice_Large_OBJ_NRM.png */,
 				97E350F315EC1A8300FDB98D /* Dice_Large_NRM.png */,
 				97BAD2A115E3873F00EC9FA6 /* Dice_Large.png */,
@@ -483,6 +508,8 @@
 		973E45FC15D94B8C00E5C4FF /* 3DModels */ = {
 			isa = PBXGroup;
 			children = (
+				970CBCE41621A73C00D0D02B /* moon.mtl */,
+				970CBCE51621A73C00D0D02B /* moon.obj */,
 				97A66B2115F3B9800059C11B /* earth_nasa.mtl */,
 				97A66B2215F3B9800059C11B /* earth_nasa.obj */,
 				977BFB4315E69E0C0037C852 /* sfera.obj */,
@@ -522,8 +549,7 @@
 		9770C800153B03C400E3FE11 /* PowerVR */ = {
 			isa = PBXGroup;
 			children = (
-				9770C803153B082200E3FE11 /* PVRTTexture.h */,
-				9770C804153B082200E3FE11 /* PVRTGlobal.h */,
+				97AB306A1626157C006FE95E /* V2 */,
 			);
 			name = PowerVR;
 			sourceTree = "<group>";
@@ -627,6 +653,15 @@
 			path = Surfaces;
 			sourceTree = "<group>";
 		};
+		97AB306A1626157C006FE95E /* V2 */ = {
+			isa = PBXGroup;
+			children = (
+				9770C804153B082200E3FE11 /* PVRTGlobal.h */,
+				9770C803153B082200E3FE11 /* PVRTTexture.h */,
+			);
+			name = V2;
+			sourceTree = "<group>";
+		};
 		97AF943115E4D2A400B73D96 /* Custom Controllers */ = {
 			isa = PBXGroup;
 			children = (
@@ -634,6 +669,8 @@
 				971D85B715E5285B00A1D751 /* DSDiceController.m */,
 				971D85BC15E52CDB00A1D751 /* DSInputController.h */,
 				971D85BD15E52CDB00A1D751 /* DSInputController.m */,
+				970CBCDC16217F9200D0D02B /* DSLightController.h */,
+				970CBCDD16217F9200D0D02B /* DSLightController.m */,
 			);
 			name = "Custom Controllers";
 			sourceTree = "<group>";
@@ -875,6 +912,14 @@
 				97A66B2715F3B9AA0059C11B /* earthTextureNASA_NRM.png in Resources */,
 				97A66B2815F3B9AA0059C11B /* earthTextureNASA.png in Resources */,
 				97F6EBD6160A79EF009A031A /* Default-568h@2x.png in Resources */,
+				970CBCE21621A71F00D0D02B /* moon-4k_NRM.png in Resources */,
+				970CBCE31621A71F00D0D02B /* moon-4k.png in Resources */,
+				970CBCE61621A73C00D0D02B /* moon.mtl in Resources */,
+				970CBCE71621A73C00D0D02B /* moon.obj in Resources */,
+				97F33EF41624C95000417D14 /* earthTextureNASA_NRM.pvr in Resources */,
+				97F33EF51624C95000417D14 /* earthTextureNASA.pvr in Resources */,
+				97F33EF61624C95000417D14 /* moon-4k_NRM.pvr in Resources */,
+				97F33EF71624C95000417D14 /* moon-4k.pvr in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -896,7 +941,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "BIN=${PLATFORM_DIR}/../iPhoneOS.platform/Developer/usr/bin\n\nINFILE=${SRCROOT}/ApplicationEngine/Assets/Grid16.png\nOUTFILE=${SRCROOT}/ApplicationEngine/Assets/Grid16.pvr\n${BIN}/texturetool -m -f PVR -e PVRTC $INFILE -o $OUTFILE\n\nINFILE=${SRCROOT}/ApplicationEngine/Assets/Monochrome8.png\nOUTFILE=${SRCROOT}/ApplicationEngine/Assets/Monochrome8.pvr\n${BIN}/texturetool -m -f PVR -e PVRTC $INFILE -o $OUTFILE\n\n";
+			shellScript = "BIN=${PLATFORM_DIR}/../iPhoneOS.platform/Developer/usr/bin\n\nINFILE=${SRCROOT}/ApplicationEngine/Assets/Grid16.png\nOUTFILE=${SRCROOT}/ApplicationEngine/Assets/Grid16.pvr\n${BIN}/texturetool -m -f PVR -e PVRTC $INFILE -o $OUTFILE\n\nINFILE=${SRCROOT}/ApplicationEngine/Assets/Monochrome8.png\nOUTFILE=${SRCROOT}/ApplicationEngine/Assets/Monochrome8.pvr\n${BIN}/texturetool -m -f PVR -e PVRTC $INFILE -o $OUTFILE\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -986,6 +1031,7 @@
 				97CB65A716049D8500ACF9F1 /* DSPixelLightingShader.m in Sources */,
 				97CB65AF1604AE4500ACF9F1 /* DSBumpMappingShader.m in Sources */,
 				97101C8E16091980009878B8 /* DSUniformColorShader.m in Sources */,
+				970CBCDE16217F9200D0D02B /* DSLightController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

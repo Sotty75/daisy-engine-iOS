@@ -54,11 +54,13 @@
 #pragma mark update controller method
 - (void) updateControllersWithTime:(double)appTime
 {
+    // updated controllers attached to node
     if (m_controllersList != nil)
     {
         for (DSController* currentController in m_controllersList)
             [currentController updateWithTime:appTime];
     }
+
     
     return;
 }
