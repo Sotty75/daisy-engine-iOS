@@ -316,6 +316,7 @@
 }
 
 - (void) cacheTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
+- (void) cacheColors { return; }
 - (void) cachePrimitive { return; }
 - (void) cacheDebugInfo { return; }
 
@@ -530,6 +531,8 @@
 - (void) disableColorRGBs { return; }
 - (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
+- (void) enableTangentForUnit:(int)texUnit { return; };
+- (void) disableTangentForUnit:(int)texUnit { return; };
 - (void) setWorldTransformation { return; }
 - (void) setScreenTransformation { return; }
 - (void) restoreWorldTransformation { return; }

@@ -34,7 +34,7 @@
 {
     m_earthNode = [[DSNode alloc] init];
     m_moonNode = [[DSNode alloc] init];
-    [m_earthNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 0, -7)];
+    [m_earthNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 0, -9)];
     [m_moonNode.LocalTransform setTranslateTransform:GLKVector3Make(2, 0, 0)];
 
     //....init light and light properties
@@ -76,13 +76,13 @@
     m_moonMesh = [[DSTriMesh alloc] initWithObjFile:@"moon" applyTexture:YES];
     m_moonMesh.IsCachingStatic = YES;
     DSMaterialState *moonMaterial = [[DSMaterialState alloc] init];
-    moonMaterial.AmbientColor = GLKVector4Make(0.25, 0.25, 0.25, 1);
+    moonMaterial.AmbientColor = GLKVector4Make(0.2, 0.2, 0.2, 1);
     moonMaterial.SpecularColor = GLKVector4Make(0.01, 0.01, 0.01, 1);
     moonMaterial.DiffuseColor = GLKVector4Make(0.1, 0.1, 0.1, 1);
     moonMaterial.EmissiveColor = GLKVector4Make(0, 0, 0, 0);
     moonMaterial.Shininess = 0.0f;
     [m_moonMesh setCurrentGlobalState:moonMaterial];
-    [m_moonMesh.LocalTransform setUniformScaleTransform:0.02];
+    [m_moonMesh.LocalTransform setUniformScaleTransform:0.07];
     
     //...create the bump map effect
     DSEffect *moonTextureEffect = m_moonMesh.Effect;
@@ -102,10 +102,23 @@
     //....create the dice controller, then attach it to the dice geometry
     DSDiceController* diceController = [[DSDiceController alloc] init];
     [m_earthNode setController:diceController];
-    
+
     DSLightController* lightController = [[DSLightController alloc] init];
     lightController.Frequency = 0.1;
     [m_light setController:lightController];
+    
+    DSPlanetRotationController *planet1Controller = [[DSPlanetRotationController alloc] init];
+    planet1Controller.Frequency = 0.3;
+    [m_moonMesh setController:planet1Controller];
+
+    DSPlanetRotationController *planet2Controller = [[DSPlanetRotationController alloc] init];
+    planet2Controller.Frequency = -0.01;
+    [m_earthMesh setController:planet2Controller];
+
+    DSPlanetRevolutionController *planetRevController = [[DSPlanetRevolutionController alloc] init];
+    planetRevController.Frequency = 0.08;
+    planetRevController.Distance = 1.8;
+    [m_moonNode setController:planetRevController];
     
     //...update the input manager with new input controllers
     DSInputManager* inputManager = [DSInputManager getInstance];
@@ -115,7 +128,7 @@
     [m_root attachChild:m_earthNode];
     
     // attach lights to scene
-    [m_root setLight:m_light];
+    [m_earthNode setLight:m_light];
     
     // attach geometries
     [m_earthNode attachChild:m_earthMesh];

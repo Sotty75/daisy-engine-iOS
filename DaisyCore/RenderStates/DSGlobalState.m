@@ -15,6 +15,13 @@ static NSMutableArray* DefaultGlobalState = nil;
 
 @implementation DSGlobalState
 
+@class DSZBufferState;
+@class DSAlphaState;
+@class DSMaterialState;
+@class DSFogState;
+@class DSCullState;
+@class DSShadingState;
+
 #pragma mark -
 #pragma mark Array of Defaul Global States Accessors
 + (void) setDefaultGlobalStateWith:(DSGlobalState*)defaultState forType:(int)type

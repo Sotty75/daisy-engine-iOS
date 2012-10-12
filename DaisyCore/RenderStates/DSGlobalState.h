@@ -12,12 +12,6 @@
 #import "DSTypes.h"
 #import "DSObject.h"
 
-@class DSZBufferState;
-@class DSAlphaState;
-@class DSMaterialState;
-@class DSFogState;
-@class DSCullState;
-@class DSShadingState;
 
 @interface DSGlobalState : DSObject
 {

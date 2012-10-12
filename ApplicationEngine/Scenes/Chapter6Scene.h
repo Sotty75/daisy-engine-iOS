@@ -27,6 +27,8 @@
 #import "DSBumpMapEffect.h"
 #import "DSProgramShader.h"
 #import "DSLightController.h"
+#import "DSPlanetRotationController.h"
+#import "DSPlanetRevolutionController.h"
 
 @interface Chapter6Scene : DSScene 
 {

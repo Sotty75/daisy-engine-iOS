@@ -85,7 +85,7 @@
 {
     if (self.Object != nil)
     {
-        DSGeometry_New* controlledGeometry = (DSGeometry_New*)self.Object;
+        DSSpatial* controlledGeometry = (DSSpatial*)self.Object;
         controlledGeometry.LocalTransform.Rotate = GLKMatrix3MakeWithQuaternion(m_orientation);
     }
     return;

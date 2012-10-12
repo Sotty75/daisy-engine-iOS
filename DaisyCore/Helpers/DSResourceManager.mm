@@ -69,14 +69,13 @@
         m_imageData = [NSMutableData dataWithContentsOfFile:filePath];
         m_hasPvrHeader = YES;
         
-        PVRTextureHeaderV3 *headerv3 = (PVRTextureHeaderV3*)[m_imageData bytes];
-        PVR_Texture_Header *header = (PVR_Texture_Header*)[m_imageData bytes];
+        PVRTextureHeaderV3 *header = (PVRTextureHeaderV3*)[m_imageData bytes];
         
-        m_textureDescription.Size.x = headerv3->u32Width;
-        m_textureDescription.Size.y = headerv3->u32Height;
-        m_textureDescription.MipCount = headerv3->u32MIPMapCount;
+        m_textureDescription.Size.x = header->u32Width;
+        m_textureDescription.Size.y = header->u32Height;
+        m_textureDescription.MipCount = header->u32MIPMapCount;
         
-        switch (headerv3->u64PixelFormat)
+        switch (header->u64PixelFormat)
         {
             case ePVRTPF_PVRTCI_2bpp_RGB:
                 m_textureDescription.Format = TextureFormatPvrtcRgb2;
@@ -231,9 +230,9 @@
             return (void*)[m_imageData bytes];
         }
         
-        PVRTextureHeaderV3 *headerv3 = (PVRTextureHeaderV3*)[m_imageData bytes];
+        PVRTextureHeaderV3 *header = (PVRTextureHeaderV3*)[m_imageData bytes];
         char *data = (char*)[m_imageData bytes];
-        return data + PVRTEX3_HEADERSIZE + headerv3->u32MetaDataSize;
+        return data + PVRTEX3_HEADERSIZE + header->u32MetaDataSize;
     }
 }
 
@@ -251,8 +250,8 @@
         }
         else
         {
-            PVRTextureHeaderV3 *headerv3 = (PVRTextureHeaderV3*)[m_imageData bytes];
-            GLuint headerSize = PVRTEX3_HEADERSIZE + (GLuint)headerv3->u32MetaDataSize;
+            PVRTextureHeaderV3 *header = (PVRTextureHeaderV3*)[m_imageData bytes];
+            GLuint headerSize = PVRTEX3_HEADERSIZE + (GLuint)header->u32MetaDataSize;
             (*destPointer) = (GLubyte*)malloc(m_imageData.length - headerSize);
             memcpy(*destPointer, (GLubyte*)[m_imageData bytes] + headerSize, m_imageData.length - headerSize);
         }

@@ -1,0 +1,6 @@
+uniform highp vec3 MaterialDiffuseColor;
+
+void main(void)
+{
+    gl_FragColor = vec4(MaterialDiffuseColor, 1);
+}

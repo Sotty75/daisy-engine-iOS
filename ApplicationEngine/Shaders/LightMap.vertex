@@ -1,0 +1,9 @@
+attribute vec4 VertexPosition;
+
+uniform mat4 Projection;
+uniform mat4 ModelView;
+
+void main(void)
+{
+    gl_Position = Projection * ModelView * VertexPosition;
+}
