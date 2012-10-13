@@ -1,5 +1,5 @@
 //
-//  DSLight_New.h
+//  DSLight.h
 //  Chapter6
 //
 //  Created by Luca Paolo Sotgiu on 5/15/12.
@@ -19,7 +19,7 @@ typedef enum tag_DS_LIGHT_TYPE
 DS_LIGHT_TYPE;
 
 
-@interface DSLight_New : DSSpatial
+@interface DSLight : DSSpatial
 {
     //...light status
     DS_LIGHT_TYPE m_lightType;

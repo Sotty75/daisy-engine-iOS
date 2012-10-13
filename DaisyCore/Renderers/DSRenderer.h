@@ -14,7 +14,7 @@
 @class DSSpatial;
 @class DSCamera_New;
 @class DSNode;
-@class DSLight_New;
+@class DSLight;
 @class DSGeometry_New;
 @class DSEffect;
 @class DSZBufferState;
@@ -204,8 +204,8 @@
 - (void) enableColorRGBs;
 - (void) disableColorRGBAs;
 - (void) disableColorRGBs;
-- (void) enableLight:(DSLight_New*)light withId:(int)i;
-- (void) disableLight:(DSLight_New*)light withId:(int)i;
+- (void) enableLight:(DSLight*)light withId:(int)i;
+- (void) disableLight:(DSLight*)light withId:(int)i;
 - (void) enableTangentForUnit:(int)texUnit;
 - (void) disableTangentForUnit:(int)texUnit;
 - (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit;

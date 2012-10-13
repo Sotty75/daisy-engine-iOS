@@ -38,7 +38,7 @@
     [m_moonNode.LocalTransform setTranslateTransform:GLKVector3Make(2, 0, 0)];
 
     //....init light and light properties
-    m_light = [[DSLight_New alloc] init];
+    m_light = [[DSLight alloc] init];
     m_light.On = YES;
     m_light.Type = DS_LT_POINT;
     [m_light setLocation:GLKVector3Make(50, 50, 0)];

@@ -12,7 +12,7 @@
 #import "DSGeometry_New.h"
 #import "DSEffect.h"
 #import "DSZBufferState.h"
-#import "DSLight_New.h"
+#import "DSLight.h"
 
 
 @implementation DSRenderer
@@ -378,7 +378,7 @@
     
     for (GLint i = 0; i < quantity; ++i)
     {
-        DSLight_New *currentLight = [m_geometry.Lights objectAtIndex:i];
+        DSLight *currentLight = [m_geometry.Lights objectAtIndex:i];
         if (currentLight.On)
         {
             [self enableLight:currentLight withId:i];
@@ -394,7 +394,7 @@
     
     for (GLint i = 0; i < quantity; ++i)
     {
-        DSLight_New *currentLight = [m_geometry.Lights objectAtIndex:i];
+        DSLight *currentLight = [m_geometry.Lights objectAtIndex:i];
         if (currentLight.On)
         {
             [self disableLight:currentLight withId:i];
@@ -519,8 +519,8 @@
 //...pipeline - pure virtual methods...all stubbed for implementation in derived class...//
 - (void) enableShader { return; }
 - (void) disableShader { return; }
-- (void) enableLight:(DSLight_New*)light withId:(int)i { return; }
-- (void) disableLight:(DSLight_New*)light withId:(int)i { return; }
+- (void) enableLight:(DSLight*)light withId:(int)i { return; }
+- (void) disableLight:(DSLight*)light withId:(int)i { return; }
 - (void) enableVertices { return; }
 - (void) enableNormals { return; }
 - (void) disableVertices { return; }

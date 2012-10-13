@@ -18,7 +18,7 @@
 #import "DSBoundingVolume.h"
 #import "DSSphereBoundingVolume.h"
 #import "DSBoxBoundingVolume.h"
-#import "DSLight_New.h"
+#import "DSLight.h"
 #import "DSCamera_New.h"
 #import "DSEffect.h"
 #import "DSTexture.h"

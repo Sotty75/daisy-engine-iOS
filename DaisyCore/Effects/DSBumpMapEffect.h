@@ -10,14 +10,14 @@
 
 @interface DSBumpMapEffect : DSEffect
 {
-    DSLight_New *m_light;
+    DSLight *m_light;
     
 @public
     GLfloat *m_lightVectorsArray;
     GLuint m_cubeMapVBO;
 }
 
-@property (nonatomic, retain) DSLight_New* Light;
+@property (nonatomic, retain) DSLight* Light;
 
 - (id) initWithPrimaryImage:(NSString*)primaryFileName withUVs:(GLfloat*)primaryUVs
                 withNormalMap:(NSString*)normalMapFileName withNormalUVs:(GLfloat*)normalUVs

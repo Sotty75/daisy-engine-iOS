@@ -30,7 +30,7 @@
 {
     if (self.Object != nil)
     {
-        DSLight_New* controlledLight = (DSLight_New*)self.Object;
+        DSLight* controlledLight = (DSLight*)self.Object;
         [controlledLight setLocation:GLKVector3Make(m_distance * cosf(2 * PI * self.Frequency * appTime), m_height, m_distance * sinf(2 * PI * self.Frequency * appTime))];
     }
     return;

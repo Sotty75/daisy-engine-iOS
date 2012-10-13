@@ -8,7 +8,7 @@
 
 #import "DSOpenGLES2Renderer.h"
 #import "DSCamera_New.h"
-#import "DSLight_New.h"
+#import "DSLight.h"
 #import "DSGeometry_New.h"
 #import "DSZBufferState.h"
 #import "DSAlphaState.h"
@@ -631,7 +631,7 @@
 
 
 //...pipeline - pure virtual methods...all stubbed for implementation in derived class...//
-- (void) enableLight:(DSLight_New*)light withId:(int)i
+- (void) enableLight:(DSLight*)light withId:(int)i
 {
     // TODO: light calculation function is not available in ES2.0
     // the implementation can be performed in both the vertex shader or the
@@ -650,7 +650,7 @@
     
     return;
 }
-- (void) disableLight:(DSLight_New*)light withId:(int)i
+- (void) disableLight:(DSLight*)light withId:(int)i
 {
     // Disable light calculation
     glUniform1i(m_localShader.Uniforms.LightsEnabled, 0);

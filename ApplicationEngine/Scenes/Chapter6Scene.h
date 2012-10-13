@@ -18,7 +18,7 @@
 #import "DSMeshSurface.h"
 #import "DSMeshReader.h"
 #import "DSNode.h"
-#import "DSLight_New.h"
+#import "DSLight.h"
 #import "DSTriMesh.h"
 #import "DSMaterialState.h"
 #import "DSDiceController.h"
@@ -36,7 +36,7 @@
     DSNode *m_root;
     DSNode *m_earthNode;
     DSNode *m_moonNode;
-    DSLight_New *m_light;
+    DSLight *m_light;
     DSTriMesh *m_earthMesh;
     DSTriMesh *m_moonMesh;
     DSProgramShader *m_standardShader;

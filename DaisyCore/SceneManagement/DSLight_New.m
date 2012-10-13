@@ -1,15 +1,15 @@
 //
-//  DSLight_New.m
+//  DSLight.m
 //  Chapter6
 //
 //  Created by Luca Paolo Sotgiu on 5/15/12.
 //  Copyright (c) 2012 Sotty Systems. All rights reserved.
 //
 
-#import "DSLight_New.h"
+#import "DSLight.h"
 
 
-@implementation DSLight_New
+@implementation DSLight
 
 @synthesize On = m_on;
 @synthesize Attenuate = m_attenuate;

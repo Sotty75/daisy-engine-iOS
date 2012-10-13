@@ -15,7 +15,7 @@
 #import "DSRenderer.h"
 #import "DSSphereBoundingVolume.h"
 
-@class DSLight_New;
+@class DSLight;
 @class DSCamera_New;
 
 @interface DSSpatial : DSObject
@@ -70,10 +70,10 @@
 - (void) removeAllCurrentGlobalStates;
 
 // Lights array management methods
-- (void) setLight:(DSLight_New*)light;
+- (void) setLight:(DSLight*)light;
 - (GLint) getLightQuantity;
-- (DSLight_New*) getLightAtIndex:(GLint)index;
-- (void) removeLight:(DSLight_New*)light;
+- (DSLight*) getLightAtIndex:(GLint)index;
+- (void) removeLight:(DSLight*)light;
 - (void) removeAllLights;
 
 // Effects management methods

@@ -68,7 +68,7 @@
     // Update attached lights controllers
     if ([m_lightsList count] > 0)
     {
-        for (DSLight_New* light in m_lightsList)
+        for (DSLight* light in m_lightsList)
             [light updateControllersWithTime:appTime];
     }
     
@@ -193,7 +193,7 @@
      
 #pragma mark -
 #pragma mark Lights Management methods
-- (void) setLight:(DSLight_New*)light
+- (void) setLight:(DSLight*)light
 {
     if ([m_lightsList count] == 0)
     {
@@ -203,7 +203,7 @@
     {  
         BOOL lightExists = NO;
         
-        for (DSLight_New* currentLight in m_lightsList)
+        for (DSLight* currentLight in m_lightsList)
         {
             if (currentLight == light)
             {
@@ -226,9 +226,9 @@
     return [m_lightsList count];
 }
 
-- (DSLight_New*) getLightAtIndex:(GLint)index
+- (DSLight*) getLightAtIndex:(GLint)index
 {
-    DSLight_New* returnedValue = nil;
+    DSLight* returnedValue = nil;
     
     if ([m_lightsList count] > index) 
     {
@@ -238,7 +238,7 @@
     return returnedValue;   
 }
 
-- (void) removeLight:(DSLight_New*)light
+- (void) removeLight:(DSLight*)light
 {    
     [m_lightsList removeObject:light];
     return;   
@@ -336,7 +336,7 @@
         [[globalStateStack objectAtIndex:stateType] push:state];
     }
     
-    for (DSLight_New* light in m_lightsList)
+    for (DSLight* light in m_lightsList)
     {
         [lightStack push:light];
     }
@@ -353,7 +353,7 @@
         [[globalStateStack objectAtIndex:stateType] pop];
     }
     
-    for (DSLight_New* light in m_lightsList)
+    for (DSLight* light in m_lightsList)
     {
         [lightStack pop];
     }

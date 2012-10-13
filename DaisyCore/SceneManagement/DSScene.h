@@ -7,8 +7,8 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "DSGeometry.h"
 #import "DSObject.h"
+#import "DSSpatial.h"
 
 @interface DSScene : DSObject
 {

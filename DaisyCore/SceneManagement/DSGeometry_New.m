@@ -151,7 +151,7 @@
     [m_lights removeAllObjects];
     
     //...regenerate lights]
-    for (DSLight_New *currentLight in lightStack.Data)
+    for (DSLight *currentLight in lightStack.Data)
     {
         [m_lights addObject:currentLight];
     }

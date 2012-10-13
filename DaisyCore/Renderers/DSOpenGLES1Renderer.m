@@ -8,7 +8,7 @@
 
 #import "DSOpenGLES1Renderer.h"
 #import "DSCamera_New.h"
-#import "DSLight_New.h"
+#import "DSLight.h"
 #import "DSGeometry_New.h"
 #import "DSZBufferState.h"
 #import "DSAlphaState.h"
@@ -572,7 +572,7 @@
 
 
 //...pipeline - pure virtual methods...all stubbed for implementation in derived class...//
-- (void) enableLight:(DSLight_New*)light withId:(int)i
+- (void) enableLight:(DSLight*)light withId:(int)i
 {
     glEnable(GL_LIGHTING);
     
@@ -623,7 +623,7 @@
     return;
 }
 
-- (void) disableLight:(DSLight_New*)light withId:(int)i
+- (void) disableLight:(DSLight*)light withId:(int)i
 {
     glDisable(GL_LIGHTING);
     glDisable(GL_LIGHT0 + i);
