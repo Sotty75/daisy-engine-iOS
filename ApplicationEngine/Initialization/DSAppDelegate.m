@@ -13,6 +13,9 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+    // ...we don't want to visualize the status bar when running the application
+    [application setStatusBarHidden:YES];
+    
     // ...get the size of the main screen
     CGRect renderingRect = [[UIScreen mainScreen] bounds];
     

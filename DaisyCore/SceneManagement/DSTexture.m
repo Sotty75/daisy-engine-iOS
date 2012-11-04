@@ -37,6 +37,8 @@
 @synthesize IsTextureCompressed = m_isTextureCompressed;
 @synthesize CompressionFormat = m_textureCompressionFormat;
 @synthesize BitsPerPixel = m_bitsPerPixel;
+@synthesize Width = m_textureWidth;
+@synthesize Height = m_textureHeight;
 
 - (id) init
 {
@@ -89,8 +91,8 @@
         
         self.Filter = DS_TF_LINEAR;
         self.Mipmap = DS_TMM_LINEAR_LINEAR;
-        self.CoordU = DS_TCM_CLAMP_EDGE;
-        self.CoordV = DS_TCM_CLAMP_EDGE;
+        self.CoordU = DS_TCM_REPEAT;
+        self.CoordV = DS_TCM_REPEAT;
         self.TexGeneration = DS_TGM_NONE;
         self.Apply = DS_TAM_REPLACE;
         self.BlendColor = GLKVector4Make(0, 0, 0, 1);        

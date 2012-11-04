@@ -143,8 +143,28 @@
         glActiveTexture(texUnitId);
         glEnable(GL_TEXTURE_2D);
         glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
-        glGenerateMipmap(GL_TEXTURE_2D);
+        if (texture.IsTextureCompressed)
+        {
+            int width = texture->m_textureWidth;
+            int height = texture->m_textureHeight;
+            GLvoid *data = texture->m_textureData;
+            
+            for (int level = 0; width > 0 && height > 0; level++)
+            {
+                GLsizei size = MAX(32, width * height* texture.BitsPerPixel / 8);
+                glCompressedTexImage2D(GL_TEXTURE_2D, level, texture.CompressionFormat, width, height, 0, size, data);
+                
+                data += size;
+                width >>=1;
+                height >>=1;
+            }
+        }
+        else
+        {
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texture->m_textureWidth, texture->m_textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, texture->m_textureData);
+            glGenerateMipmap(GL_TEXTURE_2D);
+        }
+
     }
     
     return;
@@ -560,6 +580,7 @@
 // ...executed only if the camera frustum is changed
 - (void) updateCameraPosition
 {
+    
     glMatrixMode(GL_PROJECTION);
     glLoadMatrixf(m_projectionMatrix.m);
 
@@ -751,7 +772,7 @@
     // Then load the world transformation from my geometry
     glMatrixMode(GL_MODELVIEW);
     glPushMatrix();
-    glMultMatrixf([m_geometry.WorldTransform getHomogeneousMatrix].m);
+    glLoadMatrixf([m_geometry.WorldTransform getHomogeneousMatrix].m);
 
     return;
 }
@@ -778,6 +799,7 @@
     switch (m_geometry.GeometryType)
     {
         case DS_GEOMETRYTYPE_TRIMESH:
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
             glDrawElements(GL_TRIANGLES, m_geometry.IndexesCount, GL_UNSIGNED_INT, 0);
             break;
         default:
@@ -799,7 +821,7 @@
     [self enableVertices];
 
     [self enableNormals];
-    
+        
     if (m_allowWorldTransform)
         [self setWorldTransformation];
     else
@@ -858,6 +880,8 @@
     const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[0]);
     
     //Bind normal map to texture unit 0
+    
+    
     DSTexture *normalMap = [m_localEffect.Textures objectAtIndex:0];
 
     glActiveTexture(GL_TEXTURE0);
@@ -898,6 +922,16 @@
     [self disableNormals];
     
     return;
+}
+
+- (void) drawDarkMap
+{
+    [self drawPrimitive];
+}
+
+- (void) drawLightMap
+{
+    [self drawPrimitive];
 }
 
 - (void) drawEnvironmentMap { return; }

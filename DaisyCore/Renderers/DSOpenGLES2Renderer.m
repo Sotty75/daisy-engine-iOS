@@ -606,12 +606,22 @@
 // ...executed only if the camera frustum is changed
 - (void) updateFrustumTransform
 {
-    m_projectionMatrix = GLKMatrix4MakeFrustum(self.Camera.RMin, self.Camera.RMax, self.Camera.UMin, self.Camera.UMax, self.Camera.DMin, self.Camera.DMax);
+    switch (self.Camera.CameraMode)
+    {
+        case DS_CAMERA_MODE_PERSPECTIVE:
+            m_projectionMatrix = GLKMatrix4MakeFrustum(self.Camera.RMin, self.Camera.RMax, self.Camera.UMin, self.Camera.UMax, self.Camera.DMin, self.Camera.DMax);
+            break;
+        case DS_CAMERA_MODE_ORTHOGRAPHIC:
+            m_projectionMatrix = GLKMatrix4MakeOrtho(self.Camera.RMin, self.Camera.RMax, self.Camera.UMin, self.Camera.UMax, self.Camera.DMin, self.Camera.DMax);
+            break;
+        default:
+            m_projectionMatrix = GLKMatrix4MakeFrustum(self.Camera.RMin, self.Camera.RMax, self.Camera.UMin, self.Camera.UMax, self.Camera.DMin, self.Camera.DMax);
+            break;
+    }
     
     return;
 }
 
-// ...executed only if the camera frustum is changed
 - (void) updateCameraPosition
 {
     [m_currentTransform makeFromHomogeneousMatrix:m_camera.LookAtMatrix];
@@ -836,21 +846,6 @@
     return;
 }
 
-- (void) drawElements
-{
-    switch (m_geometry.GeometryType)
-    {
-        case DS_GEOMETRYTYPE_TRIMESH:
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
-            glDrawElements(GL_TRIANGLES, m_geometry.IndexesCount, GL_UNSIGNED_INT, 0);
-            break;
-        default:
-            break;
-    }
-    
-    return;
-}
-
 - (void) setTextureUnitEnvironment
 {
     glTexParameteri(GL_TEXTURE_2D, GL_GENERATE_MIPMAP, GL_TRUE);
@@ -871,8 +866,30 @@
 // - pass the normals array to the shader
 // - pass the world transform and normal matrix to the shader
 // - perform the bump map calculation and rendering
+
+- (void) drawElements
+{
+    switch (m_geometry.GeometryType)
+    {
+        case DS_GEOMETRYTYPE_TRIMESH:
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+            glDrawElements(GL_TRIANGLES, m_geometry.IndexesCount, GL_UNSIGNED_INT, 0);
+            break;
+        case DS_GEOMETRYTYPE_2D_QUAD:
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+            glDrawElements(GL_TRIANGLES, m_geometry.IndexesCount, GL_UNSIGNED_INT, 0);
+        default:
+            break;
+    }
+    
+    return;
+}
+
 - (void) drawBumpMap
 {
+    if ([m_geometry.Lights count] == 0)
+        return;
+    
     [m_localEffect enableShader];
     
     if (m_allowGlobalState)
@@ -916,7 +933,7 @@
     //...in case worldtransform can't be inverted we skip the algorithm
     if (isInverted)
     {
-        GLKVector3 worldSpaceLightLocation = [((DSBumpMapEffect*)m_localEffect).Light getLocation];
+        GLKVector3 worldSpaceLightLocation = [[m_geometry.Lights objectAtIndex:0] getLocation];
         GLKVector3 worldSpaceEyeVector = [m_camera getLocation];
         
         GLKVector3 objectSpaceLightLocation = GLKMatrix3MultiplyVector3(inverseModelMatrix, worldSpaceLightLocation);
@@ -940,10 +957,20 @@
     return;
 }
 
+- (void) drawDarkMap
+{
+    [self drawPrimitive];
+}
+
+- (void) drawLightMap
+{
+    [self drawPrimitive];
+}
+
+
 - (void) drawShader
 {
     [self drawPrimitive];
-    return;
 }
 
 - (void) drawEnvironmentMap { return; }
@@ -1000,6 +1027,33 @@
     return;
 }
 
+- (void) drawQuad
+{
+    if (m_allowGlobalState)
+        [self setGlobalState:m_geometry.States];
+    
+    [self enableVertices];
+    
+    [self enableTextures];
+    
+    if (m_allowWorldTransform)
+        [self setWorldTransformation];
+    else
+        [self setScreenTransformation];
+    
+    [self drawElements];
+    
+    if (m_allowWorldTransform)
+        [self restoreWorldTransformation];
+    else
+        [self restoreScreenTransformation];
+    
+    [self disableTextures];
+    
+    [self disableVertices];
+        
+    return;
+}
 
 #pragma mark -
 #pragma mark Helper Functions

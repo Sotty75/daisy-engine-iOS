@@ -22,8 +22,8 @@
 }
 
 - (id) initWithPrimaryImage:(NSString*)primary withUVs:(GLfloat*)primaryUVs
-         withSecondaryImage:(NSString*)darkMap withNormalUVs:(GLfloat*)lightMapUVs
-              withArraySize:(int)arraySize usingFormat:(DS_TEXTURE_FILE_FORMAT)fileFormat;
+         withSecondaryImage:(NSString*)darkMap withMapUVs:(GLfloat*)lightMapUVs
+              withArraySize:(int)arraySize usingFormat:(DS_TEXTURE_FILE_FORMAT)fileFormat
 {
     if (self = [super init])
     {
@@ -36,17 +36,13 @@
         primaryTexture.Mipmap = DS_TMM_LINEAR;
 
         DSTexture* lightMapTexture = [[DSTexture alloc] initWithImage:darkMap usingFormat:fileFormat];
-        lightMapTexture.Apply = DS_TAM_MODULATE;
+        lightMapTexture.Apply = DS_TAM_ADD;
         lightMapTexture.Filter = DS_TF_LINEAR;
         lightMapTexture.Mipmap = DS_TMM_LINEAR;
         
         // store texture objects in the m_textures array
         [m_textures addObject:primaryTexture];
         [m_textures addObject:lightMapTexture];
-        
-        // set array size for texture UVs
-        [self.TexturesUVsArraySize addObject:[NSNumber numberWithInt:arraySize]];
-        [self.TexturesUVsArraySize addObject:[NSNumber numberWithInt:arraySize]];
         
         //...allocate memory to put UVs coordinates for current texture
         GLfloat *primaryArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));

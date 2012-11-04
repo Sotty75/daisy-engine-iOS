@@ -33,29 +33,65 @@
     [self setupRendererFlags];
     
     // attach the camera and attach it to the renderer
-    [m_renderer setCamera:m_camera];
-    [m_camera setLocation:GLKVector3Make(0, 0, -1.5)];
-    [m_camera setAxesDirection:GLKVector3Make(0, 0, -1)
+    DSCamera_New *mainCamera = [[DSCamera_New alloc] init];
+    [mainCamera setLocation:GLKVector3Make(0, 0, -1.5)];
+    [mainCamera setAxesDirection:GLKVector3Make(0, 0, -1)
                             up:GLKVector3Make(0, 1, 0)
                          right:GLKVector3Make(1, 0, 0)];
     
-    // setup the root scene
-    Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
-    [self setScene:testScene];
+    
+    DSCamera_New *orthoCamera = [[DSCamera_New alloc] init];
+    [orthoCamera setLocation:GLKVector3Make(0, 0, -1.5)];
+    [orthoCamera setAxesDirection:GLKVector3Make(0, 0, -1)
+                              up:GLKVector3Make(0, 1, 0)
+                           right:GLKVector3Make(1, 0, 0)];
+    
+    [mainCamera setCameraMode:DS_CAMERA_MODE_PERSPECTIVE];
+    [orthoCamera setCameraMode:DS_CAMERA_MODE_ORTHOGRAPHIC];
+    
+    // [self addCamera:mainCamera];
+    [self addCamera:orthoCamera];
+    [mainCamera release];
+    [orthoCamera release];
+    
+    //Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
+    //[self addScene:testScene];
+    //[testScene release];
+    
+    
+    UILayer *uiScene = [[UILayer alloc] init];
+    [self addScene:uiScene];
+    [uiScene release];
+ 
+    /*
+    LightMaps *testScene = [[LightMaps alloc] init];
+    [self addScene:testScene];
     [testScene release];
+    */
 }
 
 // ...start rendering the required scene
 - (void) render
 {
-    if (m_scene != nil)
+    if (m_scenes != nil && [m_scenes count] > 0)
     {
         
         [m_renderer setBackgroundColor:GLKVector4Make(0.1, 0.1, 0.1, 1.0)];
         [m_renderer clearAllRenderBuffers];
         
         if ([m_renderer beginScene])
-            [m_renderer drawScene:[m_scene getRootNode]];
+        {
+            
+            for (int currentIndex = 0; currentIndex < [m_scenes count]; currentIndex++)
+            {
+                DSScene *currentScene = [m_scenes objectAtIndex:currentIndex];
+                DSCamera_New *currentCamera = [m_cameras objectAtIndex:currentIndex];
+
+                [m_renderer setCamera:currentCamera];
+                [m_renderer drawScene:[currentScene getRootNode]];
+            }
+        }
+        
         
         [m_renderer discardAllRenderBuffers];
     }
@@ -67,12 +103,20 @@
 {
     [self updateCameraStatus];
     
-    if (m_scene != nil)
+    if (m_scenes != nil && [m_scenes count] > 0)
     {
-        //...just in this case we call the update scene methods (the UpdateGS method should be called
-        // on cammera change and eventually from a node controller
-        [[m_scene getRootNode] updateGeometryStateWithTime:appTime isInitiator:true];
-        [[m_scene getRootNode] updateRenderState:nil andLightStack:nil];
+        
+        for (int currentIndex = 0; currentIndex < [m_scenes count]; currentIndex++)
+        {
+            DSScene *currentScene = [m_scenes objectAtIndex:currentIndex];
+            DSCamera_New *currentCamera = [m_cameras objectAtIndex:currentIndex];
+            
+            //...just in this case we call the update scene methods (the UpdateGS method should be called
+            // on cammera change and eventually from a node controller
+            [m_renderer setCamera:currentCamera];
+            [[currentScene getRootNode] updateGeometryStateWithTime:appTime isInitiator:true];
+            [[currentScene getRootNode] updateRenderState:nil andLightStack:nil];
+        }
     }
 }
 
@@ -111,27 +155,6 @@
     return;
 }
 
-- (void) initializeViewport
-{
-    DSGlobalSettings *settings = [DSGlobalSettings getInstance];
-    
-    settings.CurrentViewport->ClearColor = GLKVector3Make(1.0, 1.0, 1.0);
-    settings.CurrentViewport->ViewportSize = GLKVector2Make(settings.ScreenWidth,settings.ScreenHeight);
-    settings.CurrentViewport->LowerLeft = GLKVector2Make(0, 0);
-}
-
-- (void) updateCameraStatus
-{
-    //...get updated camera info
-    DSGlobalSettings *settings = [DSGlobalSettings getInstance];
-    GLKVector2 size = settings.CurrentViewport->ViewportSize;
-    GLKVector2 lowerLeft = settings.CurrentViewport->LowerLeft;
-    GLfloat h = 4.0f * size.y / size.x;
-    
-    //...update the camera status (viewport and frustum)
-    [m_camera setFrustumDMin:4 DMax:40 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
-    [m_camera setViewPortOriginX:lowerLeft.x OriginY:lowerLeft.y Width:size.x Height:size.y];
-}
 
 
 - (void) setupRendererFlags
@@ -153,22 +176,113 @@
     return;
 }
 
-// Scene Management
-- (void) setScene:(DSScene *)scene
+#pragma mark -
+#pragma mark Scenes Management
+
+- (void) addScene:(DSScene *)scene
 {
     //...unload current scene from GPU cache and memory
-    // [m_scene discard]; // TODO: implement a discard method
-    [m_scene release];
-    
-    // Retain the new scene for subsequent use
-    [scene retain];
-    m_scene = scene;
+    [m_scenes addObject:scene];
     
     // Cache the scene primitives into GPU
-    [m_renderer cacheScene:[m_scene getRootNode]];
+    [m_renderer cacheScene:[scene getRootNode]];
+
+    return;
+}
+
+- (void) removeScene:(DSScene *)scene
+{
+    GLuint targetIndex = -1;
+    
+    for (DSScene *currentScene in m_scenes)
+    {
+        targetIndex++;
+        
+        if ([currentScene isEqual:scene])
+            break;
+
+    }
+    
+    [m_scenes removeObjectAtIndex:targetIndex];
     
     return;
 }
+
+- (void) clearScenes
+{
+    [m_scenes removeAllObjects];
+    
+    return;
+}
+
+#pragma mark -
+#pragma mark Cameras Management
+- (void) addCamera:(DSCamera_New *)camera
+{
+    //...unload current scene from GPU cache and memory
+    [m_cameras addObject:camera];
+    
+    return;
+}
+
+- (void) removeCamera:(DSCamera_New *)camera
+{
+    GLuint targetIndex = -1;
+    
+    for (DSCamera_New *currentCamera in m_cameras)
+    {
+        targetIndex++;
+        
+        if ([currentCamera isEqual:camera])
+            break;
+    }
+    
+    [m_cameras removeObjectAtIndex:targetIndex];
+    
+    return;
+}
+
+- (void) clearCameras
+{
+    [m_cameras removeAllObjects];
+    
+    return;
+}
+
+- (void) initializeViewport
+{
+    DSGlobalSettings *settings = [DSGlobalSettings getInstance];
+    
+    settings.CurrentViewport->ClearColor = GLKVector3Make(1.0, 1.0, 1.0);
+    settings.CurrentViewport->ViewportSize = GLKVector2Make(settings.ScreenWidth,settings.ScreenHeight);
+    settings.CurrentViewport->LowerLeft = GLKVector2Make(0, 0);
+}
+
+- (void) updateCameraStatus
+{
+    //...get updated camera info
+    DSGlobalSettings *settings = [DSGlobalSettings getInstance];
+    GLKVector2 size = settings.CurrentViewport->ViewportSize;
+    GLKVector2 lowerLeft = settings.CurrentViewport->LowerLeft;
+    GLfloat h = 4.0f * size.y / size.x;
+    
+    for (DSCamera_New *currentCamera in m_cameras)
+    {
+        if (currentCamera.CameraMode == DS_CAMERA_MODE_ORTHOGRAPHIC)
+        {
+            [currentCamera setFrustumDMin:4 DMax:40 UMin:-(size.y)/2 UMax:(size.y)/2 RMin:-(size.x)/2 RMax:(size.x)/2];
+        }
+        else
+        {
+            [currentCamera setFrustumDMin:4 DMax:40 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
+        }
+        
+        [currentCamera setViewPortOriginX:lowerLeft.x OriginY:lowerLeft.y Width:size.x Height:size.y];
+    }
+}
+
+#pragma mark -
+#pragma mark Initialization Methods
 
 - (id) init
 {
@@ -181,11 +295,11 @@
         m_inputManager = [DSInputManager getInstance];
         m_meshReader = [[DSMeshReader alloc] init];
         
-        // Initialize main camera
-        m_camera = [[DSCamera_New alloc] init];
+        // Initialize cameras array
+        m_cameras = [[NSMutableArray alloc] init];
         
-        // Initialize Scene
-        m_scene = [[DSScene alloc] init];
+        // Initialize scene
+        m_scenes = [[NSMutableArray alloc] init];
     }
         
     return self;
@@ -196,8 +310,8 @@
     [m_renderer release];
     [m_resourceManager release];
     [m_meshReader release];
-    [m_scene release];
-    [m_camera release];
+    [m_scenes release];
+    [m_cameras release];
     [super dealloc];
 }
 

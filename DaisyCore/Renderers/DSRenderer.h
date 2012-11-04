@@ -181,11 +181,14 @@
 
 //...draw effects methods - pure virtual
 - (void) drawBumpMap;
+- (void) drawDarkMap;
+- (void) drawLightMap;
 - (void) drawEnvironmentMap;
 - (void) drawGlossMap;
 - (void) drawPlanarReflection;
 - (void) drawPlanarShadow;
 - (void) drawProjectedTexture;
+- (void) drawQuad;
 - (void) drawDebugInfo;
 
 //...draw shaders methods - pure virtual

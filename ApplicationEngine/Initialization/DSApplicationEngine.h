@@ -15,20 +15,21 @@
 #import "DSGlobalSettings.h"
 #import "SolarSystemScene.h"
 #import "Chapter6Scene.h"
+#import "UILayer.h"
+#import "LightMaps.h"
 
 @interface DSApplicationEngine : NSObject
 {
-    // Scenes Collection
-    DSScene *m_scene;
+    // Scenes and Cameras Collection
+    NSMutableArray* m_scenes;
+    NSMutableArray* m_cameras;
     
     // Daisy Engine Classes
     DSGlobalSettings *m_globalSettings;
     DSRenderer *m_renderer;
-    DSCamera_New *m_camera;
     DSInputManager *m_inputManager;
     DSResourceManager *m_resourceManager;
     DSMeshReader *m_meshReader;
-    
 }
 
 // Initialization Methods
@@ -42,7 +43,14 @@
 - (void) onFingerMoveFrom:(GLKVector2)oldLocation to:(GLKVector2)newLocation;
 
 // Scene Management
-- (void) setScene:(DSScene *)scene;
+- (void) addScene:(DSScene *)scene;
+- (void) removeScene:(DSScene *)scene;
+- (void) clearScenes;
+
+// Cameras Management
+- (void) addCamera:(DSCamera_New *)camera;
+- (void) removeCamera:(DSCamera_New *)camera;
+- (void) clearCameras;
 
 // OpenGL Version Specific Methods
 - (void) createRendererVersion:(DSOpenGLVersion)version ForContext:(EAGLContext *)context fromDrawable:(CAEAGLLayer*) eaglLayer;

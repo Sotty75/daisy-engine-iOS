@@ -7,7 +7,7 @@
 //
 
 #import "DSController.h"
-#import "DSLight_New.h"
+#import "DSLight.h"
 
 @interface DSLightController : DSController
 {

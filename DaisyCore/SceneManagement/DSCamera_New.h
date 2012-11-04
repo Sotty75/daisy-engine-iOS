@@ -16,6 +16,14 @@
 #define DS_CULL_RIGHT_PLANE 32
 #define DS_CULL_PLANES 6
 
+typedef enum tag_DS_CAMERA_MODE
+{
+    DS_CAMERA_MODE_ORTHOGRAPHIC,
+    DS_CAMERA_MODE_PERSPECTIVE,
+    DS_CAMERA_MODE_QUANTITY
+}
+DS_CAMERA_MODE;
+
 @class DSRenderer;
 
 typedef enum tag_DSFrustumPlanes
@@ -62,6 +70,7 @@ DSFrustumPlanes;
     GLint m_cullMask[DS_CULL_PLANES];
     
     // Viewport and Frustum Status, consumed by the renderer
+    DS_CAMERA_MODE m_cameraMode;
     GLboolean m_isViewportChanged;
     GLboolean m_isFrustumChanged;
     
@@ -82,6 +91,7 @@ DSFrustumPlanes;
 @property (nonatomic, readonly) GLfloat ViewPortOriginY;
 @property (nonatomic, readonly) GLfloat ViewPortWidth;
 @property (nonatomic, readonly) GLfloat ViewPortHeight;
+@property (nonatomic, readwrite) DS_CAMERA_MODE CameraMode;
 @property (nonatomic, readwrite) GLboolean IsViewportChanged;
 @property (nonatomic, readwrite) GLboolean IsFrustumChanged;
 @property (nonatomic, readwrite) GLKMatrix4 LookAtMatrix;

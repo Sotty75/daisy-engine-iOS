@@ -62,6 +62,9 @@
     m_nextIndex = 0;
     m_maxIndex = 0;
     
+    GLfloat uScaleFactor = 1;
+    GLfloat vScaleFactor = 1;
+    
     //...create an empty mesh object
     DSMeshSurface *newMesh = [[[DSMeshSurface alloc] initWithName:filename] autorelease];
     
@@ -105,7 +108,20 @@
                 
                 if ([[lineElements objectAtIndex:0] isEqualToString:@"map_Kd"])
                 {
-                    NSMutableArray *fileNameElements = (NSMutableArray *)[[lineElements objectAtIndex:1] componentsSeparatedByString:@"."];
+                    GLint fileNamePosition = 0;
+                    
+                    if ([[[lineElements objectAtIndex:1] uppercaseString] isEqualToString:@"-S"])
+                    {
+                        uScaleFactor = [[lineElements objectAtIndex:2] floatValue];
+                        vScaleFactor = [[lineElements objectAtIndex:3] floatValue];
+                        fileNamePosition = 4;
+                    }
+                    else
+                    {
+                        fileNamePosition = 1;
+                    }
+                    
+                    NSMutableArray *fileNameElements = (NSMutableArray *)[[lineElements objectAtIndex:fileNamePosition] componentsSeparatedByString:@"."];
                     
                     DS_TEXTURE_FILE_FORMAT textFormat = DS_FORMAT_UNKNOWN;
                     
@@ -277,8 +293,8 @@
             // Set texture data if present in the input file
             if (m_geometryFormat == DS_GEOMETRYFORMAT_V3_N3_TAN4_TEX2_X1)
             {
-                m_cStyleTextureUVArray[2*currentElement.mainIndex+0] = [[m_vertexTextureArray objectAtIndex:2*currentElement.textureIndex+0] floatValue];
-                m_cStyleTextureUVArray[2*currentElement.mainIndex+1] = [[m_vertexTextureArray objectAtIndex:2*currentElement.textureIndex+1] floatValue];
+                m_cStyleTextureUVArray[2*currentElement.mainIndex+0] = [[m_vertexTextureArray objectAtIndex:2*currentElement.textureIndex+0] floatValue] / uScaleFactor;
+                m_cStyleTextureUVArray[2*currentElement.mainIndex+1] = [[m_vertexTextureArray objectAtIndex:2*currentElement.textureIndex+1] floatValue] / vScaleFactor;
             }
             else
             {

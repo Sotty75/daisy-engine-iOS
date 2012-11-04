@@ -69,8 +69,12 @@
 - (void) setCamera:(DSCamera_New *)camera
 {
     [camera retain];
+    [m_camera release];
+    
     m_camera = camera;
     m_camera.Renderer = self;
+    
+    [self updateFrustumTransform];
 }
 
 - (DSCamera_New*) getCamera
@@ -163,17 +167,19 @@
     {
         
         m_geometry = geometry;
-        m_localEffect = geometry.Effect;
     
         //...enable current shader (which will get the camera projection/orientation transforms)
-        [m_localEffect enableShader];
+        if (geometry.Effect != nil)
+        {
+            m_localEffect = geometry.Effect;
+            [m_localEffect enableShader];
+            m_localShader = m_localEffect.Shader;
+        }
         
-        //...update the camera status
         [self updateCameraPosition];
         
         if (m_localEffect != nil)
         {
-            m_localShader = m_localEffect.Shader;
             [m_localEffect drawEffectWithRenderer:self];
         }
         else
@@ -545,10 +551,13 @@
 //...draw effects methods - pure virtual
 - (void) drawBumpMap { return; }
 - (void) drawEnvironmentMap { return; }
+- (void) drawDarkMap { return; }
+- (void) drawLightMap { return; }
 - (void) drawGlossMap { return; }
 - (void) drawPlanarReflection { return; }
 - (void) drawPlanarShadow { return; }
 - (void) drawProjectedTexture { return; }
+- (void) drawQuad { return; }
 - (void) drawDebugInfo { return; }
 
 //...draw shaders methods - pure virtual

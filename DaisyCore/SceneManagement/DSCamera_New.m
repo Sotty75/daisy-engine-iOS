@@ -26,6 +26,7 @@
 @synthesize IsFrustumChanged = m_isFrustumChanged;
 @synthesize Renderer = m_renderer;
 @synthesize LookAtMatrix = m_lookAtMatrix;
+@synthesize CameraMode = m_cameraMode;
 
 #pragma mark -
 #pragma mark Camera Frame Managment Methods
@@ -286,8 +287,8 @@ DMin:(GLfloat)dmin DMax:(GLfloat)dmax
     
     // update the renderer state (add matrix in the GL_MODELVIEW matrix stack)
     // the renderer has the camera attached and performs an update to his state
-    [self.Renderer updateFrustumTransform];
-    
+    if (self.Renderer != nil)
+        [self.Renderer updateFrustumTransform];
 }
 
 #pragma mark -
@@ -412,6 +413,7 @@ DMin:(GLfloat)dmin DMax:(GLfloat)dmax
         m_cullMask[DS_LEFT_PLANE] = DS_CULL_LEFT_PLANE;
         m_cullMask[DS_RIGHT_PLANE] = DS_CULL_RIGHT_PLANE;
 
+        m_cameraMode = DS_CAMERA_MODE_PERSPECTIVE;
         m_isViewportChanged = YES;
         m_isFrustumChanged = YES;
         

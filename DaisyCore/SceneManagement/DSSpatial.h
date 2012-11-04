@@ -38,6 +38,7 @@
     NSMutableArray *m_lightsList;
     
     // Effect
+    NSMutableArray *m_effectsList;
     DSEffect *m_effect;
 }
 

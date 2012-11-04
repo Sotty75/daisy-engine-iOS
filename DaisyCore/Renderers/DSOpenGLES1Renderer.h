@@ -9,6 +9,7 @@
 #import <GLKit/GLKit.h>
 #import "DSRenderer.h"
 #import "DSShaderManager.h"
+#import "DSTransformation.h"
 
 @interface DSOpenGLES1Renderer : DSRenderer
 {
@@ -20,6 +21,9 @@
     //...for compatibility with the simulator
     GLuint m_depthRenderBuffer;
     GLuint m_stencilRenderBuffer;
+    
+    
+    DSTransformation *m_currentTransform;
 }
 
 @end

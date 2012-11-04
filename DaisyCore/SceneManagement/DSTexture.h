@@ -183,6 +183,8 @@ DS_TEXTURE_FILE_FORMAT;
 @property (nonatomic, readwrite) GLboolean IsTextureCompressed;
 @property (nonatomic, readwrite) GLenum CompressionFormat;
 @property (nonatomic, readwrite) GLint BitsPerPixel;
+@property (nonatomic, readwrite) GLuint Width;
+@property (nonatomic, readwrite) GLuint Height;
 
 - (id) initWithImage:(NSString*)fileName usingFormat:(DS_TEXTURE_FILE_FORMAT)fileFormat;
 

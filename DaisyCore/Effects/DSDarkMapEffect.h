@@ -12,7 +12,7 @@
 {}
 
 - (id) initWithPrimaryImage:(NSString*)primary withUVs:(GLfloat*)primaryUVs
-         withSecondaryImage:(NSString*)darkMap withNormalUVs:(GLfloat*)lightMapUVs
+         withSecondaryImage:(NSString*)darkMap withMapUVs:(GLfloat*)lightMapUVs
               withArraySize:(int)arraySize usingFormat:(DS_TEXTURE_FILE_FORMAT)fileFormat;
 
 @end

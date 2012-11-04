@@ -1,0 +1,13 @@
+attribute vec4 VertexPosition;
+attribute vec2 VertexTextureUVs;
+
+uniform mat4 Projection;
+uniform mat4 ModelView;
+
+varying vec2 TextureCoordOut;
+
+void main(void)
+{
+    TextureCoordOut = VertexTextureUVs;
+    gl_Position = Projection * ModelView * VertexPosition;
+}

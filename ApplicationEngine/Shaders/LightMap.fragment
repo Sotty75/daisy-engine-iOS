@@ -1,6 +1,13 @@
-uniform highp vec3 MaterialDiffuseColor;
+varying mediump vec2 TextureCoordOut;
+
+uniform sampler2D Sampler0;
+uniform sampler2D Sampler1;
+
 
 void main(void)
 {
-    gl_FragColor = vec4(MaterialDiffuseColor, 1);
+    highp vec4 diffuseMap = texture2D(Sampler0, TextureCoordOut);
+    highp vec4 lightMap = texture2D(Sampler1, TextureCoordOut);
+    
+    gl_FragColor = diffuseMap + lightMap;
 }

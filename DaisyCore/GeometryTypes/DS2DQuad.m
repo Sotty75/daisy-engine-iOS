@@ -1,0 +1,148 @@
+//
+//  DSQuad.m
+//  Daisy_Engine
+//
+//  Created by Luca Paolo Sotgiu on 10/15/12.
+//  Copyright (c) 2012 Sotty Systems. All rights reserved.
+//
+
+#import "DS2DQuad.h"
+#import "DSMaterialState.h"
+
+@implementation DS2DQuad
+
+- (id) initWithTexture:(DSTexture*)texture origin:(CGPoint)origin width:(GLuint)w height:(GLuint)h
+{
+    if (self = [super init])
+    {
+        m_geometryType = DS_GEOMETRYTYPE_2D_QUAD;
+        m_geometryFormat = DS_GEOMETRYFORMAT_V3_N3_TAN4_TEX2_X1;
+        
+        m_vertexCount = 4;
+        m_indexesCount = 6;
+        
+        [self calculateOffsetsAndStrideByFormat:m_geometryFormat];
+        m_interleavedArraySizeInFloats = (m_stride / sizeof(GLfloat)) * m_vertexCount;
+        GLuint floats = m_stride / sizeof(GLfloat);
+        
+        // Create interleaved and indexes array
+        m_interleavedArray = (GLfloat*)malloc(m_interleavedArraySizeInFloats * sizeof(GLfloat));
+        m_indexesArray = (GLuint*)malloc(m_indexesCount * sizeof(GLuint));
+        GLfloat *textureUVs = (GLfloat*)malloc(m_vertexCount * 2 * sizeof(GLfloat));
+
+        // Fill the indexes array
+        m_indexesArray[0] = 0;
+        m_indexesArray[1] = 2;
+        m_indexesArray[2] = 1;
+        m_indexesArray[3] = 0;
+        m_indexesArray[4] = 3;
+        m_indexesArray[5] = 2;
+        
+        GLfloat width = texture.Width/2;
+        GLfloat height = texture.Height/2;
+        
+        // Vertex 0 Attributes
+        {
+            // Fill interleaved array
+            m_interleavedArray[floats * 0 + 0] = -width;
+            m_interleavedArray[floats * 0 + 1] = -height;
+            m_interleavedArray[floats * 0 + 2] = 0;
+            
+            // Fill normals data
+            m_interleavedArray[floats * 0 + 3] = 0;
+            m_interleavedArray[floats * 0 + 4] = 0;
+            m_interleavedArray[floats * 0 + 5] = 1;
+            
+            // Fill tangents data
+            m_interleavedArray[floats * 0 + 6] = 0;
+            m_interleavedArray[floats * 0 + 7] = 1;
+            m_interleavedArray[floats * 0 + 8] = 1;
+            m_interleavedArray[floats * 0 + 9] = 0;
+            
+            // Fill textures data
+            textureUVs[0] = origin.x;
+            textureUVs[1] = origin.y;
+        }
+
+        // Vertex 1 Attributes
+        {
+            // Fill interleaved array
+            m_interleavedArray[floats * 1 + 0] = -width;
+            m_interleavedArray[floats * 1 + 1] = height;
+            m_interleavedArray[floats * 1 + 2] = 0;
+            
+            // Fill normals data
+            m_interleavedArray[floats * 1 + 3] = 0;
+            m_interleavedArray[floats * 1 + 4] = 0;
+            m_interleavedArray[floats * 1 + 5] = 1;
+            
+            // Fill tangents data
+            m_interleavedArray[floats * 1 + 6] = 0;
+            m_interleavedArray[floats * 1 + 7] = 1;
+            m_interleavedArray[floats * 1 + 8] = 1;
+            m_interleavedArray[floats * 1 + 9] = 0;
+            
+            // Fill textures data
+            textureUVs[2] = origin.x;
+            textureUVs[3] = origin.y + h;
+        }
+
+        // Vertex 2 Attributes
+        {
+            // Fill interleaved array
+            m_interleavedArray[floats * 2 + 0] = width;
+            m_interleavedArray[floats * 2 + 1] = height;
+            m_interleavedArray[floats * 2 + 2] = 0;
+            
+            // Fill normals data
+            m_interleavedArray[floats * 2 + 3] = 0;
+            m_interleavedArray[floats * 2 + 4] = 0;
+            m_interleavedArray[floats * 2 + 5] = 1;
+            
+            // Fill tangents data
+            m_interleavedArray[floats * 2 + 6] = 0;
+            m_interleavedArray[floats * 2 + 7] = 1;
+            m_interleavedArray[floats * 2 + 8] = 1;
+            m_interleavedArray[floats * 2 + 9] = 0;
+            
+            // Fill textures data
+            textureUVs[4] = origin.x + w;
+            textureUVs[5] = origin.y + h;
+        }
+
+        // Vertex 3 Attributes
+        {
+            // Fill interleaved array
+            m_interleavedArray[floats * 3 + 0] = width;
+            m_interleavedArray[floats * 3 + 1] = -height;
+            m_interleavedArray[floats * 3 + 2] = 0;
+            
+            // Fill normals data
+            m_interleavedArray[floats * 3 + 3] = 0;
+            m_interleavedArray[floats * 3 + 4] = 0;
+            m_interleavedArray[floats * 3 + 5] = 1;
+            
+            // Fill tangents data
+            m_interleavedArray[floats * 3 + 6] = 0;
+            m_interleavedArray[floats * 3 + 7] = 1;
+            m_interleavedArray[floats * 3 + 8] = 1;
+            m_interleavedArray[floats * 3 + 9] = 0;
+            
+            // Fill textures data
+            textureUVs[6] = origin.x + w;
+            textureUVs[7] = origin.y;
+        }
+        
+        
+        
+        DSQuadEffect* effect = [[DSQuadEffect alloc] initWithTexture:texture withUVs:textureUVs withArraySize:8];
+        [self setEffect:effect];
+        [effect release];
+        
+        [self initializeGeometryState];
+    }
+    
+    return self;
+}
+
+@end

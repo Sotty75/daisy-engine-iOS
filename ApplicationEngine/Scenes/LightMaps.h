@@ -1,21 +1,36 @@
 //
-//  LightMaps.h
-//  Daisy_Engine
+//  Chapter6Scene.h
+//  Chapter6
 //
-//  Created by Luca Paolo Sotgiu on 10/12/12.
+//  Created by Luca Paolo Sotgiu on 4/25/12.
 //  Copyright (c) 2012 Sotty Systems. All rights reserved.
 //
 
+#import <Foundation/Foundation.h>
 #import "DSScene.h"
 
-@interface LightMaps : DSScene
+#import "DSNode.h"
+#import "DSLight.h"
+#import "DSTriMesh.h"
+#import "DSMaterialState.h"
+#import "DSDiceController.h"
+#import "DSInputManager.h"
+#import "DSTextureEffect.h"
+#import "DSBumpMapEffect.h"
+#import "DSDarkMapEffect.h"
+#import "DSLightMapEffect.h"
+#import "DSProgramShader.h"
+#import "DSLightController.h"
+#import "DSPlanetRotationController.h"
+#import "DSPlanetRevolutionController.h"
+
+@interface LightMaps: DSScene
 {
-//...new scene;
+    //...new scene;
     DSNode *m_root;
-    DSNode *m_earthNode;
-    DSNode *m_moonNode;
+    DSNode *m_wallNode;
     DSLight *m_light;
-    DSProgramShader *m_standardShader;
+    DSTriMesh *m_wallMesh;
 }
 
 - (void) buildScene;

@@ -34,7 +34,7 @@
 {
     m_earthNode = [[DSNode alloc] init];
     m_moonNode = [[DSNode alloc] init];
-    [m_earthNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 0, -9)];
+    [m_earthNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 0, -10)];
     [m_moonNode.LocalTransform setTranslateTransform:GLKVector3Make(2, 0, 0)];
 
     //....init light and light properties
@@ -68,7 +68,6 @@
     GLfloat *uvPointer = [[sourceEffect.TexturesUVs objectAtIndex:0] pointerValue];
     GLint uvArraySize = [[sourceEffect.TexturesUVsArraySize objectAtIndex:0] intValue];
     DSBumpMapEffect *diceBumpMap = [[DSBumpMapEffect alloc] initWithPrimaryImage:@"earthTextureNASA" withUVs:uvPointer withNormalMap:@"earthTextureNASA_NRM" withNormalUVs:uvPointer withArraySize:uvArraySize usingFormat:DS_FORMAT_PVR];
-    diceBumpMap.Light = m_light;
     [m_earthMesh setEffect:diceBumpMap];
     [diceBumpMap release];
     
@@ -94,7 +93,6 @@
                                                                    withNormalMap:@"moon-4k_NRM" withNormalUVs:uvPointer1
                                                                    withArraySize:uvArraySize1
                                                                      usingFormat:DS_FORMAT_PVR];
-    moonBumbMap.Light = m_light;
     [m_moonMesh setEffect:moonBumbMap];
     [moonBumbMap release];
     

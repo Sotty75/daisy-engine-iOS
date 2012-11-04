@@ -39,7 +39,6 @@
     DSLight *m_light;
     DSTriMesh *m_earthMesh;
     DSTriMesh *m_moonMesh;
-    DSProgramShader *m_standardShader;
 }
 
 - (void) buildScene;
