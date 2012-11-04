@@ -6,10 +6,10 @@
 //  Copyright (c) 2012 Sotty Systems. All rights reserved.
 //
 
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 #import "DSQuadEffect.h"
 
-@interface DS2DQuad : DSGeometry_New
+@interface DS2DQuad : DSGeometry
 {
 @private    
     GLfloat m_alpha;

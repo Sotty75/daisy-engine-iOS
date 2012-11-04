@@ -9,7 +9,7 @@
 #import "DSOpenGLES1Renderer.h"
 #import "DSCamera_New.h"
 #import "DSLight.h"
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 #import "DSZBufferState.h"
 #import "DSAlphaState.h"
 #import "DSMaterialState.h"

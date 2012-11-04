@@ -6,9 +6,9 @@
 //  Copyright (c) 2012 Sotty Systems. All rights reserved.
 //
 
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 
-@interface DSPolyline : DSGeometry_New
+@interface DSPolyline : DSGeometry
 {
     GLuint m_activePoints;
     BOOL m_isClosed;

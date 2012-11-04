@@ -7,7 +7,7 @@
 //
 
 #import "DSController.h"
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 
 @interface DSPlanetRotationController : DSController
 {

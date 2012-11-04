@@ -7,12 +7,12 @@
 //
 
 #import "DSSphereBoundingVolume.h"
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 
 @implementation DSSphereBoundingVolume
 
 //...instance methods for sphere bounding volumes
-- (void) computeFromGeometry:(DSGeometry_New*)geometry
+- (void) computeFromGeometry:(DSGeometry*)geometry
 {
     self.Center = GLKVector3Make(0, 0, 0);
     self.Radius = 0.0f;

@@ -79,7 +79,7 @@
 		978A5045155EB28C007E5F3A /* DSPolypoint.m in Sources */ = {isa = PBXBuildFile; fileRef = 978A5044155EB28C007E5F3A /* DSPolypoint.m */; };
 		978A5048155ED0EB007E5F3A /* DSPolyline.m in Sources */ = {isa = PBXBuildFile; fileRef = 978A5047155ED0EB007E5F3A /* DSPolyline.m */; };
 		978B6B14156C503300C8613F /* DSEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 978B6B13156C503300C8613F /* DSEffect.m */; };
-		978BC3CB1559C0D500146B33 /* DSGeometry_New.m in Sources */ = {isa = PBXBuildFile; fileRef = 978BC3CA1559C0D400146B33 /* DSGeometry_New.m */; };
+		978BC3CB1559C0D500146B33 /* DSGeometry.m in Sources */ = {isa = PBXBuildFile; fileRef = 978BC3CA1559C0D400146B33 /* DSGeometry.m */; };
 		97904BFB14CC36EF00497961 /* DSMeshReader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97904BFA14CC36EF00497961 /* DSMeshReader.m */; };
 		97904BFE14CC412B00497961 /* DSAxisMesh.m in Sources */ = {isa = PBXBuildFile; fileRef = 97904BFD14CC412B00497961 /* DSAxisMesh.m */; };
 		9790B297154D3C9A003574C3 /* DSShaderManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 9790B296154D3C9A003574C3 /* DSShaderManager.m */; };
@@ -272,8 +272,8 @@
 		978A5047155ED0EB007E5F3A /* DSPolyline.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSPolyline.m; sourceTree = "<group>"; };
 		978B6B12156C503300C8613F /* DSEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSEffect.h; sourceTree = "<group>"; };
 		978B6B13156C503300C8613F /* DSEffect.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSEffect.m; path = DaisyCore/Effects/DSEffect.m; sourceTree = SOURCE_ROOT; };
-		978BC3C91559C0D400146B33 /* DSGeometry_New.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSGeometry_New.h; path = DaisyCore/SceneManagement/DSGeometry_New.h; sourceTree = SOURCE_ROOT; };
-		978BC3CA1559C0D400146B33 /* DSGeometry_New.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSGeometry_New.m; path = DaisyCore/SceneManagement/DSGeometry_New.m; sourceTree = SOURCE_ROOT; };
+		978BC3C91559C0D400146B33 /* DSGeometry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSGeometry.h; path = DaisyCore/SceneManagement/DSGeometry.h; sourceTree = SOURCE_ROOT; };
+		978BC3CA1559C0D400146B33 /* DSGeometry.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSGeometry.m; path = DaisyCore/SceneManagement/DSGeometry.m; sourceTree = SOURCE_ROOT; };
 		978D9E9B153F501900C8F46B /* Monochrome8-PVRTool.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Monochrome8-PVRTool.pvr"; sourceTree = "<group>"; };
 		978D9E9C153F501900C8F46B /* Grid16-PVRTool.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Grid16-PVRTool.pvr"; sourceTree = "<group>"; };
 		978EE073153AFA7500D73A35 /* Grid16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Grid16.png; sourceTree = "<group>"; };
@@ -659,8 +659,8 @@
 				9790B29E154F1DCC003574C3 /* DSSpatial.m */,
 				9790B2A0154F1DDB003574C3 /* DSNode.h */,
 				9790B2A1154F1DDB003574C3 /* DSNode.m */,
-				978BC3C91559C0D400146B33 /* DSGeometry_New.h */,
-				978BC3CA1559C0D400146B33 /* DSGeometry_New.m */,
+				978BC3C91559C0D400146B33 /* DSGeometry.h */,
+				978BC3CA1559C0D400146B33 /* DSGeometry.m */,
 				9790B2A3155079B8003574C3 /* DSTransformation.h */,
 				9790B2A4155079B8003574C3 /* DSTransformation.m */,
 				9789F3B91558A3A1009A7DF1 /* DSBoundingVolume.h */,
@@ -1148,7 +1148,7 @@
 				9789F3BF1558A7D4009A7DF1 /* DSPlane.m in Sources */,
 				9789F3C21558AD0C009A7DF1 /* DSSphereBoundingVolume.m in Sources */,
 				9789F3C51558AD27009A7DF1 /* DSBoxBoundingVolume.m in Sources */,
-				978BC3CB1559C0D500146B33 /* DSGeometry_New.m in Sources */,
+				978BC3CB1559C0D500146B33 /* DSGeometry.m in Sources */,
 				978A5045155EB28C007E5F3A /* DSPolypoint.m in Sources */,
 				978A5048155ED0EB007E5F3A /* DSPolyline.m in Sources */,
 				9758B1A4155F0382000A174D /* DSTriMesh.m in Sources */,

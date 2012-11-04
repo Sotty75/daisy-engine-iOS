@@ -6,9 +6,9 @@
 //  Copyright (c) 2012 Sotty Systems. All rights reserved.
 //
 
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 
-@interface DSPolypoint : DSGeometry_New
+@interface DSPolypoint : DSGeometry
 {
 @protected
     GLint m_activePoints;

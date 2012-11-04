@@ -6,12 +6,12 @@
 //  Copyright (c) 2012 Sotty Systems. All rights reserved.
 //
 
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 #import "DSMeshReader.h"
 #import "DSMeshSurface.h"
 #import "DSTextureEffect.h"
 
-@interface DSTriMesh : DSGeometry_New
+@interface DSTriMesh : DSGeometry
 { 
 }
 

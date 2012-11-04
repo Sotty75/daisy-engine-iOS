@@ -7,12 +7,12 @@
 //
 
 #import "DSBoxBoundingVolume.h"
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 
 @implementation DSBoxBoundingVolume
 
 //...instance methods for box bounding volumes
-- (void) computeFromGeometry:(DSGeometry_New *)geometry
+- (void) computeFromGeometry:(DSGeometry *)geometry
 {
     return;
 }

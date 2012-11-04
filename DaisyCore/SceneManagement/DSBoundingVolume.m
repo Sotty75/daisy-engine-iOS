@@ -7,7 +7,7 @@
 //
 
 #import "DSBoundingVolume.h"
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 
 @implementation DSBoundingVolume
 
@@ -23,7 +23,7 @@
     return NULL;
 }
 
-- (void) computeFromGeometry:(DSGeometry_New*)geometry
+- (void) computeFromGeometry:(DSGeometry*)geometry
 {
     return;
 }

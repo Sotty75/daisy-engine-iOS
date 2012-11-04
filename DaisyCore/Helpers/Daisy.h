@@ -12,7 +12,7 @@
 #import "DSTypes.h"
 #import "DSSpatial.h"
 #import "DSNode.h"
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 #import "DSPlane.h"
 #import "DSTransformation.h"
 #import "DSBoundingVolume.h"

@@ -15,7 +15,7 @@
 @class DSCamera_New;
 @class DSNode;
 @class DSLight;
-@class DSGeometry_New;
+@class DSGeometry;
 @class DSEffect;
 @class DSZBufferState;
 @class DSAlphaState;
@@ -46,7 +46,7 @@
     
     //...single-pass / multi-pass drawing
     DSNode* m_node;
-    DSGeometry_New* m_geometry;
+    DSGeometry* m_geometry;
     DSEffect* m_localEffect;
     DSProgramShader* m_localShader;
     DSEffect* m_globalEffect;
@@ -74,7 +74,7 @@
 @property (nonatomic, retain) DSCamera_New *Camera;
 @property (nonatomic, retain) DSEffect *LocalEffect;
 @property (nonatomic, retain) DSProgramShader *LocalShader;
-@property (nonatomic, retain) DSGeometry_New *Geometry;
+@property (nonatomic, retain) DSGeometry *Geometry;
 
 //..draw primitive flags properties
 @property (nonatomic, readwrite) GLboolean AllowGlobalState;
@@ -137,13 +137,13 @@
 //...object drawing
 - (void) drawScene:(DSSpatial*)scene;
 - (void) drawNode:(DSNode*)node;
-- (void) drawGeometry:(DSGeometry_New*)geometry;
+- (void) drawGeometry:(DSGeometry*)geometry;
 - (void) drawPrimitive;
 - (void) drawDeferred;
 
 //...object caching
 - (void) cacheScene:(DSSpatial*)scene;
-- (void) cacheGeometry:(DSGeometry_New*)geometry;
+- (void) cacheGeometry:(DSGeometry*)geometry;
 - (void) cachePrimitive;
 - (void) cacheColors;
 - (void) cacheDebugInfo;

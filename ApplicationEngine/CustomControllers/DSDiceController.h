@@ -11,7 +11,7 @@
 #import "DSVectorHelper.h"
 #import "DSQuaternionHelper.h"
 #import "DSGlobalSettings.h"
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 
 @interface DSDiceController : DSInputController
 {

@@ -9,7 +9,7 @@
 #import "DSRenderer.h"
 #import "DSNode.h"
 #import "DSCamera_New.h"
-#import "DSGeometry_New.h"
+#import "DSGeometry.h"
 #import "DSEffect.h"
 #import "DSAlphaState.h"
 #import "DSZBufferState.h"
@@ -162,7 +162,7 @@
     }
 }
 
-- (void) drawGeometry:(DSGeometry_New*)geometry
+- (void) drawGeometry:(DSGeometry*)geometry
 {
     if (!m_drawDeferred) 
     {
@@ -275,7 +275,7 @@
 }
 
 
-- (void) cacheGeometry:(DSGeometry_New*)geometry
+- (void) cacheGeometry:(DSGeometry*)geometry
 {
     if (geometry.IsGeometryCached == NO)
     {
