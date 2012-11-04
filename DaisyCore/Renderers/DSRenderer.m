@@ -11,6 +11,7 @@
 #import "DSCamera_New.h"
 #import "DSGeometry_New.h"
 #import "DSEffect.h"
+#import "DSAlphaState.h"
 #import "DSZBufferState.h"
 #import "DSLight.h"
 
@@ -336,8 +337,6 @@
     // so if it is enabled we don't perform the zbuffering
     if (m_allowAlphaState)
     {
-        m_allowZBufferState = NO;
-        
         currentState = [states objectAtIndex:DS_GLOBALSTATE_ALPHA];
         [self setAlphaState:(DSAlphaState*)currentState];
     }

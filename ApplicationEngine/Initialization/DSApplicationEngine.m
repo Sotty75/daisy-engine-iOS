@@ -49,20 +49,23 @@
     [mainCamera setCameraMode:DS_CAMERA_MODE_PERSPECTIVE];
     [orthoCamera setCameraMode:DS_CAMERA_MODE_ORTHOGRAPHIC];
     
-    // [self addCamera:mainCamera];
+    [self addCamera:mainCamera];
     [self addCamera:orthoCamera];
+    
     [mainCamera release];
     [orthoCamera release];
     
-    //Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
-    //[self addScene:testScene];
-    //[testScene release];
+    
+    Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
+    [self addScene:testScene];
+    [testScene release];
     
     
     UILayer *uiScene = [[UILayer alloc] init];
     [self addScene:uiScene];
     [uiScene release];
- 
+    
+    
     /*
     LightMaps *testScene = [[LightMaps alloc] init];
     [self addScene:testScene];
@@ -159,7 +162,7 @@
 
 - (void) setupRendererFlags
 {
-    m_renderer.AllowAlphaState = NO;
+    m_renderer.AllowAlphaState = YES;
     m_renderer.AllowColors = NO;
     m_renderer.AllowFogState = NO;
     m_renderer.AllowGlobalState = YES;
@@ -270,7 +273,7 @@
     {
         if (currentCamera.CameraMode == DS_CAMERA_MODE_ORTHOGRAPHIC)
         {
-            [currentCamera setFrustumDMin:4 DMax:40 UMin:-(size.y)/2 UMax:(size.y)/2 RMin:-(size.x)/2 RMax:(size.x)/2];
+            [currentCamera setFrustumDMin:-100 DMax:100 UMin:-(size.y)/2 UMax:(size.y)/2 RMin:-(size.x)/2 RMax:(size.x)/2];
         }
         else
         {

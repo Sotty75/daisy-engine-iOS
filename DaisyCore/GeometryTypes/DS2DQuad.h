@@ -11,7 +11,18 @@
 
 @interface DS2DQuad : DSGeometry_New
 {
+@private    
+    GLfloat m_alpha;
 }
 
+@property (nonatomic, readwrite) GLfloat Alpha;
+
+// Initialization Methods
 - (id) initWithTexture:(DSTexture*)texture origin:(CGPoint)origin width:(GLuint)w height:(GLuint)h;
+
+// Setters
+- (void) setPositionCoordX:(GLuint)x CoordY:(GLuint)y;
+- (void) setScale:(GLfloat)scale;
+- (void) setRotationByAngle:(GLfloat)degrees;
+
 @end

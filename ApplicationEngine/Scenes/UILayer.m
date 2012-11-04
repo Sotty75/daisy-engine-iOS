@@ -32,35 +32,16 @@
 
 - (void) buildScene
 {
-    
-    //....init light and light properties
-    m_light = [[DSLight alloc] init];
-    m_light.On = YES;
-    m_light.Type = DS_LT_POINT;
-    [m_light setLocation:GLKVector3Make(50, 50, 0)];
-    [m_light setAxesDirection:GLKVector3Make(0, 0, -1) up:GLKVector3Make(0, 1, 0) right:GLKVector3Make(1, 0, 0)];
-    m_light.AmbientColor = GLKVector4Make(0.5, 0.5, 1, 1);
-    m_light.SpecularColor = GLKVector4Make(0.5, 0.5, 1, 1);
-    m_light.DiffuseColor = GLKVector4Make(0.5, 1, 0.5, 1);
-    m_light.SpotCutoff = 10;
-    m_light.SpotExponent = 3;
-    m_light.Intensity = 0.5;
-    
-    DSTexture *sprite = [[DSTexture alloc] initWithImage:@"Sprite_Numbers_64" usingFormat:DS_FORMAT_PVR];
+    DSTexture *sprite = [[DSTexture alloc] initWithImage:@"Sprite_Alpha" usingFormat:DS_FORMAT_PNG];
     m_quadTest = [[DS2DQuad alloc] initWithTexture:sprite origin:CGPointMake(0, 0) width:1 height:1];
-    [m_quadTest.LocalTransform setTranslateTransform:GLKVector3Make(0, 0, -10)];
+    [m_quadTest setPositionCoordX:670 CoordY:100];
+    [m_quadTest setRotationByAngle:45];
+    [m_quadTest setScale:0.5];
+    [m_quadTest setAlpha:1.0];
     
-    DSLightController* lightController = [[DSLightController alloc] init];
-    lightController.Frequency = 0.1;
-    [m_light setController:lightController];
-
     // build scene hierarchy
     [m_root attachChild:m_quadTest];
     
-    // attach lights to scene
-    [m_quadTest setLight:m_light];
-    
-    [lightController release];
     [sprite release];
     [m_quadTest release];
 }

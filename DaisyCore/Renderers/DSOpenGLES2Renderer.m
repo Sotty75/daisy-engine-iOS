@@ -18,6 +18,7 @@
 #import "DSShadingState.h"
 #import "DSTriMEsh.h"
 #import "DSBumpMapEffect.h"
+#import "DS2DQuad.h"
 
 @implementation DSOpenGLES2Renderer
 
@@ -812,7 +813,9 @@
 
     if (m_localShader != nil)
     {
-        glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, m_currentTransform.Rotate.m);
+        if (m_localShader.Uniforms.NormalMatrix != -1)
+            glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, m_currentTransform.Rotate.m);
+        
         glUniformMatrix4fv(m_localShader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
     }
     
@@ -1029,6 +1032,8 @@
 
 - (void) drawQuad
 {
+    glUniform1f(m_localShader.Uniforms.Transparency, ((DS2DQuad*)m_geometry).Alpha);
+
     if (m_allowGlobalState)
         [self setGlobalState:m_geometry.States];
     
@@ -1040,7 +1045,7 @@
         [self setWorldTransformation];
     else
         [self setScreenTransformation];
-    
+        
     [self drawElements];
     
     if (m_allowWorldTransform)

@@ -63,11 +63,11 @@
 {
     m_scale = scale;
 
-    if (scale.x == scale.y == scale.z)
+    if ((scale.x == scale.y) &&  (scale.x == scale.z))
         m_isUniformScale = YES;
     else
         m_isUniformScale = NO;
-    
+        
     m_isIdentity = NO;
 }
 
@@ -95,7 +95,6 @@
 {
     GLKMatrix3 scaleMatrix = GLKMatrix3MakeScale(m_scale.x, m_scale.y, m_scale.z);
     GLKMatrix3 RS = GLKMatrix3Multiply(m_rotate, scaleMatrix);
-    
     GLKMatrix4 homogeneousMatrix = GLKMatrix4Make(RS.m00, RS.m01, RS.m02, 0,
                                                   RS.m10, RS.m11, RS.m12, 0,
                                                   RS.m20, RS.m21, RS.m22, 0,
@@ -278,9 +277,11 @@
         float scaleFactor;
         
         scaleFactor = A.getUniformScaleTransform * B.getUniformScaleTransform;
-        rotate = GLKMatrix3Scale(GLKMatrix3Multiply(A.Rotate, B.Rotate), scaleFactor, scaleFactor, scaleFactor);
+        rotate = GLKMatrix3Multiply(A.Rotate, B.Rotate);
         translate = GLKVector3Add(GLKVector3MultiplyScalar(GLKMatrix3MultiplyVector3(A.Rotate, B.Translate), A.getUniformScaleTransform), A.Translate);
         
+        
+        [self setScale:GLKVector3Make(scaleFactor, scaleFactor, scaleFactor)];
         self.Translate = GLKVector3Make(translate.x, translate.y, translate.z);
         self.Rotate = GLKMatrix3Make(rotate.m00, rotate.m01, rotate.m02,
                                      rotate.m10, rotate.m11, rotate.m12,
@@ -298,7 +299,6 @@
 {
     //...set the rotation matrix
     self.Rotate = GLKMatrix3Transpose(inverse.Rotate);
-    
     
     //...calculate the inverse of the scale
     float fSXY = inverse.Scale.x * inverse.Scale.y;

@@ -28,6 +28,7 @@ typedef struct tag_DSUniformHandles
     GLint MaterialShininess;
     GLint LightVector;
     GLint EyeVector;
+    GLint Transparency;
 }
 DSUniformHandles;
 

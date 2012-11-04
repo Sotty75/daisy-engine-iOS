@@ -8,8 +8,13 @@
 
 #import "DS2DQuad.h"
 #import "DSMaterialState.h"
+#import "DSAlphaState.h"
+#import "DSZBufferState.h"
+#import "DSGlobalSettings.h"
 
 @implementation DS2DQuad
+
+@synthesize Alpha = m_alpha;
 
 - (id) initWithTexture:(DSTexture*)texture origin:(CGPoint)origin width:(GLuint)w height:(GLuint)h
 {
@@ -17,6 +22,7 @@
     {
         m_geometryType = DS_GEOMETRYTYPE_2D_QUAD;
         m_geometryFormat = DS_GEOMETRYFORMAT_V3_N3_TAN4_TEX2_X1;
+        m_alpha = 1;
         
         m_vertexCount = 4;
         m_indexesCount = 6;
@@ -38,14 +44,14 @@
         m_indexesArray[4] = 3;
         m_indexesArray[5] = 2;
         
-        GLfloat width = texture.Width/2;
-        GLfloat height = texture.Height/2;
+        GLfloat width = texture.Width/2 * (w - origin.x);
+        GLfloat height = texture.Height/2 * (h - origin.y);
         
         // Vertex 0 Attributes
         {
             // Fill interleaved array
-            m_interleavedArray[floats * 0 + 0] = -width;
-            m_interleavedArray[floats * 0 + 1] = -height;
+            m_interleavedArray[floats * 0 + 0] = - width;
+            m_interleavedArray[floats * 0 + 1] = - height;
             m_interleavedArray[floats * 0 + 2] = 0;
             
             // Fill normals data
@@ -67,7 +73,7 @@
         // Vertex 1 Attributes
         {
             // Fill interleaved array
-            m_interleavedArray[floats * 1 + 0] = -width;
+            m_interleavedArray[floats * 1 + 0] = - width;
             m_interleavedArray[floats * 1 + 1] = height;
             m_interleavedArray[floats * 1 + 2] = 0;
             
@@ -140,9 +146,50 @@
         [effect release];
         
         [self initializeGeometryState];
+        
+        DSAlphaState* quadAlpha = [[DSAlphaState alloc] init];
+        quadAlpha.Enabled = YES;
+        [self setCurrentGlobalState:quadAlpha];
+        [quadAlpha release];
+        
+        [self setPositionCoordX:0 CoordY:0];
     }
     
     return self;
 }
 
+- (void) setPositionCoordX:(GLuint)x CoordY:(GLuint)y
+{
+    DSGlobalSettings *settings = [DSGlobalSettings getInstance];
+    
+    GLint xDelta = - settings.ScreenWidth;
+    GLint yDelta = - settings.ScreenHeight;
+    
+    [self.LocalTransform setTranslate:GLKVector3Make(((GLfloat)xDelta)/2 + x, ((GLfloat)yDelta)/2 + y, 0)];
+}
+
+- (void) setScale:(GLfloat)scale
+{
+    [self.LocalTransform setScale:GLKVector3Make(scale, scale, scale)];
+}
+
+- (void) setRotationByAngle:(GLfloat)degrees
+{
+    GLfloat radians = 2 * PI * (degrees / 360);
+    GLKMatrix3 rotation = GLKMatrix3MakeRotation(radians, 0, 0, -1);
+    
+    [self.LocalTransform setRotate:rotation];
+}
+
+- (void) setAlpha:(GLfloat)Alpha
+{
+    if (Alpha > 1)
+        m_alpha = 1;
+    else if (Alpha < 0)
+        m_alpha = 0;
+    else
+        m_alpha = Alpha;
+    
+    return;
+}
 @end

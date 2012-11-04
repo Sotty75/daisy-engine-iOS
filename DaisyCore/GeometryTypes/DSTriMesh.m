@@ -7,6 +7,7 @@
 //
 
 #import "DSTriMesh.h"
+#import "DSAlphaState.h"
 
 @implementation DSTriMesh
 
@@ -22,7 +23,7 @@
         
         // Initialize the geometry state and the bounding volumes
         [self initializeGeometryState];
-
+        
         [reader release];
     }
     

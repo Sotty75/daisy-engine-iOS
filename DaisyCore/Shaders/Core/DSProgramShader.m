@@ -78,6 +78,7 @@
     m_uniforms.MaterialShininess = glGetUniformLocation(m_programHandle, "MaterialShininess");
     m_uniforms.LightVector = glGetUniformLocation(m_programHandle, "LightVector");
     m_uniforms.EyeVector = glGetUniformLocation(m_programHandle, "EyeVector");
+    m_uniforms.Transparency = glGetUniformLocation(m_programHandle, "Alpha");
     
     //...bind texture samplers
     Textures[0] = glGetUniformLocation(m_programHandle, "Sampler0");

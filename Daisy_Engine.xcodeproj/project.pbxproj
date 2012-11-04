@@ -43,6 +43,8 @@
 		971EE0F915A8E1A200D85CAB /* SolarSystemScene.m in Sources */ = {isa = PBXBuildFile; fileRef = 971EE0F815A8E1A200D85CAB /* SolarSystemScene.m */; };
 		9723943914CC88FB00F23407 /* DSGestureStatus.m in Sources */ = {isa = PBXBuildFile; fileRef = 9723943814CC88FB00F23407 /* DSGestureStatus.m */; };
 		9723F6101531892800C6B3A2 /* DSResourceManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 9723F60F1531892800C6B3A2 /* DSResourceManager.mm */; };
+		9725135116467EB6007DFA2E /* Sprite_Alpha.png in Resources */ = {isa = PBXBuildFile; fileRef = 9725135016467EB6007DFA2E /* Sprite_Alpha.png */; };
+		9725135416467ECC007DFA2E /* Sprite_Alpha.pvr in Resources */ = {isa = PBXBuildFile; fileRef = 9725135316467ECC007DFA2E /* Sprite_Alpha.pvr */; };
 		97292D3714EB097F00AA9209 /* DSQuaternionHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = 97292D3614EB097F00AA9209 /* DSQuaternionHelper.m */; };
 		972DDBBE160473A2005962C9 /* VertexLighting.fragment in Resources */ = {isa = PBXBuildFile; fileRef = 9799F4CB160291DE006E8D88 /* VertexLighting.fragment */; };
 		972DDBBF160473A2005962C9 /* VertexLighting.vertex in Resources */ = {isa = PBXBuildFile; fileRef = 9799F4CC160291DE006E8D88 /* VertexLighting.vertex */; };
@@ -202,6 +204,8 @@
 		9723943814CC88FB00F23407 /* DSGestureStatus.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSGestureStatus.m; sourceTree = "<group>"; };
 		9723F60E1531892800C6B3A2 /* DSResourceManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSResourceManager.h; sourceTree = "<group>"; };
 		9723F60F1531892800C6B3A2 /* DSResourceManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = DSResourceManager.mm; sourceTree = "<group>"; };
+		9725135016467EB6007DFA2E /* Sprite_Alpha.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Sprite_Alpha.png; sourceTree = "<group>"; };
+		9725135316467ECC007DFA2E /* Sprite_Alpha.pvr */ = {isa = PBXFileReference; lastKnownFileType = file; path = Sprite_Alpha.pvr; sourceTree = "<group>"; };
 		97292D3514EB097F00AA9209 /* DSQuaternionHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSQuaternionHelper.h; sourceTree = "<group>"; };
 		97292D3614EB097F00AA9209 /* DSQuaternionHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSQuaternionHelper.m; sourceTree = "<group>"; };
 		97292D4514EC6E0D00AA9209 /* DSTypes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSTypes.h; sourceTree = "<group>"; };
@@ -548,6 +552,8 @@
 		973E45FB15D94B8500E5C4FF /* Textures */ = {
 			isa = PBXGroup;
 			children = (
+				9725135316467ECC007DFA2E /* Sprite_Alpha.pvr */,
+				9725135016467EB6007DFA2E /* Sprite_Alpha.png */,
 				97DA67F1163DA51F008B1574 /* Sprite_Numbers_64.png */,
 				97DA67F2163DA51F008B1574 /* Sprite_Numbers_64.pvr */,
 				97BDB4ED1629B18E0088B508 /* wall_light.pvr */,
@@ -1072,6 +1078,8 @@
 				97BDB4F21629B18F0088B508 /* wall.pvr in Resources */,
 				97DA67F3163DA51F008B1574 /* Sprite_Numbers_64.png in Resources */,
 				97DA67F4163DA51F008B1574 /* Sprite_Numbers_64.pvr in Resources */,
+				9725135116467EB6007DFA2E /* Sprite_Alpha.png in Resources */,
+				9725135416467ECC007DFA2E /* Sprite_Alpha.pvr in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -7,6 +7,12 @@
 //
 
 #import "DSGlobalState.h"
+#import "DSZBufferState.h"
+#import "DSAlphaState.h"
+#import "DSMaterialState.h"
+#import "DSFogState.h"
+#import "DSCullState.h"
+#import "DSShadingState.h"
 
 // Array of global states which is populated by each specifi clobal state class.
 // For example the ALPHA class in the initialization method will create a default alpha state stored
@@ -14,13 +20,6 @@
 static NSMutableArray* DefaultGlobalState = nil;
 
 @implementation DSGlobalState
-
-@class DSZBufferState;
-@class DSAlphaState;
-@class DSMaterialState;
-@class DSFogState;
-@class DSCullState;
-@class DSShadingState;
 
 #pragma mark -
 #pragma mark Array of Defaul Global States Accessors

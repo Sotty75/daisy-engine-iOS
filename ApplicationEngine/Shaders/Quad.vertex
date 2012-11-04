@@ -3,11 +3,14 @@ attribute vec2 VertexTextureUVs;
 
 uniform mat4 Projection;
 uniform mat4 ModelView;
+uniform float Alpha;
 
 varying vec2 TextureCoordOut;
+varying vec4 AlphaChannel;
 
 void main(void)
 {
+    AlphaChannel = vec4(1, 1, 1, Alpha);
     TextureCoordOut = VertexTextureUVs;
     gl_Position = Projection * ModelView * VertexPosition;
 }

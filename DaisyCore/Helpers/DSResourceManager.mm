@@ -41,10 +41,10 @@
         switch (CGColorSpaceGetModel(colorSpace))
         {
             case kCGColorSpaceModelMonochrome:
-                m_textureDescription.Format = hasAlpha ? TextureFormatGrayAlpha : TextureFormatGray;
+                m_textureDescription.Format = hasAlpha ? DS_TEXTURE_FORMAT_GRAY_ALPHA : DS_TEXTURE_FORMAT_GRAY;
                 break;
             case kCGColorSpaceModelRGB:
-                m_textureDescription.Format = hasAlpha ? TextureFormatRGBA : TextureFormatRGB;
+                m_textureDescription.Format = hasAlpha ? DS_TEXTURE_FORMAT_RGBA : DS_TEXTURE_FORMAT_RGB;
                 break;
             default:
                 NSLog(@"Unsupported Color Space for texture: %@", fileName);
@@ -78,16 +78,16 @@
         switch (header->u64PixelFormat)
         {
             case ePVRTPF_PVRTCI_2bpp_RGB:
-                m_textureDescription.Format = TextureFormatPvrtcRgb2;
+                m_textureDescription.Format = DS_TEXTURE_FORMAT_PVRTC_RGB2;
                 break;
             case ePVRTPF_PVRTCI_2bpp_RGBA:
-                m_textureDescription.Format = TextureFormatPvrtcRgba2;
+                m_textureDescription.Format = DS_TEXTURE_FORMAT_PVRTC_RGBA2;
                 break;
             case ePVRTPF_PVRTCI_4bpp_RGB:
-                m_textureDescription.Format = TextureFormatPvrtcRgb4;
+                m_textureDescription.Format = DS_TEXTURE_FORMAT_PVRTC_RGB4;
                 break;
             case ePVRTPF_PVRTCI_4bpp_RGBA:
-                m_textureDescription.Format = TextureFormatPvrtcRgba4;
+                m_textureDescription.Format = DS_TEXTURE_FORMAT_PVRTC_RGBA4;
                 break;
             default:
                 NSLog(@"Unsupported PVR Image: %@", fileName);
@@ -111,7 +111,7 @@
         m_textureDescription.Size.y = CGImageGetHeight(cgImage);
         m_textureDescription.BitsPerComponent = 8;
         m_textureDescription.BytesPerPixel = 4;
-        m_textureDescription.Format = TextureFormatRGBA;
+        m_textureDescription.Format = DS_TEXTURE_FORMAT_RGBA;
         m_textureDescription.MipCount = 1;
         m_hasPvrHeader = NO;
         
@@ -158,7 +158,7 @@
         m_textureDescription.Size.y = [self NextPot:m_textureDescription.OriginalSize.y];
         m_textureDescription.BitsPerComponent = 8;
         m_textureDescription.BytesPerPixel = 4;
-        m_textureDescription.Format = TextureFormatRGBA;
+        m_textureDescription.Format = DS_TEXTURE_FORMAT_RGBA;
         
         int bpp = m_textureDescription.BitsPerComponent / 2;
         int byteCount = m_textureDescription.Size.x * m_textureDescription.Size.y * bpp;
@@ -194,7 +194,7 @@
         m_textureDescription.Size.x = 256;
         m_textureDescription.Size.y = 256;
         m_textureDescription.BitsPerComponent = 8;
-        m_textureDescription.Format = TextureFormatRGBA;
+        m_textureDescription.Format = DS_TEXTURE_FORMAT_RGBA;
         
         int bpp = m_textureDescription.BitsPerComponent / 2;
         int byteCount = m_textureDescription.Size.x * m_textureDescription.Size.y * bpp;
@@ -274,6 +274,13 @@
     @synchronized(self)
     {
         m_imageData = nil;
+        m_hasPvrHeader = NO;
+        m_textureDescription.Format = DS_TEXTURE_FORMAT_UNKNOWN;
+        m_textureDescription.BitsPerComponent = 0;
+        m_textureDescription.BytesPerPixel = 0;
+        m_textureDescription.MipCount = 0;
+        m_textureDescription.Size = GLKVector2Make(0, 0);
+        m_textureDescription.OriginalSize = GLKVector2Make(0, 0);
     }
 }
 
@@ -283,16 +290,16 @@
     
     switch (m_textureDescription.Format)
     {
-        case TextureFormatPvrtcRgb2:
+        case DS_TEXTURE_FORMAT_PVRTC_RGB2:
             glFormat = GL_COMPRESSED_RGB_PVRTC_2BPPV1_IMG;
             break;
-        case TextureFormatPvrtcRgba2:
+        case DS_TEXTURE_FORMAT_PVRTC_RGBA2:
             glFormat = GL_COMPRESSED_RGBA_PVRTC_2BPPV1_IMG;
             break;
-        case TextureFormatPvrtcRgb4:
+        case DS_TEXTURE_FORMAT_PVRTC_RGB4:
             glFormat = GL_COMPRESSED_RGB_PVRTC_4BPPV1_IMG;
             break;
-        case TextureFormatPvrtcRgba4:
+        case DS_TEXTURE_FORMAT_PVRTC_RGBA4:
             glFormat = GL_COMPRESSED_RGBA_PVRTC_4BPPV1_IMG;
             break;
         default:
@@ -308,16 +315,16 @@
     
     switch (m_textureDescription.Format)
     {
-        case TextureFormatPvrtcRgb2:
+        case DS_TEXTURE_FORMAT_PVRTC_RGB2:
             bitsPerPixel = 2;
             break;
-        case TextureFormatPvrtcRgba2:
+        case DS_TEXTURE_FORMAT_PVRTC_RGBA2:
             bitsPerPixel = 2;
             break;
-        case TextureFormatPvrtcRgb4:
+        case DS_TEXTURE_FORMAT_PVRTC_RGB4:
             bitsPerPixel = 4;
             break;
-        case TextureFormatPvrtcRgba4:
+        case DS_TEXTURE_FORMAT_PVRTC_RGBA4:
             bitsPerPixel = 4;
             break;
         default:

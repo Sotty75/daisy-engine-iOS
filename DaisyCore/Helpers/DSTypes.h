@@ -81,16 +81,18 @@ DSDeviceOrientation;
 
 typedef enum tag_DSTextureFormat
 {
-    TextureFormatGray,
-    TextureFormatGrayAlpha,
-    TextureFormatRGB,
-    TextureFormatRGBA,
-    TextureFormatPvrtcRgb2,
-    TextureFormatPvrtcRgba2,
-    TextureFormatPvrtcRgb4,
-    TextureFormatPvrtcRgba4,
-    TextureFormat565,
-    TextureFormat5551,
+    DS_TEXTURE_FORMAT_GRAY,
+    DS_TEXTURE_FORMAT_GRAY_ALPHA,
+    DS_TEXTURE_FORMAT_RGB,
+    DS_TEXTURE_FORMAT_RGBA,
+    DS_TEXTURE_FORMAT_PVRTC_RGB2,
+    DS_TEXTURE_FORMAT_PVRTC_RGBA2,
+    DS_TEXTURE_FORMAT_PVRTC_RGB4,
+    DS_TEXTURE_FORMAT_PVRTC_RGBA4,
+    DS_TEXTURE_FORMAT_565,
+    DS_TEXTURE_FORMAT_5551,
+    DS_TEXTURE_FORMAT_QTY,
+    DS_TEXTURE_FORMAT_UNKNOWN
 }
 DSTextureFormat;
 
