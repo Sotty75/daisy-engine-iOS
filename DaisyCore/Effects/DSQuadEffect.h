@@ -9,7 +9,9 @@
 #import "DSEffect.h"
 
 @interface DSQuadEffect : DSEffect
-{}
+{
+    GLfloat *m_destinationArray;
+}
 
 - (id) initWithTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize;
 

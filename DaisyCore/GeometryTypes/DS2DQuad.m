@@ -16,7 +16,11 @@
 
 @synthesize Alpha = m_alpha;
 
-- (id) initWithTexture:(DSTexture*)texture origin:(CGPoint)origin width:(GLuint)w height:(GLuint)h
+#pragma mark -
+#pragma mark Initialization Method
+
+// Origin, Width and Height are expressed in (u,v) coordinates
+- (id) initWithTexture:(DSTexture*)texture origin:(CGPoint)origin width:(GLfloat)w height:(GLfloat)h
 {
     if (self = [super init])
     {
@@ -44,8 +48,8 @@
         m_indexesArray[4] = 3;
         m_indexesArray[5] = 2;
         
-        GLfloat width = texture.Width/2 * (w - origin.x);
-        GLfloat height = texture.Height/2 * (h - origin.y);
+        GLfloat width = 0.5 * texture.Width * w;
+        GLfloat height = 0.5 * texture.Height * h;
         
         // Vertex 0 Attributes
         {
@@ -156,6 +160,33 @@
     }
     
     return self;
+}
+
+- (void) setVertexArrayTop:(GLfloat)top Bottom:(GLfloat)bottom Right:(GLfloat)right Left:(GLfloat)left
+{
+    GLuint floats = m_stride / sizeof(GLfloat);
+
+    // Vertex 0
+    m_interleavedArray[floats * 0 + 0] = left;
+    m_interleavedArray[floats * 0 + 1] = bottom;
+    m_interleavedArray[floats * 0 + 2] = 0;
+
+    // Vertex 1
+    m_interleavedArray[floats * 1 + 0] = left;
+    m_interleavedArray[floats * 1 + 1] = top;
+    m_interleavedArray[floats * 1 + 2] = 0;
+    
+    // Vertex 2
+    m_interleavedArray[floats * 2 + 0] = right;
+    m_interleavedArray[floats * 2 + 1] = top;
+    m_interleavedArray[floats * 2 + 2] = 0;
+
+    // Vertex 3
+    m_interleavedArray[floats * 3 + 0] = right;
+    m_interleavedArray[floats * 3 + 1] = bottom;
+    m_interleavedArray[floats * 3 + 2] = 0;
+
+    return;
 }
 
 - (void) setPositionCoordX:(GLuint)x CoordY:(GLuint)y

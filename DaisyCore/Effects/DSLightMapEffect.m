@@ -38,15 +38,15 @@
         [m_textures addObject:lightMapTexture];
         
         //...allocate memory to put UVs coordinates for current texture
-        GLfloat *primaryArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
-        GLfloat *lightMapArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
+        m_primaryArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
+        m_lightMapArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
         
-        memcpy(primaryArray, primaryUVs, arraySize*sizeof(GLfloat));
-        memcpy(lightMapArray, lightMapUVs, arraySize*sizeof(GLfloat));
+        memcpy(m_primaryArray, primaryUVs, arraySize*sizeof(GLfloat));
+        memcpy(m_lightMapArray, lightMapUVs, arraySize*sizeof(GLfloat));
         
         //...store pointers to both the UVs arrays in the texture pointers collection
-        [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)primaryArray]];
-        [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)lightMapArray]];
+        [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)m_primaryArray]];
+        [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)m_lightMapArray]];
     }
     
     return self;
@@ -66,6 +66,12 @@
 
 - (void) dealloc
 {
+    if (m_lightMapArray != NULL)
+        free(m_lightMapArray);
+    
+    if (m_primaryArray != NULL)
+        free(m_primaryArray);
+    
     [super dealloc];
 }
 

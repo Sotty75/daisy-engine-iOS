@@ -30,6 +30,9 @@
 #import "DSPlanetRotationController.h"
 #import "DSPlanetRevolutionController.h"
 #import "DS2DQuad.h"
+#import "DSFontLoader.h"
+#import "DSFontMap.h"
+#import "DS2DString.h"
 
 @interface UILayer : DSScene
 {
@@ -37,6 +40,10 @@
     DSNode *m_root;
     DS2DQuad *m_quadTest;
     DSLight *m_light;
+    DSFontMap *m_casualFont;
+    DS2DString *m_testString_one;
+    DS2DString *m_testString_two;
+    DS2DString *m_testString_three;
 }
 
 - (void) buildScene;

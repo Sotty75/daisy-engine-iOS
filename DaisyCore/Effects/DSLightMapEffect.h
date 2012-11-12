@@ -9,7 +9,10 @@
 #import "DSEffect.h"
 
 @interface DSLightMapEffect : DSEffect
-{}
+{
+    GLfloat *m_primaryArray;
+    GLfloat *m_lightMapArray;
+}
 
 - (id) initWithPrimaryImage:(NSString*)primary withUVs:(GLfloat*)primaryUVs
          withSecondaryImage:(NSString*)darkMap withMapUVs:(GLfloat*)lightMapUVs

@@ -18,9 +18,10 @@
 @property (nonatomic, readwrite) GLfloat Alpha;
 
 // Initialization Methods
-- (id) initWithTexture:(DSTexture*)texture origin:(CGPoint)origin width:(GLuint)w height:(GLuint)h;
+- (id) initWithTexture:(DSTexture*)texture origin:(CGPoint)origin width:(GLfloat)w height:(GLfloat)h;
 
 // Setters
+- (void) setVertexArrayTop:(GLfloat)top Bottom:(GLfloat)bottom Right:(GLfloat)right Left:(GLfloat)left;
 - (void) setPositionCoordX:(GLuint)x CoordY:(GLuint)y;
 - (void) setScale:(GLfloat)scale;
 - (void) setRotationByAngle:(GLfloat)degrees;

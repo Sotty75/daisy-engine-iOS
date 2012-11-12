@@ -24,9 +24,9 @@
         [self.TexturesUVsArraySize addObject:[NSNumber numberWithInt:arraySize]];
         
         //...store texture UV array in the effect texture unit 0
-        GLfloat *destinationArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
-        memcpy(destinationArray, textureUVs, arraySize*sizeof(GLfloat));
-        [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)destinationArray]];
+        m_destinationArray = (GLfloat*)malloc(arraySize*sizeof(GLfloat));
+        memcpy(m_destinationArray, textureUVs, arraySize*sizeof(GLfloat));
+        [self.TexturesUVs addObject:[NSValue valueWithPointer:(void*)m_destinationArray]];
     }
     
     return self;
@@ -34,6 +34,9 @@
 
 - (void) dealloc
 {
+    if (m_destinationArray != NULL)
+        free(m_destinationArray);
+    
     [m_shader release];
     [super dealloc];
 }
