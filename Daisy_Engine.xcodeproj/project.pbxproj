@@ -9,10 +9,6 @@
 /* Begin PBXBuildFile section */
 		9701050915E92145002D916F /* PixelLighting.vertex in Resources */ = {isa = PBXBuildFile; fileRef = 9705D48315276014008E8368 /* PixelLighting.vertex */; };
 		9701050A15E92145002D916F /* PixelLighting.fragment in Resources */ = {isa = PBXBuildFile; fileRef = 9705D4861527605F008E8368 /* PixelLighting.fragment */; };
-		97095B00164B1418000F26E4 /* Casual-hd.fnt in Resources */ = {isa = PBXBuildFile; fileRef = 97095AFC164B1418000F26E4 /* Casual-hd.fnt */; };
-		97095B01164B1418000F26E4 /* Casual-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 97095AFD164B1418000F26E4 /* Casual-hd.png */; };
-		97095B02164B1418000F26E4 /* Casual.fnt in Resources */ = {isa = PBXBuildFile; fileRef = 97095AFE164B1418000F26E4 /* Casual.fnt */; };
-		97095B03164B1418000F26E4 /* Casual.png in Resources */ = {isa = PBXBuildFile; fileRef = 97095AFF164B1418000F26E4 /* Casual.png */; };
 		97095B0B164B1781000F26E4 /* DSFontMap.m in Sources */ = {isa = PBXBuildFile; fileRef = 97095B0A164B1781000F26E4 /* DSFontMap.m */; };
 		97095B0D164B17AA000F26E4 /* DSFontLoader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97095B0C164B17AA000F26E4 /* DSFontLoader.m */; };
 		97095B10164B1B66000F26E4 /* DSFontChar.m in Sources */ = {isa = PBXBuildFile; fileRef = 97095B0F164B1B66000F26E4 /* DSFontChar.m */; };
@@ -240,6 +236,10 @@
 		97AB868514BA4E410016F85D /* DSOpenGLView.m in Sources */ = {isa = PBXBuildFile; fileRef = 97AB868414BA4E410016F85D /* DSOpenGLView.m */; };
 		97AB868714BA4F600016F85D /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB868614BA4F600016F85D /* OpenGLES.framework */; };
 		97AB86A614BA5B730016F85D /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97AB86A514BA5B720016F85D /* QuartzCore.framework */; };
+		97AF082F165D7F2F000700D4 /* Casual-hd.fnt in Resources */ = {isa = PBXBuildFile; fileRef = 97AF082B165D7F2F000700D4 /* Casual-hd.fnt */; };
+		97AF0830165D7F2F000700D4 /* Casual-hd.png in Resources */ = {isa = PBXBuildFile; fileRef = 97AF082C165D7F2F000700D4 /* Casual-hd.png */; };
+		97AF0831165D7F2F000700D4 /* Casual.fnt in Resources */ = {isa = PBXBuildFile; fileRef = 97AF082D165D7F2F000700D4 /* Casual.fnt */; };
+		97AF0832165D7F2F000700D4 /* Casual.png in Resources */ = {isa = PBXBuildFile; fileRef = 97AF082E165D7F2F000700D4 /* Casual.png */; };
 		97AF943015E4B09B00B73D96 /* DSController.m in Sources */ = {isa = PBXBuildFile; fileRef = 97AF942F15E4B09B00B73D96 /* DSController.m */; };
 		97B2081B15EABECA00DD8CB9 /* DSBumpMapEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B2081A15EABECA00DD8CB9 /* DSBumpMapEffect.m */; };
 		97B2081E15EABEE400DD8CB9 /* DSEnvironmentMapEffect.m in Sources */ = {isa = PBXBuildFile; fileRef = 97B2081D15EABEE400DD8CB9 /* DSEnvironmentMapEffect.m */; };
@@ -307,10 +307,6 @@
 		9705D4861527605F008E8368 /* PixelLighting.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = PixelLighting.fragment; path = ../../../../ApplicationEngine/Shaders/PixelLighting.fragment; sourceTree = "<group>"; };
 		9705D48815279646008E8368 /* micronapalmv2.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = micronapalmv2.obj; sourceTree = "<group>"; };
 		9705D48915279646008E8368 /* Ninja.obj */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Ninja.obj; sourceTree = "<group>"; };
-		97095AFC164B1418000F26E4 /* Casual-hd.fnt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "Casual-hd.fnt"; sourceTree = "<group>"; };
-		97095AFD164B1418000F26E4 /* Casual-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Casual-hd.png"; sourceTree = "<group>"; };
-		97095AFE164B1418000F26E4 /* Casual.fnt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Casual.fnt; sourceTree = "<group>"; };
-		97095AFF164B1418000F26E4 /* Casual.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Casual.png; sourceTree = "<group>"; };
 		97095B04164B1484000F26E4 /* DSFontLoader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSFontLoader.h; sourceTree = "<group>"; };
 		97095B07164B1716000F26E4 /* DSFontMap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSFontMap.h; sourceTree = "<group>"; };
 		97095B0A164B1781000F26E4 /* DSFontMap.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSFontMap.m; sourceTree = "<group>"; };
@@ -785,6 +781,10 @@
 		97AB868414BA4E410016F85D /* DSOpenGLView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSOpenGLView.m; sourceTree = "<group>"; };
 		97AB868614BA4F600016F85D /* OpenGLES.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGLES.framework; path = System/Library/Frameworks/OpenGLES.framework; sourceTree = SDKROOT; };
 		97AB86A514BA5B720016F85D /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		97AF082B165D7F2F000700D4 /* Casual-hd.fnt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "Casual-hd.fnt"; sourceTree = "<group>"; };
+		97AF082C165D7F2F000700D4 /* Casual-hd.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Casual-hd.png"; sourceTree = "<group>"; };
+		97AF082D165D7F2F000700D4 /* Casual.fnt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = Casual.fnt; sourceTree = "<group>"; };
+		97AF082E165D7F2F000700D4 /* Casual.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Casual.png; sourceTree = "<group>"; };
 		97AF942E15E4B09B00B73D96 /* DSController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSController.h; sourceTree = "<group>"; };
 		97AF942F15E4B09B00B73D96 /* DSController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSController.m; sourceTree = "<group>"; };
 		97B2081915EABECA00DD8CB9 /* DSBumpMapEffect.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSBumpMapEffect.h; sourceTree = "<group>"; };
@@ -913,10 +913,10 @@
 		97095AEF164B138D000F26E4 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
-				97095AFC164B1418000F26E4 /* Casual-hd.fnt */,
-				97095AFD164B1418000F26E4 /* Casual-hd.png */,
-				97095AFE164B1418000F26E4 /* Casual.fnt */,
-				97095AFF164B1418000F26E4 /* Casual.png */,
+				97AF082B165D7F2F000700D4 /* Casual-hd.fnt */,
+				97AF082C165D7F2F000700D4 /* Casual-hd.png */,
+				97AF082D165D7F2F000700D4 /* Casual.fnt */,
+				97AF082E165D7F2F000700D4 /* Casual.png */,
 			);
 			path = Fonts;
 			sourceTree = "<group>";
@@ -2006,10 +2006,10 @@
 				97DA67F4163DA51F008B1574 /* Sprite_Numbers_64.pvr in Resources */,
 				9725135116467EB6007DFA2E /* Sprite_Alpha.png in Resources */,
 				9725135416467ECC007DFA2E /* Sprite_Alpha.pvr in Resources */,
-				97095B00164B1418000F26E4 /* Casual-hd.fnt in Resources */,
-				97095B01164B1418000F26E4 /* Casual-hd.png in Resources */,
-				97095B02164B1418000F26E4 /* Casual.fnt in Resources */,
-				97095B03164B1418000F26E4 /* Casual.png in Resources */,
+				97AF082F165D7F2F000700D4 /* Casual-hd.fnt in Resources */,
+				97AF0830165D7F2F000700D4 /* Casual-hd.png in Resources */,
+				97AF0831165D7F2F000700D4 /* Casual.fnt in Resources */,
+				97AF0832165D7F2F000700D4 /* Casual.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
