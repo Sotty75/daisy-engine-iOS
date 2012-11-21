@@ -73,6 +73,134 @@
 		975AFE3014F5A7C30012AA64 /* DSParametricTrefoilKnot.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE2F14F5A7C30012AA64 /* DSParametricTrefoilKnot.m */; };
 		975AFE3314F5A7DE0012AA64 /* DSParametricMobiusStrip.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE3214F5A7DE0012AA64 /* DSParametricMobiusStrip.m */; };
 		975AFE3614F5A7F30012AA64 /* DSParametricKleinBottle.m in Sources */ = {isa = PBXBuildFile; fileRef = 975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.m */; };
+		9761A40C1657B1BC005112D8 /* btAxisSweep3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2BB1657B1BC005112D8 /* btAxisSweep3.cpp */; };
+		9761A40D1657B1BC005112D8 /* btBroadphaseProxy.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2BE1657B1BC005112D8 /* btBroadphaseProxy.cpp */; };
+		9761A40E1657B1BC005112D8 /* btCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2C01657B1BC005112D8 /* btCollisionAlgorithm.cpp */; };
+		9761A40F1657B1BC005112D8 /* btDbvt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2C21657B1BC005112D8 /* btDbvt.cpp */; };
+		9761A4101657B1BC005112D8 /* btDbvtBroadphase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2C41657B1BC005112D8 /* btDbvtBroadphase.cpp */; };
+		9761A4111657B1BC005112D8 /* btDispatcher.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2C61657B1BC005112D8 /* btDispatcher.cpp */; };
+		9761A4121657B1BC005112D8 /* btMultiSapBroadphase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2C81657B1BC005112D8 /* btMultiSapBroadphase.cpp */; };
+		9761A4131657B1BC005112D8 /* btOverlappingPairCache.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2CA1657B1BC005112D8 /* btOverlappingPairCache.cpp */; };
+		9761A4141657B1BC005112D8 /* btQuantizedBvh.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2CD1657B1BC005112D8 /* btQuantizedBvh.cpp */; };
+		9761A4151657B1BC005112D8 /* btSimpleBroadphase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2CF1657B1BC005112D8 /* btSimpleBroadphase.cpp */; };
+		9761A4171657B1BC005112D8 /* btActivatingCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2D31657B1BC005112D8 /* btActivatingCollisionAlgorithm.cpp */; };
+		9761A4181657B1BC005112D8 /* btBox2dBox2dCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2D51657B1BC005112D8 /* btBox2dBox2dCollisionAlgorithm.cpp */; };
+		9761A4191657B1BC005112D8 /* btBoxBoxCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2D71657B1BC005112D8 /* btBoxBoxCollisionAlgorithm.cpp */; };
+		9761A41A1657B1BC005112D8 /* btBoxBoxDetector.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2D91657B1BC005112D8 /* btBoxBoxDetector.cpp */; };
+		9761A41B1657B1BC005112D8 /* btCollisionDispatcher.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2DD1657B1BC005112D8 /* btCollisionDispatcher.cpp */; };
+		9761A41C1657B1BC005112D8 /* btCollisionObject.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2DF1657B1BC005112D8 /* btCollisionObject.cpp */; };
+		9761A41D1657B1BC005112D8 /* btCollisionWorld.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2E21657B1BC005112D8 /* btCollisionWorld.cpp */; };
+		9761A41E1657B1BC005112D8 /* btCompoundCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2E41657B1BC005112D8 /* btCompoundCollisionAlgorithm.cpp */; };
+		9761A41F1657B1BC005112D8 /* btConvex2dConvex2dAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2E61657B1BC005112D8 /* btConvex2dConvex2dAlgorithm.cpp */; };
+		9761A4201657B1BC005112D8 /* btConvexConcaveCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2E81657B1BC005112D8 /* btConvexConcaveCollisionAlgorithm.cpp */; };
+		9761A4211657B1BC005112D8 /* btConvexConvexAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2EA1657B1BC005112D8 /* btConvexConvexAlgorithm.cpp */; };
+		9761A4221657B1BC005112D8 /* btConvexPlaneCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2EC1657B1BC005112D8 /* btConvexPlaneCollisionAlgorithm.cpp */; };
+		9761A4231657B1BC005112D8 /* btDefaultCollisionConfiguration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2EE1657B1BC005112D8 /* btDefaultCollisionConfiguration.cpp */; };
+		9761A4241657B1BC005112D8 /* btEmptyCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2F01657B1BC005112D8 /* btEmptyCollisionAlgorithm.cpp */; };
+		9761A4251657B1BC005112D8 /* btGhostObject.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2F21657B1BC005112D8 /* btGhostObject.cpp */; };
+		9761A4261657B1BC005112D8 /* btInternalEdgeUtility.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2F41657B1BC005112D8 /* btInternalEdgeUtility.cpp */; };
+		9761A4271657B1BC005112D8 /* btManifoldResult.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2F61657B1BC005112D8 /* btManifoldResult.cpp */; };
+		9761A4281657B1BC005112D8 /* btSimulationIslandManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2F81657B1BC005112D8 /* btSimulationIslandManager.cpp */; };
+		9761A4291657B1BC005112D8 /* btSphereBoxCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2FA1657B1BC005112D8 /* btSphereBoxCollisionAlgorithm.cpp */; };
+		9761A42A1657B1BC005112D8 /* btSphereSphereCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2FC1657B1BC005112D8 /* btSphereSphereCollisionAlgorithm.cpp */; };
+		9761A42B1657B1BC005112D8 /* btSphereTriangleCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A2FE1657B1BC005112D8 /* btSphereTriangleCollisionAlgorithm.cpp */; };
+		9761A42C1657B1BC005112D8 /* btUnionFind.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3001657B1BC005112D8 /* btUnionFind.cpp */; };
+		9761A42D1657B1BC005112D8 /* SphereTriangleDetector.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3021657B1BC005112D8 /* SphereTriangleDetector.cpp */; };
+		9761A42E1657B1BD005112D8 /* btBox2dShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3051657B1BC005112D8 /* btBox2dShape.cpp */; };
+		9761A42F1657B1BD005112D8 /* btBoxShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3071657B1BC005112D8 /* btBoxShape.cpp */; };
+		9761A4301657B1BD005112D8 /* btBvhTriangleMeshShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3091657B1BC005112D8 /* btBvhTriangleMeshShape.cpp */; };
+		9761A4311657B1BD005112D8 /* btCapsuleShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A30B1657B1BC005112D8 /* btCapsuleShape.cpp */; };
+		9761A4321657B1BD005112D8 /* btCollisionShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A30E1657B1BC005112D8 /* btCollisionShape.cpp */; };
+		9761A4331657B1BD005112D8 /* btCompoundShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3101657B1BC005112D8 /* btCompoundShape.cpp */; };
+		9761A4341657B1BD005112D8 /* btConcaveShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3121657B1BC005112D8 /* btConcaveShape.cpp */; };
+		9761A4351657B1BD005112D8 /* btConeShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3141657B1BC005112D8 /* btConeShape.cpp */; };
+		9761A4361657B1BD005112D8 /* btConvex2dShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3161657B1BC005112D8 /* btConvex2dShape.cpp */; };
+		9761A4371657B1BD005112D8 /* btConvexHullShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3181657B1BC005112D8 /* btConvexHullShape.cpp */; };
+		9761A4381657B1BD005112D8 /* btConvexInternalShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A31A1657B1BC005112D8 /* btConvexInternalShape.cpp */; };
+		9761A4391657B1BD005112D8 /* btConvexPointCloudShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A31C1657B1BC005112D8 /* btConvexPointCloudShape.cpp */; };
+		9761A43A1657B1BD005112D8 /* btConvexPolyhedron.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A31E1657B1BC005112D8 /* btConvexPolyhedron.cpp */; };
+		9761A43B1657B1BD005112D8 /* btConvexShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3201657B1BC005112D8 /* btConvexShape.cpp */; };
+		9761A43C1657B1BD005112D8 /* btConvexTriangleMeshShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3221657B1BC005112D8 /* btConvexTriangleMeshShape.cpp */; };
+		9761A43D1657B1BD005112D8 /* btCylinderShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3241657B1BC005112D8 /* btCylinderShape.cpp */; };
+		9761A43E1657B1BD005112D8 /* btEmptyShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3261657B1BC005112D8 /* btEmptyShape.cpp */; };
+		9761A43F1657B1BD005112D8 /* btHeightfieldTerrainShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3281657B1BC005112D8 /* btHeightfieldTerrainShape.cpp */; };
+		9761A4401657B1BD005112D8 /* btMinkowskiSumShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A32B1657B1BC005112D8 /* btMinkowskiSumShape.cpp */; };
+		9761A4411657B1BD005112D8 /* btMultimaterialTriangleMeshShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A32D1657B1BC005112D8 /* btMultimaterialTriangleMeshShape.cpp */; };
+		9761A4421657B1BD005112D8 /* btMultiSphereShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A32F1657B1BC005112D8 /* btMultiSphereShape.cpp */; };
+		9761A4431657B1BD005112D8 /* btOptimizedBvh.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3311657B1BC005112D8 /* btOptimizedBvh.cpp */; };
+		9761A4441657B1BD005112D8 /* btPolyhedralConvexShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3331657B1BC005112D8 /* btPolyhedralConvexShape.cpp */; };
+		9761A4451657B1BD005112D8 /* btScaledBvhTriangleMeshShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3351657B1BC005112D8 /* btScaledBvhTriangleMeshShape.cpp */; };
+		9761A4461657B1BD005112D8 /* btShapeHull.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3371657B1BC005112D8 /* btShapeHull.cpp */; };
+		9761A4471657B1BD005112D8 /* btSphereShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3391657B1BC005112D8 /* btSphereShape.cpp */; };
+		9761A4481657B1BD005112D8 /* btStaticPlaneShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A33B1657B1BC005112D8 /* btStaticPlaneShape.cpp */; };
+		9761A4491657B1BD005112D8 /* btStridingMeshInterface.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A33D1657B1BC005112D8 /* btStridingMeshInterface.cpp */; };
+		9761A44A1657B1BD005112D8 /* btTetrahedronShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A33F1657B1BC005112D8 /* btTetrahedronShape.cpp */; };
+		9761A44B1657B1BD005112D8 /* btTriangleBuffer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3411657B1BC005112D8 /* btTriangleBuffer.cpp */; };
+		9761A44C1657B1BD005112D8 /* btTriangleCallback.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3431657B1BC005112D8 /* btTriangleCallback.cpp */; };
+		9761A44D1657B1BD005112D8 /* btTriangleIndexVertexArray.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3451657B1BC005112D8 /* btTriangleIndexVertexArray.cpp */; };
+		9761A44E1657B1BD005112D8 /* btTriangleIndexVertexMaterialArray.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3471657B1BC005112D8 /* btTriangleIndexVertexMaterialArray.cpp */; };
+		9761A44F1657B1BD005112D8 /* btTriangleMesh.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A34A1657B1BC005112D8 /* btTriangleMesh.cpp */; };
+		9761A4501657B1BD005112D8 /* btTriangleMeshShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A34C1657B1BC005112D8 /* btTriangleMeshShape.cpp */; };
+		9761A4511657B1BD005112D8 /* btUniformScalingShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A34F1657B1BC005112D8 /* btUniformScalingShape.cpp */; };
+		9761A4531657B1BD005112D8 /* btContactProcessing.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3551657B1BC005112D8 /* btContactProcessing.cpp */; };
+		9761A4541657B1BD005112D8 /* btGenericPoolAllocator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3571657B1BC005112D8 /* btGenericPoolAllocator.cpp */; };
+		9761A4551657B1BD005112D8 /* btGImpactBvh.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A35A1657B1BC005112D8 /* btGImpactBvh.cpp */; };
+		9761A4561657B1BD005112D8 /* btGImpactCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A35C1657B1BC005112D8 /* btGImpactCollisionAlgorithm.cpp */; };
+		9761A4571657B1BD005112D8 /* btGImpactQuantizedBvh.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A35F1657B1BC005112D8 /* btGImpactQuantizedBvh.cpp */; };
+		9761A4581657B1BD005112D8 /* btGImpactShape.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3611657B1BC005112D8 /* btGImpactShape.cpp */; };
+		9761A4591657B1BD005112D8 /* btTriangleShapeEx.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3641657B1BC005112D8 /* btTriangleShapeEx.cpp */; };
+		9761A45A1657B1BD005112D8 /* gim_box_set.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A36A1657B1BC005112D8 /* gim_box_set.cpp */; };
+		9761A45B1657B1BD005112D8 /* gim_contact.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A36D1657B1BC005112D8 /* gim_contact.cpp */; };
+		9761A45C1657B1BD005112D8 /* gim_memory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3741657B1BC005112D8 /* gim_memory.cpp */; };
+		9761A45D1657B1BD005112D8 /* gim_tri_collision.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3771657B1BC005112D8 /* gim_tri_collision.cpp */; };
+		9761A45E1657B1BD005112D8 /* btContinuousConvexCollision.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A37A1657B1BC005112D8 /* btContinuousConvexCollision.cpp */; };
+		9761A45F1657B1BD005112D8 /* btConvexCast.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A37C1657B1BC005112D8 /* btConvexCast.cpp */; };
+		9761A4601657B1BD005112D8 /* btGjkConvexCast.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3801657B1BC005112D8 /* btGjkConvexCast.cpp */; };
+		9761A4611657B1BD005112D8 /* btGjkEpa2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3821657B1BC005112D8 /* btGjkEpa2.cpp */; };
+		9761A4621657B1BD005112D8 /* btGjkEpaPenetrationDepthSolver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3841657B1BC005112D8 /* btGjkEpaPenetrationDepthSolver.cpp */; };
+		9761A4631657B1BD005112D8 /* btGjkPairDetector.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3861657B1BC005112D8 /* btGjkPairDetector.cpp */; };
+		9761A4641657B1BD005112D8 /* btMinkowskiPenetrationDepthSolver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3891657B1BC005112D8 /* btMinkowskiPenetrationDepthSolver.cpp */; };
+		9761A4651657B1BD005112D8 /* btPersistentManifold.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A38B1657B1BC005112D8 /* btPersistentManifold.cpp */; };
+		9761A4661657B1BD005112D8 /* btPolyhedralContactClipping.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A38E1657B1BC005112D8 /* btPolyhedralContactClipping.cpp */; };
+		9761A4671657B1BD005112D8 /* btRaycastCallback.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3901657B1BC005112D8 /* btRaycastCallback.cpp */; };
+		9761A4681657B1BD005112D8 /* btSubSimplexConvexCast.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3931657B1BC005112D8 /* btSubSimplexConvexCast.cpp */; };
+		9761A4691657B1BD005112D8 /* btVoronoiSimplexSolver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3951657B1BC005112D8 /* btVoronoiSimplexSolver.cpp */; };
+		9761A46B1657B1BD005112D8 /* btKinematicCharacterController.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A39B1657B1BC005112D8 /* btKinematicCharacterController.cpp */; };
+		9761A46D1657B1BD005112D8 /* btConeTwistConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A39F1657B1BC005112D8 /* btConeTwistConstraint.cpp */; };
+		9761A46E1657B1BD005112D8 /* btContactConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3A21657B1BC005112D8 /* btContactConstraint.cpp */; };
+		9761A46F1657B1BD005112D8 /* btGearConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3A51657B1BC005112D8 /* btGearConstraint.cpp */; };
+		9761A4701657B1BD005112D8 /* btGeneric6DofConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3A71657B1BC005112D8 /* btGeneric6DofConstraint.cpp */; };
+		9761A4711657B1BD005112D8 /* btGeneric6DofSpringConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3A91657B1BC005112D8 /* btGeneric6DofSpringConstraint.cpp */; };
+		9761A4721657B1BD005112D8 /* btHinge2Constraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3AB1657B1BC005112D8 /* btHinge2Constraint.cpp */; };
+		9761A4731657B1BD005112D8 /* btHingeConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3AD1657B1BC005112D8 /* btHingeConstraint.cpp */; };
+		9761A4741657B1BD005112D8 /* btPoint2PointConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3B01657B1BC005112D8 /* btPoint2PointConstraint.cpp */; };
+		9761A4751657B1BD005112D8 /* btSequentialImpulseConstraintSolver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3B21657B1BC005112D8 /* btSequentialImpulseConstraintSolver.cpp */; };
+		9761A4761657B1BD005112D8 /* btSliderConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3B41657B1BC005112D8 /* btSliderConstraint.cpp */; };
+		9761A4771657B1BD005112D8 /* btSolve2LinearConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3B61657B1BC005112D8 /* btSolve2LinearConstraint.cpp */; };
+		9761A4781657B1BD005112D8 /* btTypedConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3BA1657B1BC005112D8 /* btTypedConstraint.cpp */; };
+		9761A4791657B1BD005112D8 /* btUniversalConstraint.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3BC1657B1BC005112D8 /* btUniversalConstraint.cpp */; };
+		9761A47A1657B1BD005112D8 /* btDiscreteDynamicsWorld.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3C01657B1BC005112D8 /* btDiscreteDynamicsWorld.cpp */; };
+		9761A47B1657B1BD005112D8 /* btRigidBody.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3C31657B1BC005112D8 /* btRigidBody.cpp */; };
+		9761A47C1657B1BD005112D8 /* btSimpleDynamicsWorld.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3C51657B1BC005112D8 /* btSimpleDynamicsWorld.cpp */; };
+		9761A47D1657B1BD005112D8 /* Bullet-C-API.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3C71657B1BC005112D8 /* Bullet-C-API.cpp */; };
+		9761A47F1657B1BD005112D8 /* btRaycastVehicle.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3CA1657B1BC005112D8 /* btRaycastVehicle.cpp */; };
+		9761A4801657B1BD005112D8 /* btWheelInfo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3CD1657B1BC005112D8 /* btWheelInfo.cpp */; };
+		9761A4811657B1BD005112D8 /* btDefaultSoftBodySolver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3D01657B1BC005112D8 /* btDefaultSoftBodySolver.cpp */; };
+		9761A4821657B1BD005112D8 /* btSoftBody.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3D21657B1BC005112D8 /* btSoftBody.cpp */; };
+		9761A4831657B1BD005112D8 /* btSoftBodyConcaveCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3D41657B1BC005112D8 /* btSoftBodyConcaveCollisionAlgorithm.cpp */; };
+		9761A4841657B1BD005112D8 /* btSoftBodyHelpers.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3D71657B1BC005112D8 /* btSoftBodyHelpers.cpp */; };
+		9761A4851657B1BD005112D8 /* btSoftBodyRigidBodyCollisionConfiguration.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3DA1657B1BC005112D8 /* btSoftBodyRigidBodyCollisionConfiguration.cpp */; };
+		9761A4861657B1BD005112D8 /* btSoftRigidCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3DE1657B1BC005112D8 /* btSoftRigidCollisionAlgorithm.cpp */; };
+		9761A4871657B1BD005112D8 /* btSoftRigidDynamicsWorld.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3E01657B1BC005112D8 /* btSoftRigidDynamicsWorld.cpp */; };
+		9761A4881657B1BD005112D8 /* btSoftSoftCollisionAlgorithm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3E21657B1BC005112D8 /* btSoftSoftCollisionAlgorithm.cpp */; };
+		9761A48B1657B1BD005112D8 /* btAlignedAllocator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3E91657B1BC005112D8 /* btAlignedAllocator.cpp */; };
+		9761A48C1657B1BD005112D8 /* btConvexHull.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3EC1657B1BC005112D8 /* btConvexHull.cpp */; };
+		9761A48D1657B1BD005112D8 /* btConvexHullComputer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3EE1657B1BC005112D8 /* btConvexHullComputer.cpp */; };
+		9761A48E1657B1BD005112D8 /* btGeometryUtil.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3F11657B1BC005112D8 /* btGeometryUtil.cpp */; };
+		9761A48F1657B1BD005112D8 /* btPolarDecomposition.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3FA1657B1BC005112D8 /* btPolarDecomposition.cpp */; };
+		9761A4901657B1BD005112D8 /* btQuickprof.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A3FF1657B1BC005112D8 /* btQuickprof.cpp */; };
+		9761A4911657B1BD005112D8 /* btSerializer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A4031657B1BC005112D8 /* btSerializer.cpp */; };
+		9761A4921657B1BD005112D8 /* btVector3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9761A4081657B1BC005112D8 /* btVector3.cpp */; };
 		9771723A15FCA089006BD38C /* DSProgramShader.m in Sources */ = {isa = PBXBuildFile; fileRef = 9771723915FCA089006BD38C /* DSProgramShader.m */; };
 		977BFB4415E69E0C0037C852 /* sfera.obj in Resources */ = {isa = PBXBuildFile; fileRef = 977BFB4315E69E0C0037C852 /* sfera.obj */; };
 		97857E0215460A1D00D98D0F /* DSParametricQuad.m in Sources */ = {isa = PBXBuildFile; fileRef = 97857E0115460A1D00D98D0F /* DSParametricQuad.m */; };
@@ -157,8 +285,6 @@
 		97DA67F4163DA51F008B1574 /* Sprite_Numbers_64.pvr in Resources */ = {isa = PBXBuildFile; fileRef = 97DA67F2163DA51F008B1574 /* Sprite_Numbers_64.pvr */; };
 		97DA67F8163DA764008B1574 /* UILayer.m in Sources */ = {isa = PBXBuildFile; fileRef = 97DA67F7163DA764008B1574 /* UILayer.m */; };
 		97DA67FC163DDCFA008B1574 /* DSQuadShader.m in Sources */ = {isa = PBXBuildFile; fileRef = 97DA67FB163DDCFA008B1574 /* DSQuadShader.m */; };
-		97DA67FF163DDD11008B1574 /* Quad.fragment in Sources */ = {isa = PBXBuildFile; fileRef = 97DA67FD163DDD11008B1574 /* Quad.fragment */; };
-		97DA6800163DDD11008B1574 /* Quad.vertex in Sources */ = {isa = PBXBuildFile; fileRef = 97DA67FE163DDD11008B1574 /* Quad.vertex */; };
 		97DFEA2D14BA418C009E03BC /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97DFEA2C14BA418C009E03BC /* UIKit.framework */; };
 		97DFEA2F14BA418C009E03BC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97DFEA2E14BA418C009E03BC /* Foundation.framework */; };
 		97DFEA3114BA418C009E03BC /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97DFEA3014BA418C009E03BC /* CoreGraphics.framework */; };
@@ -263,6 +389,326 @@
 		975AFE3214F5A7DE0012AA64 /* DSParametricMobiusStrip.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricMobiusStrip.m; sourceTree = "<group>"; };
 		975AFE3414F5A7F30012AA64 /* DSParametricKleinBottle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricKleinBottle.h; sourceTree = "<group>"; };
 		975AFE3514F5A7F30012AA64 /* DSParametricKleinBottle.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricKleinBottle.m; sourceTree = "<group>"; };
+		9761A2B61657B1BC005112D8 /* btBulletCollisionCommon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBulletCollisionCommon.h; sourceTree = "<group>"; };
+		9761A2B71657B1BC005112D8 /* btBulletDynamicsCommon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBulletDynamicsCommon.h; sourceTree = "<group>"; };
+		9761A2B81657B1BC005112D8 /* Bullet-C-Api.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "Bullet-C-Api.h"; sourceTree = "<group>"; };
+		9761A2BB1657B1BC005112D8 /* btAxisSweep3.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btAxisSweep3.cpp; sourceTree = "<group>"; };
+		9761A2BC1657B1BC005112D8 /* btAxisSweep3.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btAxisSweep3.h; sourceTree = "<group>"; };
+		9761A2BD1657B1BC005112D8 /* btBroadphaseInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBroadphaseInterface.h; sourceTree = "<group>"; };
+		9761A2BE1657B1BC005112D8 /* btBroadphaseProxy.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btBroadphaseProxy.cpp; sourceTree = "<group>"; };
+		9761A2BF1657B1BC005112D8 /* btBroadphaseProxy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBroadphaseProxy.h; sourceTree = "<group>"; };
+		9761A2C01657B1BC005112D8 /* btCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2C11657B1BC005112D8 /* btCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2C21657B1BC005112D8 /* btDbvt.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btDbvt.cpp; sourceTree = "<group>"; };
+		9761A2C31657B1BC005112D8 /* btDbvt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btDbvt.h; sourceTree = "<group>"; };
+		9761A2C41657B1BC005112D8 /* btDbvtBroadphase.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btDbvtBroadphase.cpp; sourceTree = "<group>"; };
+		9761A2C51657B1BC005112D8 /* btDbvtBroadphase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btDbvtBroadphase.h; sourceTree = "<group>"; };
+		9761A2C61657B1BC005112D8 /* btDispatcher.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btDispatcher.cpp; sourceTree = "<group>"; };
+		9761A2C71657B1BC005112D8 /* btDispatcher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btDispatcher.h; sourceTree = "<group>"; };
+		9761A2C81657B1BC005112D8 /* btMultiSapBroadphase.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btMultiSapBroadphase.cpp; sourceTree = "<group>"; };
+		9761A2C91657B1BC005112D8 /* btMultiSapBroadphase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btMultiSapBroadphase.h; sourceTree = "<group>"; };
+		9761A2CA1657B1BC005112D8 /* btOverlappingPairCache.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btOverlappingPairCache.cpp; sourceTree = "<group>"; };
+		9761A2CB1657B1BC005112D8 /* btOverlappingPairCache.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btOverlappingPairCache.h; sourceTree = "<group>"; };
+		9761A2CC1657B1BC005112D8 /* btOverlappingPairCallback.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btOverlappingPairCallback.h; sourceTree = "<group>"; };
+		9761A2CD1657B1BC005112D8 /* btQuantizedBvh.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btQuantizedBvh.cpp; sourceTree = "<group>"; };
+		9761A2CE1657B1BC005112D8 /* btQuantizedBvh.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btQuantizedBvh.h; sourceTree = "<group>"; };
+		9761A2CF1657B1BC005112D8 /* btSimpleBroadphase.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSimpleBroadphase.cpp; sourceTree = "<group>"; };
+		9761A2D01657B1BC005112D8 /* btSimpleBroadphase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSimpleBroadphase.h; sourceTree = "<group>"; };
+		9761A2D31657B1BC005112D8 /* btActivatingCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btActivatingCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2D41657B1BC005112D8 /* btActivatingCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btActivatingCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2D51657B1BC005112D8 /* btBox2dBox2dCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btBox2dBox2dCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2D61657B1BC005112D8 /* btBox2dBox2dCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBox2dBox2dCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2D71657B1BC005112D8 /* btBoxBoxCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btBoxBoxCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2D81657B1BC005112D8 /* btBoxBoxCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBoxBoxCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2D91657B1BC005112D8 /* btBoxBoxDetector.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btBoxBoxDetector.cpp; sourceTree = "<group>"; };
+		9761A2DA1657B1BC005112D8 /* btBoxBoxDetector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBoxBoxDetector.h; sourceTree = "<group>"; };
+		9761A2DB1657B1BC005112D8 /* btCollisionConfiguration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCollisionConfiguration.h; sourceTree = "<group>"; };
+		9761A2DC1657B1BC005112D8 /* btCollisionCreateFunc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCollisionCreateFunc.h; sourceTree = "<group>"; };
+		9761A2DD1657B1BC005112D8 /* btCollisionDispatcher.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btCollisionDispatcher.cpp; sourceTree = "<group>"; };
+		9761A2DE1657B1BC005112D8 /* btCollisionDispatcher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCollisionDispatcher.h; sourceTree = "<group>"; };
+		9761A2DF1657B1BC005112D8 /* btCollisionObject.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btCollisionObject.cpp; sourceTree = "<group>"; };
+		9761A2E01657B1BC005112D8 /* btCollisionObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCollisionObject.h; sourceTree = "<group>"; };
+		9761A2E11657B1BC005112D8 /* btCollisionObjectWrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCollisionObjectWrapper.h; sourceTree = "<group>"; };
+		9761A2E21657B1BC005112D8 /* btCollisionWorld.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btCollisionWorld.cpp; sourceTree = "<group>"; };
+		9761A2E31657B1BC005112D8 /* btCollisionWorld.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCollisionWorld.h; sourceTree = "<group>"; };
+		9761A2E41657B1BC005112D8 /* btCompoundCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btCompoundCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2E51657B1BC005112D8 /* btCompoundCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCompoundCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2E61657B1BC005112D8 /* btConvex2dConvex2dAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvex2dConvex2dAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2E71657B1BC005112D8 /* btConvex2dConvex2dAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvex2dConvex2dAlgorithm.h; sourceTree = "<group>"; };
+		9761A2E81657B1BC005112D8 /* btConvexConcaveCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexConcaveCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2E91657B1BC005112D8 /* btConvexConcaveCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexConcaveCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2EA1657B1BC005112D8 /* btConvexConvexAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexConvexAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2EB1657B1BC005112D8 /* btConvexConvexAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexConvexAlgorithm.h; sourceTree = "<group>"; };
+		9761A2EC1657B1BC005112D8 /* btConvexPlaneCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexPlaneCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2ED1657B1BC005112D8 /* btConvexPlaneCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexPlaneCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2EE1657B1BC005112D8 /* btDefaultCollisionConfiguration.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btDefaultCollisionConfiguration.cpp; sourceTree = "<group>"; };
+		9761A2EF1657B1BC005112D8 /* btDefaultCollisionConfiguration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btDefaultCollisionConfiguration.h; sourceTree = "<group>"; };
+		9761A2F01657B1BC005112D8 /* btEmptyCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btEmptyCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2F11657B1BC005112D8 /* btEmptyCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btEmptyCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2F21657B1BC005112D8 /* btGhostObject.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGhostObject.cpp; sourceTree = "<group>"; };
+		9761A2F31657B1BC005112D8 /* btGhostObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGhostObject.h; sourceTree = "<group>"; };
+		9761A2F41657B1BC005112D8 /* btInternalEdgeUtility.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btInternalEdgeUtility.cpp; sourceTree = "<group>"; };
+		9761A2F51657B1BC005112D8 /* btInternalEdgeUtility.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btInternalEdgeUtility.h; sourceTree = "<group>"; };
+		9761A2F61657B1BC005112D8 /* btManifoldResult.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btManifoldResult.cpp; sourceTree = "<group>"; };
+		9761A2F71657B1BC005112D8 /* btManifoldResult.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btManifoldResult.h; sourceTree = "<group>"; };
+		9761A2F81657B1BC005112D8 /* btSimulationIslandManager.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSimulationIslandManager.cpp; sourceTree = "<group>"; };
+		9761A2F91657B1BC005112D8 /* btSimulationIslandManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSimulationIslandManager.h; sourceTree = "<group>"; };
+		9761A2FA1657B1BC005112D8 /* btSphereBoxCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSphereBoxCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2FB1657B1BC005112D8 /* btSphereBoxCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSphereBoxCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2FC1657B1BC005112D8 /* btSphereSphereCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSphereSphereCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2FD1657B1BC005112D8 /* btSphereSphereCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSphereSphereCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A2FE1657B1BC005112D8 /* btSphereTriangleCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSphereTriangleCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A2FF1657B1BC005112D8 /* btSphereTriangleCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSphereTriangleCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A3001657B1BC005112D8 /* btUnionFind.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btUnionFind.cpp; sourceTree = "<group>"; };
+		9761A3011657B1BC005112D8 /* btUnionFind.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btUnionFind.h; sourceTree = "<group>"; };
+		9761A3021657B1BC005112D8 /* SphereTriangleDetector.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = SphereTriangleDetector.cpp; sourceTree = "<group>"; };
+		9761A3031657B1BC005112D8 /* SphereTriangleDetector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SphereTriangleDetector.h; sourceTree = "<group>"; };
+		9761A3051657B1BC005112D8 /* btBox2dShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btBox2dShape.cpp; sourceTree = "<group>"; };
+		9761A3061657B1BC005112D8 /* btBox2dShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBox2dShape.h; sourceTree = "<group>"; };
+		9761A3071657B1BC005112D8 /* btBoxShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btBoxShape.cpp; sourceTree = "<group>"; };
+		9761A3081657B1BC005112D8 /* btBoxShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBoxShape.h; sourceTree = "<group>"; };
+		9761A3091657B1BC005112D8 /* btBvhTriangleMeshShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btBvhTriangleMeshShape.cpp; sourceTree = "<group>"; };
+		9761A30A1657B1BC005112D8 /* btBvhTriangleMeshShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBvhTriangleMeshShape.h; sourceTree = "<group>"; };
+		9761A30B1657B1BC005112D8 /* btCapsuleShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btCapsuleShape.cpp; sourceTree = "<group>"; };
+		9761A30C1657B1BC005112D8 /* btCapsuleShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCapsuleShape.h; sourceTree = "<group>"; };
+		9761A30D1657B1BC005112D8 /* btCollisionMargin.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCollisionMargin.h; sourceTree = "<group>"; };
+		9761A30E1657B1BC005112D8 /* btCollisionShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btCollisionShape.cpp; sourceTree = "<group>"; };
+		9761A30F1657B1BC005112D8 /* btCollisionShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCollisionShape.h; sourceTree = "<group>"; };
+		9761A3101657B1BC005112D8 /* btCompoundShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btCompoundShape.cpp; sourceTree = "<group>"; };
+		9761A3111657B1BC005112D8 /* btCompoundShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCompoundShape.h; sourceTree = "<group>"; };
+		9761A3121657B1BC005112D8 /* btConcaveShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConcaveShape.cpp; sourceTree = "<group>"; };
+		9761A3131657B1BC005112D8 /* btConcaveShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConcaveShape.h; sourceTree = "<group>"; };
+		9761A3141657B1BC005112D8 /* btConeShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConeShape.cpp; sourceTree = "<group>"; };
+		9761A3151657B1BC005112D8 /* btConeShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConeShape.h; sourceTree = "<group>"; };
+		9761A3161657B1BC005112D8 /* btConvex2dShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvex2dShape.cpp; sourceTree = "<group>"; };
+		9761A3171657B1BC005112D8 /* btConvex2dShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvex2dShape.h; sourceTree = "<group>"; };
+		9761A3181657B1BC005112D8 /* btConvexHullShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexHullShape.cpp; sourceTree = "<group>"; };
+		9761A3191657B1BC005112D8 /* btConvexHullShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexHullShape.h; sourceTree = "<group>"; };
+		9761A31A1657B1BC005112D8 /* btConvexInternalShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexInternalShape.cpp; sourceTree = "<group>"; };
+		9761A31B1657B1BC005112D8 /* btConvexInternalShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexInternalShape.h; sourceTree = "<group>"; };
+		9761A31C1657B1BC005112D8 /* btConvexPointCloudShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexPointCloudShape.cpp; sourceTree = "<group>"; };
+		9761A31D1657B1BC005112D8 /* btConvexPointCloudShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexPointCloudShape.h; sourceTree = "<group>"; };
+		9761A31E1657B1BC005112D8 /* btConvexPolyhedron.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexPolyhedron.cpp; sourceTree = "<group>"; };
+		9761A31F1657B1BC005112D8 /* btConvexPolyhedron.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexPolyhedron.h; sourceTree = "<group>"; };
+		9761A3201657B1BC005112D8 /* btConvexShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexShape.cpp; sourceTree = "<group>"; };
+		9761A3211657B1BC005112D8 /* btConvexShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexShape.h; sourceTree = "<group>"; };
+		9761A3221657B1BC005112D8 /* btConvexTriangleMeshShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexTriangleMeshShape.cpp; sourceTree = "<group>"; };
+		9761A3231657B1BC005112D8 /* btConvexTriangleMeshShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexTriangleMeshShape.h; sourceTree = "<group>"; };
+		9761A3241657B1BC005112D8 /* btCylinderShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btCylinderShape.cpp; sourceTree = "<group>"; };
+		9761A3251657B1BC005112D8 /* btCylinderShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCylinderShape.h; sourceTree = "<group>"; };
+		9761A3261657B1BC005112D8 /* btEmptyShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btEmptyShape.cpp; sourceTree = "<group>"; };
+		9761A3271657B1BC005112D8 /* btEmptyShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btEmptyShape.h; sourceTree = "<group>"; };
+		9761A3281657B1BC005112D8 /* btHeightfieldTerrainShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btHeightfieldTerrainShape.cpp; sourceTree = "<group>"; };
+		9761A3291657B1BC005112D8 /* btHeightfieldTerrainShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btHeightfieldTerrainShape.h; sourceTree = "<group>"; };
+		9761A32A1657B1BC005112D8 /* btMaterial.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btMaterial.h; sourceTree = "<group>"; };
+		9761A32B1657B1BC005112D8 /* btMinkowskiSumShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btMinkowskiSumShape.cpp; sourceTree = "<group>"; };
+		9761A32C1657B1BC005112D8 /* btMinkowskiSumShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btMinkowskiSumShape.h; sourceTree = "<group>"; };
+		9761A32D1657B1BC005112D8 /* btMultimaterialTriangleMeshShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btMultimaterialTriangleMeshShape.cpp; sourceTree = "<group>"; };
+		9761A32E1657B1BC005112D8 /* btMultimaterialTriangleMeshShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btMultimaterialTriangleMeshShape.h; sourceTree = "<group>"; };
+		9761A32F1657B1BC005112D8 /* btMultiSphereShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btMultiSphereShape.cpp; sourceTree = "<group>"; };
+		9761A3301657B1BC005112D8 /* btMultiSphereShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btMultiSphereShape.h; sourceTree = "<group>"; };
+		9761A3311657B1BC005112D8 /* btOptimizedBvh.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btOptimizedBvh.cpp; sourceTree = "<group>"; };
+		9761A3321657B1BC005112D8 /* btOptimizedBvh.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btOptimizedBvh.h; sourceTree = "<group>"; };
+		9761A3331657B1BC005112D8 /* btPolyhedralConvexShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btPolyhedralConvexShape.cpp; sourceTree = "<group>"; };
+		9761A3341657B1BC005112D8 /* btPolyhedralConvexShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btPolyhedralConvexShape.h; sourceTree = "<group>"; };
+		9761A3351657B1BC005112D8 /* btScaledBvhTriangleMeshShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btScaledBvhTriangleMeshShape.cpp; sourceTree = "<group>"; };
+		9761A3361657B1BC005112D8 /* btScaledBvhTriangleMeshShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btScaledBvhTriangleMeshShape.h; sourceTree = "<group>"; };
+		9761A3371657B1BC005112D8 /* btShapeHull.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btShapeHull.cpp; sourceTree = "<group>"; };
+		9761A3381657B1BC005112D8 /* btShapeHull.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btShapeHull.h; sourceTree = "<group>"; };
+		9761A3391657B1BC005112D8 /* btSphereShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSphereShape.cpp; sourceTree = "<group>"; };
+		9761A33A1657B1BC005112D8 /* btSphereShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSphereShape.h; sourceTree = "<group>"; };
+		9761A33B1657B1BC005112D8 /* btStaticPlaneShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btStaticPlaneShape.cpp; sourceTree = "<group>"; };
+		9761A33C1657B1BC005112D8 /* btStaticPlaneShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btStaticPlaneShape.h; sourceTree = "<group>"; };
+		9761A33D1657B1BC005112D8 /* btStridingMeshInterface.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btStridingMeshInterface.cpp; sourceTree = "<group>"; };
+		9761A33E1657B1BC005112D8 /* btStridingMeshInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btStridingMeshInterface.h; sourceTree = "<group>"; };
+		9761A33F1657B1BC005112D8 /* btTetrahedronShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btTetrahedronShape.cpp; sourceTree = "<group>"; };
+		9761A3401657B1BC005112D8 /* btTetrahedronShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTetrahedronShape.h; sourceTree = "<group>"; };
+		9761A3411657B1BC005112D8 /* btTriangleBuffer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btTriangleBuffer.cpp; sourceTree = "<group>"; };
+		9761A3421657B1BC005112D8 /* btTriangleBuffer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTriangleBuffer.h; sourceTree = "<group>"; };
+		9761A3431657B1BC005112D8 /* btTriangleCallback.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btTriangleCallback.cpp; sourceTree = "<group>"; };
+		9761A3441657B1BC005112D8 /* btTriangleCallback.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTriangleCallback.h; sourceTree = "<group>"; };
+		9761A3451657B1BC005112D8 /* btTriangleIndexVertexArray.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btTriangleIndexVertexArray.cpp; sourceTree = "<group>"; };
+		9761A3461657B1BC005112D8 /* btTriangleIndexVertexArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTriangleIndexVertexArray.h; sourceTree = "<group>"; };
+		9761A3471657B1BC005112D8 /* btTriangleIndexVertexMaterialArray.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btTriangleIndexVertexMaterialArray.cpp; sourceTree = "<group>"; };
+		9761A3481657B1BC005112D8 /* btTriangleIndexVertexMaterialArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTriangleIndexVertexMaterialArray.h; sourceTree = "<group>"; };
+		9761A3491657B1BC005112D8 /* btTriangleInfoMap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTriangleInfoMap.h; sourceTree = "<group>"; };
+		9761A34A1657B1BC005112D8 /* btTriangleMesh.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btTriangleMesh.cpp; sourceTree = "<group>"; };
+		9761A34B1657B1BC005112D8 /* btTriangleMesh.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTriangleMesh.h; sourceTree = "<group>"; };
+		9761A34C1657B1BC005112D8 /* btTriangleMeshShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btTriangleMeshShape.cpp; sourceTree = "<group>"; };
+		9761A34D1657B1BC005112D8 /* btTriangleMeshShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTriangleMeshShape.h; sourceTree = "<group>"; };
+		9761A34E1657B1BC005112D8 /* btTriangleShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTriangleShape.h; sourceTree = "<group>"; };
+		9761A34F1657B1BC005112D8 /* btUniformScalingShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btUniformScalingShape.cpp; sourceTree = "<group>"; };
+		9761A3501657B1BC005112D8 /* btUniformScalingShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btUniformScalingShape.h; sourceTree = "<group>"; };
+		9761A3531657B1BC005112D8 /* btBoxCollision.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btBoxCollision.h; sourceTree = "<group>"; };
+		9761A3541657B1BC005112D8 /* btClipPolygon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btClipPolygon.h; sourceTree = "<group>"; };
+		9761A3551657B1BC005112D8 /* btContactProcessing.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btContactProcessing.cpp; sourceTree = "<group>"; };
+		9761A3561657B1BC005112D8 /* btContactProcessing.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btContactProcessing.h; sourceTree = "<group>"; };
+		9761A3571657B1BC005112D8 /* btGenericPoolAllocator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGenericPoolAllocator.cpp; sourceTree = "<group>"; };
+		9761A3581657B1BC005112D8 /* btGenericPoolAllocator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGenericPoolAllocator.h; sourceTree = "<group>"; };
+		9761A3591657B1BC005112D8 /* btGeometryOperations.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGeometryOperations.h; sourceTree = "<group>"; };
+		9761A35A1657B1BC005112D8 /* btGImpactBvh.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGImpactBvh.cpp; sourceTree = "<group>"; };
+		9761A35B1657B1BC005112D8 /* btGImpactBvh.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGImpactBvh.h; sourceTree = "<group>"; };
+		9761A35C1657B1BC005112D8 /* btGImpactCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGImpactCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A35D1657B1BC005112D8 /* btGImpactCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGImpactCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A35E1657B1BC005112D8 /* btGImpactMassUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGImpactMassUtil.h; sourceTree = "<group>"; };
+		9761A35F1657B1BC005112D8 /* btGImpactQuantizedBvh.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGImpactQuantizedBvh.cpp; sourceTree = "<group>"; };
+		9761A3601657B1BC005112D8 /* btGImpactQuantizedBvh.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGImpactQuantizedBvh.h; sourceTree = "<group>"; };
+		9761A3611657B1BC005112D8 /* btGImpactShape.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGImpactShape.cpp; sourceTree = "<group>"; };
+		9761A3621657B1BC005112D8 /* btGImpactShape.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGImpactShape.h; sourceTree = "<group>"; };
+		9761A3631657B1BC005112D8 /* btQuantization.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btQuantization.h; sourceTree = "<group>"; };
+		9761A3641657B1BC005112D8 /* btTriangleShapeEx.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btTriangleShapeEx.cpp; sourceTree = "<group>"; };
+		9761A3651657B1BC005112D8 /* btTriangleShapeEx.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTriangleShapeEx.h; sourceTree = "<group>"; };
+		9761A3661657B1BC005112D8 /* gim_array.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_array.h; sourceTree = "<group>"; };
+		9761A3671657B1BC005112D8 /* gim_basic_geometry_operations.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_basic_geometry_operations.h; sourceTree = "<group>"; };
+		9761A3681657B1BC005112D8 /* gim_bitset.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_bitset.h; sourceTree = "<group>"; };
+		9761A3691657B1BC005112D8 /* gim_box_collision.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_box_collision.h; sourceTree = "<group>"; };
+		9761A36A1657B1BC005112D8 /* gim_box_set.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = gim_box_set.cpp; sourceTree = "<group>"; };
+		9761A36B1657B1BC005112D8 /* gim_box_set.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_box_set.h; sourceTree = "<group>"; };
+		9761A36C1657B1BC005112D8 /* gim_clip_polygon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_clip_polygon.h; sourceTree = "<group>"; };
+		9761A36D1657B1BC005112D8 /* gim_contact.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = gim_contact.cpp; sourceTree = "<group>"; };
+		9761A36E1657B1BC005112D8 /* gim_contact.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_contact.h; sourceTree = "<group>"; };
+		9761A36F1657B1BC005112D8 /* gim_geom_types.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_geom_types.h; sourceTree = "<group>"; };
+		9761A3701657B1BC005112D8 /* gim_geometry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_geometry.h; sourceTree = "<group>"; };
+		9761A3711657B1BC005112D8 /* gim_hash_table.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_hash_table.h; sourceTree = "<group>"; };
+		9761A3721657B1BC005112D8 /* gim_linear_math.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_linear_math.h; sourceTree = "<group>"; };
+		9761A3731657B1BC005112D8 /* gim_math.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_math.h; sourceTree = "<group>"; };
+		9761A3741657B1BC005112D8 /* gim_memory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = gim_memory.cpp; sourceTree = "<group>"; };
+		9761A3751657B1BC005112D8 /* gim_memory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_memory.h; sourceTree = "<group>"; };
+		9761A3761657B1BC005112D8 /* gim_radixsort.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_radixsort.h; sourceTree = "<group>"; };
+		9761A3771657B1BC005112D8 /* gim_tri_collision.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = gim_tri_collision.cpp; sourceTree = "<group>"; };
+		9761A3781657B1BC005112D8 /* gim_tri_collision.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gim_tri_collision.h; sourceTree = "<group>"; };
+		9761A37A1657B1BC005112D8 /* btContinuousConvexCollision.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btContinuousConvexCollision.cpp; sourceTree = "<group>"; };
+		9761A37B1657B1BC005112D8 /* btContinuousConvexCollision.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btContinuousConvexCollision.h; sourceTree = "<group>"; };
+		9761A37C1657B1BC005112D8 /* btConvexCast.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexCast.cpp; sourceTree = "<group>"; };
+		9761A37D1657B1BC005112D8 /* btConvexCast.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexCast.h; sourceTree = "<group>"; };
+		9761A37E1657B1BC005112D8 /* btConvexPenetrationDepthSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexPenetrationDepthSolver.h; sourceTree = "<group>"; };
+		9761A37F1657B1BC005112D8 /* btDiscreteCollisionDetectorInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btDiscreteCollisionDetectorInterface.h; sourceTree = "<group>"; };
+		9761A3801657B1BC005112D8 /* btGjkConvexCast.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGjkConvexCast.cpp; sourceTree = "<group>"; };
+		9761A3811657B1BC005112D8 /* btGjkConvexCast.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGjkConvexCast.h; sourceTree = "<group>"; };
+		9761A3821657B1BC005112D8 /* btGjkEpa2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGjkEpa2.cpp; sourceTree = "<group>"; };
+		9761A3831657B1BC005112D8 /* btGjkEpa2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGjkEpa2.h; sourceTree = "<group>"; };
+		9761A3841657B1BC005112D8 /* btGjkEpaPenetrationDepthSolver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGjkEpaPenetrationDepthSolver.cpp; sourceTree = "<group>"; };
+		9761A3851657B1BC005112D8 /* btGjkEpaPenetrationDepthSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGjkEpaPenetrationDepthSolver.h; sourceTree = "<group>"; };
+		9761A3861657B1BC005112D8 /* btGjkPairDetector.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGjkPairDetector.cpp; sourceTree = "<group>"; };
+		9761A3871657B1BC005112D8 /* btGjkPairDetector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGjkPairDetector.h; sourceTree = "<group>"; };
+		9761A3881657B1BC005112D8 /* btManifoldPoint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btManifoldPoint.h; sourceTree = "<group>"; };
+		9761A3891657B1BC005112D8 /* btMinkowskiPenetrationDepthSolver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btMinkowskiPenetrationDepthSolver.cpp; sourceTree = "<group>"; };
+		9761A38A1657B1BC005112D8 /* btMinkowskiPenetrationDepthSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btMinkowskiPenetrationDepthSolver.h; sourceTree = "<group>"; };
+		9761A38B1657B1BC005112D8 /* btPersistentManifold.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btPersistentManifold.cpp; sourceTree = "<group>"; };
+		9761A38C1657B1BC005112D8 /* btPersistentManifold.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btPersistentManifold.h; sourceTree = "<group>"; };
+		9761A38D1657B1BC005112D8 /* btPointCollector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btPointCollector.h; sourceTree = "<group>"; };
+		9761A38E1657B1BC005112D8 /* btPolyhedralContactClipping.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btPolyhedralContactClipping.cpp; sourceTree = "<group>"; };
+		9761A38F1657B1BC005112D8 /* btPolyhedralContactClipping.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btPolyhedralContactClipping.h; sourceTree = "<group>"; };
+		9761A3901657B1BC005112D8 /* btRaycastCallback.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btRaycastCallback.cpp; sourceTree = "<group>"; };
+		9761A3911657B1BC005112D8 /* btRaycastCallback.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btRaycastCallback.h; sourceTree = "<group>"; };
+		9761A3921657B1BC005112D8 /* btSimplexSolverInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSimplexSolverInterface.h; sourceTree = "<group>"; };
+		9761A3931657B1BC005112D8 /* btSubSimplexConvexCast.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSubSimplexConvexCast.cpp; sourceTree = "<group>"; };
+		9761A3941657B1BC005112D8 /* btSubSimplexConvexCast.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSubSimplexConvexCast.h; sourceTree = "<group>"; };
+		9761A3951657B1BC005112D8 /* btVoronoiSimplexSolver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btVoronoiSimplexSolver.cpp; sourceTree = "<group>"; };
+		9761A3961657B1BC005112D8 /* btVoronoiSimplexSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btVoronoiSimplexSolver.h; sourceTree = "<group>"; };
+		9761A39A1657B1BC005112D8 /* btCharacterControllerInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btCharacterControllerInterface.h; sourceTree = "<group>"; };
+		9761A39B1657B1BC005112D8 /* btKinematicCharacterController.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btKinematicCharacterController.cpp; sourceTree = "<group>"; };
+		9761A39C1657B1BC005112D8 /* btKinematicCharacterController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btKinematicCharacterController.h; sourceTree = "<group>"; };
+		9761A39F1657B1BC005112D8 /* btConeTwistConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConeTwistConstraint.cpp; sourceTree = "<group>"; };
+		9761A3A01657B1BC005112D8 /* btConeTwistConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConeTwistConstraint.h; sourceTree = "<group>"; };
+		9761A3A11657B1BC005112D8 /* btConstraintSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConstraintSolver.h; sourceTree = "<group>"; };
+		9761A3A21657B1BC005112D8 /* btContactConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btContactConstraint.cpp; sourceTree = "<group>"; };
+		9761A3A31657B1BC005112D8 /* btContactConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btContactConstraint.h; sourceTree = "<group>"; };
+		9761A3A41657B1BC005112D8 /* btContactSolverInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btContactSolverInfo.h; sourceTree = "<group>"; };
+		9761A3A51657B1BC005112D8 /* btGearConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGearConstraint.cpp; sourceTree = "<group>"; };
+		9761A3A61657B1BC005112D8 /* btGearConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGearConstraint.h; sourceTree = "<group>"; };
+		9761A3A71657B1BC005112D8 /* btGeneric6DofConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGeneric6DofConstraint.cpp; sourceTree = "<group>"; };
+		9761A3A81657B1BC005112D8 /* btGeneric6DofConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGeneric6DofConstraint.h; sourceTree = "<group>"; };
+		9761A3A91657B1BC005112D8 /* btGeneric6DofSpringConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGeneric6DofSpringConstraint.cpp; sourceTree = "<group>"; };
+		9761A3AA1657B1BC005112D8 /* btGeneric6DofSpringConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGeneric6DofSpringConstraint.h; sourceTree = "<group>"; };
+		9761A3AB1657B1BC005112D8 /* btHinge2Constraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btHinge2Constraint.cpp; sourceTree = "<group>"; };
+		9761A3AC1657B1BC005112D8 /* btHinge2Constraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btHinge2Constraint.h; sourceTree = "<group>"; };
+		9761A3AD1657B1BC005112D8 /* btHingeConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btHingeConstraint.cpp; sourceTree = "<group>"; };
+		9761A3AE1657B1BC005112D8 /* btHingeConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btHingeConstraint.h; sourceTree = "<group>"; };
+		9761A3AF1657B1BC005112D8 /* btJacobianEntry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btJacobianEntry.h; sourceTree = "<group>"; };
+		9761A3B01657B1BC005112D8 /* btPoint2PointConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btPoint2PointConstraint.cpp; sourceTree = "<group>"; };
+		9761A3B11657B1BC005112D8 /* btPoint2PointConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btPoint2PointConstraint.h; sourceTree = "<group>"; };
+		9761A3B21657B1BC005112D8 /* btSequentialImpulseConstraintSolver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSequentialImpulseConstraintSolver.cpp; sourceTree = "<group>"; };
+		9761A3B31657B1BC005112D8 /* btSequentialImpulseConstraintSolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSequentialImpulseConstraintSolver.h; sourceTree = "<group>"; };
+		9761A3B41657B1BC005112D8 /* btSliderConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSliderConstraint.cpp; sourceTree = "<group>"; };
+		9761A3B51657B1BC005112D8 /* btSliderConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSliderConstraint.h; sourceTree = "<group>"; };
+		9761A3B61657B1BC005112D8 /* btSolve2LinearConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSolve2LinearConstraint.cpp; sourceTree = "<group>"; };
+		9761A3B71657B1BC005112D8 /* btSolve2LinearConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSolve2LinearConstraint.h; sourceTree = "<group>"; };
+		9761A3B81657B1BC005112D8 /* btSolverBody.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSolverBody.h; sourceTree = "<group>"; };
+		9761A3B91657B1BC005112D8 /* btSolverConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSolverConstraint.h; sourceTree = "<group>"; };
+		9761A3BA1657B1BC005112D8 /* btTypedConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btTypedConstraint.cpp; sourceTree = "<group>"; };
+		9761A3BB1657B1BC005112D8 /* btTypedConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTypedConstraint.h; sourceTree = "<group>"; };
+		9761A3BC1657B1BC005112D8 /* btUniversalConstraint.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btUniversalConstraint.cpp; sourceTree = "<group>"; };
+		9761A3BD1657B1BC005112D8 /* btUniversalConstraint.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btUniversalConstraint.h; sourceTree = "<group>"; };
+		9761A3BF1657B1BC005112D8 /* btActionInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btActionInterface.h; sourceTree = "<group>"; };
+		9761A3C01657B1BC005112D8 /* btDiscreteDynamicsWorld.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btDiscreteDynamicsWorld.cpp; sourceTree = "<group>"; };
+		9761A3C11657B1BC005112D8 /* btDiscreteDynamicsWorld.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btDiscreteDynamicsWorld.h; sourceTree = "<group>"; };
+		9761A3C21657B1BC005112D8 /* btDynamicsWorld.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btDynamicsWorld.h; sourceTree = "<group>"; };
+		9761A3C31657B1BC005112D8 /* btRigidBody.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btRigidBody.cpp; sourceTree = "<group>"; };
+		9761A3C41657B1BC005112D8 /* btRigidBody.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btRigidBody.h; sourceTree = "<group>"; };
+		9761A3C51657B1BC005112D8 /* btSimpleDynamicsWorld.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSimpleDynamicsWorld.cpp; sourceTree = "<group>"; };
+		9761A3C61657B1BC005112D8 /* btSimpleDynamicsWorld.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSimpleDynamicsWorld.h; sourceTree = "<group>"; };
+		9761A3C71657B1BC005112D8 /* Bullet-C-API.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = "Bullet-C-API.cpp"; sourceTree = "<group>"; };
+		9761A3CA1657B1BC005112D8 /* btRaycastVehicle.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btRaycastVehicle.cpp; sourceTree = "<group>"; };
+		9761A3CB1657B1BC005112D8 /* btRaycastVehicle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btRaycastVehicle.h; sourceTree = "<group>"; };
+		9761A3CC1657B1BC005112D8 /* btVehicleRaycaster.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btVehicleRaycaster.h; sourceTree = "<group>"; };
+		9761A3CD1657B1BC005112D8 /* btWheelInfo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btWheelInfo.cpp; sourceTree = "<group>"; };
+		9761A3CE1657B1BC005112D8 /* btWheelInfo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btWheelInfo.h; sourceTree = "<group>"; };
+		9761A3D01657B1BC005112D8 /* btDefaultSoftBodySolver.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btDefaultSoftBodySolver.cpp; sourceTree = "<group>"; };
+		9761A3D11657B1BC005112D8 /* btDefaultSoftBodySolver.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btDefaultSoftBodySolver.h; sourceTree = "<group>"; };
+		9761A3D21657B1BC005112D8 /* btSoftBody.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSoftBody.cpp; sourceTree = "<group>"; };
+		9761A3D31657B1BC005112D8 /* btSoftBody.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftBody.h; sourceTree = "<group>"; };
+		9761A3D41657B1BC005112D8 /* btSoftBodyConcaveCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSoftBodyConcaveCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A3D51657B1BC005112D8 /* btSoftBodyConcaveCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftBodyConcaveCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A3D61657B1BC005112D8 /* btSoftBodyData.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftBodyData.h; sourceTree = "<group>"; };
+		9761A3D71657B1BC005112D8 /* btSoftBodyHelpers.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSoftBodyHelpers.cpp; sourceTree = "<group>"; };
+		9761A3D81657B1BC005112D8 /* btSoftBodyHelpers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftBodyHelpers.h; sourceTree = "<group>"; };
+		9761A3D91657B1BC005112D8 /* btSoftBodyInternals.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftBodyInternals.h; sourceTree = "<group>"; };
+		9761A3DA1657B1BC005112D8 /* btSoftBodyRigidBodyCollisionConfiguration.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSoftBodyRigidBodyCollisionConfiguration.cpp; sourceTree = "<group>"; };
+		9761A3DB1657B1BC005112D8 /* btSoftBodyRigidBodyCollisionConfiguration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftBodyRigidBodyCollisionConfiguration.h; sourceTree = "<group>"; };
+		9761A3DC1657B1BC005112D8 /* btSoftBodySolvers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftBodySolvers.h; sourceTree = "<group>"; };
+		9761A3DD1657B1BC005112D8 /* btSoftBodySolverVertexBuffer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftBodySolverVertexBuffer.h; sourceTree = "<group>"; };
+		9761A3DE1657B1BC005112D8 /* btSoftRigidCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSoftRigidCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A3DF1657B1BC005112D8 /* btSoftRigidCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftRigidCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A3E01657B1BC005112D8 /* btSoftRigidDynamicsWorld.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSoftRigidDynamicsWorld.cpp; sourceTree = "<group>"; };
+		9761A3E11657B1BC005112D8 /* btSoftRigidDynamicsWorld.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftRigidDynamicsWorld.h; sourceTree = "<group>"; };
+		9761A3E21657B1BC005112D8 /* btSoftSoftCollisionAlgorithm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSoftSoftCollisionAlgorithm.cpp; sourceTree = "<group>"; };
+		9761A3E31657B1BC005112D8 /* btSoftSoftCollisionAlgorithm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSoftSoftCollisionAlgorithm.h; sourceTree = "<group>"; };
+		9761A3E41657B1BC005112D8 /* btSparseSDF.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSparseSDF.h; sourceTree = "<group>"; };
+		9761A3E81657B1BC005112D8 /* btAabbUtil2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btAabbUtil2.h; sourceTree = "<group>"; };
+		9761A3E91657B1BC005112D8 /* btAlignedAllocator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btAlignedAllocator.cpp; sourceTree = "<group>"; };
+		9761A3EA1657B1BC005112D8 /* btAlignedAllocator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btAlignedAllocator.h; sourceTree = "<group>"; };
+		9761A3EB1657B1BC005112D8 /* btAlignedObjectArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btAlignedObjectArray.h; sourceTree = "<group>"; };
+		9761A3EC1657B1BC005112D8 /* btConvexHull.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexHull.cpp; sourceTree = "<group>"; };
+		9761A3ED1657B1BC005112D8 /* btConvexHull.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexHull.h; sourceTree = "<group>"; };
+		9761A3EE1657B1BC005112D8 /* btConvexHullComputer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btConvexHullComputer.cpp; sourceTree = "<group>"; };
+		9761A3EF1657B1BC005112D8 /* btConvexHullComputer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btConvexHullComputer.h; sourceTree = "<group>"; };
+		9761A3F01657B1BC005112D8 /* btDefaultMotionState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btDefaultMotionState.h; sourceTree = "<group>"; };
+		9761A3F11657B1BC005112D8 /* btGeometryUtil.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btGeometryUtil.cpp; sourceTree = "<group>"; };
+		9761A3F21657B1BC005112D8 /* btGeometryUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGeometryUtil.h; sourceTree = "<group>"; };
+		9761A3F31657B1BC005112D8 /* btGrahamScan2dConvexHull.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btGrahamScan2dConvexHull.h; sourceTree = "<group>"; };
+		9761A3F41657B1BC005112D8 /* btHashMap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btHashMap.h; sourceTree = "<group>"; };
+		9761A3F51657B1BC005112D8 /* btIDebugDraw.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btIDebugDraw.h; sourceTree = "<group>"; };
+		9761A3F61657B1BC005112D8 /* btList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btList.h; sourceTree = "<group>"; };
+		9761A3F71657B1BC005112D8 /* btMatrix3x3.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btMatrix3x3.h; sourceTree = "<group>"; };
+		9761A3F81657B1BC005112D8 /* btMinMax.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btMinMax.h; sourceTree = "<group>"; };
+		9761A3F91657B1BC005112D8 /* btMotionState.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btMotionState.h; sourceTree = "<group>"; };
+		9761A3FA1657B1BC005112D8 /* btPolarDecomposition.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btPolarDecomposition.cpp; sourceTree = "<group>"; };
+		9761A3FB1657B1BC005112D8 /* btPolarDecomposition.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btPolarDecomposition.h; sourceTree = "<group>"; };
+		9761A3FC1657B1BC005112D8 /* btPoolAllocator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btPoolAllocator.h; sourceTree = "<group>"; };
+		9761A3FD1657B1BC005112D8 /* btQuadWord.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btQuadWord.h; sourceTree = "<group>"; };
+		9761A3FE1657B1BC005112D8 /* btQuaternion.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btQuaternion.h; sourceTree = "<group>"; };
+		9761A3FF1657B1BC005112D8 /* btQuickprof.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btQuickprof.cpp; sourceTree = "<group>"; };
+		9761A4001657B1BC005112D8 /* btQuickprof.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btQuickprof.h; sourceTree = "<group>"; };
+		9761A4011657B1BC005112D8 /* btRandom.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btRandom.h; sourceTree = "<group>"; };
+		9761A4021657B1BC005112D8 /* btScalar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btScalar.h; sourceTree = "<group>"; };
+		9761A4031657B1BC005112D8 /* btSerializer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btSerializer.cpp; sourceTree = "<group>"; };
+		9761A4041657B1BC005112D8 /* btSerializer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btSerializer.h; sourceTree = "<group>"; };
+		9761A4051657B1BC005112D8 /* btStackAlloc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btStackAlloc.h; sourceTree = "<group>"; };
+		9761A4061657B1BC005112D8 /* btTransform.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTransform.h; sourceTree = "<group>"; };
+		9761A4071657B1BC005112D8 /* btTransformUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btTransformUtil.h; sourceTree = "<group>"; };
+		9761A4081657B1BC005112D8 /* btVector3.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = btVector3.cpp; sourceTree = "<group>"; };
+		9761A4091657B1BC005112D8 /* btVector3.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = btVector3.h; sourceTree = "<group>"; };
 		9770C803153B082200E3FE11 /* PVRTTexture.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PVRTTexture.h; path = PowerVR/PVRTTexture.h; sourceTree = "<group>"; };
 		9770C804153B082200E3FE11 /* PVRTGlobal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PVRTGlobal.h; path = PowerVR/PVRTGlobal.h; sourceTree = "<group>"; };
 		9771723815FCA089006BD38C /* DSProgramShader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSProgramShader.h; sourceTree = "<group>"; };
@@ -415,8 +861,8 @@
 		97DA67F7163DA764008B1574 /* UILayer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UILayer.m; sourceTree = "<group>"; };
 		97DA67FA163DDCFA008B1574 /* DSQuadShader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DSQuadShader.h; path = Quad/DSQuadShader.h; sourceTree = "<group>"; };
 		97DA67FB163DDCFA008B1574 /* DSQuadShader.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DSQuadShader.m; path = Quad/DSQuadShader.m; sourceTree = "<group>"; };
-		97DA67FD163DDD11008B1574 /* Quad.fragment */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = Quad.fragment; path = ApplicationEngine/Shaders/Quad.fragment; sourceTree = SOURCE_ROOT; };
-		97DA67FE163DDD11008B1574 /* Quad.vertex */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.glsl; name = Quad.vertex; path = ApplicationEngine/Shaders/Quad.vertex; sourceTree = SOURCE_ROOT; };
+		97DA67FD163DDD11008B1574 /* Quad.fragment */ = {isa = PBXFileReference; explicitFileType = sourcecode.glsl; fileEncoding = 4; name = Quad.fragment; path = ApplicationEngine/Shaders/Quad.fragment; sourceTree = SOURCE_ROOT; };
+		97DA67FE163DDD11008B1574 /* Quad.vertex */ = {isa = PBXFileReference; explicitFileType = sourcecode.glsl; fileEncoding = 4; name = Quad.vertex; path = ApplicationEngine/Shaders/Quad.vertex; sourceTree = SOURCE_ROOT; };
 		97DFEA2814BA418C009E03BC /* Daisy_Engine.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Daisy_Engine.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		97DFEA2C14BA418C009E03BC /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		97DFEA2E14BA418C009E03BC /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -658,6 +1104,437 @@
 			path = RenderStates;
 			sourceTree = "<group>";
 		};
+		9761A2B51657B1BC005112D8 /* Bullet */ = {
+			isa = PBXGroup;
+			children = (
+				9761A2B61657B1BC005112D8 /* btBulletCollisionCommon.h */,
+				9761A2B71657B1BC005112D8 /* btBulletDynamicsCommon.h */,
+				9761A2B81657B1BC005112D8 /* Bullet-C-Api.h */,
+				9761A2B91657B1BC005112D8 /* BulletCollision */,
+				9761A3981657B1BC005112D8 /* BulletDynamics */,
+				9761A3CF1657B1BC005112D8 /* BulletSoftBody */,
+				9761A3E71657B1BC005112D8 /* LinearMath */,
+			);
+			path = Bullet;
+			sourceTree = "<group>";
+		};
+		9761A2B91657B1BC005112D8 /* BulletCollision */ = {
+			isa = PBXGroup;
+			children = (
+				9761A2BA1657B1BC005112D8 /* BroadphaseCollision */,
+				9761A2D21657B1BC005112D8 /* CollisionDispatch */,
+				9761A3041657B1BC005112D8 /* CollisionShapes */,
+				9761A3521657B1BC005112D8 /* Gimpact */,
+				9761A3791657B1BC005112D8 /* NarrowPhaseCollision */,
+			);
+			path = BulletCollision;
+			sourceTree = "<group>";
+		};
+		9761A2BA1657B1BC005112D8 /* BroadphaseCollision */ = {
+			isa = PBXGroup;
+			children = (
+				9761A2BB1657B1BC005112D8 /* btAxisSweep3.cpp */,
+				9761A2BC1657B1BC005112D8 /* btAxisSweep3.h */,
+				9761A2BD1657B1BC005112D8 /* btBroadphaseInterface.h */,
+				9761A2BE1657B1BC005112D8 /* btBroadphaseProxy.cpp */,
+				9761A2BF1657B1BC005112D8 /* btBroadphaseProxy.h */,
+				9761A2C01657B1BC005112D8 /* btCollisionAlgorithm.cpp */,
+				9761A2C11657B1BC005112D8 /* btCollisionAlgorithm.h */,
+				9761A2C21657B1BC005112D8 /* btDbvt.cpp */,
+				9761A2C31657B1BC005112D8 /* btDbvt.h */,
+				9761A2C41657B1BC005112D8 /* btDbvtBroadphase.cpp */,
+				9761A2C51657B1BC005112D8 /* btDbvtBroadphase.h */,
+				9761A2C61657B1BC005112D8 /* btDispatcher.cpp */,
+				9761A2C71657B1BC005112D8 /* btDispatcher.h */,
+				9761A2C81657B1BC005112D8 /* btMultiSapBroadphase.cpp */,
+				9761A2C91657B1BC005112D8 /* btMultiSapBroadphase.h */,
+				9761A2CA1657B1BC005112D8 /* btOverlappingPairCache.cpp */,
+				9761A2CB1657B1BC005112D8 /* btOverlappingPairCache.h */,
+				9761A2CC1657B1BC005112D8 /* btOverlappingPairCallback.h */,
+				9761A2CD1657B1BC005112D8 /* btQuantizedBvh.cpp */,
+				9761A2CE1657B1BC005112D8 /* btQuantizedBvh.h */,
+				9761A2CF1657B1BC005112D8 /* btSimpleBroadphase.cpp */,
+				9761A2D01657B1BC005112D8 /* btSimpleBroadphase.h */,
+			);
+			path = BroadphaseCollision;
+			sourceTree = "<group>";
+		};
+		9761A2D21657B1BC005112D8 /* CollisionDispatch */ = {
+			isa = PBXGroup;
+			children = (
+				9761A2D31657B1BC005112D8 /* btActivatingCollisionAlgorithm.cpp */,
+				9761A2D41657B1BC005112D8 /* btActivatingCollisionAlgorithm.h */,
+				9761A2D51657B1BC005112D8 /* btBox2dBox2dCollisionAlgorithm.cpp */,
+				9761A2D61657B1BC005112D8 /* btBox2dBox2dCollisionAlgorithm.h */,
+				9761A2D71657B1BC005112D8 /* btBoxBoxCollisionAlgorithm.cpp */,
+				9761A2D81657B1BC005112D8 /* btBoxBoxCollisionAlgorithm.h */,
+				9761A2D91657B1BC005112D8 /* btBoxBoxDetector.cpp */,
+				9761A2DA1657B1BC005112D8 /* btBoxBoxDetector.h */,
+				9761A2DB1657B1BC005112D8 /* btCollisionConfiguration.h */,
+				9761A2DC1657B1BC005112D8 /* btCollisionCreateFunc.h */,
+				9761A2DD1657B1BC005112D8 /* btCollisionDispatcher.cpp */,
+				9761A2DE1657B1BC005112D8 /* btCollisionDispatcher.h */,
+				9761A2DF1657B1BC005112D8 /* btCollisionObject.cpp */,
+				9761A2E01657B1BC005112D8 /* btCollisionObject.h */,
+				9761A2E11657B1BC005112D8 /* btCollisionObjectWrapper.h */,
+				9761A2E21657B1BC005112D8 /* btCollisionWorld.cpp */,
+				9761A2E31657B1BC005112D8 /* btCollisionWorld.h */,
+				9761A2E41657B1BC005112D8 /* btCompoundCollisionAlgorithm.cpp */,
+				9761A2E51657B1BC005112D8 /* btCompoundCollisionAlgorithm.h */,
+				9761A2E61657B1BC005112D8 /* btConvex2dConvex2dAlgorithm.cpp */,
+				9761A2E71657B1BC005112D8 /* btConvex2dConvex2dAlgorithm.h */,
+				9761A2E81657B1BC005112D8 /* btConvexConcaveCollisionAlgorithm.cpp */,
+				9761A2E91657B1BC005112D8 /* btConvexConcaveCollisionAlgorithm.h */,
+				9761A2EA1657B1BC005112D8 /* btConvexConvexAlgorithm.cpp */,
+				9761A2EB1657B1BC005112D8 /* btConvexConvexAlgorithm.h */,
+				9761A2EC1657B1BC005112D8 /* btConvexPlaneCollisionAlgorithm.cpp */,
+				9761A2ED1657B1BC005112D8 /* btConvexPlaneCollisionAlgorithm.h */,
+				9761A2EE1657B1BC005112D8 /* btDefaultCollisionConfiguration.cpp */,
+				9761A2EF1657B1BC005112D8 /* btDefaultCollisionConfiguration.h */,
+				9761A2F01657B1BC005112D8 /* btEmptyCollisionAlgorithm.cpp */,
+				9761A2F11657B1BC005112D8 /* btEmptyCollisionAlgorithm.h */,
+				9761A2F21657B1BC005112D8 /* btGhostObject.cpp */,
+				9761A2F31657B1BC005112D8 /* btGhostObject.h */,
+				9761A2F41657B1BC005112D8 /* btInternalEdgeUtility.cpp */,
+				9761A2F51657B1BC005112D8 /* btInternalEdgeUtility.h */,
+				9761A2F61657B1BC005112D8 /* btManifoldResult.cpp */,
+				9761A2F71657B1BC005112D8 /* btManifoldResult.h */,
+				9761A2F81657B1BC005112D8 /* btSimulationIslandManager.cpp */,
+				9761A2F91657B1BC005112D8 /* btSimulationIslandManager.h */,
+				9761A2FA1657B1BC005112D8 /* btSphereBoxCollisionAlgorithm.cpp */,
+				9761A2FB1657B1BC005112D8 /* btSphereBoxCollisionAlgorithm.h */,
+				9761A2FC1657B1BC005112D8 /* btSphereSphereCollisionAlgorithm.cpp */,
+				9761A2FD1657B1BC005112D8 /* btSphereSphereCollisionAlgorithm.h */,
+				9761A2FE1657B1BC005112D8 /* btSphereTriangleCollisionAlgorithm.cpp */,
+				9761A2FF1657B1BC005112D8 /* btSphereTriangleCollisionAlgorithm.h */,
+				9761A3001657B1BC005112D8 /* btUnionFind.cpp */,
+				9761A3011657B1BC005112D8 /* btUnionFind.h */,
+				9761A3021657B1BC005112D8 /* SphereTriangleDetector.cpp */,
+				9761A3031657B1BC005112D8 /* SphereTriangleDetector.h */,
+			);
+			path = CollisionDispatch;
+			sourceTree = "<group>";
+		};
+		9761A3041657B1BC005112D8 /* CollisionShapes */ = {
+			isa = PBXGroup;
+			children = (
+				9761A3051657B1BC005112D8 /* btBox2dShape.cpp */,
+				9761A3061657B1BC005112D8 /* btBox2dShape.h */,
+				9761A3071657B1BC005112D8 /* btBoxShape.cpp */,
+				9761A3081657B1BC005112D8 /* btBoxShape.h */,
+				9761A3091657B1BC005112D8 /* btBvhTriangleMeshShape.cpp */,
+				9761A30A1657B1BC005112D8 /* btBvhTriangleMeshShape.h */,
+				9761A30B1657B1BC005112D8 /* btCapsuleShape.cpp */,
+				9761A30C1657B1BC005112D8 /* btCapsuleShape.h */,
+				9761A30D1657B1BC005112D8 /* btCollisionMargin.h */,
+				9761A30E1657B1BC005112D8 /* btCollisionShape.cpp */,
+				9761A30F1657B1BC005112D8 /* btCollisionShape.h */,
+				9761A3101657B1BC005112D8 /* btCompoundShape.cpp */,
+				9761A3111657B1BC005112D8 /* btCompoundShape.h */,
+				9761A3121657B1BC005112D8 /* btConcaveShape.cpp */,
+				9761A3131657B1BC005112D8 /* btConcaveShape.h */,
+				9761A3141657B1BC005112D8 /* btConeShape.cpp */,
+				9761A3151657B1BC005112D8 /* btConeShape.h */,
+				9761A3161657B1BC005112D8 /* btConvex2dShape.cpp */,
+				9761A3171657B1BC005112D8 /* btConvex2dShape.h */,
+				9761A3181657B1BC005112D8 /* btConvexHullShape.cpp */,
+				9761A3191657B1BC005112D8 /* btConvexHullShape.h */,
+				9761A31A1657B1BC005112D8 /* btConvexInternalShape.cpp */,
+				9761A31B1657B1BC005112D8 /* btConvexInternalShape.h */,
+				9761A31C1657B1BC005112D8 /* btConvexPointCloudShape.cpp */,
+				9761A31D1657B1BC005112D8 /* btConvexPointCloudShape.h */,
+				9761A31E1657B1BC005112D8 /* btConvexPolyhedron.cpp */,
+				9761A31F1657B1BC005112D8 /* btConvexPolyhedron.h */,
+				9761A3201657B1BC005112D8 /* btConvexShape.cpp */,
+				9761A3211657B1BC005112D8 /* btConvexShape.h */,
+				9761A3221657B1BC005112D8 /* btConvexTriangleMeshShape.cpp */,
+				9761A3231657B1BC005112D8 /* btConvexTriangleMeshShape.h */,
+				9761A3241657B1BC005112D8 /* btCylinderShape.cpp */,
+				9761A3251657B1BC005112D8 /* btCylinderShape.h */,
+				9761A3261657B1BC005112D8 /* btEmptyShape.cpp */,
+				9761A3271657B1BC005112D8 /* btEmptyShape.h */,
+				9761A3281657B1BC005112D8 /* btHeightfieldTerrainShape.cpp */,
+				9761A3291657B1BC005112D8 /* btHeightfieldTerrainShape.h */,
+				9761A32A1657B1BC005112D8 /* btMaterial.h */,
+				9761A32B1657B1BC005112D8 /* btMinkowskiSumShape.cpp */,
+				9761A32C1657B1BC005112D8 /* btMinkowskiSumShape.h */,
+				9761A32D1657B1BC005112D8 /* btMultimaterialTriangleMeshShape.cpp */,
+				9761A32E1657B1BC005112D8 /* btMultimaterialTriangleMeshShape.h */,
+				9761A32F1657B1BC005112D8 /* btMultiSphereShape.cpp */,
+				9761A3301657B1BC005112D8 /* btMultiSphereShape.h */,
+				9761A3311657B1BC005112D8 /* btOptimizedBvh.cpp */,
+				9761A3321657B1BC005112D8 /* btOptimizedBvh.h */,
+				9761A3331657B1BC005112D8 /* btPolyhedralConvexShape.cpp */,
+				9761A3341657B1BC005112D8 /* btPolyhedralConvexShape.h */,
+				9761A3351657B1BC005112D8 /* btScaledBvhTriangleMeshShape.cpp */,
+				9761A3361657B1BC005112D8 /* btScaledBvhTriangleMeshShape.h */,
+				9761A3371657B1BC005112D8 /* btShapeHull.cpp */,
+				9761A3381657B1BC005112D8 /* btShapeHull.h */,
+				9761A3391657B1BC005112D8 /* btSphereShape.cpp */,
+				9761A33A1657B1BC005112D8 /* btSphereShape.h */,
+				9761A33B1657B1BC005112D8 /* btStaticPlaneShape.cpp */,
+				9761A33C1657B1BC005112D8 /* btStaticPlaneShape.h */,
+				9761A33D1657B1BC005112D8 /* btStridingMeshInterface.cpp */,
+				9761A33E1657B1BC005112D8 /* btStridingMeshInterface.h */,
+				9761A33F1657B1BC005112D8 /* btTetrahedronShape.cpp */,
+				9761A3401657B1BC005112D8 /* btTetrahedronShape.h */,
+				9761A3411657B1BC005112D8 /* btTriangleBuffer.cpp */,
+				9761A3421657B1BC005112D8 /* btTriangleBuffer.h */,
+				9761A3431657B1BC005112D8 /* btTriangleCallback.cpp */,
+				9761A3441657B1BC005112D8 /* btTriangleCallback.h */,
+				9761A3451657B1BC005112D8 /* btTriangleIndexVertexArray.cpp */,
+				9761A3461657B1BC005112D8 /* btTriangleIndexVertexArray.h */,
+				9761A3471657B1BC005112D8 /* btTriangleIndexVertexMaterialArray.cpp */,
+				9761A3481657B1BC005112D8 /* btTriangleIndexVertexMaterialArray.h */,
+				9761A3491657B1BC005112D8 /* btTriangleInfoMap.h */,
+				9761A34A1657B1BC005112D8 /* btTriangleMesh.cpp */,
+				9761A34B1657B1BC005112D8 /* btTriangleMesh.h */,
+				9761A34C1657B1BC005112D8 /* btTriangleMeshShape.cpp */,
+				9761A34D1657B1BC005112D8 /* btTriangleMeshShape.h */,
+				9761A34E1657B1BC005112D8 /* btTriangleShape.h */,
+				9761A34F1657B1BC005112D8 /* btUniformScalingShape.cpp */,
+				9761A3501657B1BC005112D8 /* btUniformScalingShape.h */,
+			);
+			path = CollisionShapes;
+			sourceTree = "<group>";
+		};
+		9761A3521657B1BC005112D8 /* Gimpact */ = {
+			isa = PBXGroup;
+			children = (
+				9761A3531657B1BC005112D8 /* btBoxCollision.h */,
+				9761A3541657B1BC005112D8 /* btClipPolygon.h */,
+				9761A3551657B1BC005112D8 /* btContactProcessing.cpp */,
+				9761A3561657B1BC005112D8 /* btContactProcessing.h */,
+				9761A3571657B1BC005112D8 /* btGenericPoolAllocator.cpp */,
+				9761A3581657B1BC005112D8 /* btGenericPoolAllocator.h */,
+				9761A3591657B1BC005112D8 /* btGeometryOperations.h */,
+				9761A35A1657B1BC005112D8 /* btGImpactBvh.cpp */,
+				9761A35B1657B1BC005112D8 /* btGImpactBvh.h */,
+				9761A35C1657B1BC005112D8 /* btGImpactCollisionAlgorithm.cpp */,
+				9761A35D1657B1BC005112D8 /* btGImpactCollisionAlgorithm.h */,
+				9761A35E1657B1BC005112D8 /* btGImpactMassUtil.h */,
+				9761A35F1657B1BC005112D8 /* btGImpactQuantizedBvh.cpp */,
+				9761A3601657B1BC005112D8 /* btGImpactQuantizedBvh.h */,
+				9761A3611657B1BC005112D8 /* btGImpactShape.cpp */,
+				9761A3621657B1BC005112D8 /* btGImpactShape.h */,
+				9761A3631657B1BC005112D8 /* btQuantization.h */,
+				9761A3641657B1BC005112D8 /* btTriangleShapeEx.cpp */,
+				9761A3651657B1BC005112D8 /* btTriangleShapeEx.h */,
+				9761A3661657B1BC005112D8 /* gim_array.h */,
+				9761A3671657B1BC005112D8 /* gim_basic_geometry_operations.h */,
+				9761A3681657B1BC005112D8 /* gim_bitset.h */,
+				9761A3691657B1BC005112D8 /* gim_box_collision.h */,
+				9761A36A1657B1BC005112D8 /* gim_box_set.cpp */,
+				9761A36B1657B1BC005112D8 /* gim_box_set.h */,
+				9761A36C1657B1BC005112D8 /* gim_clip_polygon.h */,
+				9761A36D1657B1BC005112D8 /* gim_contact.cpp */,
+				9761A36E1657B1BC005112D8 /* gim_contact.h */,
+				9761A36F1657B1BC005112D8 /* gim_geom_types.h */,
+				9761A3701657B1BC005112D8 /* gim_geometry.h */,
+				9761A3711657B1BC005112D8 /* gim_hash_table.h */,
+				9761A3721657B1BC005112D8 /* gim_linear_math.h */,
+				9761A3731657B1BC005112D8 /* gim_math.h */,
+				9761A3741657B1BC005112D8 /* gim_memory.cpp */,
+				9761A3751657B1BC005112D8 /* gim_memory.h */,
+				9761A3761657B1BC005112D8 /* gim_radixsort.h */,
+				9761A3771657B1BC005112D8 /* gim_tri_collision.cpp */,
+				9761A3781657B1BC005112D8 /* gim_tri_collision.h */,
+			);
+			path = Gimpact;
+			sourceTree = "<group>";
+		};
+		9761A3791657B1BC005112D8 /* NarrowPhaseCollision */ = {
+			isa = PBXGroup;
+			children = (
+				9761A37A1657B1BC005112D8 /* btContinuousConvexCollision.cpp */,
+				9761A37B1657B1BC005112D8 /* btContinuousConvexCollision.h */,
+				9761A37C1657B1BC005112D8 /* btConvexCast.cpp */,
+				9761A37D1657B1BC005112D8 /* btConvexCast.h */,
+				9761A37E1657B1BC005112D8 /* btConvexPenetrationDepthSolver.h */,
+				9761A37F1657B1BC005112D8 /* btDiscreteCollisionDetectorInterface.h */,
+				9761A3801657B1BC005112D8 /* btGjkConvexCast.cpp */,
+				9761A3811657B1BC005112D8 /* btGjkConvexCast.h */,
+				9761A3821657B1BC005112D8 /* btGjkEpa2.cpp */,
+				9761A3831657B1BC005112D8 /* btGjkEpa2.h */,
+				9761A3841657B1BC005112D8 /* btGjkEpaPenetrationDepthSolver.cpp */,
+				9761A3851657B1BC005112D8 /* btGjkEpaPenetrationDepthSolver.h */,
+				9761A3861657B1BC005112D8 /* btGjkPairDetector.cpp */,
+				9761A3871657B1BC005112D8 /* btGjkPairDetector.h */,
+				9761A3881657B1BC005112D8 /* btManifoldPoint.h */,
+				9761A3891657B1BC005112D8 /* btMinkowskiPenetrationDepthSolver.cpp */,
+				9761A38A1657B1BC005112D8 /* btMinkowskiPenetrationDepthSolver.h */,
+				9761A38B1657B1BC005112D8 /* btPersistentManifold.cpp */,
+				9761A38C1657B1BC005112D8 /* btPersistentManifold.h */,
+				9761A38D1657B1BC005112D8 /* btPointCollector.h */,
+				9761A38E1657B1BC005112D8 /* btPolyhedralContactClipping.cpp */,
+				9761A38F1657B1BC005112D8 /* btPolyhedralContactClipping.h */,
+				9761A3901657B1BC005112D8 /* btRaycastCallback.cpp */,
+				9761A3911657B1BC005112D8 /* btRaycastCallback.h */,
+				9761A3921657B1BC005112D8 /* btSimplexSolverInterface.h */,
+				9761A3931657B1BC005112D8 /* btSubSimplexConvexCast.cpp */,
+				9761A3941657B1BC005112D8 /* btSubSimplexConvexCast.h */,
+				9761A3951657B1BC005112D8 /* btVoronoiSimplexSolver.cpp */,
+				9761A3961657B1BC005112D8 /* btVoronoiSimplexSolver.h */,
+			);
+			path = NarrowPhaseCollision;
+			sourceTree = "<group>";
+		};
+		9761A3981657B1BC005112D8 /* BulletDynamics */ = {
+			isa = PBXGroup;
+			children = (
+				9761A3991657B1BC005112D8 /* Character */,
+				9761A39E1657B1BC005112D8 /* ConstraintSolver */,
+				9761A3BE1657B1BC005112D8 /* Dynamics */,
+				9761A3C91657B1BC005112D8 /* Vehicle */,
+			);
+			path = BulletDynamics;
+			sourceTree = "<group>";
+		};
+		9761A3991657B1BC005112D8 /* Character */ = {
+			isa = PBXGroup;
+			children = (
+				9761A39A1657B1BC005112D8 /* btCharacterControllerInterface.h */,
+				9761A39B1657B1BC005112D8 /* btKinematicCharacterController.cpp */,
+				9761A39C1657B1BC005112D8 /* btKinematicCharacterController.h */,
+			);
+			path = Character;
+			sourceTree = "<group>";
+		};
+		9761A39E1657B1BC005112D8 /* ConstraintSolver */ = {
+			isa = PBXGroup;
+			children = (
+				9761A39F1657B1BC005112D8 /* btConeTwistConstraint.cpp */,
+				9761A3A01657B1BC005112D8 /* btConeTwistConstraint.h */,
+				9761A3A11657B1BC005112D8 /* btConstraintSolver.h */,
+				9761A3A21657B1BC005112D8 /* btContactConstraint.cpp */,
+				9761A3A31657B1BC005112D8 /* btContactConstraint.h */,
+				9761A3A41657B1BC005112D8 /* btContactSolverInfo.h */,
+				9761A3A51657B1BC005112D8 /* btGearConstraint.cpp */,
+				9761A3A61657B1BC005112D8 /* btGearConstraint.h */,
+				9761A3A71657B1BC005112D8 /* btGeneric6DofConstraint.cpp */,
+				9761A3A81657B1BC005112D8 /* btGeneric6DofConstraint.h */,
+				9761A3A91657B1BC005112D8 /* btGeneric6DofSpringConstraint.cpp */,
+				9761A3AA1657B1BC005112D8 /* btGeneric6DofSpringConstraint.h */,
+				9761A3AB1657B1BC005112D8 /* btHinge2Constraint.cpp */,
+				9761A3AC1657B1BC005112D8 /* btHinge2Constraint.h */,
+				9761A3AD1657B1BC005112D8 /* btHingeConstraint.cpp */,
+				9761A3AE1657B1BC005112D8 /* btHingeConstraint.h */,
+				9761A3AF1657B1BC005112D8 /* btJacobianEntry.h */,
+				9761A3B01657B1BC005112D8 /* btPoint2PointConstraint.cpp */,
+				9761A3B11657B1BC005112D8 /* btPoint2PointConstraint.h */,
+				9761A3B21657B1BC005112D8 /* btSequentialImpulseConstraintSolver.cpp */,
+				9761A3B31657B1BC005112D8 /* btSequentialImpulseConstraintSolver.h */,
+				9761A3B41657B1BC005112D8 /* btSliderConstraint.cpp */,
+				9761A3B51657B1BC005112D8 /* btSliderConstraint.h */,
+				9761A3B61657B1BC005112D8 /* btSolve2LinearConstraint.cpp */,
+				9761A3B71657B1BC005112D8 /* btSolve2LinearConstraint.h */,
+				9761A3B81657B1BC005112D8 /* btSolverBody.h */,
+				9761A3B91657B1BC005112D8 /* btSolverConstraint.h */,
+				9761A3BA1657B1BC005112D8 /* btTypedConstraint.cpp */,
+				9761A3BB1657B1BC005112D8 /* btTypedConstraint.h */,
+				9761A3BC1657B1BC005112D8 /* btUniversalConstraint.cpp */,
+				9761A3BD1657B1BC005112D8 /* btUniversalConstraint.h */,
+			);
+			path = ConstraintSolver;
+			sourceTree = "<group>";
+		};
+		9761A3BE1657B1BC005112D8 /* Dynamics */ = {
+			isa = PBXGroup;
+			children = (
+				9761A3BF1657B1BC005112D8 /* btActionInterface.h */,
+				9761A3C01657B1BC005112D8 /* btDiscreteDynamicsWorld.cpp */,
+				9761A3C11657B1BC005112D8 /* btDiscreteDynamicsWorld.h */,
+				9761A3C21657B1BC005112D8 /* btDynamicsWorld.h */,
+				9761A3C31657B1BC005112D8 /* btRigidBody.cpp */,
+				9761A3C41657B1BC005112D8 /* btRigidBody.h */,
+				9761A3C51657B1BC005112D8 /* btSimpleDynamicsWorld.cpp */,
+				9761A3C61657B1BC005112D8 /* btSimpleDynamicsWorld.h */,
+				9761A3C71657B1BC005112D8 /* Bullet-C-API.cpp */,
+			);
+			path = Dynamics;
+			sourceTree = "<group>";
+		};
+		9761A3C91657B1BC005112D8 /* Vehicle */ = {
+			isa = PBXGroup;
+			children = (
+				9761A3CA1657B1BC005112D8 /* btRaycastVehicle.cpp */,
+				9761A3CB1657B1BC005112D8 /* btRaycastVehicle.h */,
+				9761A3CC1657B1BC005112D8 /* btVehicleRaycaster.h */,
+				9761A3CD1657B1BC005112D8 /* btWheelInfo.cpp */,
+				9761A3CE1657B1BC005112D8 /* btWheelInfo.h */,
+			);
+			path = Vehicle;
+			sourceTree = "<group>";
+		};
+		9761A3CF1657B1BC005112D8 /* BulletSoftBody */ = {
+			isa = PBXGroup;
+			children = (
+				9761A3D01657B1BC005112D8 /* btDefaultSoftBodySolver.cpp */,
+				9761A3D11657B1BC005112D8 /* btDefaultSoftBodySolver.h */,
+				9761A3D21657B1BC005112D8 /* btSoftBody.cpp */,
+				9761A3D31657B1BC005112D8 /* btSoftBody.h */,
+				9761A3D41657B1BC005112D8 /* btSoftBodyConcaveCollisionAlgorithm.cpp */,
+				9761A3D51657B1BC005112D8 /* btSoftBodyConcaveCollisionAlgorithm.h */,
+				9761A3D61657B1BC005112D8 /* btSoftBodyData.h */,
+				9761A3D71657B1BC005112D8 /* btSoftBodyHelpers.cpp */,
+				9761A3D81657B1BC005112D8 /* btSoftBodyHelpers.h */,
+				9761A3D91657B1BC005112D8 /* btSoftBodyInternals.h */,
+				9761A3DA1657B1BC005112D8 /* btSoftBodyRigidBodyCollisionConfiguration.cpp */,
+				9761A3DB1657B1BC005112D8 /* btSoftBodyRigidBodyCollisionConfiguration.h */,
+				9761A3DC1657B1BC005112D8 /* btSoftBodySolvers.h */,
+				9761A3DD1657B1BC005112D8 /* btSoftBodySolverVertexBuffer.h */,
+				9761A3DE1657B1BC005112D8 /* btSoftRigidCollisionAlgorithm.cpp */,
+				9761A3DF1657B1BC005112D8 /* btSoftRigidCollisionAlgorithm.h */,
+				9761A3E01657B1BC005112D8 /* btSoftRigidDynamicsWorld.cpp */,
+				9761A3E11657B1BC005112D8 /* btSoftRigidDynamicsWorld.h */,
+				9761A3E21657B1BC005112D8 /* btSoftSoftCollisionAlgorithm.cpp */,
+				9761A3E31657B1BC005112D8 /* btSoftSoftCollisionAlgorithm.h */,
+				9761A3E41657B1BC005112D8 /* btSparseSDF.h */,
+			);
+			path = BulletSoftBody;
+			sourceTree = "<group>";
+		};
+		9761A3E71657B1BC005112D8 /* LinearMath */ = {
+			isa = PBXGroup;
+			children = (
+				9761A3E81657B1BC005112D8 /* btAabbUtil2.h */,
+				9761A3E91657B1BC005112D8 /* btAlignedAllocator.cpp */,
+				9761A3EA1657B1BC005112D8 /* btAlignedAllocator.h */,
+				9761A3EB1657B1BC005112D8 /* btAlignedObjectArray.h */,
+				9761A3EC1657B1BC005112D8 /* btConvexHull.cpp */,
+				9761A3ED1657B1BC005112D8 /* btConvexHull.h */,
+				9761A3EE1657B1BC005112D8 /* btConvexHullComputer.cpp */,
+				9761A3EF1657B1BC005112D8 /* btConvexHullComputer.h */,
+				9761A3F01657B1BC005112D8 /* btDefaultMotionState.h */,
+				9761A3F11657B1BC005112D8 /* btGeometryUtil.cpp */,
+				9761A3F21657B1BC005112D8 /* btGeometryUtil.h */,
+				9761A3F31657B1BC005112D8 /* btGrahamScan2dConvexHull.h */,
+				9761A3F41657B1BC005112D8 /* btHashMap.h */,
+				9761A3F51657B1BC005112D8 /* btIDebugDraw.h */,
+				9761A3F61657B1BC005112D8 /* btList.h */,
+				9761A3F71657B1BC005112D8 /* btMatrix3x3.h */,
+				9761A3F81657B1BC005112D8 /* btMinMax.h */,
+				9761A3F91657B1BC005112D8 /* btMotionState.h */,
+				9761A3FA1657B1BC005112D8 /* btPolarDecomposition.cpp */,
+				9761A3FB1657B1BC005112D8 /* btPolarDecomposition.h */,
+				9761A3FC1657B1BC005112D8 /* btPoolAllocator.h */,
+				9761A3FD1657B1BC005112D8 /* btQuadWord.h */,
+				9761A3FE1657B1BC005112D8 /* btQuaternion.h */,
+				9761A3FF1657B1BC005112D8 /* btQuickprof.cpp */,
+				9761A4001657B1BC005112D8 /* btQuickprof.h */,
+				9761A4011657B1BC005112D8 /* btRandom.h */,
+				9761A4021657B1BC005112D8 /* btScalar.h */,
+				9761A4031657B1BC005112D8 /* btSerializer.cpp */,
+				9761A4041657B1BC005112D8 /* btSerializer.h */,
+				9761A4051657B1BC005112D8 /* btStackAlloc.h */,
+				9761A4061657B1BC005112D8 /* btTransform.h */,
+				9761A4071657B1BC005112D8 /* btTransformUtil.h */,
+				9761A4081657B1BC005112D8 /* btVector3.cpp */,
+				9761A4091657B1BC005112D8 /* btVector3.h */,
+			);
+			path = LinearMath;
+			sourceTree = "<group>";
+		};
 		9770C800153B03C400E3FE11 /* PowerVR */ = {
 			isa = PBXGroup;
 			children = (
@@ -780,6 +1657,13 @@
 				9770C803153B082200E3FE11 /* PVRTTexture.h */,
 			);
 			name = V2;
+			sourceTree = "<group>";
+		};
+		97AF0827165D6DD8000700D4 /* Physics Engine */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = "Physics Engine";
 			sourceTree = "<group>";
 		};
 		97AF943115E4D2A400B73D96 /* Custom Controllers */ = {
@@ -913,8 +1797,9 @@
 				97F6EBD5160A79EF009A031A /* Default-568h@2x.png */,
 				972393D714CC64C500F23407 /* Application Engine */,
 				97DFEA3214BA418C009E03BC /* Daisy Core */,
-				9770C800153B03C400E3FE11 /* PowerVR */,
 				97987F2514C227B200BCD73D /* Templates */,
+				9761A2B51657B1BC005112D8 /* Bullet */,
+				9770C800153B03C400E3FE11 /* PowerVR */,
 				97DFEA2B14BA418C009E03BC /* Frameworks */,
 				97DFEA2914BA418C009E03BC /* Products */,
 			);
@@ -950,6 +1835,7 @@
 				9758B1A9155FAA44000A174D /* Render States */,
 				97A3F7A514F2FBAD00F70626 /* Surfaces */,
 				97E7E54A14E7DDDE00A315F1 /* Helpers */,
+				97AF0827165D6DD8000700D4 /* Physics Engine */,
 				97857E0A154803FE00D98D0F /* Scene Management */,
 				973E45FA15D9486900E5C4FF /* Renderers */,
 				978A5042155EB262007E5F3A /* Geometry Types */,
@@ -1245,13 +2131,139 @@
 				97BDB4F5162B74940088B508 /* DS2DQuad.m in Sources */,
 				97DA67F8163DA764008B1574 /* UILayer.m in Sources */,
 				97DA67FC163DDCFA008B1574 /* DSQuadShader.m in Sources */,
-				97DA67FF163DDD11008B1574 /* Quad.fragment in Sources */,
-				97DA6800163DDD11008B1574 /* Quad.vertex in Sources */,
 				97CDCD94164552F6003ED402 /* DSQuadEffect.m in Sources */,
 				97095B0B164B1781000F26E4 /* DSFontMap.m in Sources */,
 				97095B0D164B17AA000F26E4 /* DSFontLoader.m in Sources */,
 				97095B10164B1B66000F26E4 /* DSFontChar.m in Sources */,
 				972E41B9164FB45C00BF1BA3 /* DS2DString.m in Sources */,
+				9761A40C1657B1BC005112D8 /* btAxisSweep3.cpp in Sources */,
+				9761A40D1657B1BC005112D8 /* btBroadphaseProxy.cpp in Sources */,
+				9761A40E1657B1BC005112D8 /* btCollisionAlgorithm.cpp in Sources */,
+				9761A40F1657B1BC005112D8 /* btDbvt.cpp in Sources */,
+				9761A4101657B1BC005112D8 /* btDbvtBroadphase.cpp in Sources */,
+				9761A4111657B1BC005112D8 /* btDispatcher.cpp in Sources */,
+				9761A4121657B1BC005112D8 /* btMultiSapBroadphase.cpp in Sources */,
+				9761A4131657B1BC005112D8 /* btOverlappingPairCache.cpp in Sources */,
+				9761A4141657B1BC005112D8 /* btQuantizedBvh.cpp in Sources */,
+				9761A4151657B1BC005112D8 /* btSimpleBroadphase.cpp in Sources */,
+				9761A4171657B1BC005112D8 /* btActivatingCollisionAlgorithm.cpp in Sources */,
+				9761A4181657B1BC005112D8 /* btBox2dBox2dCollisionAlgorithm.cpp in Sources */,
+				9761A4191657B1BC005112D8 /* btBoxBoxCollisionAlgorithm.cpp in Sources */,
+				9761A41A1657B1BC005112D8 /* btBoxBoxDetector.cpp in Sources */,
+				9761A41B1657B1BC005112D8 /* btCollisionDispatcher.cpp in Sources */,
+				9761A41C1657B1BC005112D8 /* btCollisionObject.cpp in Sources */,
+				9761A41D1657B1BC005112D8 /* btCollisionWorld.cpp in Sources */,
+				9761A41E1657B1BC005112D8 /* btCompoundCollisionAlgorithm.cpp in Sources */,
+				9761A41F1657B1BC005112D8 /* btConvex2dConvex2dAlgorithm.cpp in Sources */,
+				9761A4201657B1BC005112D8 /* btConvexConcaveCollisionAlgorithm.cpp in Sources */,
+				9761A4211657B1BC005112D8 /* btConvexConvexAlgorithm.cpp in Sources */,
+				9761A4221657B1BC005112D8 /* btConvexPlaneCollisionAlgorithm.cpp in Sources */,
+				9761A4231657B1BC005112D8 /* btDefaultCollisionConfiguration.cpp in Sources */,
+				9761A4241657B1BC005112D8 /* btEmptyCollisionAlgorithm.cpp in Sources */,
+				9761A4251657B1BC005112D8 /* btGhostObject.cpp in Sources */,
+				9761A4261657B1BC005112D8 /* btInternalEdgeUtility.cpp in Sources */,
+				9761A4271657B1BC005112D8 /* btManifoldResult.cpp in Sources */,
+				9761A4281657B1BC005112D8 /* btSimulationIslandManager.cpp in Sources */,
+				9761A4291657B1BC005112D8 /* btSphereBoxCollisionAlgorithm.cpp in Sources */,
+				9761A42A1657B1BC005112D8 /* btSphereSphereCollisionAlgorithm.cpp in Sources */,
+				9761A42B1657B1BC005112D8 /* btSphereTriangleCollisionAlgorithm.cpp in Sources */,
+				9761A42C1657B1BC005112D8 /* btUnionFind.cpp in Sources */,
+				9761A42D1657B1BC005112D8 /* SphereTriangleDetector.cpp in Sources */,
+				9761A42E1657B1BD005112D8 /* btBox2dShape.cpp in Sources */,
+				9761A42F1657B1BD005112D8 /* btBoxShape.cpp in Sources */,
+				9761A4301657B1BD005112D8 /* btBvhTriangleMeshShape.cpp in Sources */,
+				9761A4311657B1BD005112D8 /* btCapsuleShape.cpp in Sources */,
+				9761A4321657B1BD005112D8 /* btCollisionShape.cpp in Sources */,
+				9761A4331657B1BD005112D8 /* btCompoundShape.cpp in Sources */,
+				9761A4341657B1BD005112D8 /* btConcaveShape.cpp in Sources */,
+				9761A4351657B1BD005112D8 /* btConeShape.cpp in Sources */,
+				9761A4361657B1BD005112D8 /* btConvex2dShape.cpp in Sources */,
+				9761A4371657B1BD005112D8 /* btConvexHullShape.cpp in Sources */,
+				9761A4381657B1BD005112D8 /* btConvexInternalShape.cpp in Sources */,
+				9761A4391657B1BD005112D8 /* btConvexPointCloudShape.cpp in Sources */,
+				9761A43A1657B1BD005112D8 /* btConvexPolyhedron.cpp in Sources */,
+				9761A43B1657B1BD005112D8 /* btConvexShape.cpp in Sources */,
+				9761A43C1657B1BD005112D8 /* btConvexTriangleMeshShape.cpp in Sources */,
+				9761A43D1657B1BD005112D8 /* btCylinderShape.cpp in Sources */,
+				9761A43E1657B1BD005112D8 /* btEmptyShape.cpp in Sources */,
+				9761A43F1657B1BD005112D8 /* btHeightfieldTerrainShape.cpp in Sources */,
+				9761A4401657B1BD005112D8 /* btMinkowskiSumShape.cpp in Sources */,
+				9761A4411657B1BD005112D8 /* btMultimaterialTriangleMeshShape.cpp in Sources */,
+				9761A4421657B1BD005112D8 /* btMultiSphereShape.cpp in Sources */,
+				9761A4431657B1BD005112D8 /* btOptimizedBvh.cpp in Sources */,
+				9761A4441657B1BD005112D8 /* btPolyhedralConvexShape.cpp in Sources */,
+				9761A4451657B1BD005112D8 /* btScaledBvhTriangleMeshShape.cpp in Sources */,
+				9761A4461657B1BD005112D8 /* btShapeHull.cpp in Sources */,
+				9761A4471657B1BD005112D8 /* btSphereShape.cpp in Sources */,
+				9761A4481657B1BD005112D8 /* btStaticPlaneShape.cpp in Sources */,
+				9761A4491657B1BD005112D8 /* btStridingMeshInterface.cpp in Sources */,
+				9761A44A1657B1BD005112D8 /* btTetrahedronShape.cpp in Sources */,
+				9761A44B1657B1BD005112D8 /* btTriangleBuffer.cpp in Sources */,
+				9761A44C1657B1BD005112D8 /* btTriangleCallback.cpp in Sources */,
+				9761A44D1657B1BD005112D8 /* btTriangleIndexVertexArray.cpp in Sources */,
+				9761A44E1657B1BD005112D8 /* btTriangleIndexVertexMaterialArray.cpp in Sources */,
+				9761A44F1657B1BD005112D8 /* btTriangleMesh.cpp in Sources */,
+				9761A4501657B1BD005112D8 /* btTriangleMeshShape.cpp in Sources */,
+				9761A4511657B1BD005112D8 /* btUniformScalingShape.cpp in Sources */,
+				9761A4531657B1BD005112D8 /* btContactProcessing.cpp in Sources */,
+				9761A4541657B1BD005112D8 /* btGenericPoolAllocator.cpp in Sources */,
+				9761A4551657B1BD005112D8 /* btGImpactBvh.cpp in Sources */,
+				9761A4561657B1BD005112D8 /* btGImpactCollisionAlgorithm.cpp in Sources */,
+				9761A4571657B1BD005112D8 /* btGImpactQuantizedBvh.cpp in Sources */,
+				9761A4581657B1BD005112D8 /* btGImpactShape.cpp in Sources */,
+				9761A4591657B1BD005112D8 /* btTriangleShapeEx.cpp in Sources */,
+				9761A45A1657B1BD005112D8 /* gim_box_set.cpp in Sources */,
+				9761A45B1657B1BD005112D8 /* gim_contact.cpp in Sources */,
+				9761A45C1657B1BD005112D8 /* gim_memory.cpp in Sources */,
+				9761A45D1657B1BD005112D8 /* gim_tri_collision.cpp in Sources */,
+				9761A45E1657B1BD005112D8 /* btContinuousConvexCollision.cpp in Sources */,
+				9761A45F1657B1BD005112D8 /* btConvexCast.cpp in Sources */,
+				9761A4601657B1BD005112D8 /* btGjkConvexCast.cpp in Sources */,
+				9761A4611657B1BD005112D8 /* btGjkEpa2.cpp in Sources */,
+				9761A4621657B1BD005112D8 /* btGjkEpaPenetrationDepthSolver.cpp in Sources */,
+				9761A4631657B1BD005112D8 /* btGjkPairDetector.cpp in Sources */,
+				9761A4641657B1BD005112D8 /* btMinkowskiPenetrationDepthSolver.cpp in Sources */,
+				9761A4651657B1BD005112D8 /* btPersistentManifold.cpp in Sources */,
+				9761A4661657B1BD005112D8 /* btPolyhedralContactClipping.cpp in Sources */,
+				9761A4671657B1BD005112D8 /* btRaycastCallback.cpp in Sources */,
+				9761A4681657B1BD005112D8 /* btSubSimplexConvexCast.cpp in Sources */,
+				9761A4691657B1BD005112D8 /* btVoronoiSimplexSolver.cpp in Sources */,
+				9761A46B1657B1BD005112D8 /* btKinematicCharacterController.cpp in Sources */,
+				9761A46D1657B1BD005112D8 /* btConeTwistConstraint.cpp in Sources */,
+				9761A46E1657B1BD005112D8 /* btContactConstraint.cpp in Sources */,
+				9761A46F1657B1BD005112D8 /* btGearConstraint.cpp in Sources */,
+				9761A4701657B1BD005112D8 /* btGeneric6DofConstraint.cpp in Sources */,
+				9761A4711657B1BD005112D8 /* btGeneric6DofSpringConstraint.cpp in Sources */,
+				9761A4721657B1BD005112D8 /* btHinge2Constraint.cpp in Sources */,
+				9761A4731657B1BD005112D8 /* btHingeConstraint.cpp in Sources */,
+				9761A4741657B1BD005112D8 /* btPoint2PointConstraint.cpp in Sources */,
+				9761A4751657B1BD005112D8 /* btSequentialImpulseConstraintSolver.cpp in Sources */,
+				9761A4761657B1BD005112D8 /* btSliderConstraint.cpp in Sources */,
+				9761A4771657B1BD005112D8 /* btSolve2LinearConstraint.cpp in Sources */,
+				9761A4781657B1BD005112D8 /* btTypedConstraint.cpp in Sources */,
+				9761A4791657B1BD005112D8 /* btUniversalConstraint.cpp in Sources */,
+				9761A47A1657B1BD005112D8 /* btDiscreteDynamicsWorld.cpp in Sources */,
+				9761A47B1657B1BD005112D8 /* btRigidBody.cpp in Sources */,
+				9761A47C1657B1BD005112D8 /* btSimpleDynamicsWorld.cpp in Sources */,
+				9761A47D1657B1BD005112D8 /* Bullet-C-API.cpp in Sources */,
+				9761A47F1657B1BD005112D8 /* btRaycastVehicle.cpp in Sources */,
+				9761A4801657B1BD005112D8 /* btWheelInfo.cpp in Sources */,
+				9761A4811657B1BD005112D8 /* btDefaultSoftBodySolver.cpp in Sources */,
+				9761A4821657B1BD005112D8 /* btSoftBody.cpp in Sources */,
+				9761A4831657B1BD005112D8 /* btSoftBodyConcaveCollisionAlgorithm.cpp in Sources */,
+				9761A4841657B1BD005112D8 /* btSoftBodyHelpers.cpp in Sources */,
+				9761A4851657B1BD005112D8 /* btSoftBodyRigidBodyCollisionConfiguration.cpp in Sources */,
+				9761A4861657B1BD005112D8 /* btSoftRigidCollisionAlgorithm.cpp in Sources */,
+				9761A4871657B1BD005112D8 /* btSoftRigidDynamicsWorld.cpp in Sources */,
+				9761A4881657B1BD005112D8 /* btSoftSoftCollisionAlgorithm.cpp in Sources */,
+				9761A48B1657B1BD005112D8 /* btAlignedAllocator.cpp in Sources */,
+				9761A48C1657B1BD005112D8 /* btConvexHull.cpp in Sources */,
+				9761A48D1657B1BD005112D8 /* btConvexHullComputer.cpp in Sources */,
+				9761A48E1657B1BD005112D8 /* btGeometryUtil.cpp in Sources */,
+				9761A48F1657B1BD005112D8 /* btPolarDecomposition.cpp in Sources */,
+				9761A4901657B1BD005112D8 /* btQuickprof.cpp in Sources */,
+				9761A4911657B1BD005112D8 /* btSerializer.cpp in Sources */,
+				9761A4921657B1BD005112D8 /* btVector3.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1263,6 +2275,8 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "compiler-default";
+				CLANG_CXX_LIBRARY = "compiler-default";
 				CODE_SIGN_IDENTITY = "iPhone Developer: Luca Paolo Sotgiu (6L3K2NW6N7)";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Luca Paolo Sotgiu (6L3K2NW6N7)";
 				COPY_PHASE_STRIP = NO;
@@ -1274,12 +2288,18 @@
 					"DEBUG=1",
 					"$(inherited)",
 				);
+				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = "";
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				GCC_VERSION = "";
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = "../**";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				OTHER_CFLAGS = (
+					"-ffast",
+					"-math",
+				);
 				PROVISIONING_PROFILE = "6CB8D2E3-0785-4960-99BC-18D9F5B5EE68";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "6CB8D2E3-0785-4960-99BC-18D9F5B5EE68";
 				SDKROOT = iphoneos;
@@ -1292,6 +2312,8 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "compiler-default";
+				CLANG_CXX_LIBRARY = "compiler-default";
 				CODE_SIGN_IDENTITY = "iPhone Developer: Luca Paolo Sotgiu (6L3K2NW6N7)";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: Luca Paolo Sotgiu (6L3K2NW6N7)";
 				COPY_PHASE_STRIP = YES;
@@ -1301,8 +2323,13 @@
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = "../**";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
-				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
+				OTHER_CFLAGS = (
+					"-DNS_BLOCK_ASSERTIONS=1",
+					"-ffast",
+					"-math",
+				);
 				PROVISIONING_PROFILE = "6CB8D2E3-0785-4960-99BC-18D9F5B5EE68";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "6CB8D2E3-0785-4960-99BC-18D9F5B5EE68";
 				SDKROOT = iphoneos;

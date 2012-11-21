@@ -83,10 +83,8 @@
 
 - (void) setPositionCoordX:(GLuint)x CoordY:(GLuint)y
 {
-    DSGlobalSettings *settings = [DSGlobalSettings getInstance];
-    
-    GLint xDelta = 0; // - settings.ScreenWidth;
-    GLint yDelta = 0; // - settings.ScreenHeight;
+    GLint xDelta = 0;
+    GLint yDelta = 0;
     
     [self.LocalTransform setTranslate:GLKVector3Make(((GLfloat)xDelta)/2 + x, ((GLfloat)yDelta)/2 + y, 0)];
 }

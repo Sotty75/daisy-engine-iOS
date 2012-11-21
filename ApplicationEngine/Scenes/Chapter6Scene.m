@@ -65,7 +65,7 @@
     
     //...create the bump map effect
     DSEffect *sourceEffect = m_earthMesh.Effect;
-    GLfloat *uvPointer = [[sourceEffect.TexturesUVs objectAtIndex:0] pointerValue];
+    GLfloat *uvPointer = (GLfloat*)[[sourceEffect.TexturesUVs objectAtIndex:0] pointerValue];
     GLint uvArraySize = [[sourceEffect.TexturesUVsArraySize objectAtIndex:0] intValue];
     DSBumpMapEffect *diceBumpMap = [[DSBumpMapEffect alloc] initWithPrimaryImage:@"earthTextureNASA" withUVs:uvPointer withNormalMap:@"earthTextureNASA_NRM" withNormalUVs:uvPointer withArraySize:uvArraySize usingFormat:DS_FORMAT_PVR];
     [m_earthMesh setEffect:diceBumpMap];
@@ -85,7 +85,7 @@
     
     //...create the bump map effect
     DSEffect *moonTextureEffect = m_moonMesh.Effect;
-    GLfloat *uvPointer1 = [[moonTextureEffect.TexturesUVs objectAtIndex:0] pointerValue];
+    GLfloat *uvPointer1 = (GLfloat*)[[moonTextureEffect.TexturesUVs objectAtIndex:0] pointerValue];
     GLint uvArraySize1 = [[moonTextureEffect.TexturesUVsArraySize objectAtIndex:0] intValue];
 
     
