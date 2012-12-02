@@ -7,6 +7,7 @@
 //
 
 #import "Chapter6Scene.h"
+#import "DSBulletWrappers.h"
 
 @implementation Chapter6Scene 
 
@@ -139,6 +140,137 @@
     [m_moonMesh release];
     [m_earthMesh release];
     [m_light release];
+    
+    /*
+    NSLog(@"Bullet Engine C++ classes");
+    btBroadphaseInterface* broadphase = new btDbvtBroadphase();
+    
+    btDefaultCollisionConfiguration* collisionConfiguration = new btDefaultCollisionConfiguration();
+    btCollisionDispatcher* dispatcher = new btCollisionDispatcher(collisionConfiguration);
+    btSequentialImpulseConstraintSolver* solver = new btSequentialImpulseConstraintSolver;
+    btDiscreteDynamicsWorld* dynamicsWorld = new btDiscreteDynamicsWorld(dispatcher,broadphase,solver,collisionConfiguration);
+
+    dynamicsWorld->setGravity(btVector3(0,-10,0));
+    
+    btCollisionShape* groundShape = new btStaticPlaneShape(btVector3(0,1,0),1);
+    btCollisionShape* fallShape = new btSphereShape(1);
+    btDefaultMotionState* groundMotionState = new btDefaultMotionState(btTransform(btQuaternion(0,0,0,1),btVector3(0,-1,0)));
+    btRigidBody::btRigidBodyConstructionInfo
+    groundRigidBodyCI(0,groundMotionState,groundShape,btVector3(0,0,0));
+    btRigidBody* groundRigidBody = new btRigidBody(groundRigidBodyCI);
+    dynamicsWorld->addRigidBody(groundRigidBody);
+    
+    
+    btDefaultMotionState* fallMotionState =
+    new btDefaultMotionState(btTransform(btQuaternion(0,0,0,1),btVector3(0,50,0)));
+    btScalar mass = 1;
+    btVector3 fallInertia(0,0,0);
+    fallShape->calculateLocalInertia(mass,fallInertia);
+    btRigidBody::btRigidBodyConstructionInfo fallRigidBodyCI(mass,fallMotionState,fallShape,fallInertia);
+    btRigidBody* fallRigidBody = new btRigidBody(fallRigidBodyCI);
+    dynamicsWorld->addRigidBody(fallRigidBody);
+    
+    
+    for (int i=0 ; i<300 ; i++)
+    {
+        dynamicsWorld->stepSimulation(1/60.f,10);
+
+        btTransform trans;
+        fallRigidBody->getMotionState()->getWorldTransform(trans);
+        
+        NSLog(@"Sphere height: %f", trans.getOrigin().getY());
+    }
+    
+    dynamicsWorld->removeRigidBody(fallRigidBody);
+    delete fallRigidBody->getMotionState();
+    delete fallRigidBody;
+    
+    dynamicsWorld->removeRigidBody(groundRigidBody);
+    delete groundRigidBody->getMotionState();
+    delete groundRigidBody;
+    
+    delete fallShape;
+    delete groundShape;
+    delete dynamicsWorld;
+    delete solver;
+    delete collisionConfiguration;
+    delete dispatcher;
+    delete broadphase;
+    */
+    
+    NSLog(@"Wrapped Bullet engine logic");
+    BtBroadphaseInterface* objBroadphase = [[BtBroadphaseInterface alloc] init];
+    BtDefaultCollisionConfiguration* objCollisionConfiguration = [[BtDefaultCollisionConfiguration alloc] init];
+    BtCollisionDispatcher *objDispatcher = [[BtCollisionDispatcher alloc] initWithCollisionConfiguration:objCollisionConfiguration];
+    BtSequentialImpulseConstraintSolver *objSolver = [[BtSequentialImpulseConstraintSolver alloc] init];
+    BtDiscreteDynamicsWorld *objWorld = [[BtDiscreteDynamicsWorld alloc] initWithDispatcher:objDispatcher
+                                                                             withBroadphase:objBroadphase
+                                                                                  withSover:objSolver
+                                                                 withCollisionConfiguration:objCollisionConfiguration];
+
+    [objWorld setGravity:GLKVector3Make(0, -10, 0)];
+    
+    BtCollisionShape *objGroundShape = [[BtCollisionShape alloc] initStaticPlaneShapeWithNormal:GLKVector3Make(0, 1, 0) andPlaneConstant:1];
+    BtCollisionShape *objBallShape = [[BtCollisionShape alloc] initSphereShapeWithRadius:1];
+
+    BtDefaultMotionState *objGroundMotionState = [[BtDefaultMotionState alloc] initWithQuaternion:GLKQuaternionMake(0, 0, 0, 1)
+                                                                                   andTranslation:GLKVector3Make(0, -1, 0)];
+    BtRigidBodyConstructionInfo *objGroundCI = [[BtRigidBodyConstructionInfo alloc] initWithMass:0
+                                                                                 withMotionState:objGroundMotionState
+                                                                                       withShape:objGroundShape
+                                                                                     withInertia:GLKVector3Make(0, 0, 0)];
+    
+    BtRigidBody* objGroundRigidBody = [[BtRigidBody alloc] initWothRigidBodyCI:objGroundCI];
+    [objWorld addRigidBody:objGroundRigidBody];
+    
+
+    
+    BtDefaultMotionState *objBallMotionState = [[BtDefaultMotionState alloc] initWithQuaternion:GLKQuaternionMake(0, 0, 0, 1)
+                                                                                   andTranslation:GLKVector3Make(0, 50, 0)];
+
+    
+    GLfloat ballMass = 1;
+    GLKVector3 ballInertia = GLKVector3Make(0,0,0);
+    [objBallShape calculateLocalInertiaFromMass:ballMass andInertia:ballInertia];
+    BtRigidBodyConstructionInfo *objBallCI = [[BtRigidBodyConstructionInfo alloc] initWithMass:ballMass
+                                                                                 withMotionState:objBallMotionState
+                                                                                       withShape:objBallShape
+                                                                                     withInertia:ballInertia];
+    
+    BtRigidBody *objBallRigidBody = [[BtRigidBody alloc] initWothRigidBodyCI:objBallCI];
+    [objWorld addRigidBody:objBallRigidBody];
+    
+    
+    for (int i=0 ; i<300 ; i++)
+    {
+        [objWorld stepSimulationWithPace:(1/60.f) maxSubStep:10];
+        
+        DSTransformation *trans;
+        trans = [objBallRigidBody getWorldTransform];
+        
+        NSLog(@"Sphere height: %f", [trans getTranslateTransform].y);
+    }
+    
+    [objWorld removeRigidBody:objBallRigidBody];
+    [objBallRigidBody release];
+    
+    [objWorld removeRigidBody:objGroundRigidBody];
+    [objGroundRigidBody release];
+
+    [objGroundCI release];
+    [objBallCI release];
+    
+    [objGroundMotionState release];
+    [objBallMotionState release];
+    
+    [objBallShape release];
+    [objGroundShape release];
+
+    [objWorld release];
+    [objSolver release];
+    [objDispatcher release];
+    [objCollisionConfiguration release];
+    [objBroadphase release];
 
 }
 
