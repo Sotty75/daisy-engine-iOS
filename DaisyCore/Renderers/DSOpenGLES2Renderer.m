@@ -30,7 +30,7 @@
         glGetIntegerv(GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &m_maxTextures);
         
         m_matrixStack = [[DSStack alloc] init];
-        m_currentTransform = [[DSTransformation alloc] initWithIdentityMatrix];
+        m_currentTransform = [[DSTransform alloc] initWithIdentityMatrix];
     }
     
     return self;

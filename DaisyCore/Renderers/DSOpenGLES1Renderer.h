@@ -9,7 +9,7 @@
 #import <GLKit/GLKit.h>
 #import "DSRenderer.h"
 #import "DSShaderManager.h"
-#import "DSTransformation.h"
+#import "DSTransform.h"
 
 @interface DSOpenGLES1Renderer : DSRenderer
 {
@@ -23,7 +23,7 @@
     GLuint m_stencilRenderBuffer;
     
     
-    DSTransformation *m_currentTransform;
+    DSTransform *m_currentTransform;
 }
 
 @end

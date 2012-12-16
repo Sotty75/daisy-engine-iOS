@@ -10,7 +10,7 @@
 #import "DSRenderer.h"
 #import "DSShaderManager.h"
 #import "DSStack.h"
-#import "DSTransformation.h"
+#import "DSTransform.h"
 
 @interface DSOpenGLES2Renderer : DSRenderer
 {
@@ -24,7 +24,7 @@
     
     DSShaderManager *m_shaderManager;
     DSStack *m_matrixStack;
-    DSTransformation *m_currentTransform;
+    DSTransform *m_currentTransform;
 }
 
 - (void) calculateNormalizationCubeMap;

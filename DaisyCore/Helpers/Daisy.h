@@ -14,7 +14,7 @@
 #import "DSNode.h"
 #import "DSGeometry.h"
 #import "DSPlane.h"
-#import "DSTransformation.h"
+#import "DSTransform.h"
 #import "DSBoundingVolume.h"
 #import "DSSphereBoundingVolume.h"
 #import "DSBoxBoundingVolume.h"

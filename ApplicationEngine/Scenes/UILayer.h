@@ -39,11 +39,15 @@
     //...new scene;
     DSNode *m_root;
     DS2DQuad *m_quadTest;
-    DSLight *m_light;
+    DSLight *m_light;    
+    
+    DS2DString *m_workInProgessLabel;
+    DS2DString *m_titleLabel;
+    DS2DQuad *m_daisyLogo;
+    
+    // Fonts
     DSFontMap *m_casualFont;
-    DS2DString *m_testString_one;
-    DS2DString *m_testString_two;
-    DS2DString *m_testString_three;
+    DSFontMap *m_verdanaFont;
 }
 
 - (void) buildScene;

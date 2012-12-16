@@ -15,7 +15,7 @@
 - (void*) getWrappedObject;
 
 - (id) initStaticPlaneShapeWithNormal:(GLKVector3)normal andPlaneConstant:(GLfloat)constant;
-- (id)initSphereShapeWithRadius:(GLfloat)radius;
+- (id) initSphereShapeWithRadius:(GLfloat)radius;
 
 - (void) calculateLocalInertiaFromMass:(GLfloat)mass andInertia:(GLKVector3)inertia;
 

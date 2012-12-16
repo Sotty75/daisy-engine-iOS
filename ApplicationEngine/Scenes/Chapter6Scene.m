@@ -52,7 +52,7 @@
     m_light.Intensity = 0.5;
     
     //...init dice and set dice properties
-    m_earthMesh = [[DSTriMesh alloc] initWithObjFile:@"earth_nasa" applyTexture:YES];
+    m_earthMesh = [[DSTriMesh alloc] initWithObjFile:@"TennisBall" applyTexture:YES];
     m_earthMesh.IsCachingStatic = YES;
     //....create the dice material state
     DSMaterialState *earthMaterial = [[DSMaterialState alloc] init];
@@ -220,7 +220,7 @@
                                                                                        withShape:objGroundShape
                                                                                      withInertia:GLKVector3Make(0, 0, 0)];
     
-    BtRigidBody* objGroundRigidBody = [[BtRigidBody alloc] initWothRigidBodyCI:objGroundCI];
+    BtRigidBody* objGroundRigidBody = [[BtRigidBody alloc] initWithRigidBodyCI:objGroundCI];
     [objWorld addRigidBody:objGroundRigidBody];
     
 
@@ -237,7 +237,7 @@
                                                                                        withShape:objBallShape
                                                                                      withInertia:ballInertia];
     
-    BtRigidBody *objBallRigidBody = [[BtRigidBody alloc] initWothRigidBodyCI:objBallCI];
+    BtRigidBody *objBallRigidBody = [[BtRigidBody alloc] initWithRigidBodyCI:objBallCI];
     [objWorld addRigidBody:objBallRigidBody];
     
     
@@ -245,7 +245,7 @@
     {
         [objWorld stepSimulationWithPace:(1/60.f) maxSubStep:10];
         
-        DSTransformation *trans;
+        DSTransform *trans;
         trans = [objBallRigidBody getWorldTransform];
         
         NSLog(@"Sphere height: %f", [trans getTranslateTransform].y);

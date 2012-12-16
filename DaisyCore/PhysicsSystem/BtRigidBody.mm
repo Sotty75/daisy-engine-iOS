@@ -26,7 +26,7 @@
     return m_wrapped;
 }
 
-- (id) initWothRigidBodyCI:(BtRigidBodyConstructionInfo*)ci
+- (id) initWithRigidBodyCI:(BtRigidBodyConstructionInfo*)ci
 {
     if (self = [super init])
     {
@@ -42,7 +42,7 @@
     [super dealloc];
 }
 
-- (DSTransformation*) getWorldTransform
+- (DSTransform*) getWorldTransform
 {
     btTransform trans;
     btMotionState*	motionState = m_wrapped->getMotionState();
@@ -59,7 +59,7 @@
         btVector3 origin = trans.getOrigin();
         GLKVector3 glTranslation = GLKVector3Make(origin.x(), origin.y(), origin.z());
         
-        m_worldTransform = [[DSTransformation alloc] initWithRotation:glRotation withTranslation:glTranslation withScale:GLKVector3Make(1,1,1) isUniform:YES];
+        m_worldTransform = [[DSTransform alloc] initWithRotation:glRotation withTranslation:glTranslation withScale:GLKVector3Make(1,1,1) isUniform:YES];
     }
     
     return m_worldTransform;

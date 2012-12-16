@@ -52,12 +52,12 @@
     return self;
 }
 
-- (id) initWithTrasnsformation:(DSTransformation*)transformation
+- (id) initWithTrasnsform:(DSTransform*)transform
 {
     if (self = [super init])
     {
-        GLKMatrix3 rotation = transformation.Rotate;
-        GLKVector3 translation = transformation.Translate;
+        GLKMatrix3 rotation = transform.Rotate;
+        GLKVector3 translation = transform.Translate;
         
         btMatrix3x3 r = btMatrix3x3(rotation.m00, rotation.m10, rotation.m20, rotation.m01, rotation.m11, rotation.m21, rotation.m02, rotation.m12, rotation.m22);
         btVector3 t = btVector3(translation.x, translation.y, translation.z);
@@ -72,5 +72,25 @@
 {
     delete m_wrapped;
     [super dealloc];
+}
+
+- (DSTransform *) getDaisyTransform
+{
+
+    btTransform btTransform;
+    btScalar *btMatrix = NULL;
+    m_wrapped->getWorldTransform(btTransform);
+    btTransform.getOpenGLMatrix(btMatrix);
+    
+    GLKVector3 glScale = GLKVector3Make(1, 1, 1);
+    GLKVector3 glTranslation = GLKVector3Make(btMatrix[12], btMatrix[13], btMatrix[14]);
+    GLKMatrix3 glRotation = GLKMatrix3Make(btMatrix[0], btMatrix[1], btMatrix[2],
+                                           btMatrix[4], btMatrix[5], btMatrix[6],
+                                           btMatrix[8], btMatrix[9], btMatrix[10]);
+
+    return [[[DSTransform alloc] initWithRotation:glRotation
+                                         withTranslation:glTranslation
+                                               withScale:glScale
+                                               isUniform:YES] autorelease];    
 }
 @end

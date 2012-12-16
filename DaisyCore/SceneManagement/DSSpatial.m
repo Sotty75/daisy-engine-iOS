@@ -413,8 +413,8 @@
         m_parent = NULL;
         m_effect = NULL;
         
-        m_localTransform = [[DSTransformation alloc] initWithIdentityMatrix];
-        m_worldTransform = [[DSTransformation alloc] initWithIdentityMatrix];
+        m_localTransform = [[DSTransform alloc] initWithIdentityMatrix];
+        m_worldTransform = [[DSTransform alloc] initWithIdentityMatrix];
         m_WorldBound = [[DSSphereBoundingVolume alloc] init];
 
         m_globalStatesList = [[NSMutableArray alloc] initWithCapacity:0];

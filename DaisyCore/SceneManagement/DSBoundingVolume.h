@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "GLKit/GLKit.h"
-#import "DSTransformation.h"
+#import "DSTransform.h"
 #import "DSPlane.h"
 #import "DSTypes.h"
 #import "DSObject.h"
@@ -33,7 +33,7 @@
 
 //...instance methods
 - (void) computeFromGeometry:(DSGeometry*)geometry;
-- (void) transformBy:(DSTransformation*)transform toVolume:(DSBoundingVolume**)result;
+- (void) transformBy:(DSTransform*)transform toVolume:(DSBoundingVolume**)result;
 - (int) wichSideOfPlane:(DSPlane*)input;
 - (BOOL) testIntersectionWithRayHavingOrigin:(GLKVector3)origin andDirection:(GLKVector3)direction;
 - (BOOL) testIntersectionWithVolume:(DSBoundingVolume*)input;

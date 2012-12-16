@@ -17,6 +17,7 @@
 #import "Chapter6Scene.h"
 #import "UILayer.h"
 #import "LightMaps.h"
+#import "TennisTestScene.h"
 
 @interface DSApplicationEngine : NSObject
 {

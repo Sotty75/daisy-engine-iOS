@@ -12,16 +12,18 @@
 
 @synthesize String = m_string;
 @synthesize FontMap = m_fontMap;
+@synthesize Alignment = m_alignment;
 
 #pragma mark -
 #pragma mark Initialization
 
-- (id) initWithString:(NSString*)string usingFontMap:(DSFontMap*)map
+- (id) initWithString:(NSString*)string usingFontMap:(DSFontMap*)map withAlignement:(DS_STRING_ALIGNMENT)alignment
 {
     if (self = [super init])
     {
         m_fontMap = map;
-
+        m_alignment = alignment;
+        
         [self setString:string];
     }
     
@@ -36,11 +38,12 @@
     if ([m_children count] > 0)
         [m_children release];
 
-    m_children = [[NSMutableArray alloc] initWithCapacity:[String length]];
-    
+    m_string = String;
+    m_children = [[NSMutableArray alloc] initWithCapacity:[m_string length]];
+
     
     // Make sure the string is in ASCII format
-    NSData *asciiData = [String dataUsingEncoding:NSASCIIStringEncoding allowLossyConversion:YES];
+    NSData *asciiData = [m_string dataUsingEncoding:NSASCIIStringEncoding allowLossyConversion:YES];
     NSString *asciiString = [[NSString alloc] initWithData:asciiData encoding:NSASCIIStringEncoding];
     
     // for each char in the string, we need to allocate a DS2DQuad geometry
@@ -55,10 +58,10 @@
         NSString *charKey = [NSString stringWithFormat:@"%d", currentChar];
         DSFontChar *currentFontChar = [m_fontMap.CharsArray objectForKey:charKey];
         CGPoint origin = CGPointMake(currentFontChar.XPos, currentFontChar.YPos);
-        GLfloat width = currentFontChar.Width;
-        GLfloat height = currentFontChar.Height;
-        GLfloat xOffset = currentFontChar.XOffset;
-        GLfloat yOffset = currentFontChar.YOffset;
+        GLfloat width = currentFontChar.Width * m_charScale;
+        GLfloat height = currentFontChar.Height * m_charScale;
+        GLfloat xOffset = currentFontChar.XOffset * m_charScale;
+        GLfloat yOffset = currentFontChar.YOffset * m_charScale;
         
         GLfloat pixelWidth = m_fontMap.Texture.Width * width;
         GLfloat pixelHeight = m_fontMap.Texture.Height * height;
@@ -74,8 +77,9 @@
         [currentCharQuad release];
         
         currentCharOffset += currentFontChar.XAdvance;
+        m_stringLenght = currentCharOffset;
     }
-    
+
     [asciiString release];
     
     return;
@@ -83,15 +87,40 @@
 
 - (void) setPositionCoordX:(GLuint)x CoordY:(GLuint)y
 {
-    GLint xDelta = 0;
-    GLint yDelta = 0;
+    m_xPos = x;
+    m_yPos = y;
     
-    [self.LocalTransform setTranslate:GLKVector3Make(((GLfloat)xDelta)/2 + x, ((GLfloat)yDelta)/2 + y, 0)];
+    switch (m_alignment)
+    {
+        case DS_STRING_LEFT_ALIGNED:
+            [self.LocalTransform setTranslate:GLKVector3Make(x, y, 0)];
+            break;
+        case DS_STRING_RIGHT_ALIGNED:
+            [self.LocalTransform setTranslate:GLKVector3Make(x - m_stringLenght * m_charScale, y, 0)];
+            break;
+        case DS_STRING_CENTER_ALIGNED:
+            [self.LocalTransform setTranslate:GLKVector3Make(x - m_stringLenght * m_charScale / 2, y, 0)];
+            break;
+        default:
+            break;
+    }
+
+    return;
 }
 
 - (void) setScale:(GLfloat)scale
 {
-    [self.LocalTransform setScale:GLKVector3Make(scale, scale, scale)];
+    m_charScale = scale;
+    [self setString:m_string];
+    
+    for (DS2DQuad *currentQuad in m_children)
+    {
+        [currentQuad setScale:scale];
+    }
+    
+    [self setPositionCoordX:m_xPos CoordY:m_yPos];
+    
+    return;
 }
 
 - (void) setRotationByAngle:(GLfloat)degrees

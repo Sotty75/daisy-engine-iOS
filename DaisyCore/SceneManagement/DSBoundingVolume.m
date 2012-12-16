@@ -28,7 +28,7 @@
     return;
 }
 
-- (void) transformBy:(DSTransformation*)transform toVolume:(DSBoundingVolume**)result
+- (void) transformBy:(DSTransform*)transform toVolume:(DSBoundingVolume**)result
 {
     return;
 }

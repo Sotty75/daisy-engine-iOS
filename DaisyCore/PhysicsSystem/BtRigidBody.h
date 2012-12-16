@@ -8,15 +8,15 @@
 
 #import <Foundation/Foundation.h>
 #import "BtRigidBodyConstructionInfo.h"
-#import "DSTransformation.h"
+#import "DSTransform.h"
 
 @interface BtRigidBody : NSObject
 {
-    DSTransformation *m_worldTransform;
+    DSTransform *m_worldTransform;
 }
 
 - (void*) getWrappedObject;
-- (id) initWothRigidBodyCI:(BtRigidBodyConstructionInfo*)ci;
+- (id) initWithRigidBodyCI:(BtRigidBodyConstructionInfo*)ci;
 
-- (DSTransformation*) getWorldTransform;
+- (DSTransform*) getWorldTransform;
 @end

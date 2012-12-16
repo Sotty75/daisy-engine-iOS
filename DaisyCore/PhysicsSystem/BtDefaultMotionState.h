@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import <GLKit/GLKit.h>
-#import "DSTransformation.h"
+#import "DSTransform.h"
 
 @interface BtDefaultMotionState : NSObject
 {}
@@ -17,6 +17,9 @@
 
 - (id) initWithQuaternion:(GLKQuaternion)quaternion andTranslation:(GLKVector3)translation;
 - (id) initWithRotation:(GLKMatrix3)rotation andTranslation:(GLKVector3)translation;
-- (id) initWithTrasnsformation:(DSTransformation*)transformation;
+- (id) initWithTrasnsform:(DSTransform*)transform;
+
+
+- (DSTransform *) getDaisyTransform;
 
 @end

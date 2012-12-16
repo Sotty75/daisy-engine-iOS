@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "DSObject.h"
-#import "DSTransformation.h"
+#import "DSTransform.h"
 #import "DSGlobalState.h"
 #import "DSEffect.h"
 #import "DSStack.h"
@@ -25,8 +25,8 @@
     
     // Geometric Status Info
     DSSphereBoundingVolume *m_WorldBound;
-    DSTransformation *m_localTransform;
-    DSTransformation *m_worldTransform;
+    DSTransform *m_localTransform;
+    DSTransform *m_worldTransform;
     BOOL m_WorldIsCurrent;
     BOOL m_WorldBoundIsCurrent;
     BOOL m_ForceCull;
@@ -44,8 +44,8 @@
 
 
 @property (nonatomic, retain) DSSpatial* Parent;
-@property (nonatomic, retain) DSTransformation* LocalTransform;
-@property (nonatomic, retain) DSTransformation* WorldTransform;
+@property (nonatomic, retain) DSTransform* LocalTransform;
+@property (nonatomic, retain) DSTransform* WorldTransform;
 @property (nonatomic, retain) DSSphereBoundingVolume* WorldBound;
 @property (nonatomic, retain) DSEffect* Effect;
 @property (nonatomic, retain) NSMutableArray* GlobalStatesList;

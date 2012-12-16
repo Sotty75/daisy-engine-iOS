@@ -34,10 +34,10 @@
     
     // attach the camera and attach it to the renderer
     DSCamera_New *mainCamera = [[DSCamera_New alloc] init];
-    [mainCamera setLocation:GLKVector3Make(0, 0, -1.5)];
-    [mainCamera setAxesDirection:GLKVector3Make(0, 0, -1)
-                            up:GLKVector3Make(0, 1, 0)
-                         right:GLKVector3Make(1, 0, 0)];
+    [mainCamera setLocation:GLKVector3Make(0, 43, 0)];
+    [mainCamera setAxesDirection:GLKVector3Make(0, -1, 0)
+                            up:GLKVector3Make(-1, 0, 0)
+                         right:GLKVector3Make(0, 0, 1)];
     
     
     DSCamera_New *orthoCamera = [[DSCamera_New alloc] init];
@@ -56,21 +56,25 @@
     [orthoCamera release];
     
     
-    Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
+    
+    TennisTestScene *testScene = [[TennisTestScene alloc] init];
     [self addScene:testScene];
     [testScene release];
-    
+
     
     UILayer *uiScene = [[UILayer alloc] init];
     [self addScene:uiScene];
     [uiScene release];
     
-    
-    /*
+    /*********************************************************
+    Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
+    [self addScene:testScene];
+    [testScene release];
+
     LightMaps *testScene = [[LightMaps alloc] init];
     [self addScene:testScene];
     [testScene release];
-    */
+    **********************************************************/
 }
 
 // ...start rendering the required scene
@@ -277,7 +281,7 @@
         }
         else
         {
-            [currentCamera setFrustumDMin:4 DMax:40 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
+            [currentCamera setFrustumDMin:4 DMax:100 UMin:-h/2 UMax:h/2 RMin:-2 RMax:2];
         }
         
         [currentCamera setViewPortOriginX:lowerLeft.x OriginY:lowerLeft.y Width:size.x Height:size.y];

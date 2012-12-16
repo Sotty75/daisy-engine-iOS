@@ -60,7 +60,6 @@
         for (DSController* currentController in m_controllersList)
             [currentController updateWithTime:appTime];
     }
-
     
     return;
 }
