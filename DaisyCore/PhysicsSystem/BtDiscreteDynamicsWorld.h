@@ -13,9 +13,13 @@
 #import "BtSequentialImpulseConstraintSolver.h"
 #import "BtDefaultCollisionConfiguration.h"
 #import "BtRigidBody.h"
+#import "BtDebugDrawer.h"
 
 @interface BtDiscreteDynamicsWorld : NSObject
-{}
+{
+    BOOL m_isDebugModeEnabled;
+    BtDebugDrawer *m_debugDrawer;
+}
 
 - (void*) getWrappedObject;
 - (id) initWithDispatcher:(BtCollisionDispatcher*)dispatcher
@@ -28,4 +32,7 @@ withCollisionConfiguration:(BtDefaultCollisionConfiguration*)configuration;
 - (void) removeRigidBody:(BtRigidBody*)rigidBody;
 - (void) stepSimulationWithPace:(GLfloat)timeStep;
 - (void) stepSimulationWithPace:(GLfloat)timeStep maxSubStep:(GLint)mss;
+- (void) enableDebugDraw;
+- (void) debugDraw;
+
 @end

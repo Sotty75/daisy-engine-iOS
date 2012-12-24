@@ -237,8 +237,8 @@
     
     if (textureUnits > 0)
     {
-        m_offsets.TangentOffset = malloc(textureUnits * sizeof(GLushort));
-        m_offsets.TextureOffset = malloc(textureUnits * sizeof(GLushort));
+        m_offsets.TangentOffset = malloc(textureUnits * sizeof(GLfloat));
+        m_offsets.TextureOffset = malloc(textureUnits * sizeof(GLfloat));
         
         for (GLuint i = 0; i < textureUnits; ++i)
         {

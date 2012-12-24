@@ -36,5 +36,7 @@
 - (void) removeActor:(DSBulletActor*)actor;
 - (void) setWorldGravity:(GLKVector3)gravity;
 - (void) updateSimulation;
+- (void) enableDebugDraw;
+- (void) debugDraw;
 
 @end

@@ -8,7 +8,6 @@
 
 #import "DSBulletWorld.h"
 
-
 @implementation DSBulletWorld
 
 @synthesize SimulationPace = m_simulationPace;
@@ -95,8 +94,19 @@
     [m_world stepSimulationWithPace:(1/60.f) maxSubStep:10];
 }
 
+- (void) enableDebugDraw
+{
+    [m_world enableDebugDraw];
+}
+
+- (void) debugDraw
+{
+    [m_world debugDraw];
+}
+
 - (void) dealloc
 {
+    [m_actorsList release];
     [m_world release];
     [m_solver release];
     [m_dispatcher release];

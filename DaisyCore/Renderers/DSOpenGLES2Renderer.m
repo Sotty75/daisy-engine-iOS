@@ -18,6 +18,7 @@
 #import "DSShadingState.h"
 #import "DSTriMEsh.h"
 #import "DSBumpMapEffect.h"
+#import "DSDebugEffect.h"
 #import "DS2DQuad.h"
 
 @implementation DSOpenGLES2Renderer
@@ -991,6 +992,7 @@
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 
     [m_localEffect enableDebugShader];
+
     //...apply the projection/modelview transform
     glUniformMatrix4fv(m_localEffect.UniformColorShader.Uniforms.Projection, 1, 0, m_projectionMatrix.m);
     glUniformMatrix4fv(m_localEffect.UniformColorShader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
@@ -1027,6 +1029,38 @@
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glDisableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
 
+    return;
+}
+
+- (void) drawDebugLine:(GLfloat*)array withEffect:(DSEffect *)effect
+{    
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    
+    m_localEffect = effect;
+    m_localShader = m_localEffect.Shader;
+    [m_localShader enable];
+    
+    //...apply the projection/modelview transform
+    [self updateCameraPosition];
+    glUniformMatrix4fv(m_localEffect.Shader.Uniforms.Projection, 1, 0, m_projectionMatrix.m);
+    glUniformMatrix4fv(m_localEffect.Shader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
+    
+    // enable vertex attribute array in the shader
+    glEnableVertexAttribArray(m_localEffect.Shader.Attributes.VertexPosition);
+    
+    // pass line vertices to shader
+    glVertexAttribPointer(m_localEffect.Shader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, 0, array);
+    
+    // set line color
+    glUniform3f(m_localEffect.Shader.Uniforms.MaterialDiffuseColor, 1.0, 0.0, 0.0);
+    
+    // draw normal lines
+    glDrawArrays(GL_LINES, 0, 2);
+    
+    // disables the vertex attributes array
+    glDisableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
+    
     return;
 }
 

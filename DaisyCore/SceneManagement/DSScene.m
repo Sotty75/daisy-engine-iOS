@@ -10,6 +10,13 @@
 
 @implementation DSScene
 
+@synthesize PhysicsWorld = m_physicsWorld;
+
+- (void) updateWorld
+{
+    return;
+}
+
 - (void) render
 {
     return;

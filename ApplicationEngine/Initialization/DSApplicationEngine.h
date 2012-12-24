@@ -31,6 +31,10 @@
     DSInputManager *m_inputManager;
     DSResourceManager *m_resourceManager;
     DSMeshReader *m_meshReader;
+    DSCamera_New *m_camera;
+    
+    // Application Engine Flags
+    BOOL m_isDebugDrawEnabled;
 }
 
 // Initialization Methods
@@ -57,5 +61,9 @@
 - (void) createRendererVersion:(DSOpenGLVersion)version ForContext:(EAGLContext *)context fromDrawable:(CAEAGLLayer*) eaglLayer;
 - (void) setupRendererFlags;
 - (void) render;
+
+// Cameras Setup
+- (void) setTopCamera;
+- (void) setSideCamera;
 
 @end

@@ -96,6 +96,9 @@
 //..render buffer clear color
 @property (nonatomic, readwrite) GLKVector4 RenderBufferClearColor;
 
+// Singleton Instance
++ (DSRenderer *) getInstance;
+
 //...windows parameters
 - (GLint) getWidth;
 - (GLint) getHeight;
@@ -190,6 +193,7 @@
 - (void) drawProjectedTexture;
 - (void) drawQuad;
 - (void) drawDebugInfo;
+- (void) drawDebugLine:(GLfloat*)array withEffect:(DSEffect *)effect;
 
 //...draw shaders methods - pure virtual
 - (void) drawShader;

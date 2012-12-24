@@ -26,11 +26,13 @@
     return m_wrapped;
 }
 
-- (id) initWithRigidBodyCI:(BtRigidBodyConstructionInfo*)ci
+#pragma mark -
+#pragma mark Initialization / Release Methods
+- (id) initWithConstructionInfo:(BtRigidBodyConstructionInfo*)ci
 {
     if (self = [super init])
     {
-        m_wrapped = new btRigidBody(*((btRigidBody::btRigidBodyConstructionInfo *)[ci getWrappedObject]));
+       m_wrapped = new btRigidBody(*((btRigidBody::btRigidBodyConstructionInfo *)[ci getWrappedObject]));
     }
     
     return self;
@@ -42,26 +44,11 @@
     [super dealloc];
 }
 
-- (DSTransform*) getWorldTransform
+#pragma mark -
+#pragma mark Setters / Getters Methods
+- (void) setRestitution:(GLfloat)restitution
 {
-    btTransform trans;
-    btMotionState*	motionState = m_wrapped->getMotionState();
-    if (motionState != NULL)
-    {
-        motionState->getWorldTransform(trans);
-
-        // convert rotation
-        btQuaternion quat = trans.getRotation();
-        GLKQuaternion glQuat = GLKQuaternionMake(quat.x(), quat.y(), quat.z(), quat.w());
-        GLKMatrix3 glRotation = GLKMatrix3MakeWithQuaternion(glQuat);
-        
-        // convert translation
-        btVector3 origin = trans.getOrigin();
-        GLKVector3 glTranslation = GLKVector3Make(origin.x(), origin.y(), origin.z());
-        
-        m_worldTransform = [[DSTransform alloc] initWithRotation:glRotation withTranslation:glTranslation withScale:GLKVector3Make(1,1,1) isUniform:YES];
-    }
-    
-    return m_worldTransform;
+    m_wrapped->setRestitution(restitution);
 }
+
 @end

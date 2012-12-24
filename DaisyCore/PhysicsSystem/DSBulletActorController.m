@@ -10,6 +10,8 @@
 
 @implementation DSBulletActorController
 
+@synthesize Actor = m_actor;
+
 #pragma mark -
 #pragma mark Attached Controllers Update
 - (void) updateWithTime:(double)appTime
@@ -18,10 +20,15 @@
     {
             DSSpatial* controlledGeometry = (DSSpatial*)self.Object;
             [controlledGeometry setWorldIsCurrent:YES];
-            [controlledGeometry setWorldTransform:[m_actor getDaisyTransform]];
+            [controlledGeometry setWorldTransform:[m_actor getWorldTransform]];
     }
     
     return;
 }
 
+- (void) dealloc
+{
+    [m_actor release];
+    [super dealloc];
+}
 @end

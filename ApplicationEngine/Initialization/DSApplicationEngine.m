@@ -20,12 +20,12 @@
     // Pass the surfaces to the rendering engine
     if (version == OpenGLES11)
     {
-        m_renderer = (DSRenderer *)[[DSOpenGLES1Renderer alloc] init];
+        m_renderer = (DSRenderer *)[DSOpenGLES1Renderer getInstance];
         [m_renderer createRendererForContext:context fromDrawable:eaglLayer];
     }
     else if (version == OpenGLES20)
     {        
-        m_renderer = (DSRenderer *)[[DSOpenGLES2Renderer alloc] init];
+        m_renderer = (DSRenderer *)[DSOpenGLES2Renderer getInstance];
         [m_renderer createRendererForContext:context fromDrawable:eaglLayer];
     }
     
@@ -33,12 +33,11 @@
     [self setupRendererFlags];
     
     // attach the camera and attach it to the renderer
-    DSCamera_New *mainCamera = [[DSCamera_New alloc] init];
-    [mainCamera setLocation:GLKVector3Make(0, 43, 0)];
-    [mainCamera setAxesDirection:GLKVector3Make(0, -1, 0)
-                            up:GLKVector3Make(-1, 0, 0)
-                         right:GLKVector3Make(0, 0, 1)];
+
+    m_camera = [[DSCamera_New alloc] init];
     
+    [self setTopCamera];
+    //[self setSideCamera];
     
     DSCamera_New *orthoCamera = [[DSCamera_New alloc] init];
     [orthoCamera setLocation:GLKVector3Make(0, 0, -1.5)];
@@ -46,16 +45,14 @@
                               up:GLKVector3Make(0, 1, 0)
                            right:GLKVector3Make(1, 0, 0)];
     
-    [mainCamera setCameraMode:DS_CAMERA_MODE_PERSPECTIVE];
+    [m_camera setCameraMode:DS_CAMERA_MODE_PERSPECTIVE];
     [orthoCamera setCameraMode:DS_CAMERA_MODE_ORTHOGRAPHIC];
     
-    [self addCamera:mainCamera];
+    [self addCamera:m_camera];
     [self addCamera:orthoCamera];
     
-    [mainCamera release];
+    [m_camera release];
     [orthoCamera release];
-    
-    
     
     TennisTestScene *testScene = [[TennisTestScene alloc] init];
     [self addScene:testScene];
@@ -75,6 +72,7 @@
     [self addScene:testScene];
     [testScene release];
     **********************************************************/
+    
 }
 
 // ...start rendering the required scene
@@ -96,6 +94,12 @@
 
                 [m_renderer setCamera:currentCamera];
                 [m_renderer drawScene:[currentScene getRootNode]];
+                
+                if (m_isDebugDrawEnabled)
+                {
+                    if (currentScene.PhysicsWorld != nil)
+                        [currentScene.PhysicsWorld debugDraw];
+                }
             }
         }
         
@@ -118,9 +122,14 @@
             DSScene *currentScene = [m_scenes objectAtIndex:currentIndex];
             DSCamera_New *currentCamera = [m_cameras objectAtIndex:currentIndex];
             
+            // set the camera to use for the current scene
+            [m_renderer setCamera:currentCamera];
+            
+            // update the physics simulation
+            [currentScene updateWorld];
+            
             //...just in this case we call the update scene methods (the UpdateGS method should be called
             // on cammera change and eventually from a node controller
-            [m_renderer setCamera:currentCamera];
             [[currentScene getRootNode] updateGeometryStateWithTime:appTime isInitiator:true];
             [[currentScene getRootNode] updateRenderState:nil andLightStack:nil];
         }
@@ -166,6 +175,10 @@
 
 - (void) setupRendererFlags
 {
+    // Bullet Physics Draw Flags
+    m_isDebugDrawEnabled = YES;
+    
+    // Renderer Draw Flags
     m_renderer.AllowAlphaState = YES;
     m_renderer.AllowColors = NO;
     m_renderer.AllowFogState = NO;
@@ -287,6 +300,23 @@
         [currentCamera setViewPortOriginX:lowerLeft.x OriginY:lowerLeft.y Width:size.x Height:size.y];
     }
 }
+
+- (void) setTopCamera
+{
+    [m_camera setLocation:GLKVector3Make(0, 43, 0)];
+    [m_camera setAxesDirection:GLKVector3Make(0, -1, 0)
+                            up:GLKVector3Make(-1, 0, 0)
+                         right:GLKVector3Make(0, 0, 1)];
+}
+
+- (void) setSideCamera
+{
+    [m_camera setLocation:GLKVector3Make(0, 0, 30)];
+    [m_camera setAxesDirection:GLKVector3Make(0, 0, -1)
+                              up:GLKVector3Make(0, 1, 0)
+                           right:GLKVector3Make(1, 0, 0)];
+}
+
 
 #pragma mark -
 #pragma mark Initialization Methods

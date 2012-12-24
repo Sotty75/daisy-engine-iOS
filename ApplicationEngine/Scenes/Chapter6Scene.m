@@ -198,6 +198,7 @@
     delete broadphase;
     */
     
+    /*
     NSLog(@"Wrapped Bullet engine logic");
     BtBroadphaseInterface* objBroadphase = [[BtBroadphaseInterface alloc] init];
     BtDefaultCollisionConfiguration* objCollisionConfiguration = [[BtDefaultCollisionConfiguration alloc] init];
@@ -272,6 +273,7 @@
     [objCollisionConfiguration release];
     [objBroadphase release];
 
+     */
 }
 
 - (void) dealloc

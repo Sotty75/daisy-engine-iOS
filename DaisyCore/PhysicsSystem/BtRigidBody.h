@@ -7,16 +7,21 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <GLKit/GLKit.h>
 #import "BtRigidBodyConstructionInfo.h"
 #import "DSTransform.h"
 
 @interface BtRigidBody : NSObject
 {
-    DSTransform *m_worldTransform;
 }
 
+// Wrapping Entities
 - (void*) getWrappedObject;
-- (id) initWithRigidBodyCI:(BtRigidBodyConstructionInfo*)ci;
 
-- (DSTransform*) getWorldTransform;
+// Initialization Methods
+- (id) initWithConstructionInfo:(BtRigidBodyConstructionInfo*)ci;
+
+// Getters / Setters
+- (void) setRestitution:(GLfloat)restitution;
+
 @end

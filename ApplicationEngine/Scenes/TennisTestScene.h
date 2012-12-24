@@ -29,6 +29,7 @@
 #import "DSLightController.h"
 #import "DSPlanetRotationController.h"
 #import "DSPlanetRevolutionController.h"
+#import "DSBulletPhysics.h"
 
 
 @interface TennisTestScene : DSScene
@@ -41,8 +42,16 @@
     DSNode *m_tennisCourtNode;
     DSTriMesh *m_tennisBallMesh;
     DSTriMesh *m_tennisCourtMesh;
+    DSBulletActor *m_tennisBallActor;
+    DSBulletActor *m_tennisCourtActor;
+    DSBulletActorController *m_tennisBallActorController;
+    DSBulletActorController *m_tennisCourtActorController;
 }
 
 - (void) buildScene;
+- (void) buildPhysicsWorld;
+- (void) bindPhysicsToScene;
 
+- (DSBulletActor*) buildTennisBall;
+- (DSBulletActor*) buildTennisCourt;
 @end

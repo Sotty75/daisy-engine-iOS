@@ -9,6 +9,7 @@
 #import "BtDiscreteDynamicsWorld.h"
 #import "btBulletCollisionCommon.h"
 #import "btBulletDynamicsCommon.h"
+#import "BtCustomDebugDrawer.h"
 
 @interface BtDiscreteDynamicsWorld ()
 {
@@ -32,10 +33,13 @@ withCollisionConfiguration:(BtDefaultCollisionConfiguration*)configuration
 {
     if (self = [super init])
     {
+        m_isDebugModeEnabled = NO;
         m_wrapped = new btDiscreteDynamicsWorld((btDispatcher*)[dispatcher getWrappedObject],
                                                 (btBroadphaseInterface*)[broadphase getWrappedObject],
                                                 (btSequentialImpulseConstraintSolver*)[solver getWrappedObject],
                                                 (btDefaultCollisionConfiguration*)[configuration getWrappedObject]);
+        
+        
     }
     
     return self;
@@ -44,6 +48,8 @@ withCollisionConfiguration:(BtDefaultCollisionConfiguration*)configuration
 - (void) dealloc
 {
     delete m_wrapped;
+
+    [m_debugDrawer release];
     [super dealloc];
 }
 
@@ -72,5 +78,24 @@ withCollisionConfiguration:(BtDefaultCollisionConfiguration*)configuration
 - (void) stepSimulationWithPace:(GLfloat)timeStep maxSubStep:(GLint)mss
 {
     m_wrapped->stepSimulation(timeStep, mss);
+}
+
+- (void) enableDebugDraw
+{
+    m_isDebugModeEnabled = YES;
+    
+    m_debugDrawer = [[BtDebugDrawer alloc] init];
+    [m_debugDrawer setDebugMode:DS_DEBUG_MODE_WIREFRAME];
+    m_wrapped->setDebugDrawer((btIDebugDraw*)[m_debugDrawer getWrappedObject]);
+    
+    return;
+}
+
+- (void) debugDraw
+{
+    if (m_isDebugModeEnabled)
+        m_wrapped->debugDrawWorld();
+    
+    return;
 }
 @end

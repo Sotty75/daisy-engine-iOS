@@ -15,6 +15,11 @@
 {
 }
 
+- (void) updateWorld
+{
+    [m_physicsWorld updateSimulation];
+}
+
 - (DSSpatial *) getRootNode
 {
     return (DSSpatial*)m_root;
@@ -26,18 +31,148 @@
     {
         m_root = [[DSNode alloc] init];
         [self buildScene];
+        [self buildPhysicsWorld];
+        [self bindPhysicsToScene];
     }
     
     return self;
+}
+
+- (DSBulletActor*) buildTennisBall
+{
+    // Set starting world location
+    DSTransform *tr = [[DSTransform alloc] initWithIdentityMatrix];
+    [tr setTranslateTransform:GLKVector3Make(0, 100, 0)];
+    
+    // Set physical properties
+    GLfloat radius = 0.03285;
+    GLfloat mass = 0.057;
+    GLfloat friction = 0.0;
+    GLfloat restitution = 0.7;
+    GLKVector3 inertia = GLKVector3Make(0, 0, 0);
+
+    // create collision shape
+    BtCollisionShape *shape = [[BtCollisionShape alloc] initSphereShapeWithRadius:radius];
+    [shape calculateLocalInertiaFromMass:0.057 andInertia:inertia];
+    
+    // Create motion state
+    BtDefaultMotionState *state = [[BtDefaultMotionState alloc] initWithTrasnsform:tr];
+    
+    // Create construction info
+    BtRigidBodyConstructionInfo *ci = [[BtRigidBodyConstructionInfo alloc] initWithShape:shape andMotionState:state];
+    [ci setMass:mass];
+    [ci setFriction:friction];
+    [ci setRestitution:restitution];
+    [ci setLocalInertia:inertia];
+    [ci createConstructionInfo];
+    
+    // Create rigidbody
+    BtRigidBody *rigidBody = [[BtRigidBody alloc] initWithConstructionInfo:ci];
+    
+    // Assign rigidbody to actor
+    DSBulletActor *actor = [[DSBulletActor alloc] init];
+    actor.RigidBody = rigidBody;
+    actor.MotionState = state;
+    actor.CollisionShape = shape;
+    actor.ConstructionInfo = ci;
+    
+    // Release memory
+    [rigidBody release];
+    [ci release];
+    [state release];
+    [shape release];
+    [tr release];
+    
+    return actor;
+}
+
+- (DSBulletActor*) buildTennisCourt
+{
+    // Set starting world location
+    DSTransform *tr = [[DSTransform alloc] initWithIdentityMatrix];
+    [tr setTranslateTransform:GLKVector3Make(0, 0, 0)];
+    
+    // Set physical properties
+    GLfloat mass = 0.0;
+    GLfloat restitution = 1.0;
+    
+    // create collision shape
+    BtCollisionShape *shape = [[BtCollisionShape alloc] initStaticPlaneShapeWithNormal:GLKVector3Make(0, 1, 0)
+                                                                      andPlaneConstant:0.52];
+    
+    // Create motion state
+    BtDefaultMotionState *state = [[BtDefaultMotionState alloc] initWithTrasnsform:tr];
+    
+    // Create construction info
+    BtRigidBodyConstructionInfo *ci = [[BtRigidBodyConstructionInfo alloc] initWithShape:shape andMotionState:state];
+    [ci setRestitution:restitution];
+    [ci setMass:mass];
+    [ci createConstructionInfo];
+    
+    // Create rigidboy
+    BtRigidBody *rigidBody = [[BtRigidBody alloc] initWithConstructionInfo:ci];
+    
+    // Assign rigidbody to actor
+    DSBulletActor *actor = [[DSBulletActor alloc] init];
+    actor.RigidBody = rigidBody;
+    actor.MotionState = state;
+    actor.CollisionShape = shape;
+    actor.ConstructionInfo = ci;
+    
+    // Release memory
+    [rigidBody release];
+    [ci release];
+    [state release];
+    [shape release];
+    [tr release];
+    
+    return actor;
+
+}
+
+- (void) buildPhysicsWorld
+{
+    m_physicsWorld = [[DSBulletWorld alloc] init];
+    [m_physicsWorld setWorldGravity:GLKVector3Make(0, -9.8, 0)];
+    
+    DSTransform *ballTransform = [[DSTransform alloc] initWithIdentityMatrix];
+    DSTransform *courtTransform = [[DSTransform alloc] initWithIdentityMatrix];
+    
+    m_tennisBallActor = [self buildTennisBall];
+    m_tennisCourtActor = [self buildTennisCourt];
+    
+    [m_tennisBallActor setRestitution:0.3];
+    
+    [m_physicsWorld addActor:m_tennisBallActor];
+    [m_physicsWorld addActor:m_tennisCourtActor];
+    
+    [ballTransform release];
+    [courtTransform release];
+    
+    [m_physicsWorld enableDebugDraw];
+    
+    return;
+}
+
+
+// The Bind method creates the controllers for our geometry, it is the "glue"
+// which connects the physics simulation to the 3D geometry entities.
+- (void) bindPhysicsToScene
+{
+    m_tennisBallActorController = [[DSBulletActorController alloc] init];
+    
+    [m_tennisBallActorController setActor:m_tennisBallActor];
+    [m_tennisBallNode setController:m_tennisBallActorController];
+    
+    return;
 }
 
 - (void) buildScene
 {
     m_tennisBallNode = [[DSNode alloc] init];
     m_tennisCourtNode = [[DSNode alloc] init];
-    [m_tennisBallNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 5, 0)];
+    //[m_tennisBallNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 5, 0)];
     [m_tennisCourtNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 0, 0)];
-
     
     //....init light and light properties
     m_light = [[DSLight alloc] init];
@@ -55,6 +190,7 @@
     //...init tennis ball and set tennis ball properties
     m_tennisBallMesh = [[DSTriMesh alloc] initWithObjFile:@"tennisBall" applyTexture:YES];
     m_tennisBallMesh.IsCachingStatic = YES;
+    
     //....create the dice material state
     DSMaterialState *tennisBallMaterial = [[DSMaterialState alloc] init];
     tennisBallMaterial.AmbientColor = GLKVector4Make(0.55, 0.55, 0.55, 1);
@@ -63,7 +199,7 @@
     tennisBallMaterial.EmissiveColor = GLKVector4Make(0, 0, 0, 0);
     tennisBallMaterial.Shininess = 0.1f;
     [m_tennisBallMesh setCurrentGlobalState:tennisBallMaterial];
-    [m_tennisBallMesh.LocalTransform setUniformScaleTransform:0.01];
+    [m_tennisBallMesh.LocalTransform setUniformScaleTransform:0.05];
     
 
     //...init tennis court and set tennis court properties
@@ -79,8 +215,6 @@
     [m_tennisCourtMesh setCurrentGlobalState:tennisCourtMaterial];
     [m_tennisCourtMesh.LocalTransform setUniformScaleTransform:1.0];
 
-    
-    
     //....create the dice controller, then attach it to the dice geometry
     DSDiceController* ballController = [[DSDiceController alloc] init];
     // [m_tennisCourtNode setController:ballController];
@@ -169,6 +303,8 @@
      delete broadphase;
      */
     
+    
+    /*
     NSLog(@"Wrapped Bullet engine logic");
    
     BtBroadphaseInterface* objBroadphase = [[BtBroadphaseInterface alloc] init];
@@ -244,11 +380,17 @@
     [objDispatcher release];
     [objCollisionConfiguration release];
     [objBroadphase release];
-    
+     
+    */
 }
 
 - (void) dealloc
 {
+    [m_tennisBallActor release];
+    [m_tennisCourtActor release];
+    [m_tennisBallActorController release];
+    [m_tennisCourtActorController release];
+    [m_physicsWorld release];
     [m_root release];
     [super dealloc];
 }

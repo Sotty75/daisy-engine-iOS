@@ -15,14 +15,18 @@
     BtRigidBody *m_rigidBody;
     BtCollisionShape *m_collisionShape;
     BtDefaultMotionState *m_motionState;
-    BtRigidBodyConstructionInfo *m_rigidBodyCI;
+    BtRigidBodyConstructionInfo *m_constructionInfo;
 }
 
 @property (nonatomic, retain) BtRigidBody* RigidBody;
 @property (nonatomic, retain) BtCollisionShape* CollisionShape;
 @property (nonatomic, retain) BtDefaultMotionState* MotionState;
-@property (nonatomic, retain) BtRigidBodyConstructionInfo* RigidBodyCI;
+@property (nonatomic, retain) BtRigidBodyConstructionInfo *ConstructionInfo;
 
-- (DSTransform *) getDaisyTransform;
+
+// World Transform Setters/Getters
+- (void) setRestitution:(GLfloat)restitution;
+- (DSTransform*) getWorldTransform;
+
 
 @end

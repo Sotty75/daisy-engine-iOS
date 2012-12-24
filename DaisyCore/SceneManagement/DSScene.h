@@ -9,11 +9,16 @@
 #import <Foundation/Foundation.h>
 #import "DSObject.h"
 #import "DSSpatial.h"
+#import "DSBulletPhysics.h"
 
 @interface DSScene : DSObject
 {
+    DSBulletWorld *m_physicsWorld;
 }
 
+@property (nonatomic, retain) DSBulletWorld * PhysicsWorld;
+
+- (void) updateWorld;
 - (void) render;
 - (DSSpatial *) getRootNode;
 

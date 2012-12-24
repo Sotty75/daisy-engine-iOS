@@ -558,6 +558,7 @@
 - (void) drawProjectedTexture { return; }
 - (void) drawQuad { return; }
 - (void) drawDebugInfo { return; }
+- (void) drawDebugLine:(GLfloat*)array withEffect:(DSEffect *)effect { return; }
 
 //...draw shaders methods - pure virtual
 - (void) drawShader { return; }
@@ -616,5 +617,21 @@
     
     [super dealloc];
 }
+
+static DSRenderer *instance = nil;
+
++ (DSRenderer *) getInstance
+{
+	@synchronized (self)
+    {
+		if (instance == nil)
+        {
+			instance = [[self alloc] init];
+		}
+	}
+	
+	return instance;
+}
+
 
 @end
