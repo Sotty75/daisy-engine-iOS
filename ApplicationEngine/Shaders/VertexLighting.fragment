@@ -1,7 +1,7 @@
 varying lowp vec4 DestinationColor;
 varying mediump vec2 TextureCoordOut;
 
-uniform bool IsTextureEnabled;
+uniform float IsTextureEnabled;
 uniform sampler2D Sampler0;
 
 void main(void)

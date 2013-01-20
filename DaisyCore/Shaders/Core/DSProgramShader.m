@@ -66,6 +66,7 @@
     //...bind uniforms to shader attributes
     m_uniforms.LightsEnabled = glGetUniformLocation(m_programHandle, "IsLightingEnabled");
     m_uniforms.TexturesEnabled = glGetUniformLocation(m_programHandle, "IsTextureEnabled");
+    m_uniforms.ShadowsEnabled = glGetUniformLocation(m_programHandle, "IsShadowEnabled");
     m_uniforms.Projection = glGetUniformLocation(m_programHandle, "Projection");
     m_uniforms.ModelView = glGetUniformLocation(m_programHandle, "ModelView");
     m_uniforms.NormalMatrix = glGetUniformLocation(m_programHandle, "NormalMatrix");
@@ -79,6 +80,11 @@
     m_uniforms.LightVector = glGetUniformLocation(m_programHandle, "LightVector");
     m_uniforms.EyeVector = glGetUniformLocation(m_programHandle, "EyeVector");
     m_uniforms.Transparency = glGetUniformLocation(m_programHandle, "Alpha");
+    m_uniforms.AlternateModelView = glGetUniformLocation(m_programHandle, "AlternateModelView");
+    m_uniforms.AlternateProjection = glGetUniformLocation(m_programHandle, "AlternateProjection");
+    m_uniforms.NearPlane = glGetUniformLocation(m_programHandle, "NearPlane");
+    m_uniforms.FarPlane = glGetUniformLocation(m_programHandle, "FarPlane");
+    m_uniforms.BiasMatrix = glGetUniformLocation(m_programHandle, "BiasMatrix");
     
     //...bind texture samplers
     Textures[0] = glGetUniformLocation(m_programHandle, "Sampler0");

@@ -30,28 +30,63 @@ typedef enum tag_DS_EFFECT_TYPE
     DS_EFFECT_SHADER,
     DS_EFFECT_DEBUG,
     DS_EFFECT_QUAD,
+    DS_EFFECT_SHADOW_MAP,
+    DS_EFFECT_TEST,
     DS_EFFECT_QUANTITY,
     DS_EFFECT_UNKNOWN
 }
 DS_EFFECT_TYPE;
 
+typedef enum tag_DS_RENDER_PASS
+{
+    DS_RENDER_PASS_SHADOWMAP,
+    DS_RENDER_PASS_FINAL,
+    DS_RENDER_PASS_TEST,
+    DS_RENDER_PASS_QTY,
+    DS_RENDER_PASS_UNKNOWN
+}
+DS_RENDER_PASS;
+
 @interface DSEffect : DSObject
 {
     DS_EFFECT_TYPE m_type;
+    DS_RENDER_PASS m_currentRenderPass;
+    
     GLboolean m_isCached;
     GLuint m_colorsArraySize;
     NSMutableArray* m_textures;             // Array of texture objects
     NSMutableArray* m_texturesUVs;            // Array of (GLfloat*) arrays....each texture may have its own set of UV coordinates.
     NSMutableArray* m_texturesUvsArraysSize;  // For each UV array, we need to know the number of coordinates
     
+    //...effect basic info
     DSProgramShader *m_shader;
-    SEL m_drawEffectSelector;
     
     //...debug data structures
     GLboolean m_showDebugInfo;
-    DSProgramShader *m_uniformColorShader;
+    DSProgramShader *m_debugShader;
     GLint m_debugArraySizeInFloats;
+
+    // Selectors for effect draw and debug methods
+    SEL m_drawEffectSelector;
     SEL m_drawDebugSelector;
+
+    // Selectors for pipeline modifiers events
+    SEL m_onBeforeDrawElementsSelector;
+    SEL m_onAfterDrawElementsSelector;
+    SEL m_onAfterTexturesEnabledSelector;
+    SEL m_onAfterTexturesDisabledSelector;
+    SEL m_onAfterLightsEnabledSelector;
+    SEL m_onAfterLightsDisabledSelector;
+    SEL m_onAfterVerticesEnabledSelector;
+    SEL m_onAfterVerticesDisabledSelector;
+    SEL m_onAfterNormalsEnabledSelector;
+    SEL m_onAfterNormalsDisabledSelector;
+    SEL m_onAfterTangentsEnabledSelector;
+    SEL m_onAfterTangentsDisabledSelector;
+    
+    // effect uniforms
+    GLfloat m_farPlane;
+    GLfloat m_nearPlane;
 
 @public
     //...main effect arrays
@@ -69,15 +104,32 @@ DS_EFFECT_TYPE;
 }
 
 @property (nonatomic, readwrite) DS_EFFECT_TYPE Type;
+@property (nonatomic, readwrite) DS_RENDER_PASS CurrentRenderPass;
+@property (nonatomic, readonly) GLint DebugArraySizeInFloats;
 @property (nonatomic, readwrite) GLboolean IsCached;
 @property (nonatomic, readwrite) GLboolean ShowDebugInfo;
+@property (nonatomic, readwrite) GLboolean OverrideRendererCamera;
 @property (nonatomic, readwrite) GLuint ColorsArraySize;
 @property (nonatomic, retain) NSMutableArray* Textures;
 @property (nonatomic, retain) NSMutableArray* TexturesUVs;
 @property (nonatomic, retain) NSMutableArray* TexturesUVsArraySize;
-@property (nonatomic, readonly) GLint DebugArraySizeInFloats;
 @property (nonatomic, retain) DSProgramShader* Shader;
 @property (nonatomic, retain) DSProgramShader* UniformColorShader;
+@property (nonatomic, readwrite) GLfloat NearPlane;
+@property (nonatomic, readwrite) GLfloat FarPlane;
+@property (nonatomic, assign) SEL OnBeforeDrawElementsSelector;
+@property (nonatomic, assign) SEL OnAfterDrawElementsSelector;
+@property (nonatomic, assign) SEL OnAfterTexturesEnabledSelector;
+@property (nonatomic, assign) SEL OnAfterTexturesDisabledSelector;
+@property (nonatomic, assign) SEL OnAfterLightsEnabledSelector;
+@property (nonatomic, assign) SEL OnAfterLightsDisabledSelector;
+@property (nonatomic, assign) SEL OnAfterVerticesEnabledSelector;
+@property (nonatomic, assign) SEL OnAfterVerticesDisabledSelector;
+@property (nonatomic, assign) SEL OnAfterNormalsEnabledSelector;
+@property (nonatomic, assign) SEL OnAfterNormalsDisabledSelector;
+@property (nonatomic, assign) SEL OnAfterTangentsEnabledSelector;
+@property (nonatomic, assign) SEL OnAfterTangentsDisabledSelector;
+
 
 //...initialization methods
 - (id) init;
@@ -91,7 +143,9 @@ DS_EFFECT_TYPE;
 - (void) enableDebugShader;
 
 //...setters / getters
+- (void) addTexture:(DSTexture*)newTexture;
 - (void) addTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize;
+- (void) removeAllTextures;
 
 // ...when the setEffect message is sent to an entity
 // the geometry texture data is updated with details from the effect

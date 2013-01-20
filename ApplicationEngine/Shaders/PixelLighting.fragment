@@ -1,16 +1,34 @@
 varying mediump vec3 EyeSpaceNormal;
 varying mediump vec2 TextureCoordOut;
+varying highp vec4 ShadowCoord;
 
 uniform highp vec3 LightPosition;
 uniform highp vec3 EyeVector;
-uniform highp vec3 MaterialAmbientColor;
-uniform highp vec3 MaterialDiffuseColor;
-uniform highp vec3 MaterialSpecularColor;
-uniform highp vec3 MaterialEmissiveColor;
-uniform highp float MaterialShininess;
+uniform lowp vec3 MaterialAmbientColor;
+uniform lowp vec3 MaterialDiffuseColor;
+uniform lowp vec3 MaterialSpecularColor;
+uniform lowp vec3 MaterialEmissiveColor;
+uniform lowp float MaterialShininess;
 
-uniform bool IsTextureEnabled;
+uniform lowp float IsTextureEnabled;
+uniform lowp float IsShadowEnabled;
+
 uniform sampler2D Sampler0;
+uniform sampler2D Sampler1;
+
+highp vec4 EncodeFloatRGBA(highp float floatToEncode)
+{
+    highp vec4 enc = vec4(1.0, 255.0, 65025.0, 16581375.0) * floatToEncode;
+    enc = fract(enc);
+    enc -= enc.yzww * vec4(1.0/255.0, 1.0/255.0, 1.0/255.0, 0.0);
+    
+    return enc;
+}
+
+highp float DecodeFloatRGBA(highp vec4 rgbaToDecode)
+{
+    return dot(rgbaToDecode, vec4(1.0, 1.0/255.0, 1.0/65025.0, 1.0/16581375.0));
+}
 
 void main(void)
 {
@@ -18,15 +36,60 @@ void main(void)
     highp vec3 L = normalize(LightPosition);
     highp vec3 E = EyeVector;
     highp vec3 H = normalize(L - E);
-    
+
     highp float df = max(0.0, dot(N, L));
     highp float sf = max(0.0, dot(N, H));
     sf = pow(sf, MaterialShininess);
+
+    /// -------------------  Calculate Shadow Mapping Factor - Start ----------------///
+
+    // camera view depth
+    highp float NDC_CameraDepth = ShadowCoord.z / ShadowCoord.w;
+    NDC_CameraDepth = 0.5 * NDC_CameraDepth + 0.5;
     
-    highp vec3 color = MaterialAmbientColor+ df*MaterialDiffuseColor + sf*MaterialSpecularColor + MaterialEmissiveColor;
-    highp vec4 DestinationColor = vec4(color, 1);
+    // calculate light projection shadow map coordinates
+    highp vec3 ProjectionCoords = ShadowCoord.xyz / ShadowCoord.w;
+    highp vec2 UVCoords;
+    UVCoords.x = 0.5 * ProjectionCoords.x + 0.5;
+    UVCoords.y = 0.5 * ProjectionCoords.y + 0.5;
+
+    // read shadow map values
+
+    highp vec2 delta_1 = vec2(-0.94201624, -0.39906216);
+    highp vec2 delta_2 = vec2(0.94558609, -0.76890725);
+    highp vec2 delta_3 = vec2(-0.094184101, -0.92938870);
+    highp vec2 delta_4 = vec2(0.34495938, 0.29387760);
+
+    highp float shadowFactor = 1.0;
     
-    if (IsTextureEnabled)
+    highp vec4 RGBA_LightDepth = texture2D(Sampler1, UVCoords + delta_1/700.0); //texture2D(Sampler1, UVCoords);
+    highp float NDC_LightDepth = DecodeFloatRGBA(RGBA_LightDepth);
+    if (NDC_LightDepth < NDC_CameraDepth)
+        shadowFactor -= 0.2;
+
+    RGBA_LightDepth = texture2D(Sampler1, UVCoords + delta_2/700.0); //texture2D(Sampler1, UVCoords);
+        NDC_LightDepth = DecodeFloatRGBA(RGBA_LightDepth);
+    if (NDC_LightDepth < NDC_CameraDepth)
+        shadowFactor -= 0.2;
+
+    RGBA_LightDepth = texture2D(Sampler1, UVCoords + delta_3/700.0); //texture2D(Sampler1, UVCoords);
+    NDC_LightDepth = DecodeFloatRGBA(RGBA_LightDepth);
+    if (NDC_LightDepth < NDC_CameraDepth)
+        shadowFactor -= 0.2;
+
+    RGBA_LightDepth = texture2D(Sampler1, UVCoords + delta_4/700.0); //texture2D(Sampler1, UVCoords);
+    NDC_LightDepth = DecodeFloatRGBA(RGBA_LightDepth);
+    if (NDC_LightDepth < NDC_CameraDepth)
+        shadowFactor -= 0.2;
+
+
+
+    /// -------------------  Calculate Shadow Mapping Factor - End ----------------///
+
+    lowp vec3 color = shadowFactor*MaterialAmbientColor + shadowFactor*(df*MaterialDiffuseColor + sf*MaterialSpecularColor + MaterialEmissiveColor);
+    lowp vec4 DestinationColor = vec4(color, 1);
+    
+    if (IsTextureEnabled > 0.5)
         gl_FragColor = texture2D(Sampler0, TextureCoordOut)*DestinationColor;
     else
         gl_FragColor = DestinationColor;

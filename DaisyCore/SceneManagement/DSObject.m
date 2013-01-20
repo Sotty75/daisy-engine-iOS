@@ -16,31 +16,55 @@
 
 - (void) setController:(DSController*)controller
 {
+    if (m_controllersList == nil)
+    {
+        m_controllersList = [[NSMutableArray alloc] initWithCapacity:1];
+    }
+
     [controller setObject:self];
     [m_controllersList addObject:controller];
 }
 
 - (DSController*) getControllerAtIndex:(int)i
 {
-    return [m_controllersList objectAtIndex:i];
+    if (m_controllersList != nil)
+    {
+        return [m_controllersList objectAtIndex:i];
+    }
+    
+    return nil;
 }
 
 - (void) removeController:(DSController*)controller
 {
-    for (DSController* currentController in m_controllersList)
+    if (m_controllersList != nil)
     {
-        if ([currentController isEqual:controller])
-            [m_controllersList removeObject:controller];
+        for (DSController* currentController in m_controllersList)
+        {
+            if ([currentController isEqual:controller])
+                [m_controllersList removeObject:controller];
+            
+            break;
+        }
         
-        break;
+        if ([m_controllersList count] == 0)
+        {
+            [m_controllersList release];
+        }
     }
+    
     
     return;
 }
 
 - (void) removeAllControllers
 {
-    [m_controllersList removeAllObjects];
+    if (m_controllersList != nil)
+    {
+        [m_controllersList removeAllObjects];
+        [m_controllersList release];
+    }
+    
 
     return;
 }
@@ -70,7 +94,7 @@
 {
     if (self = [super init])
     {
-        m_controllersList = [[NSMutableArray alloc] init];
+        m_controllersList = nil;
     }
     
     return self;
@@ -78,7 +102,9 @@
 
 - (void) dealloc
 {
-    [m_controllersList release];
+    if (m_controllersList != nil) 
+        [m_controllersList release];
+        
     [super dealloc];
 }
 

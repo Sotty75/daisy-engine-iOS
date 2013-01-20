@@ -106,6 +106,10 @@ DSFrustumPlanes;
 - (void) setFrameLocation:(GLKVector3)location 
                  withAxes:(GLKMatrix3)axes;
 
+- (void) setFrameLocation:(GLKVector3)location
+               withTarget:(GLKVector3)target
+                 withRoll:(GLfloat)roll;
+
 - (void) setLocation:(GLKVector3)location;
 
 - (void) setAxesDirection:(GLKVector3)DVector      

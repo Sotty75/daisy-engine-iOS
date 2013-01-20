@@ -88,7 +88,7 @@
                                            btMatrix[4], btMatrix[5], btMatrix[6],
                                            btMatrix[8], btMatrix[9], btMatrix[10]);
 
-    NSLog(@"Current Position: %f", glTranslation.y);
+    // NSLog(@"Current Position: %f", glTranslation.y);
     return [[[DSTransform alloc] initWithRotation:glRotation
                                          withTranslation:glTranslation
                                                withScale:glScale

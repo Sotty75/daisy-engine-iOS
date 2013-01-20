@@ -48,10 +48,7 @@
     {
         free(m_wrapped);
     }
-    
-    [self.MotionState release];
-    [self.CollisionShape release];
-    
+        
     [super dealloc];
 }
 

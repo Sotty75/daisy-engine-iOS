@@ -7,10 +7,10 @@ uniform mat4 Projection;
 uniform mat4 ModelView;
 uniform mat3 NormalMatrix;
 
+varying float Handedness;
 varying vec2 TextureCoord;
 varying vec3 ObjectSpaceNormal;
 varying vec3 ObjectSpaceTangent;
-varying float Handedness;
 
 void main(void)
 {

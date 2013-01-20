@@ -40,6 +40,12 @@ DS_LIGHT_TYPE;
     //...spot light parameters
     GLfloat m_lightSpotExponent;
     GLfloat m_lightSpotCutoff;
+    
+    // LookAt Matrix (used for shadow mapping)
+    GLKMatrix4 m_lookAtMatrix;
+    GLKMatrix4 m_projectionMatrix;
+    GLfloat m_nearPlane;
+    GLfloat m_farPlane;
 }
 
 @property (nonatomic, readwrite) DS_LIGHT_TYPE Type;
@@ -54,6 +60,11 @@ DS_LIGHT_TYPE;
 @property (nonatomic, readwrite) GLfloat QuadraticAttenuation;
 @property (nonatomic, readwrite) GLfloat SpotExponent;
 @property (nonatomic, readwrite) GLfloat SpotCutoff;
+@property (nonatomic, readwrite) GLKMatrix4 LookAtMatrix;
+@property (nonatomic, readwrite) GLKMatrix4 ProjectionMatrix;
+@property (nonatomic, readwrite) GLfloat NearPlane;
+@property (nonatomic, readwrite) GLfloat FarPlane;
+
 
 // initialization method
 - (id) initWithType:(DS_LIGHT_TYPE)type;
@@ -70,6 +81,9 @@ DS_LIGHT_TYPE;
                        up:(GLKVector3)UVector 
                     right:(GLKVector3)RVector;
 - (void) setAxes:(GLKMatrix3)axes;
+- (void) setFrameLocation:(GLKVector3)location
+               withTarget:(GLKVector3)target
+                 withRoll:(GLfloat)roll;
 - (GLKVector3) getLocation;
 - (GLKVector3) getDirectionVector;
 - (GLKVector3) getUpVector;

@@ -11,6 +11,7 @@
 #import "DSCamera_New.h"
 #import "DSGeometry.h"
 #import "DSEffect.h"
+#import "DSGlobalEffect.h"
 #import "DSAlphaState.h"
 #import "DSZBufferState.h"
 #import "DSLight.h"
@@ -149,12 +150,12 @@
     if (!m_drawDeferred)
     {
         m_node = node;
-        m_globalEffect = node.Effect;
-        
+        m_globalEffect = (DSGlobalEffect*)node.Effect;
+        [m_globalEffect retain];
         [m_globalEffect drawEffectWithRenderer:self];
-        
-        m_node = nil;
+
         m_globalEffect = nil;
+        m_node = nil;
     }
     else
     {
@@ -177,7 +178,7 @@
             m_localShader = m_localEffect.Shader;
         }
         
-        [self updateCameraPosition];
+        [self updateProjectionViewTransform];
         
         if (m_localEffect != nil)
         {
@@ -201,65 +202,6 @@
 // ...drawPrimitive method, implemented in the inheriting classes
 - (void) drawPrimitive
 {    
-    if (m_allowGlobalState)
-        [self setGlobalState:m_geometry.States];
-    
-    [self enableVertices];
-    
-    if (m_allowNormals && (m_geometry.GeometryFormat != DS_GEOMETRYFORMAT_V3))
-        [self enableNormals];
-    
-    if (m_allowColors && m_localEffect != nil)  
-    {
-        if (m_localEffect->m_colorRGBAs != NULL)
-            [self enableColorRGBAs];
-        else if (m_localEffect->m_colorRGBs != NULL)
-            [self enableColorRGBs];
-    }
-    
-    if (m_allowTangents)
-        [self enableTangents];
-    
-    if (m_allowTextures)
-        [self enableTextures];
-
-    if (m_allowWorldTransform)  
-        [self setWorldTransformation];
-    else 
-        [self setScreenTransformation];
-
-    if (m_allowLighting)
-        [self enableLighting];
-    
-    [self drawElements];
-    
-    if (m_allowWorldTransform)  
-        [self restoreWorldTransformation];
-    else 
-        [self restoreScreenTransformation];
-    
-    if (m_allowTextures)
-        [self disableTextures];
-    
-    if (m_allowTangents)
-        [self disableTangents];
-
-    if (m_allowColors && m_localEffect != nil)
-    {
-        if (m_localEffect->m_colorRGBAs != NULL)
-            [self disableColorRGBAs];
-        else if (m_localEffect->m_colorRGBs != NULL)
-            [self disableColorRGBs];
-    }
-    
-    if (m_allowNormals && (m_geometry.GeometryFormat != DS_GEOMETRYFORMAT_V3))
-        [self disableNormals];
-
-    [self disableVertices];
-    
-    if (m_allowLighting)
-        [self disableLighting];
-    
     return;
 }
 
@@ -389,6 +331,8 @@
             [self enableLight:currentLight withId:i];
         }
     }
+    
+    [self onAfterLightsEnabled];
 }
 
 - (void) disableLighting
@@ -405,6 +349,8 @@
             [self disableLight:currentLight withId:i];
         }
     }
+    
+    [self onAfterLightsDisabled];
 }
 
 - (void) enableTangents
@@ -423,6 +369,8 @@
         for (i = 0; i < tMax; i++)
             [self enableTangentForUnit:unit++];
     }
+    
+    [self onAfterTangentsEnabled];
 }
 
 - (void) disableTangents
@@ -441,6 +389,8 @@
         for (i = 0; i < tMax; i++)
             [self disableTangentForUnit:unit++];
     }
+    
+    [self onAfterTangentsDisabled];
 }
 
 
@@ -472,6 +422,8 @@
         for (i = 0; i < tMax; i++)
             [self enableTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
     }
+    
+    [self onAfterTexturesEnabled];
 }
 
 - (void) disableTextures
@@ -502,6 +454,8 @@
         for (i = 0; i < tMax; i++)
             [self disableTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
     }
+    
+    [self onAfterTexturesDisabled];
 }
 
 #pragma mark -
@@ -517,7 +471,7 @@
 
 //...transform setup and renderer methods
 - (void) drawDeferred { return; }
-- (void) updateCameraPosition { return; }
+- (void) updateProjectionViewTransform { return; }
 - (void) updateViewportTransform { return; }
 - (void) updateFrustumTransform { return; }
 
@@ -560,8 +514,29 @@
 - (void) drawDebugInfo { return; }
 - (void) drawDebugLine:(GLfloat*)array withEffect:(DSEffect *)effect { return; }
 
-//...draw shaders methods - pure virtual
-- (void) drawShader { return; }
+//...draw global effects methods - pure virtual
+- (void) drawShadowMap { return; }
+
+#pragma mark -
+#pragma mark Frame Buffers Management
+- (void) enableOnScreenBuffer { return; }
+- (void) enableOffScreenBuffer { return; }
+
+#pragma mark -
+#pragma mark On Before/After Pipeline Events Methods
+
+- (void) onBeforeDrawElements { return; }
+- (void) onAfterDrawElements { return; }
+- (void) onAfterTexturesEnabled { return; }
+- (void) onAfterTexturesDisabled { return; }
+- (void) onAfterLightsEnabled { return; }
+- (void) onAfterLightsDisabled { return; }
+- (void) onAfterVerticesEnabled { return; }
+- (void) onAfterVerticesDisabled { return; }
+- (void) onAfterTangentsEnabled { return; }
+- (void) onAfterTangentsDisabled { return; }
+- (void) onAfterNormalsEnabled { return; }
+- (void) onAfterNormalsDisabled { return; }
 
 #pragma mark -
 #pragma mark Init Methods

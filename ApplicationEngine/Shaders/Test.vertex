@@ -1,0 +1,15 @@
+attribute vec4 VertexPosition;
+uniform mat4 AlternateProjection;
+uniform mat4 AlternateModelView;
+uniform mat4 BiasMatrix;
+uniform float NearPlane;
+uniform float FarPlane;
+varying vec4 ShadowCoord;
+
+void main(void)
+{
+    float z_el = (VertexPosition.z + NearPlane) / (FarPlane - NearPlane);
+    
+    ShadowCoord = AlternateProjection * AlternateModelView * VertexPosition;
+    gl_Position = AlternateProjection * AlternateModelView * VertexPosition;
+}

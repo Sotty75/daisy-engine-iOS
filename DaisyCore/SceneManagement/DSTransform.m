@@ -260,17 +260,17 @@
         self.IsIdentity = B.IsIdentity;
         self.IsUniformScale = B.IsUniformScale;
     }
-    
-    if (B.IsIdentity)
+    else if (B.IsIdentity)
     {
         self.Rotate = A.Rotate;
         self.Translate = A.Translate;
         self.Scale = A.Scale;
         self.IsIdentity = A.IsIdentity;
         self.IsUniformScale = A.IsUniformScale;
+        
+        return;
     }
-    
-    if (A.IsUniformScale && B.IsUniformScale)
+    else if (A.IsUniformScale && B.IsUniformScale)
     {
         GLKMatrix3 rotate;
         GLKVector3 translate;
@@ -333,9 +333,7 @@
 - (void) makeFromHomogeneousMatrix:(GLKMatrix4)matrix
 {
     //..set rotation matrix
-    self.Rotate = GLKMatrix3Make(matrix.m00, matrix.m01, matrix.m02,
-                                 matrix.m10, matrix.m11, matrix.m12,
-                                 matrix.m20, matrix.m21, matrix.m22);
+    self.Rotate = GLKMatrix4GetMatrix3(matrix);
     
     //..set translation vector
     GLKVector4 translate = GLKMatrix4GetColumn(matrix, 3);

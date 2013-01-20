@@ -17,6 +17,7 @@
 @class DSLight;
 @class DSGeometry;
 @class DSEffect;
+@class DSGlobalEffect;
 @class DSZBufferState;
 @class DSAlphaState;
 @class DSMaterialState;
@@ -25,6 +26,7 @@
 @class DSShadingState;
 @class DSTexture;
 @class DSProgramShader;
+
 
 @interface DSRenderer : DSObject
 {
@@ -46,11 +48,12 @@
     
     //...single-pass / multi-pass drawing
     DSNode* m_node;
-    DSGeometry* m_geometry;
     DSEffect* m_localEffect;
+    DSGlobalEffect* m_globalEffect;
+    DSGeometry* m_geometry;
     DSProgramShader* m_localShader;
-    DSEffect* m_globalEffect;
     GLboolean m_drawDeferred;
+    GLboolean m_useGlobalEffectCamera;
     GLint m_deferredQuantity;
     
     //...draw primitive flags
@@ -157,7 +160,7 @@
 - (GLint) getMaxLights;
 
 //...camera related methods
-- (void) updateCameraPosition;
+- (void) updateProjectionViewTransform;
 - (void) updateViewportTransform;
 - (void) updateFrustumTransform;
 
@@ -183,6 +186,7 @@
 - (void) disableTextures;
 
 //...draw effects methods - pure virtual
+- (void) drawQuad;
 - (void) drawBumpMap;
 - (void) drawDarkMap;
 - (void) drawLightMap;
@@ -191,14 +195,11 @@
 - (void) drawPlanarReflection;
 - (void) drawPlanarShadow;
 - (void) drawProjectedTexture;
-- (void) drawQuad;
+- (void) drawShadowMap;
 - (void) drawDebugInfo;
 - (void) drawDebugLine:(GLfloat*)array withEffect:(DSEffect *)effect;
 
-//...draw shaders methods - pure virtual
-- (void) drawShader;
-
-//...pipeline - pure virtual methods...//
+//...graphics pipeline - pure virtual methods...//
 - (void) enableShader;
 - (void) disableShader;
 - (void) enableVertices;
@@ -228,5 +229,22 @@
 - (void) setTextureParameters:(DSTexture *)texture;
 - (void) getTextureUnitWithInt:(int)unitNumber;
 
+//...target buffers management
+- (void) enableOnScreenBuffer;
+- (void) enableOffScreenBuffer;
+
+//...on after events management
+- (void) onBeforeDrawElements;
+- (void) onAfterDrawElements;
+- (void) onAfterTexturesEnabled;
+- (void) onAfterTexturesDisabled;
+- (void) onAfterLightsEnabled;
+- (void) onAfterLightsDisabled;
+- (void) onAfterVerticesEnabled;
+- (void) onAfterVerticesDisabled;
+- (void) onAfterTangentsEnabled;
+- (void) onAfterTangentsDisabled;
+- (void) onAfterNormalsEnabled;
+- (void) onAfterNormalsDisabled;
 
 @end

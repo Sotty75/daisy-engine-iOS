@@ -17,7 +17,8 @@
     
     GLuint m_screenWidth;
     GLuint m_screenHeight;
-    
+    GLuint m_renderTextureWidth;
+    GLuint m_renderTextureHeight;
     GLfloat m_elapsedSeconds;
     
     BOOL m_forceES1;
@@ -27,6 +28,8 @@
 @property (nonatomic, retain) DSViewport *CurrentViewport;
 @property (nonatomic, readwrite) GLuint ScreenWidth;
 @property (nonatomic, readwrite) GLuint ScreenHeight;
+@property (nonatomic, readwrite) GLuint RenderTextureWidth;
+@property (nonatomic, readwrite) GLuint RenderTextureHeight;
 @property (nonatomic, readwrite) GLfloat ElapsedSeconds;
 @property (nonatomic, readwrite) BOOL ForceES1;
 

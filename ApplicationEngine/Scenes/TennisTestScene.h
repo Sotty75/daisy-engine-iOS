@@ -9,12 +9,6 @@
 #import <Foundation/Foundation.h>
 #import "DSScene.h"
 
-#import "DSParametricCone.h"
-#import "DSParametricSphere.h"
-#import "DSParametricTorus.h"
-#import "DSParametricTrefoilKnot.h"
-#import "DSParametricMobiusStrip.h"
-#import "DSParametricKleinBottle.h"
 #import "DSMeshSurface.h"
 #import "DSMeshReader.h"
 #import "DSNode.h"
@@ -23,13 +17,11 @@
 #import "DSMaterialState.h"
 #import "DSDiceController.h"
 #import "DSInputManager.h"
-#import "DSTextureEffect.h"
-#import "DSBumpMapEffect.h"
-#import "DSProgramShader.h"
 #import "DSLightController.h"
 #import "DSPlanetRotationController.h"
 #import "DSPlanetRevolutionController.h"
 #import "DSBulletPhysics.h"
+#import "DSEffectTypes.h"
 
 
 @interface TennisTestScene : DSScene

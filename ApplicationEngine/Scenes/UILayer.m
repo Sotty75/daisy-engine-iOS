@@ -74,8 +74,6 @@
 - (void) dealloc
 {
     [m_root release];
-    [m_casualFont release];
-    
     [super dealloc];
 }
 @end

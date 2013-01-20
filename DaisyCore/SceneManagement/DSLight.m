@@ -23,6 +23,10 @@
 @synthesize SpotExponent = m_lightSpotExponent;
 @synthesize SpotCutoff = m_lightSpotCutoff;
 @synthesize Type = m_lightType;
+@synthesize LookAtMatrix = m_lookAtMatrix;
+@synthesize ProjectionMatrix = m_projectionMatrix;
+@synthesize NearPlane = m_nearPlane;
+@synthesize FarPlane = m_farPlane;
 
 #pragma mark -
 #pragma mark Initialization Methods
@@ -43,7 +47,8 @@
         
         self.SpotExponent = 0;
         self.SpotCutoff = 0;
-        
+        self.ProjectionMatrix = GLKMatrix4Identity;
+        self.LookAtMatrix = GLKMatrix4Identity;
     }
     
     return self;
@@ -62,18 +67,52 @@
     self.LocalTransform.Rotate = GLKMatrix3MakeWithColumns(GLKVector3Normalize(DVector),
                                                            GLKVector3Normalize(UVector),
                                                            GLKVector3Normalize(RVector));
+    
+    [self updateLookAtMatrix];
 }
+
+- (void) setFrameLocation:(GLKVector3)location
+               withTarget:(GLKVector3)target
+                 withRoll:(GLfloat)roll
+{
+    GLKVector3 U,D,R;
+    
+    U.x = sinf(roll);
+    U.y = -cosf(roll);
+    U.z = 0;
+    
+    D.x = target.x - location.x;
+    D.y = target.y - location.y;
+    D.z = target.z - location.z;
+    D = GLKVector3Normalize(D);
+    
+    R = GLKVector3CrossProduct(U, D);
+    R = GLKVector3Normalize(R);
+    
+    U = GLKVector3CrossProduct(R, D);
+    U = GLKVector3Normalize(U);
+
+    self.LocalTransform.Translate = location;
+    self.LocalTransform.Rotate = GLKMatrix3MakeWithColumns(D, U, R);
+    
+    [self updateLookAtMatrix];
+}
+
 
 - (void) setFrameLocation:(GLKVector3)location 
                  withAxes:(GLKMatrix3)axes
 {
     self.LocalTransform.Translate = location;
     self.LocalTransform.Rotate = axes;
+    
+    [self updateLookAtMatrix];
 }
 
 - (void) setLocation:(GLKVector3)location
 {
     self.LocalTransform.Translate = location;
+    
+    [self updateLookAtMatrix];
 }
 
 - (void) setAxesDirection:(GLKVector3)DVector      
@@ -83,11 +122,15 @@
     self.LocalTransform.Rotate = GLKMatrix3MakeWithColumns(GLKVector3Normalize(DVector),
                                                            GLKVector3Normalize(UVector), 
                                                            GLKVector3Normalize(RVector));
+    
+    [self updateLookAtMatrix];
 }
 
 - (void) setAxes:(GLKMatrix3)axes
 {
     self.LocalTransform.Rotate = axes;
+    
+    [self updateLookAtMatrix];
 }
 
 - (GLKVector3) getLocation
@@ -133,6 +176,8 @@
     self.LocalTransform.Rotate = GLKMatrix3MakeWithColumns(GLKVector3Normalize(DVector),
                                                            GLKVector3Normalize(UVector), 
                                                            GLKVector3Normalize(RVector));
+    
+    [self updateLookAtMatrix];
 }
 
 //...light frame (world cooirdinates)
@@ -154,6 +199,17 @@
 - (GLKVector3) getWorldRightVector
 {
     return [self.WorldTransform applyForward:GLKMatrix3GetColumn(self.LocalTransform.Rotate, 2)];
+}
+
+- (void) updateLookAtMatrix
+{
+    GLKVector3 eye = [self getLocation];
+    GLKVector3 center = GLKVector3Add([self getLocation], [self getDirectionVector]);
+    GLKVector3 up = [self getUpVector];
+    
+    m_lookAtMatrix = GLKMatrix4MakeLookAt(eye.x, eye.y, eye.z,
+                                          center.x, center.y, center.z,
+                                          up.x, up.y, up.z);
 }
 
 //...light updates

@@ -253,6 +253,19 @@
     return;
 }
 
+- (BOOL) hasUVsForUnit:(GLint)texUnit
+{
+    if (self.GeometryFormat < DS_GEOMETRYFORMAT_V3_N3_TAN4_TEX2_X1)
+        return NO;
+    
+    GLint texUnitsWithUVs = self.GeometryFormat - DS_GEOMETRYFORMAT_V3_N3_TAN4_TEX2_X1;
+    
+    if (texUnit <= texUnitsWithUVs)
+        return YES;
+    
+    return NO;
+}
+
 // For the DSGeometry class, when the effect is set the system
 // loads in the interleaved array the color/texture info
 - (void) setEffect:(DSEffect *)Effect

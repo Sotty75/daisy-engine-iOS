@@ -25,7 +25,6 @@
 #import "DSRenderer.h"
 #import "DSViewport.h"
 #import "DSShaderManager.h"
-#import "DSOpenGLES1Renderer.h"
 #import "DSOpenGLES2Renderer.h"
 #import "DSVectorHelper.h"
 #import "DSQuaternionHelper.h"

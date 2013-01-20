@@ -100,5 +100,6 @@ typedef struct tag_DS_GEOMETRY_OFFSETS
 
 // Helpers
 - (void) calculateOffsetsAndStrideByFormat:(DSGeometryFormat)format;
+- (BOOL) hasUVsForUnit:(GLint)texUnit;
 
 @end

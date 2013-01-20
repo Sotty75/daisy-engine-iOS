@@ -16,6 +16,7 @@ typedef struct tag_DSUniformHandles
 {
     GLint LightsEnabled;
     GLint TexturesEnabled;
+    GLint ShadowsEnabled;
     GLint ModelView;
     GLint Projection;
     GLint NormalMatrix;
@@ -29,6 +30,11 @@ typedef struct tag_DSUniformHandles
     GLint LightVector;
     GLint EyeVector;
     GLint Transparency;
+    GLint BiasMatrix;
+    GLint AlternateModelView;
+    GLint AlternateProjection;
+    GLint NearPlane;
+    GLint FarPlane;
 }
 DSUniformHandles;
 

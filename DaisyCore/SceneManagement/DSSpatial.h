@@ -30,6 +30,7 @@
     BOOL m_WorldIsCurrent;
     BOOL m_WorldBoundIsCurrent;
     BOOL m_ForceCull;
+    BOOL m_noCull;
     
     // Global States list attached to the current node, used as an input during the render state update
     NSMutableArray *m_globalStatesList;
@@ -53,6 +54,7 @@
 @property (nonatomic, assign) BOOL WorldIsCurrent;
 @property (nonatomic, assign) BOOL WorldBoundIsCurrent;
 @property (nonatomic, assign) BOOL ForceCull;
+@property (nonatomic, assign) BOOL NoCull;
 
 // Initialization methods
 - (id) init;

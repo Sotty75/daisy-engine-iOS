@@ -1,0 +1,21 @@
+varying mediump vec4 ShadowCoord;
+
+
+void main(void)
+{
+    
+    highp vec3 ProjectionCoords = ShadowCoord.xyz / ShadowCoord.w;
+    
+    highp vec2 UVCoords;
+    UVCoords.x = 0.5 * ProjectionCoords.x + 0.5;
+    UVCoords.y = 0.5 * ProjectionCoords.y + 0.5;
+    
+    //highp float Depth = texture2D(Sampler1, UVCoords).z;
+    //if (Depth < (ProjectionCoords.z + 0.001))
+    //    return 0.5;
+    //else
+    //    return 1.0;
+
+    
+    gl_FragColor = vec4(ProjectionCoords.z, ProjectionCoords.z, ProjectionCoords.z, 1);
+}

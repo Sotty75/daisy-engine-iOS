@@ -16,6 +16,8 @@
 #import "DSDarkMapShader.h"
 #import "DSLightMapShader.h"
 #import "DSGlossMapShader.h"
+#import "DSShadowMapShader.h"
 #import "DSQuadShader.h"
+#import "DSTestShader.h"
 
 #endif

@@ -35,7 +35,7 @@
 {
     m_earthNode = [[DSNode alloc] init];
     m_moonNode = [[DSNode alloc] init];
-    [m_earthNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 0, -10)];
+    [m_earthNode.LocalTransform setTranslateTransform:GLKVector3Make(0, 0, 0)];
     [m_moonNode.LocalTransform setTranslateTransform:GLKVector3Make(2, 0, 0)];
 
     //....init light and light properties
@@ -52,7 +52,7 @@
     m_light.Intensity = 0.5;
     
     //...init dice and set dice properties
-    m_earthMesh = [[DSTriMesh alloc] initWithObjFile:@"TennisBall" applyTexture:YES];
+    m_earthMesh = [[DSTriMesh alloc] initWithObjFile:@"earth_nasa" applyTexture:YES];
     m_earthMesh.IsCachingStatic = YES;
     //....create the dice material state
     DSMaterialState *earthMaterial = [[DSMaterialState alloc] init];
@@ -69,7 +69,7 @@
     GLfloat *uvPointer = (GLfloat*)[[sourceEffect.TexturesUVs objectAtIndex:0] pointerValue];
     GLint uvArraySize = [[sourceEffect.TexturesUVsArraySize objectAtIndex:0] intValue];
     DSBumpMapEffect *diceBumpMap = [[DSBumpMapEffect alloc] initWithPrimaryImage:@"earthTextureNASA" withUVs:uvPointer withNormalMap:@"earthTextureNASA_NRM" withNormalUVs:uvPointer withArraySize:uvArraySize usingFormat:DS_FORMAT_PVR];
-    [m_earthMesh setEffect:diceBumpMap];
+    //[m_earthMesh setEffect:diceBumpMap];
     [diceBumpMap release];
     
     //...init dice and set dice properties
@@ -94,13 +94,13 @@
                                                                    withNormalMap:@"moon-4k_NRM" withNormalUVs:uvPointer1
                                                                    withArraySize:uvArraySize1
                                                                      usingFormat:DS_FORMAT_PVR];
-    [m_moonMesh setEffect:moonBumbMap];
+    //[m_moonMesh setEffect:moonBumbMap];
     [moonBumbMap release];
     
     
     //....create the dice controller, then attach it to the dice geometry
     DSDiceController* diceController = [[DSDiceController alloc] init];
-    [m_earthNode setController:diceController];
+    // [m_earthNode setController:diceController];
 
     DSLightController* lightController = [[DSLightController alloc] init];
     lightController.Frequency = 0.1;
@@ -108,11 +108,11 @@
     
     DSPlanetRotationController *planet1Controller = [[DSPlanetRotationController alloc] init];
     planet1Controller.Frequency = 0.3;
-    [m_moonMesh setController:planet1Controller];
+    [m_moonNode setController:planet1Controller];
 
     DSPlanetRotationController *planet2Controller = [[DSPlanetRotationController alloc] init];
     planet2Controller.Frequency = -0.01;
-    [m_earthMesh setController:planet2Controller];
+    // [m_earthMesh setController:planet2Controller];
 
     DSPlanetRevolutionController *planetRevController = [[DSPlanetRevolutionController alloc] init];
     planetRevController.Frequency = 0.08;
@@ -137,6 +137,9 @@
     [diceController release];
     [earthMaterial release];
     [lightController release];
+    [planet1Controller release];
+    [planet2Controller release];
+    [planetRevController release];
     [m_moonMesh release];
     [m_earthMesh release];
     [m_light release];

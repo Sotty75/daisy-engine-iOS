@@ -54,6 +54,36 @@
     [self onFrameChange];
 }
 
+
+- (void) setFrameLocation:(GLKVector3)location
+               withTarget:(GLKVector3)target
+                 withRoll:(GLfloat)roll
+{
+    GLKVector3 U,D,R;
+    
+    U.x = sinf(roll);
+    U.y = -cosf(roll);
+    U.z = 0;
+    
+    D.x = target.x - location.x;
+    D.y = target.y - location.y;
+    D.z = target.z - location.z;
+    D = GLKVector3Normalize(D);
+    
+    R = GLKVector3CrossProduct(U, D);
+    R = GLKVector3Normalize(R);
+    
+    U = GLKVector3CrossProduct(R, D);
+    U = GLKVector3Normalize(U);
+    
+    self.LocalTransform.Translate = location;
+    self.LocalTransform.Rotate = GLKMatrix3MakeWithColumns(D, U, R);
+    
+    [self onFrameChange];
+}
+
+
+
 - (void) setLocation:(GLKVector3)location
 {
     self.LocalTransform.Translate = location;

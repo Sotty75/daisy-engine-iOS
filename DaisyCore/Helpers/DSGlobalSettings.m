@@ -14,6 +14,9 @@
 @synthesize CurrentViewport = m_currentViewport;
 @synthesize ScreenWidth = m_screenWidth;
 @synthesize ScreenHeight = m_screenHeight;
+@synthesize RenderTextureWidth = m_renderTextureWidth;
+@synthesize RenderTextureHeight = m_renderTextureHeight;
+
 @synthesize ElapsedSeconds = m_elapsedSeconds;
 @synthesize ForceES1 = m_forceES1;
 
@@ -55,6 +58,9 @@ static DSGlobalSettings *instance = nil;
 		if ((self = [super init])) 
 		{
             m_currentViewport = [[DSViewport alloc] init];
+            
+            m_renderTextureWidth = 512;
+            m_renderTextureHeight = 512;
         }
         
         return self;

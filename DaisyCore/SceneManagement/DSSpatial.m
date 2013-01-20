@@ -20,6 +20,7 @@
 @synthesize WorldIsCurrent = m_WorldIsCurrent;
 @synthesize WorldBoundIsCurrent = m_WorldBoundIsCurrent;
 @synthesize ForceCull = m_ForceCull;
+@synthesize NoCull = m_noCull;
 @synthesize Effect = m_effect;
 @synthesize GlobalStatesList = m_globalStatesList;
 @synthesize GlobalLightsList = m_lightsList;
@@ -252,12 +253,14 @@
 //...rendering camera
 - (void) setEffect:(DSEffect *)effect
 {
-    if (m_effect != nil)
+    // decrease reference to current effect
+    if ([m_effect retainCount] > 0)
         [m_effect release];
 
-    [effect retain];
-
+    // bind new effect and increase retains
     m_effect = effect;
+    [m_effect retain];
+    
     [m_effect updateFromSpatial:self];
 }
 
@@ -371,7 +374,8 @@
 {
     if (self.ForceCull) 
         return;
-    
+ 
+    m_noCull = noCull;
     DSCamera_New *camera = [renderer getCamera];
     int state = (int)[camera getPlaneState];
     
@@ -412,6 +416,7 @@
     {
         m_parent = NULL;
         m_effect = NULL;
+        m_noCull = NO;
         
         m_localTransform = [[DSTransform alloc] initWithIdentityMatrix];
         m_worldTransform = [[DSTransform alloc] initWithIdentityMatrix];
@@ -426,14 +431,14 @@
 
 - (void) dealloc
 {
-    [super dealloc];
-    
     [m_localTransform release];
     [m_worldTransform release];
     [m_WorldBound release];
-    
     [m_globalStatesList release];
     [m_lightsList release];
+    
+    [super dealloc];
+
 }
 
 @end

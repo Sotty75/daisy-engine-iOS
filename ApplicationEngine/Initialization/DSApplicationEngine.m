@@ -20,7 +20,7 @@
     // Pass the surfaces to the rendering engine
     if (version == OpenGLES11)
     {
-        m_renderer = (DSRenderer *)[DSOpenGLES1Renderer getInstance];
+        m_renderer = (DSRenderer *)[DSOpenGLES2Renderer getInstance];
         [m_renderer createRendererForContext:context fromDrawable:eaglLayer];
     }
     else if (version == OpenGLES20)
@@ -37,7 +37,7 @@
     m_camera = [[DSCamera_New alloc] init];
     
     [self setTopCamera];
-    //[self setSideCamera];
+    // [self setSideCamera];
     
     DSCamera_New *orthoCamera = [[DSCamera_New alloc] init];
     [orthoCamera setLocation:GLKVector3Make(0, 0, -1.5)];
@@ -58,16 +58,17 @@
     [self addScene:testScene];
     [testScene release];
 
-    
+    /*
     UILayer *uiScene = [[UILayer alloc] init];
     [self addScene:uiScene];
     [uiScene release];
+    */
     
     /*********************************************************
     Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
     [self addScene:testScene];
     [testScene release];
-
+     
     LightMaps *testScene = [[LightMaps alloc] init];
     [self addScene:testScene];
     [testScene release];
@@ -176,7 +177,7 @@
 - (void) setupRendererFlags
 {
     // Bullet Physics Draw Flags
-    m_isDebugDrawEnabled = YES;
+    m_isDebugDrawEnabled = NO;
     
     // Renderer Draw Flags
     m_renderer.AllowAlphaState = YES;
@@ -303,20 +304,42 @@
 
 - (void) setTopCamera
 {
-    [m_camera setLocation:GLKVector3Make(0, 43, 0)];
-    [m_camera setAxesDirection:GLKVector3Make(0, -1, 0)
-                            up:GLKVector3Make(-1, 0, 0)
-                         right:GLKVector3Make(0, 0, 1)];
+ 
+//    [m_camera setLocation:GLKVector3Make(0, 50, 0)];
+//    [m_camera setAxesDirection:GLKVector3Make(0, -1, 0)
+//                            up:GLKVector3Make(-1, 0, 0)
+//                         right:GLKVector3Make(0, 0, 1)];
+
+
+   [m_camera setFrameLocation:GLKVector3Make(35, 30, 20) withTarget:GLKVector3Make(7, 0, +5) withRoll:0.0f];
+
 }
 
 - (void) setSideCamera
 {
-    [m_camera setLocation:GLKVector3Make(0, 0, 30)];
+    [m_camera setLocation:GLKVector3Make(0, 0, 100)];
     [m_camera setAxesDirection:GLKVector3Make(0, 0, -1)
                               up:GLKVector3Make(0, 1, 0)
                            right:GLKVector3Make(1, 0, 0)];
 }
 
+/*  Planets Scene Camera Setup
+- (void) setTopCamera
+{
+    [m_camera setLocation:GLKVector3Make(0, 10, 0)];
+    [m_camera setAxesDirection:GLKVector3Make(0, -1, 0)
+                            up:GLKVector3Make(0, 0, -1)
+                         right:GLKVector3Make(1, 0, 0)];
+}
+
+- (void) setSideCamera
+{
+    [m_camera setLocation:GLKVector3Make(0, 0, 7)];
+    [m_camera setAxesDirection:GLKVector3Make(0, 0, -1)
+                            up:GLKVector3Make(0, 1, 0)
+                         right:GLKVector3Make(1, 0, 0)];
+}
+*/
 
 #pragma mark -
 #pragma mark Initialization Methods

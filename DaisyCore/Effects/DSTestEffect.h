@@ -1,0 +1,13 @@
+//
+//  DSTestEffect.h
+//  Daisy_Engine
+//
+//  Created by Luca Paolo Sotgiu on 1/11/13.
+//  Copyright (c) 2013 Sotty Systems. All rights reserved.
+//
+
+#import "DSEffect.h"
+
+@interface DSTestEffect : DSEffect
+
+@end

@@ -17,9 +17,8 @@
 #import "DSCullState.h"
 #import "DSShadingState.h"
 #import "DSTriMEsh.h"
-#import "DSBumpMapEffect.h"
-#import "DSDebugEffect.h"
-#import "DS2DQuad.h"
+#import "DSGlobalSettings.h"
+#import "DSEffectTypes.h"
 
 @implementation DSOpenGLES2Renderer
 
@@ -78,12 +77,74 @@
     //...rebind the color buffer as current render buffer (it was replaced by the depth buffer
     glBindRenderbuffer(GL_RENDERBUFFER, m_colorRenderBuffer);
     
-    //...Normalization Cube Map
-    // [self calculateNormalizationCubeMap];
+    //...create buffers for shadow mapping support
+    glGenFramebuffers(1, &m_offScreenFrameBuffer);
+    
+    //...create texture to render shadow maps on it
+    glGenTextures(1, &m_depthTextureBufferName);
+    glGenTextures(1, &m_colorTextureBufferName);
+    
+    DSGlobalSettings *settings = [DSGlobalSettings getInstance];
+    GLuint texSize = settings.RenderTextureWidth;
 
+    //...offscreen color rendering texture setup
+    glBindTexture(GL_TEXTURE_2D, m_colorTextureBufferName);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texSize, texSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        
+    //...offscreen depth rendering texture setup
+    glBindTexture(GL_TEXTURE_2D, m_depthTextureBufferName);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT, texSize, texSize, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_SHORT, NULL);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+    // Bind the shadowmap framebuffer and set the color/depth textures as render targets
+    glBindFramebuffer(GL_FRAMEBUFFER, m_offScreenFrameBuffer);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_colorTextureBufferName, 0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, m_depthTextureBufferName, 0);
+    
+    // Create DSTexture entities for the color texture buffer object
+    m_offscreenColorTexture = [[DSTexture alloc] init];
+    m_offscreenColorTexture->m_textureWidth = texSize;
+    m_offscreenColorTexture->m_textureHeight = texSize;
+    m_offscreenColorTexture->m_textureBufferName = m_colorTextureBufferName;
+    m_offscreenColorTexture.IsTextureBuffered = YES;
+    
+    // Create DSTexture entities for the depth texture buffer object
+    m_offscreenDepthTexture = [[DSTexture alloc] init];
+    m_offscreenDepthTexture->m_textureWidth = texSize;
+    m_offscreenDepthTexture->m_textureHeight = texSize;
+    m_offscreenDepthTexture->m_textureBufferName = m_depthTextureBufferName;
+    m_offscreenDepthTexture.IsTextureBuffered = YES;
+
+    GLenum status = glCheckFramebufferStatus(GL_FRAMEBUFFER) ;
+    if(status != GL_FRAMEBUFFER_COMPLETE)
+    {
+        NSLog(@"failed to make complete framebuffer object %x", status);
+    }
+    
+    [self clearAllRenderBuffers];
+    
     return;
 }
 
+//...target buffers management
+- (void) enableOnScreenBuffer
+{
+    glBindFramebuffer(GL_FRAMEBUFFER, m_frameBuffer);
+    return;
+}
+
+- (void) enableOffScreenBuffer
+{
+    glBindFramebuffer(GL_FRAMEBUFFER, m_offScreenFrameBuffer);
+    return;
+}
 
 #pragma mark -
 #pragma mark OpenGL Geometry Caching Methods
@@ -199,22 +260,37 @@
 //...full window buffer operations
 - (void) clearColorRenderBuffer
 {
+    [self enableOffScreenBuffer];
     glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
     glClear(GL_COLOR_BUFFER_BIT);
-    
+
+    [self enableOnScreenBuffer];
+    glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
+    glClear(GL_COLOR_BUFFER_BIT);
+
     return;
 }
 
 - (void) clearDepthRenderBuffer
 {
-    glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
+    [self enableOffScreenBuffer];
+    glClearDepthf(1.0);
     glClear(GL_DEPTH_BUFFER_BIT);
+
+    [self enableOnScreenBuffer];
+    glClearDepthf(1.0);
+    glClear(GL_DEPTH_BUFFER_BIT);    
     
     return;
 }
 
 - (void) clearStencilRenderBuffer
 {
+    [self enableOffScreenBuffer];
+    glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
+    glClear(GL_STENCIL_BUFFER_BIT);
+
+    [self enableOnScreenBuffer];
     glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
     glClear(GL_STENCIL_BUFFER_BIT);
     
@@ -223,7 +299,13 @@
 
 - (void) clearAllRenderBuffers
 {
+    glClearDepthf(1.0);
     glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, m_offScreenFrameBuffer);
+    glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+    
+    glBindFramebuffer(GL_FRAMEBUFFER, m_frameBuffer);
     glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT|GL_STENCIL_BUFFER_BIT);
     
     return;
@@ -231,9 +313,14 @@
 
 - (void) discardAllRenderBuffers
 {
-    const GLenum discards[]  = {GL_COLOR_ATTACHMENT0_OES, GL_DEPTH_ATTACHMENT_OES, GL_STENCIL_ATTACHMENT_OES};
-    glDiscardFramebufferEXT(GL_FRAMEBUFFER, 3 ,discards);
-    
+    [self enableOffScreenBuffer];
+    const GLenum offDiscards[]  = {GL_DEPTH_ATTACHMENT};
+    glDiscardFramebufferEXT(GL_FRAMEBUFFER, 1, offDiscards);
+
+    [self enableOnScreenBuffer];
+    const GLenum discards[]  = {GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT};
+    glDiscardFramebufferEXT(GL_FRAMEBUFFER, 3, discards);
+
     return;
 }
 
@@ -602,6 +689,7 @@
 {
     //...apply the camera transformations
     glViewport(self.Camera.ViewPortOriginX, self.Camera.ViewPortOriginX, self.Camera.ViewPortWidth, self.Camera.ViewPortHeight);
+
     return;
 }
 
@@ -624,18 +712,36 @@
     return;
 }
 
-- (void) updateCameraPosition
+// The setupCamera method iniializes the Projection and View transforms used
+// for the current geometry rendering.
+// For multipass rendering it may be necessary to use different camera setups on the different passes
+// This is true for planar reflection, shadow-mapping, environmental mapping
+- (void) updateProjectionViewTransform
 {
-    [m_currentTransform makeFromHomogeneousMatrix:m_camera.LookAtMatrix];
     
-    if (m_localShader != nil)
+    if (m_globalEffect != nil && m_globalEffect.OverrideRendererCamera)
     {
-        //...apply the projection transform
-        glUniformMatrix4fv(m_localShader.Uniforms.Projection, 1, 0, m_projectionMatrix.m);
         
-        //...apply the position/orientation transform
-        glUniformMatrix4fv(m_localShader.Uniforms.ModelView, 1, 0, m_camera.LookAtMatrix.m);;
-        glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, GLKMatrix4GetMatrix3(m_camera.LookAtMatrix).m);
+        //...apply the global effect viewport transformations
+        glViewport(m_globalEffect.ViewPortOriginX, m_globalEffect.ViewPortOriginX, m_globalEffect.ViewPortWidth, m_globalEffect.ViewPortHeight);
+
+        
+        // setup the projection matrix as required by the global effects
+        glUniformMatrix4fv(m_localShader.Uniforms.Projection, 1, 0, m_globalEffect.ProjectionMatrix.m);
+
+        // Push the global effect view matrix in the model-view matrix stack
+        [m_currentTransform initWithTransformation:m_globalEffect.LookAtTransform];
+    }
+    else
+    {
+        //...apply the camera transformations
+        glViewport(self.Camera.ViewPortOriginX, self.Camera.ViewPortOriginX, self.Camera.ViewPortWidth, self.Camera.ViewPortHeight);
+        
+        // setup the projection matrix as required by the camera attached to the renderer
+        glUniformMatrix4fv(m_localShader.Uniforms.Projection, 1, 0, m_projectionMatrix.m);
+
+        // Push the camera "lookAt" matrix in the model-view matrix stack
+        [m_currentTransform makeFromHomogeneousMatrix:m_camera.LookAtMatrix];
     }
     
     return;
@@ -654,10 +760,11 @@
     
     if (m_localShader != nil)
     {
-        glUniform1i(m_localShader.Uniforms.LightsEnabled, 1);
-        glUniform3fv(m_localShader.Uniforms.LightPosition, 1, ([light getLocation]).v);
-        glUniform3fv(m_localShader.Uniforms.LightVector, 1, ([light getLocation]).v);
-
+        GLKMatrix3 transform = GLKMatrix4GetMatrix3([m_currentTransform getHomogeneousMatrix]);
+        
+        glUniform1f(m_localShader.Uniforms.LightsEnabled, 1.0);
+        glUniform3fv(m_localShader.Uniforms.LightPosition, 1, GLKMatrix3MultiplyVector3(transform, [light getLocation]).v);
+        glUniform3fv(m_localShader.Uniforms.LightVector, 1, GLKMatrix3MultiplyVector3(transform, [light getLocation]).v);
     }
     
     return;
@@ -665,7 +772,7 @@
 - (void) disableLight:(DSLight*)light withId:(int)i
 {
     // Disable light calculation
-    glUniform1i(m_localShader.Uniforms.LightsEnabled, 0);
+    glUniform1f(m_localShader.Uniforms.LightsEnabled, 0.0);
     
     return;
 }
@@ -781,7 +888,7 @@
     int texUnitId = GL_TEXTURE0 + texUnit;
     const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[texUnit]);
     
-    glUniform1i(m_localShader.Uniforms.TexturesEnabled, 1);
+    glUniform1f(m_localShader.Uniforms.TexturesEnabled, 1.0);
     glUniform1i(m_localShader->Textures[texUnit], texUnit);
     glEnableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
 
@@ -789,18 +896,27 @@
     glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
     [self setTextureParameters:texture];
     [self setTextureEnvironment:texture];
-    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-    glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
+    
+    // If the texture has UVs, we initialize the array with the proper stride
+    if ([m_geometry hasUVsForUnit:texUnit])
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
+    }
     
     return;
-
 }
 
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
-    glUniform1i(m_localShader.Uniforms.TexturesEnabled, 0);
+    glUniform1f(m_localShader.Uniforms.TexturesEnabled, 0.0);
     glActiveTexture(GL_TEXTURE0 + texUnit);
-    glDisableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
+
+    if ([m_geometry hasUVsForUnit:texUnit])
+    {
+        glDisableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
+    }
+    
     return;
 }
 
@@ -815,7 +931,7 @@
     if (m_localShader != nil)
     {
         if (m_localShader.Uniforms.NormalMatrix != -1)
-            glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, m_currentTransform.Rotate.m);
+            glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
         
         glUniformMatrix4fv(m_localShader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
     }
@@ -859,18 +975,6 @@
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 }
 
-#pragma mark -
-#pragma mark Effects Implementation
-
-// ...draw effects methods - pure virtual
-// The effect is performing the following operations
-// - enable the bump map shader
-// - pass the global state from the geometry (Materials properties...) to the shader
-// - pass the vertex array to the shader
-// - pass the normals array to the shader
-// - pass the world transform and normal matrix to the shader
-// - perform the bump map calculation and rendering
-
 - (void) drawElements
 {
     switch (m_geometry.GeometryType)
@@ -889,386 +993,188 @@
     return;
 }
 
-- (void) drawBumpMap
-{
-    if ([m_geometry.Lights count] == 0)
-        return;
-    
-    [m_localEffect enableShader];
-    
-    if (m_allowGlobalState)
-        [self setGlobalState:m_geometry.States];
-        
-    [self enableVertices];
-    [self enableNormals];
-    [self enableTangents];
-    
-    if (m_allowWorldTransform)
-        [self setWorldTransformation];
-    else
-        [self setScreenTransformation];
-
-    // Perform Bump Mapping Calculation Using normal map texture texture
-    glEnableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
-
-    //...enable sampler for texture units
-    glUniform1i(m_localShader->Textures[0], 0);
-    glUniform1i(m_localShader->Textures[1], 1);
-    
-    //...activate the normal map texture
-    DSTexture *normalMapTexture = [m_localEffect.Textures objectAtIndex:0];
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, normalMapTexture->m_textureBufferName);
-    
-    //...activate the decal texture
-    DSTexture *decalTexture = [m_localEffect.Textures objectAtIndex:1];
-    glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, decalTexture->m_textureBufferName);
-    
-    //...set the texture UVs coordinates
-    const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[0]);
-    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-    glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
-    
-    //...calculate the object space light and eye vector as it is used by the shader
-    bool isInverted;
-    GLKMatrix3 inverseModelMatrix = GLKMatrix3Invert([m_geometry.WorldTransform getRotateTransform], &isInverted);
-
-    //...in case worldtransform can't be inverted we skip the algorithm
-    if (isInverted)
-    {
-        GLKVector3 worldSpaceLightLocation = [[m_geometry.Lights objectAtIndex:0] getLocation];
-        GLKVector3 worldSpaceEyeVector = [m_camera getLocation];
-        
-        GLKVector3 objectSpaceLightLocation = GLKMatrix3MultiplyVector3(inverseModelMatrix, worldSpaceLightLocation);
-        GLKVector3 objectSpaceEyeVector = GLKMatrix3MultiplyVector3(inverseModelMatrix, worldSpaceEyeVector);
-
-        glUniform3f(m_localShader.Uniforms.LightVector, objectSpaceLightLocation.x, objectSpaceLightLocation.y, objectSpaceLightLocation.z);
-        glUniform3f(m_localShader.Uniforms.EyeVector, objectSpaceEyeVector.x, objectSpaceEyeVector.y, objectSpaceEyeVector.z);
-    }
-
-    [self drawElements];
-        
-    if (m_allowWorldTransform)
-        [self restoreWorldTransformation];
-    else
-        [self restoreScreenTransformation];
-        
-    [self disableTangents];
-    [self disableNormals];
-    [self disableVertices];
-        
-    return;
-}
-
-- (void) drawDarkMap
-{
-    [self drawPrimitive];
-}
-
-- (void) drawLightMap
-{
-    [self drawPrimitive];
-}
-
-
-- (void) drawShader
-{
-    [self drawPrimitive];
-}
-
-- (void) drawEnvironmentMap { return; }
-
-- (void) drawGlossMap { return; }
-
-- (void) drawPlanarReflection { return; }
-
-- (void) drawPlanarShadow { return; }
-
-- (void) drawProjectedTexture { return; }
-
-- (void) drawDebugInfo
-{
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-
-    [m_localEffect enableDebugShader];
-
-    //...apply the projection/modelview transform
-    glUniformMatrix4fv(m_localEffect.UniformColorShader.Uniforms.Projection, 1, 0, m_projectionMatrix.m);
-    glUniformMatrix4fv(m_localEffect.UniformColorShader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
-    
-    // pass normals vertices to shader
-    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_normalsDebugArrayVBO);
-    glEnableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
-    glVertexAttribPointer(m_localEffect.UniformColorShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, 0, 0);
-    // set normals color
-    glUniform3f(m_localEffect.UniformColorShader.Uniforms.MaterialDiffuseColor, 1.0, 1.0, 1.0);
-    // draw normal lines
-    glDrawArrays(GL_LINES, 0, 2*m_geometry.VertexCount - 1);
-    
-    // pass tangents vertices to shader
-    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_tangentsDebugArrayVBO);
-    glEnableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
-    glVertexAttribPointer(m_localEffect.UniformColorShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, 0, 0);
-    // set tangents color
-    glUniform3f(m_localEffect.UniformColorShader.Uniforms.MaterialDiffuseColor, 0.0, 1.0, 1.0);
-    // draw tangents lines
-    glDrawArrays(GL_LINES, 0, 2*m_geometry.VertexCount - 1);
-    
-    
-    // pass binormal vertices to shader
-    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_binormalDebugArrayVBO);
-    glEnableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
-    glVertexAttribPointer(m_localEffect.UniformColorShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, 0, 0);
-    // set binormal color
-    glUniform3f(m_localEffect.UniformColorShader.Uniforms.MaterialDiffuseColor, 1.0, 0.0, 1.0);
-    // draw binormal lines
-    glDrawArrays(GL_LINES, 0, 2*m_geometry.VertexCount - 1);
-    
-    
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
-    glDisableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
-
-    return;
-}
-
-- (void) drawDebugLine:(GLfloat*)array withEffect:(DSEffect *)effect
-{    
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
-    
-    m_localEffect = effect;
-    m_localShader = m_localEffect.Shader;
-    [m_localShader enable];
-    
-    //...apply the projection/modelview transform
-    [self updateCameraPosition];
-    glUniformMatrix4fv(m_localEffect.Shader.Uniforms.Projection, 1, 0, m_projectionMatrix.m);
-    glUniformMatrix4fv(m_localEffect.Shader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
-    
-    // enable vertex attribute array in the shader
-    glEnableVertexAttribArray(m_localEffect.Shader.Attributes.VertexPosition);
-    
-    // pass line vertices to shader
-    glVertexAttribPointer(m_localEffect.Shader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, 0, array);
-    
-    // set line color
-    glUniform3f(m_localEffect.Shader.Uniforms.MaterialDiffuseColor, 1.0, 0.0, 0.0);
-    
-    // draw normal lines
-    glDrawArrays(GL_LINES, 0, 2);
-    
-    // disables the vertex attributes array
-    glDisableVertexAttribArray(m_localEffect.UniformColorShader.Attributes.VertexPosition);
-    
-    return;
-}
-
-- (void) drawQuad
-{
-    glUniform1f(m_localShader.Uniforms.Transparency, ((DS2DQuad*)m_geometry).Alpha);
-
-    if (m_allowGlobalState)
-        [self setGlobalState:m_geometry.States];
-    
-    [self enableVertices];
-    
-    [self enableTextures];
-    
-    if (m_allowWorldTransform)
-        [self setWorldTransformation];
-    else
-        [self setScreenTransformation];
-        
-    [self drawElements];
-    
-    if (m_allowWorldTransform)
-        [self restoreWorldTransformation];
-    else
-        [self restoreScreenTransformation];
-    
-    [self disableTextures];
-    
-    [self disableVertices];
-        
-    return;
-}
-
 #pragma mark -
-#pragma mark Helper Functions
-- (void) calculateNormalizationCubeMap
+#pragma mark On After Events Methods
+
+- (void) onBeforeDrawElements
 {
-    glGenTextures(1, &m_normalizationCubeMap);
-    glBindTexture(GL_TEXTURE_CUBE_MAP, m_normalizationCubeMap);
-    
-    // create the normalization cube map
-    unsigned char data[32*32*3];
-    
-    // variables holding some temporary data
-    int size=32;
-    float offset=0.5f;
-    float halfSize=16.0f;
-    GLKVector3 tempVector;
-    unsigned char * bytePtr;
-    
-    //positive x
-    bytePtr=data;
-    for(int j=0; j<size; j++)
+    if (m_localEffect != nil && m_localEffect.OnBeforeDrawElementsSelector != NULL)
     {
-        for(int i=0; i<size; i++)
-        {
-            tempVector.x = halfSize;
-            tempVector.y = -(j+offset-halfSize);
-            tempVector.z = -(i+offset-halfSize);
-            tempVector = GLKVector3Normalize(tempVector);
-            
-            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
-            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
-            
-            bytePtr[0]=(unsigned char)(tempVector.x * 255);
-            bytePtr[1]=(unsigned char)(tempVector.y * 255);
-            bytePtr[2]=(unsigned char)(tempVector.z * 255);
-            
-            bytePtr+=3;
-        }
+        [self performSelector:m_localEffect.OnBeforeDrawElementsSelector];
     }
     
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X, 0, GL_RGB8_OES,
-                 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-    
-    //negative x
-    bytePtr=data;
-    
-    for(int j=0; j<size; j++)
+    if (m_globalEffect != nil && m_globalEffect.OnBeforeDrawElementsSelector != NULL)
     {
-        for(int i=0; i<size; i++)
-        {
-            tempVector.x = -halfSize;
-            tempVector.y = -(j+offset-halfSize);
-            tempVector.z = i+offset-halfSize;
-            
-            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
-            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
-            
-            bytePtr[0]=(unsigned char)(tempVector.x * 255);
-            bytePtr[1]=(unsigned char)(tempVector.y * 255);
-            bytePtr[2]=(unsigned char)(tempVector.z * 255);
-            
-            bytePtr+=3;
-        }
+        [self performSelector:m_globalEffect.OnBeforeDrawElementsSelector];
+    }
+
+    return;
+}
+
+- (void) onAfterDrawElements
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterDrawElementsSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterDrawElementsSelector];
     }
     
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_X,
-                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-    
-    //positive y
-    bytePtr=data;
-    
-    for(int j=0; j<size; j++)
+    if (m_globalEffect != nil && m_globalEffect.OnAfterDrawElementsSelector != NULL)
     {
-        for(int i=0; i<size; i++)
-        {
-            tempVector.x = i+offset-halfSize;
-            tempVector.y = halfSize;
-            tempVector.z = j+offset-halfSize;
-            
-            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
-            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
-            
-            bytePtr[0]=(unsigned char)(tempVector.x * 255);
-            bytePtr[1]=(unsigned char)(tempVector.y * 255);
-            bytePtr[2]=(unsigned char)(tempVector.z * 255);
-            
-            bytePtr+=3;
-        }
+        [self performSelector:m_globalEffect.OnAfterDrawElementsSelector];
     }
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_Y,
-                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-    
-    //negative y
-    bytePtr=data;
-    
-    for(int j=0; j<size; j++)
-    {
-        for(int i=0; i<size; i++)
-        {
-            tempVector.x = i+offset-halfSize;
-            tempVector.y = -halfSize;
-            tempVector.z = -(j+offset-halfSize);
-            
-            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
-            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
-            
-            bytePtr[0]=(unsigned char)(tempVector.x * 255);
-            bytePtr[1]=(unsigned char)(tempVector.y * 255);
-            bytePtr[2]=(unsigned char)(tempVector.z * 255);
-            
-            // NSLog(@"Negative Zeta: %hhu %hhu %hhu", bytePtr[0], bytePtr[1], bytePtr[2]);
-            
-            bytePtr+=3;
-        }
-    }
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_Y,
-                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-    
-    //positive z
-    bytePtr=data;
-    
-    for(int j=0; j<size; j++)
-    {
-        for(int i=0; i<size; i++)
-        {
-            tempVector.x = i+offset-halfSize;
-            tempVector.y = -(j+offset-halfSize);
-            tempVector.z = halfSize;
-            
-            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
-            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
-            
-            bytePtr[0]=(unsigned char)(tempVector.x * 255);
-            bytePtr[1]=(unsigned char)(tempVector.y * 255);
-            bytePtr[2]=(unsigned char)(tempVector.z * 255);
-            
-            // NSLog(@"data %hhu %hhu %hhu", bytePtr[0], bytePtr[1], bytePtr[2]);
-            
-            bytePtr+=3;
-        }
-    }
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_Z,
-                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-    
-    //negative z
-    bytePtr=data;
-    
-    for(int j=0; j<size; j++)
-    {
-        for(int i=0; i<size; i++)
-        {
-            tempVector.x = -(i+offset-halfSize);
-            tempVector.y = -(j+offset-halfSize);
-            tempVector.z = -halfSize;
-            
-            tempVector = GLKVector3Add(tempVector, GLKVector3Make(1, 1, 1));
-            tempVector = GLKVector3MultiplyScalar(tempVector, 0.5);
-            
-            bytePtr[0]=(unsigned char)(tempVector.x * 255);
-            bytePtr[1]=(unsigned char)(tempVector.y * 255);
-            bytePtr[2]=(unsigned char)(tempVector.z * 255);
-            
-            bytePtr+=3;
-        }
-    }
-    
-    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_Z,
-                 0, GL_RGB8_OES, 32, 32, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-    
-    
-    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     
     return;
 }
+
+- (void) onAfterTexturesEnabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterTexturesEnabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterTexturesEnabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterTexturesEnabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterTexturesEnabledSelector];
+    }
+    
+    return;
+}
+
+- (void) onAfterTexturesDisabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterTexturesDisabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterTexturesDisabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterTexturesDisabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterTexturesDisabledSelector];
+    }
+    
+    return;
+}
+
+- (void) onAfterLightsEnabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterLightsEnabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterLightsEnabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterLightsEnabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterLightsEnabledSelector];
+    }
+    
+    return;
+}
+
+- (void) onAfterLightsDisabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterLightsDisabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterLightsDisabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterLightsDisabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterLightsDisabledSelector];
+    }
+    
+    return;
+}
+
+- (void) onAfterVerticesEnabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterVerticesEnabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterVerticesEnabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterVerticesEnabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterVerticesEnabledSelector];
+    }
+    
+    return;
+}
+
+- (void) onAfterVerticesDisabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterVerticesDisabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterVerticesDisabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterVerticesDisabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterVerticesDisabledSelector];
+    }
+    
+    return;
+}
+
+- (void) onAfterTangentsEnabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterTangentsEnabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterTangentsEnabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterTangentsEnabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterTangentsEnabledSelector];
+    }
+    
+    return;
+}
+
+- (void) onAfterTangentsDisabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterTangentsDisabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterTangentsDisabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterTangentsDisabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterTangentsDisabledSelector];
+    }
+    
+    return;
+}
+
+- (void) onAfterNormalsEnabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterNormalsEnabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterNormalsEnabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterNormalsEnabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterNormalsEnabledSelector];
+    }
+    
+    return;
+}
+
+- (void) onAfterNormalsDisabled
+{
+    if (m_localEffect != nil && m_localEffect.OnAfterNormalsDisabledSelector != NULL)
+    {
+        [self performSelector:m_localEffect.OnAfterNormalsDisabledSelector];
+    }
+    
+    if (m_globalEffect != nil && m_globalEffect.OnAfterNormalsDisabledSelector != NULL)
+    {
+        [self performSelector:m_globalEffect.OnAfterNormalsDisabledSelector];
+    }
+    
+    return;
+}
+
 
 @end
