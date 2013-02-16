@@ -85,6 +85,46 @@
 
 
 #pragma mark -
+#pragma mark Pixel Lighting Geometry Rendering
+- (void) drawPixelLighting
+{
+    if (m_allowGlobalState)
+        [self setGlobalState:m_geometry.States];
+
+    [self loadTextures];
+    [self enableLighting];
+    [self setWorldTransformation];
+    [self onBeforeDrawElements];
+    [self enablePixelLightingVAO];
+    [self drawElements];
+    [self disablePixelLightingVAO];
+    [self onAfterDrawElements];
+    [self restoreWorldTransformation];
+    [self disableLighting];
+    [self unloadTextures];
+    
+    return;
+}
+
+- (void) enablePixelLightingVAO
+{
+    if (m_globalEffect != nil && m_useGlobalEffectShader == YES)
+    {
+        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_globalEffect.Shader.ProgramName] intValue]);
+    }
+    else
+    {
+        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_localShader.ProgramName] intValue]);
+    }
+}
+
+- (void) disablePixelLightingVAO
+{
+    glBindVertexArrayOES(0);
+}
+
+
+#pragma mark -
 #pragma mark Bump Map Implementation Effect
 - (void) drawBumpMap
 {
@@ -186,15 +226,16 @@
             //...bind the current light to the effect
             [smEffect setLight:currentLight];
             [smEffect setOverrideRendererCamera:YES];
-            [smEffect addTexture:m_offscreenColorTexture];
+            [smEffect addTexture:m_offscreenDepthTexture];
             
             //...the scene is rendered using the light specific projection view transform
             // this time we render tot he color buffer the dpeth info we use to compare everything
+            m_useGlobalEffectShader = YES;
             m_globalEffect.CurrentRenderPass = DS_RENDER_PASS_SHADOWMAP;
             [m_node onDrawWithRenderer:self noCullEnabled:m_node.NoCull];
 
-                        
             // Restore rendering on the main screen
+            m_useGlobalEffectShader = NO;
             [self enableOnScreenBuffer];
             [smEffect setOverrideRendererCamera:NO];
             
@@ -230,45 +271,13 @@
     {
         [m_globalEffect enableShader];
         
-        //...enable the vertex position array of the shader
-        glEnableVertexAttribArray(m_globalEffect.Shader.Attributes.VertexPosition);
-        
-        //...bind the vertices VBO to the Vertex Position array of the shader
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-        glVertexAttribPointer(m_globalEffect.Shader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
-        
         //...bind the light POV transformation matrix
         glUniformMatrix4fv(m_globalEffect.Shader.Uniforms.BiasMatrix, 1, 0, [((DSShadowMapEffect*)m_globalEffect).BiasTransform getHomogeneousMatrix].m);
         glUniformMatrix4fv(m_globalEffect.Shader.Uniforms.AlternateProjection, 1, 0, m_globalEffect.ProjectionMatrix.m);
         glUniformMatrix4fv(m_globalEffect.Shader.Uniforms.AlternateModelView, 1, 0, [MVTransform getHomogeneousMatrix].m);
-
         glUniform1f(m_globalEffect.Shader.Uniforms.NearPlane, m_globalEffect.NearPlane);
         glUniform1f(m_globalEffect.Shader.Uniforms.FarPlane, m_globalEffect.FarPlane);
-        
         glCullFace(GL_FRONT);
-    }
-    else if (m_globalEffect.CurrentRenderPass == DS_RENDER_PASS_TEST)
-    {
-        DSTestEffect *test = [[DSTestEffect alloc] init];
-        [test enableShader];
-        
-        //..enable the vertex position array of the shader
-        glEnableVertexAttribArray(test.Shader.Attributes.VertexPosition);
-        
-        //...bind the vertices VBO to the Vertex Position array of the shader
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-        glVertexAttribPointer(test.Shader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
-        
-        //...bind the light POV transformation matrix
-        glUniformMatrix4fv(test.Shader.Uniforms.BiasMatrix, 1, 0, [((DSShadowMapEffect*)m_globalEffect).BiasTransform getHomogeneousMatrix].m);
-        glUniformMatrix4fv(test.Shader.Uniforms.AlternateProjection, 1, 0, m_globalEffect.ProjectionMatrix.m);
-        glUniformMatrix4fv(test.Shader.Uniforms.AlternateModelView, 1, 0, [MVTransform getHomogeneousMatrix].m);
-        
-        glUniform1f(test.Shader.Uniforms.NearPlane, m_globalEffect.NearPlane);
-        glUniform1f(test.Shader.Uniforms.FarPlane, m_globalEffect.FarPlane);
-        
-        glDeleteProgram(test.Shader.Handle);
-        [test release];
     }
     else if (m_globalEffect.CurrentRenderPass == DS_RENDER_PASS_FINAL)
     {
@@ -277,12 +286,9 @@
         glUniformMatrix4fv(m_localShader.Uniforms.AlternateProjection, 1, 0, m_globalEffect.ProjectionMatrix.m);
         glUniformMatrix4fv(m_localShader.Uniforms.AlternateModelView, 1, 0, [MVTransform getHomogeneousMatrix].m);
         glUniform1i(m_localShader.Uniforms.ShadowsEnabled, 1);
-        
         glUniform1f(m_localShader.Uniforms.NearPlane, m_globalEffect.NearPlane);
         glUniform1f(m_localShader.Uniforms.FarPlane, m_globalEffect.FarPlane);
-        
     }
-    
     
     
     [MVTransform release];
@@ -290,6 +296,8 @@
 
 - (void) disableShadowMap
 {
+    [m_localEffect enableShader];
+    
     glUniform1i(m_localShader.Uniforms.ShadowsEnabled, 0);
 }
 
@@ -298,12 +306,42 @@
 #pragma mark Dark and Light Map Effects
 - (void) drawDarkMap
 {
-    [self drawPrimitive];
+    if (m_allowGlobalState)
+        [self setGlobalState:m_geometry.States];
+    
+    [self loadTextures];
+    [self enableLighting];
+    [self setWorldTransformation];
+    [self onBeforeDrawElements];
+    [self enablePixelLightingVAO];
+    [self drawElements];
+    [self disablePixelLightingVAO];
+    [self onAfterDrawElements];
+    [self restoreWorldTransformation];
+    [self disableLighting];
+    [self unloadTextures];
+    
+    return;
 }
 
 - (void) drawLightMap
 {
-    [self drawPrimitive];
+    if (m_allowGlobalState)
+        [self setGlobalState:m_geometry.States];
+    
+    [self loadTextures];
+    [self enableLighting];
+    [self setWorldTransformation];
+    [self onBeforeDrawElements];
+    [self enablePixelLightingVAO];
+    [self drawElements];
+    [self disablePixelLightingVAO];
+    [self onAfterDrawElements];
+    [self restoreWorldTransformation];
+    [self disableLighting];
+    [self unloadTextures];
+    
+    return;
 }
 
 #pragma mark -

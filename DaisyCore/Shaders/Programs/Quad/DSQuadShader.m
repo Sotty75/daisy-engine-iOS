@@ -10,26 +10,70 @@
 
 @implementation DSQuadShader
 
+
+static DSQuadShader *instance = nil;
+
++ (DSQuadShader*) getInstance
+{
+	@synchronized (self)
+    {
+		if (instance == nil)
+        {
+			instance = [[self alloc] init];
+		}
+	}
+	
+	return instance;
+}
+
++ (id) allocWithZone:(NSZone *)zone
+{
+	@synchronized(self)
+    {
+		if (instance == nil)
+        {
+			instance = [super allocWithZone:zone];
+			return instance;
+		}
+	}
+	return nil;
+}
+
 - (id) init
 {
-    if (self = [super init])
-    {
-        m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"Quad"];
-        m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"Quad"];
+	@synchronized(self)
+	{
+		if ((self = [super init]))
+		{
+            m_programName = @"Quad";   
+            m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"Quad"];
+            m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"Quad"];
+            
+            [self createProgram];
+        }
         
-        [self createProgram];
+        return self;
     }
-    
-    return self;
 }
 
-- (void) dealloc
+- (oneway void) release
 {
-    [m_vertexShader release];
-    [m_fragmentShader release];
-    
-    [super dealloc];
+    return;
 }
 
+- (id) copyWithZone:(NSZone *)zone
+{
+	return self;
+}
+
+- (id) retain
+{
+	return self;
+}
+
+- (NSUInteger) retainCount
+{
+	return 1;
+}
 
 @end

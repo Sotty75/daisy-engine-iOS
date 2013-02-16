@@ -10,6 +10,7 @@
 #import <QuartzCore/QuartzCore.h>
 #import <GLKit/GLKit.h>
 #import "DSObject.h"
+#import "DSStack.h"
 
 @class DSSpatial;
 @class DSCamera_New;
@@ -53,8 +54,10 @@
     DSGeometry* m_geometry;
     DSProgramShader* m_localShader;
     GLboolean m_drawDeferred;
+    GLboolean m_useGlobalEffectShader;
     GLboolean m_useGlobalEffectCamera;
     GLint m_deferredQuantity;
+    DSStack *m_effectsList;
     
     //...draw primitive flags
     GLboolean m_allowGlobalState;
@@ -78,6 +81,7 @@
 @property (nonatomic, retain) DSEffect *LocalEffect;
 @property (nonatomic, retain) DSProgramShader *LocalShader;
 @property (nonatomic, retain) DSGeometry *Geometry;
+@property (nonatomic, retain) DSStack *EffectsList;
 
 //..draw primitive flags properties
 @property (nonatomic, readwrite) GLboolean AllowGlobalState;
@@ -134,7 +138,7 @@
 - (void) clearAllRenderBuffersAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H ;
 
 //...present the render buffer in the device display
-- (void) displayRenderBuffer;
+- (void) presentRenderBuffer;
 
 //...single-Pass Drawing
 - (BOOL) beginScene;
@@ -152,8 +156,11 @@
 - (void) cacheGeometry:(DSGeometry*)geometry;
 - (void) cachePrimitive;
 - (void) cacheColors;
+- (void) cacheVertexArrayInfo;
 - (void) cacheDebugInfo;
 - (void) cacheTexture:(DSTexture*)texture forUnit:(int)texUnit;
+- (void) cacheEffect:(DSEffect*)effect;
+- (void) removeEffectFromCache;
 
 //...number of supported textures and lights
 - (GLint) getMaxTextures;
@@ -184,6 +191,8 @@
 - (void) enableTextures;
 - (void) disableLighting;
 - (void) disableTextures;
+- (void) loadTextures;
+- (void) unloadTextures;
 
 //...draw effects methods - pure virtual
 - (void) drawQuad;
@@ -216,6 +225,8 @@
 - (void) disableLight:(DSLight*)light withId:(int)i;
 - (void) enableTangentForUnit:(int)texUnit;
 - (void) disableTangentForUnit:(int)texUnit;
+- (void) loadTexture:(DSTexture*)texture forUnit:(int)texUnit;
+- (void) unloadTexture:(DSTexture*)texture forUnit:(int)texUnit;
 - (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit;
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit;
 - (void) setWorldTransformation;
@@ -232,6 +243,7 @@
 //...target buffers management
 - (void) enableOnScreenBuffer;
 - (void) enableOffScreenBuffer;
+- (void) enableResolveBuffer;
 
 //...on after events management
 - (void) onBeforeDrawElements;

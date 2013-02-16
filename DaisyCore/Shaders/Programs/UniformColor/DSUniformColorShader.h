@@ -9,5 +9,9 @@
 #import "DSProgramShader.h"
 
 @interface DSUniformColorShader : DSProgramShader
+{}
+
+// Singleton Instance
++ (DSUniformColorShader *) getInstance;
 
 @end

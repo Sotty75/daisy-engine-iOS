@@ -29,7 +29,7 @@
 - (void) initializeShader
 {
     //...initialize the shader program of the effect
-    m_shader = [[DSTestShader alloc] init];
+    m_shader = [DSTestShader getInstance];
     
     return;
 }

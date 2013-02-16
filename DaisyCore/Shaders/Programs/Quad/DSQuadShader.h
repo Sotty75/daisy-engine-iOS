@@ -9,5 +9,9 @@
 #import "DSProgramShader.h"
 
 @interface DSQuadShader : DSProgramShader
+{}
+
+// Singleton Instance
++ (DSQuadShader *) getInstance;
 
 @end

@@ -65,7 +65,7 @@
     [super initializeShader];
     
     //...initialize the shader program of the effect
-    m_shader = [[DSDarkMapShader alloc] init];
+    m_shader = [DSDarkMapShader getInstance];
     
     return;
 }

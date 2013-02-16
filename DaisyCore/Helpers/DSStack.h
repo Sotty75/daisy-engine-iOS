@@ -15,6 +15,7 @@
 
 @property (nonatomic, retain) NSMutableArray *Data;
 
+- (NSUInteger) count;
 - (void) push:(id)item;
 - (id) pop;
 - (void) clear;

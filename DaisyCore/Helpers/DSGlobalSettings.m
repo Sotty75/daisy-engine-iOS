@@ -59,8 +59,8 @@ static DSGlobalSettings *instance = nil;
 		{
             m_currentViewport = [[DSViewport alloc] init];
             
-            m_renderTextureWidth = 512;
-            m_renderTextureHeight = 512;
+            m_renderTextureWidth = 700;
+            m_renderTextureHeight = 700;
         }
         
         return self;

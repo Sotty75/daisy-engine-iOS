@@ -7,6 +7,7 @@
 //
 
 #import "DSTextureEffect.h"
+#import "DSOpenGLES2Renderer+effects3d.h"
 
 @implementation DSTextureEffect
 
@@ -15,7 +16,7 @@
     if (self = [super init])
     {
         m_type = DS_EFFECT_TEXTURE;
-        m_drawEffectSelector = @selector(drawPrimitive);
+        m_drawEffectSelector = @selector(drawPixelLighting);
    
         //...store DSTexture object in the effect texture unit 0
         [m_textures addObject:newTexture];
@@ -41,7 +42,7 @@
 - (void) initializeShader
 {
     //...initialize the shader program of the effect
-    m_shader = [[DSPixelLightingShader alloc] init];
+    m_shader = [DSPixelLightingShader getInstance];
 
     return;
 }

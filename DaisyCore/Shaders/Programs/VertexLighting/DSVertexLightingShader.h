@@ -9,5 +9,9 @@
 #import "DSProgramShader.h"
 
 @interface DSVertexLightingShader : DSProgramShader
+{}
+
+// Singleton Instance
++ (DSVertexLightingShader *) getInstance;
 
 @end

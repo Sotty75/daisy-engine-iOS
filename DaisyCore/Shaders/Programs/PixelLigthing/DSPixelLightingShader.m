@@ -10,26 +10,69 @@
 
 @implementation DSPixelLightingShader
 
-- (id) init
+static DSPixelLightingShader *instance = nil;
+
++ (DSPixelLightingShader *) getInstance
 {
-    if (self = [super init])
+	@synchronized (self)
     {
-        m_programName = @"PixelLighting";
-        m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"PixelLighting"];
-        m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"PixelLighting"];
-        
-        [self createProgram];
-    }
-    
-    return self;
+		if (instance == nil)
+        {
+			instance = [[self alloc] init];
+		}
+	}
+	
+	return instance;
 }
 
-- (void) dealloc
++ (id) allocWithZone:(NSZone *)zone
 {
-    [m_vertexShader release];
-    [m_fragmentShader release];
-    
-    [super dealloc];
+	@synchronized(self)
+    {
+		if (instance == nil)
+        {
+			instance = [super allocWithZone:zone];
+			return instance;
+		}
+	}
+	return nil;
+}
+
+- (id) init
+{
+	@synchronized(self)
+	{
+		if ((self = [super init]))
+		{
+            m_programName = @"PixelLighting";
+            m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"PixelLighting"];
+            m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"PixelLighting"];
+            
+            [self createProgram];
+        }
+        
+        return self;
+    }
+}
+
+- (oneway void) release
+{
+    return;
+}
+
+- (id) copyWithZone:(NSZone *)zone
+{
+	return self;
+}
+
+- (id) retain
+{
+	return self;
+}
+
+- (NSUInteger) retainCount
+{
+	return 1;
 }
 
 

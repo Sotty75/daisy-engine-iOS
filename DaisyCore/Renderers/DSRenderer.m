@@ -23,6 +23,7 @@
 @synthesize LocalEffect = m_localEffect;
 @synthesize LocalShader = m_localShader;
 @synthesize Geometry = m_geometry;
+@synthesize EffectsList = m_effectsList;
 
 @synthesize AllowGlobalState = m_allowGlobalState;
 @synthesize AllowZBufferState = m_allowZBufferState;
@@ -98,7 +99,7 @@
 - (void) discardAllRenderBuffers { return; }
 
 //...present the render buffer in the device display
-- (void) displayRenderBuffer { return; }
+- (void) presentRenderBuffer { return; }
 
 //...number of supported textures and lights
 - (GLint) getMaxTextures
@@ -170,6 +171,7 @@
         
         m_geometry = geometry;
     
+        
         //...enable current shader (which will get the camera projection/orientation transforms)
         if (geometry.Effect != nil)
         {
@@ -178,8 +180,10 @@
             m_localShader = m_localEffect.Shader;
         }
         
+        // Update current projection view transform
         [self updateProjectionViewTransform];
         
+        // Draw the geometry
         if (m_localEffect != nil)
         {
             [m_localEffect drawEffectWithRenderer:self];
@@ -188,6 +192,7 @@
         {
             [self drawPrimitive];
         }
+        
         
         m_localEffect = nil;
         m_geometry = nil;
@@ -258,6 +263,9 @@
                 [self cacheTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
         }
         
+        // Generate the Vertex Array Object for this geometry
+        [self cacheVertexArrayInfo];
+        
         m_geometry.IsGeometryCached = YES;
     }
     
@@ -268,6 +276,29 @@
 - (void) cacheColors { return; }
 - (void) cachePrimitive { return; }
 - (void) cacheDebugInfo { return; }
+- (void) cacheVertexArrayInfo { return; }
+
+// When a node is visited during the cache logic
+// we insert any bound effect into this list.
+// This list will be used to build the VAOs for a given geometry
+- (void) cacheEffect:(DSEffect*)effect
+{
+    if (self.EffectsList == nil)
+    {
+        self.EffectsList = [[DSStack alloc] init];
+    }
+    
+    [self.EffectsList push:effect];
+}
+
+// When returning from the tree recursive nodes visit,
+// each effect is cleared. Always remove effect at index 0.
+- (void) removeEffectFromCache
+{
+    if ([self.EffectsList count] != 0)
+        [self.EffectsList pop];
+    
+}
 
 #pragma mark -
 #pragma mark Draw Primitive Methods
@@ -394,6 +425,7 @@
 }
 
 
+
 - (void) enableTextures
 {
     GLint tMax, i;
@@ -458,6 +490,66 @@
     [self onAfterTexturesDisabled];
 }
 
+- (void) loadTextures
+{
+    GLint tMax, i;
+    GLint unit = 0;
+    
+    //...set the local effect texture units
+    if (m_localEffect != nil)
+    {
+        //...check the number of units required is not larger than the maximum number of supported units
+        tMax = [m_localEffect.Textures count];
+        if (tMax >= m_maxTextures)
+            tMax = m_maxTextures;
+        
+        for (i = 0; i < tMax; i++)
+            [self loadTexture:[m_localEffect.Textures objectAtIndex:i] forUnit:unit++];
+    }
+    
+    //...set the global effect texture units
+    if (m_globalEffect != nil)
+    {
+        //...check the number of units required is not larger than the maximum number of supported units
+        tMax = [m_globalEffect.Textures count];
+        if (tMax >= m_maxTextures)
+            tMax = m_maxTextures;
+        
+        for (i = 0; i < tMax; i++)
+            [self loadTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
+    }
+}
+
+- (void) unloadTextures
+{
+    GLint tMax, i;
+    GLint unit = 0;
+    
+    //...set the local effect texture units
+    if (m_localEffect != nil)
+    {
+        //...check the number of units required is not larger than the maximum number of supported units
+        tMax = [m_localEffect.Textures count];
+        if (tMax >= m_maxTextures)
+            tMax = m_maxTextures;
+        
+        for (i = 0; i < tMax; i++)
+            [self unloadTexture:[m_localEffect.Textures objectAtIndex:i] forUnit:unit++];
+    }
+    
+    //...set the global effect texture units
+    if (m_globalEffect != nil)
+    {
+        //...check the number of units required is not larger than the maximum number of supported units
+        tMax = [m_globalEffect.Textures count];
+        if (tMax >= m_maxTextures)
+            tMax = m_maxTextures;
+        
+        for (i = 0; i < tMax; i++)
+            [self unloadTexture:[m_globalEffect.Textures objectAtIndex:i] forUnit:unit++];
+    }
+}
+
 #pragma mark -
 #pragma marks Renderer Stubbed Methods
 
@@ -488,6 +580,8 @@
 - (void) enableColorRGBs { return; }
 - (void) disableColorRGBAs { return; }
 - (void) disableColorRGBs { return; }
+- (void) loadTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
+- (void) unloadTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
 - (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit { return; }
 - (void) enableTangentForUnit:(int)texUnit { return; };
@@ -521,6 +615,7 @@
 #pragma mark Frame Buffers Management
 - (void) enableOnScreenBuffer { return; }
 - (void) enableOffScreenBuffer { return; }
+- (void) enableResolveBuffer { return; }
 
 #pragma mark -
 #pragma mark On Before/After Pipeline Events Methods
@@ -589,6 +684,8 @@
     [m_camera release];
     [m_geometry release];
     [m_localEffect release];
+    [m_localShader release];
+    [m_effectsList release];
     
     [super dealloc];
 }

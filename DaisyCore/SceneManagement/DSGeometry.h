@@ -48,6 +48,9 @@ typedef struct tag_DS_GEOMETRY_OFFSETS
     // VBO Data
     GLboolean m_isGeometryCached;
     GLboolean m_isCachingStatic;
+    
+    // VBA Data
+    NSMutableDictionary *m_vertexArrayObjects;
 
 // Geometry Information for Mesh Rendering,
 // data is interleaved (vertices, normals and texture) depending on the geometry format
@@ -57,11 +60,14 @@ typedef struct tag_DS_GEOMETRY_OFFSETS
     GLfloat *m_interleavedArray;
     GLuint m_interleavedArrayVBO;
     GLuint m_indexesArrayVBO;
+    GLuint m_vertexArrayObject;
+
 }
 
 @property (nonatomic, retain) DSSphereBoundingVolume* ModelBound;
 @property (nonatomic, retain) NSMutableArray* States;
 @property (nonatomic, retain) NSMutableArray* Lights;
+@property (nonatomic, retain) NSMutableDictionary* VAOs;
 @property (nonatomic, readwrite) DSGeometryType GeometryType;
 @property (nonatomic, readwrite) DSGeometryFormat GeometryFormat;
 @property (nonatomic, readwrite) DSGeometryOffsets Offsets;

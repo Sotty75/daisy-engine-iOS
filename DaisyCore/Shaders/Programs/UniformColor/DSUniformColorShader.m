@@ -10,26 +10,71 @@
 
 @implementation DSUniformColorShader
 
-- (id) init
+static DSUniformColorShader *instance = nil;
+
++ (DSUniformColorShader*) getInstance
 {
-    if (self = [super init])
+	@synchronized (self)
     {
-        m_programName = @"UniformColor";
-        m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"UniformColor"];
-        m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"UniformColor"];
-        
-        [self createProgram];
-    }
-    
-    return self;
+		if (instance == nil)
+        {
+			instance = [[self alloc] init];
+		}
+	}
+	
+	return instance;
 }
 
-- (void) dealloc
++ (id) allocWithZone:(NSZone *)zone
 {
-    [m_vertexShader release];
-    [m_fragmentShader release];
-    
-    [super dealloc];
+	@synchronized(self)
+    {
+		if (instance == nil)
+        {
+			instance = [super allocWithZone:zone];
+			return instance;
+		}
+	}
+	return nil;
 }
+
+- (id) init
+{
+	@synchronized(self)
+	{
+		if ((self = [super init]))
+		{
+            m_programName = @"UniformColor";
+            m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"UniformColor"];
+            m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"UniformColor"];
+            
+            [self createProgram];
+        }
+        
+        return self;
+    }
+}
+
+- (oneway void) release
+{
+    return;
+}
+
+- (id) copyWithZone:(NSZone *)zone
+{
+	return self;
+}
+
+- (id) retain
+{
+	return self;
+}
+
+- (NSUInteger) retainCount
+{
+	return 1;
+}
+
+
 
 @end

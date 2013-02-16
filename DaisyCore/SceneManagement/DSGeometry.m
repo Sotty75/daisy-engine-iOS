@@ -26,6 +26,7 @@
 @synthesize IsGeometryCached = m_isGeometryCached;
 @synthesize InterleavedArrayVBO = m_interleavedArrayVBO;
 @synthesize IndexesArrayVBO = m_indexesArrayVBO;
+@synthesize VAOs = m_vertexArrayObjects;
 
 #pragma mark -
 #pragma mark Initialization Methods
@@ -39,6 +40,9 @@
     
     //...initialize the lights attached to this node
     self.Lights = [[NSMutableArray alloc] init];
+    
+    //...initialize the VAOs mutable array
+    self.VAOs = [[NSMutableDictionary alloc] init];
     
     self.ModelBound = [[DSSphereBoundingVolume alloc] initWithCenter:GLKVector3Make(0, 0, 0) andRadius:1];
     
@@ -65,7 +69,8 @@
     
     if (m_interleavedArray != NULL)
         free(m_interleavedArray);
-    
+
+    [m_vertexArrayObjects release];
     [m_modelBound release];
     [m_states release];
     [m_lights release];
@@ -129,8 +134,17 @@
 #pragma mark Cache Scene Methods
 - (void) cacheWithRenderer:(DSRenderer*)renderer
 {
+    // At geometry level, we are going to cache
+    // the VAOs for any local effect
+    if (self.Effect != nil)
+        [renderer cacheEffect:self.Effect];
+    
     [renderer cacheGeometry:self];
     
+    // Remove Local Effect from effects cache,
+    // in order to repeat the process for other leaf nodes
+    if (self.Effect != nil)
+        [renderer removeEffectFromCache];
     return;
 }
 

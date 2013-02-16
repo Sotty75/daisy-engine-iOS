@@ -11,10 +11,5 @@ highp vec4 EncodeFloatRGBA(highp float floatToEncode)
 
 void main(void)
 {
-    
-    highp float NDC_Depth = ShadowCoord.z / ShadowCoord.w;
-    NDC_Depth = 0.5 * NDC_Depth + 0.5;
-    highp vec4 RGBA_Depth = EncodeFloatRGBA(NDC_Depth);
-    
-    gl_FragColor = vec4(RGBA_Depth.x, RGBA_Depth.y, RGBA_Depth.z, RGBA_Depth.w);
+    gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0);
 }

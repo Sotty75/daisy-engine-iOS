@@ -44,7 +44,7 @@
 - (void) initializeShader
 {
     //...initialize the shader program of the effect
-    m_shader = [[DSQuadShader alloc] init];
+    m_shader = [DSQuadShader getInstance];
     
     return;
 }

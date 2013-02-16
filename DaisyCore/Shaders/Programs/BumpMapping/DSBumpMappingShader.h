@@ -9,5 +9,9 @@
 #import "DSProgramShader.h"
 
 @interface DSBumpMappingShader : DSProgramShader
+{}
+
+// Singleton Instance
++ (DSBumpMappingShader *) getInstance;
 
 @end

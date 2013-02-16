@@ -63,6 +63,7 @@ DSAttributeHandles;
     GLint Textures[DS_TEXTURE_UNITS];
 }
 
+@property (nonatomic, retain) NSString *ProgramName;
 @property (nonatomic, readwrite) GLuint Handle;
 @property (nonatomic, readwrite) DSAttributeHandles Attributes;
 @property (nonatomic, readwrite) DSUniformHandles Uniforms;

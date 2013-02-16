@@ -58,7 +58,7 @@
     [super initializeShader];
     
     //...initialize the shader program of the effect
-    m_shader = [[DSLightMapShader alloc] init];
+    m_shader = [DSLightMapShader getInstance];
     
     return;
 }

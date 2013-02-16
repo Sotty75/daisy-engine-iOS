@@ -69,7 +69,7 @@
     GLfloat *uvPointer = (GLfloat*)[[sourceEffect.TexturesUVs objectAtIndex:0] pointerValue];
     GLint uvArraySize = [[sourceEffect.TexturesUVsArraySize objectAtIndex:0] intValue];
     DSBumpMapEffect *diceBumpMap = [[DSBumpMapEffect alloc] initWithPrimaryImage:@"earthTextureNASA" withUVs:uvPointer withNormalMap:@"earthTextureNASA_NRM" withNormalUVs:uvPointer withArraySize:uvArraySize usingFormat:DS_FORMAT_PVR];
-    //[m_earthMesh setEffect:diceBumpMap];
+    [m_earthMesh setEffect:diceBumpMap];
     [diceBumpMap release];
     
     //...init dice and set dice properties
@@ -94,7 +94,7 @@
                                                                    withNormalMap:@"moon-4k_NRM" withNormalUVs:uvPointer1
                                                                    withArraySize:uvArraySize1
                                                                      usingFormat:DS_FORMAT_PVR];
-    //[m_moonMesh setEffect:moonBumbMap];
+    [m_moonMesh setEffect:moonBumbMap];
     [moonBumbMap release];
     
     

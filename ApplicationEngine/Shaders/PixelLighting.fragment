@@ -32,14 +32,15 @@ highp float DecodeFloatRGBA(highp vec4 rgbaToDecode)
 
 void main(void)
 {
+    
     highp vec3 N = normalize(EyeSpaceNormal);
     highp vec3 L = normalize(LightPosition);
     highp vec3 E = EyeVector;
     highp vec3 H = normalize(L - E);
 
-    highp float df = max(0.0, dot(N, L));
-    highp float sf = max(0.0, dot(N, H));
-    sf = pow(sf, MaterialShininess);
+    highp float df = 1.0; //max(0.0, dot(N, L));
+    highp float sf = 1.0; //max(0.0, dot(N, H));
+    // sf = pow(sf, MaterialShininess);
 
     /// -------------------  Calculate Shadow Mapping Factor - Start ----------------///
 
@@ -54,39 +55,34 @@ void main(void)
     UVCoords.y = 0.5 * ProjectionCoords.y + 0.5;
 
     // read shadow map values
-
-    highp vec2 delta_1 = vec2(-0.94201624, -0.39906216);
-    highp vec2 delta_2 = vec2(0.94558609, -0.76890725);
-    highp vec2 delta_3 = vec2(-0.094184101, -0.92938870);
-    highp vec2 delta_4 = vec2(0.34495938, 0.29387760);
+    lowp vec2 delta_1 = vec2(-0.94201624, -0.39906216);
+    lowp vec2 delta_2 = vec2(0.94558609, -0.76890725);
+    lowp vec2 delta_3 = vec2(-0.094184101, -0.92938870);
+    lowp vec2 delta_4 = vec2(0.34495938, 0.29387760);
 
     highp float shadowFactor = 1.0;
     
-    highp vec4 RGBA_LightDepth = texture2D(Sampler1, UVCoords + delta_1/700.0); //texture2D(Sampler1, UVCoords);
-    highp float NDC_LightDepth = DecodeFloatRGBA(RGBA_LightDepth);
-    if (NDC_LightDepth < NDC_CameraDepth)
+    highp float RGBA_LightDepth = texture2D(Sampler1, UVCoords).z;
+    if (RGBA_LightDepth < NDC_CameraDepth)
+        shadowFactor -= 0.8;
+
+    /*
+    RGBA_LightDepth = texture2D(Sampler1, UVCoords).z;
+    if (RGBA_LightDepth < NDC_CameraDepth)
         shadowFactor -= 0.2;
 
-    RGBA_LightDepth = texture2D(Sampler1, UVCoords + delta_2/700.0); //texture2D(Sampler1, UVCoords);
-        NDC_LightDepth = DecodeFloatRGBA(RGBA_LightDepth);
-    if (NDC_LightDepth < NDC_CameraDepth)
+    RGBA_LightDepth = texture2D(Sampler1, UVCoords).z;
+    if (RGBA_LightDepth < NDC_CameraDepth)
         shadowFactor -= 0.2;
 
-    RGBA_LightDepth = texture2D(Sampler1, UVCoords + delta_3/700.0); //texture2D(Sampler1, UVCoords);
-    NDC_LightDepth = DecodeFloatRGBA(RGBA_LightDepth);
-    if (NDC_LightDepth < NDC_CameraDepth)
+    RGBA_LightDepth = texture2D(Sampler1, UVCoords).z;
+    if (RGBA_LightDepth < NDC_CameraDepth)
         shadowFactor -= 0.2;
-
-    RGBA_LightDepth = texture2D(Sampler1, UVCoords + delta_4/700.0); //texture2D(Sampler1, UVCoords);
-    NDC_LightDepth = DecodeFloatRGBA(RGBA_LightDepth);
-    if (NDC_LightDepth < NDC_CameraDepth)
-        shadowFactor -= 0.2;
-
-
-
+    */
+    
     /// -------------------  Calculate Shadow Mapping Factor - End ----------------///
 
-    lowp vec3 color = shadowFactor*MaterialAmbientColor + shadowFactor*(df*MaterialDiffuseColor + sf*MaterialSpecularColor + MaterialEmissiveColor);
+    lowp vec3 color = MaterialAmbientColor + shadowFactor * (df*MaterialDiffuseColor + sf*MaterialSpecularColor + MaterialEmissiveColor);
     lowp vec4 DestinationColor = vec4(color, 1);
     
     if (IsTextureEnabled > 0.5)

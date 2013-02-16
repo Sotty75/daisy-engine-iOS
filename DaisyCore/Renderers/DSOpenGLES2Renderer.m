@@ -31,6 +31,8 @@
         
         m_matrixStack = [[DSStack alloc] init];
         m_currentTransform = [[DSTransform alloc] initWithIdentityMatrix];
+        m_useGlobalEffectCamera = NO;
+        m_useGlobalEffectShader = NO;
     }
     
     return self;
@@ -50,12 +52,12 @@
     [super createRendererForContext:context fromDrawable:eaglLayer];
     
     //...generate the render buffer and the frame buffer
-    glGenRenderbuffers(1, &m_colorRenderBuffer);
     glGenFramebuffers(1, &m_frameBuffer);
+    glBindFramebuffer(GL_FRAMEBUFFER, m_frameBuffer);
     
     //...bind framebuffer and renderbuffer, in order to modify/consume it by forthcoming operations
-    glBindRenderbuffer(GL_RENDERBUFFER, m_colorRenderBuffer); 
-    glBindFramebuffer(GL_FRAMEBUFFER, m_frameBuffer); 
+    glGenRenderbuffers(1, &m_colorRenderBuffer);
+    glBindRenderbuffer(GL_RENDERBUFFER, m_colorRenderBuffer);
     [context renderbufferStorage:GL_RENDERBUFFER fromDrawable:eaglLayer];
     
     //...attach our color buffer to the frame buffer
@@ -74,20 +76,32 @@
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, m_depthstencilRenderBuffer);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, m_depthstencilRenderBuffer);
     
-    //...rebind the color buffer as current render buffer (it was replaced by the depth buffer
-    glBindRenderbuffer(GL_RENDERBUFFER, m_colorRenderBuffer);
+    //...create the multisampling buffer
+    glGenFramebuffers(1, &m_sampleBuffer);
+    glBindFramebuffer(GL_FRAMEBUFFER, m_sampleBuffer);
     
-    //...create buffers for shadow mapping support
+    glGenRenderbuffers(1, &m_sampleColorRenderBuffer);
+    glBindRenderbuffer(GL_RENDERBUFFER, m_sampleColorRenderBuffer);
+    glRenderbufferStorageMultisampleAPPLE(GL_RENDERBUFFER, 4, GL_RGBA8_OES, m_width, m_height);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, m_sampleColorRenderBuffer);
+    
+    glGenRenderbuffers(1, &m_sampleDepthRenderBuffer);
+    glBindRenderbuffer(GL_RENDERBUFFER, m_sampleDepthRenderBuffer);
+    glRenderbufferStorageMultisampleAPPLE(GL_RENDERBUFFER, 4, GL_DEPTH_COMPONENT16, m_width, m_height);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, m_sampleDepthRenderBuffer);
+    
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+        NSLog(@"Failed to make complete framebuffer object %x", glCheckFramebufferStatus(GL_FRAMEBUFFER));
+        
+    //...create buffers for off-screen rendering support
     glGenFramebuffers(1, &m_offScreenFrameBuffer);
-    
-    //...create texture to render shadow maps on it
-    glGenTextures(1, &m_depthTextureBufferName);
-    glGenTextures(1, &m_colorTextureBufferName);
+    glBindFramebuffer(GL_FRAMEBUFFER, m_offScreenFrameBuffer);
     
     DSGlobalSettings *settings = [DSGlobalSettings getInstance];
     GLuint texSize = settings.RenderTextureWidth;
 
     //...offscreen color rendering texture setup
+    glGenTextures(1, &m_colorTextureBufferName);
     glBindTexture(GL_TEXTURE_2D, m_colorTextureBufferName);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texSize, texSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
@@ -96,6 +110,7 @@
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
         
     //...offscreen depth rendering texture setup
+    glGenTextures(1, &m_depthTextureBufferName);
     glBindTexture(GL_TEXTURE_2D, m_depthTextureBufferName);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT, texSize, texSize, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_SHORT, NULL);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
@@ -104,8 +119,7 @@
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
     // Bind the shadowmap framebuffer and set the color/depth textures as render targets
-    glBindFramebuffer(GL_FRAMEBUFFER, m_offScreenFrameBuffer);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_colorTextureBufferName, 0);
+
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, m_depthTextureBufferName, 0);
     
     // Create DSTexture entities for the color texture buffer object
@@ -128,15 +142,25 @@
         NSLog(@"failed to make complete framebuffer object %x", status);
     }
     
+    //...rebind the color buffer as current render buffer (it was replaced by the depth buffer
+    glBindFramebuffer(GL_FRAMEBUFFER, m_frameBuffer);
+    glBindRenderbuffer(GL_RENDERBUFFER, m_colorRenderBuffer);
+    
     [self clearAllRenderBuffers];
     
     return;
 }
 
 //...target buffers management
-- (void) enableOnScreenBuffer
+- (void) enableResolveBuffer
 {
     glBindFramebuffer(GL_FRAMEBUFFER, m_frameBuffer);
+    return;
+}
+
+- (void) enableOnScreenBuffer
+{
+    glBindFramebuffer(GL_FRAMEBUFFER, m_sampleBuffer);
     return;
 }
 
@@ -173,6 +197,99 @@
     glGenBuffers(1, &(m_geometry->m_indexesArrayVBO));
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_geometry.IndexesCount * sizeof(GLuint), &(m_geometry->m_indexesArray[0]), bufferingMode);
+    
+    return;
+}
+
+- (void) cacheVertexArrayInfo
+{
+    int geometryEffectCount = [self.EffectsList count];
+    
+    // for each effect applied to this geometry, generate the correct VAO
+    // VAOs are stored in a dictionary and accessed by shader name
+    for (int i = 0; i < geometryEffectCount; ++i)
+    {
+        GLuint vertexArrayObject;
+        DSProgramShader *shader = ((DSEffect*)self.EffectsList.Data[i]).Shader;
+        
+        // Create and bind the vertex array object
+        glGenVertexArraysOES(1,  &vertexArrayObject);
+        glBindVertexArrayOES(vertexArrayObject);
+        
+        // Configure the attributes in the VAO
+        
+        // Bind Vertex Position Info
+        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        glVertexAttribPointer(shader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
+        glEnableVertexAttribArray(shader.Attributes.VertexPosition);
+        
+        // Bind Vertex Normals Info
+        if (m_geometry.GeometryFormat != DS_GEOMETRYFORMAT_V3)
+        {
+            if (shader.Attributes.VertexNormal != -1)
+            {
+                const GLvoid* normalOffset = (const GLvoid*)(m_geometry.Offsets.NormalOffset);
+                glVertexAttribPointer(shader.Attributes.VertexNormal, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, normalOffset);
+                glEnableVertexAttribArray(shader.Attributes.VertexNormal);
+            }
+        }
+        
+        // Bind Vertex Tangents Info
+        
+        // Bind Vertex Colors Info
+        if (m_localEffect->m_colorRGBAs != NULL)
+        {
+            if (shader.Attributes.VertexColor != -1)
+            {
+                const GLvoid* colorOffset = (const GLvoid*)(m_geometry.Offsets.ColorOffset);
+                glVertexAttribPointer(shader.Attributes.VertexColor, 4, GL_FLOAT, GL_FALSE, m_geometry.Stride, colorOffset);
+                glEnableVertexAttribArray(shader.Attributes.VertexColor);
+            }
+        }
+        else if (m_localEffect->m_colorRGBAs != NULL)
+        {
+            if (shader.Attributes.VertexColor != -1)
+            {
+                const GLvoid* colorOffset = (const GLvoid*)(m_geometry.Offsets.ColorOffset);
+                glVertexAttribPointer(shader.Attributes.VertexColor, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, colorOffset);
+                glEnableVertexAttribArray(shader.Attributes.VertexColor);
+            }
+        }
+        
+        // Binding Texture Coordinates Info
+        if (m_geometry.GeometryFormat > DS_GEOMETRYFORMAT_V3_N3_RGBA4)
+        {
+            int maxTexUnits = m_geometry.GeometryFormat - DS_GEOMETRYFORMAT_V3_N3_RGBA4;
+            
+            for (int texUnit = 0; texUnit < maxTexUnits; ++texUnit)
+            {
+                if ([m_geometry hasUVsForUnit:texUnit])
+                {
+                    if (shader.Attributes.VertexTangent != -1)
+                    {
+                        const GLvoid* tangentOffset = (const GLvoid*)(m_geometry.Offsets.TangentOffset[texUnit]);
+                        glVertexAttribPointer(shader.Attributes.VertexTangent, 4, GL_FLOAT, GL_FALSE, m_geometry.Stride, tangentOffset);
+                        glEnableVertexAttribArray(shader.Attributes.VertexTangent);
+                    }
+
+                    if (shader.Attributes.VertexTextureUVs != -1)
+                    {
+                        const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[texUnit]);
+                        glVertexAttribPointer(shader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
+                        glEnableVertexAttribArray(shader.Attributes.VertexTextureUVs);
+                    }
+                }
+            }
+        }
+        
+        // Save the boxed VAO in a hash table local to the geometry
+        NSNumber *boxedVAO = [NSNumber numberWithInt:vertexArrayObject];
+        [m_geometry.VAOs setObject:boxedVAO forKey:shader.ProgramName];
+        
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+        glBindVertexArrayOES(0);
+        
+    }
     
     return;
 }
@@ -235,6 +352,7 @@
     
     return;
 }
+
 
 - (void) cacheDebugInfo
 {
@@ -303,24 +421,33 @@
     glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
 
     glBindFramebuffer(GL_FRAMEBUFFER, m_offScreenFrameBuffer);
-    glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+    glClear(GL_DEPTH_BUFFER_BIT);
     
     glBindFramebuffer(GL_FRAMEBUFFER, m_frameBuffer);
     glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT|GL_STENCIL_BUFFER_BIT);
+    
+    glBindFramebuffer(GL_FRAMEBUFFER, m_sampleBuffer);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     
     return;
 }
 
 - (void) discardAllRenderBuffers
 {
+
     [self enableOffScreenBuffer];
     const GLenum offDiscards[]  = {GL_DEPTH_ATTACHMENT};
     glDiscardFramebufferEXT(GL_FRAMEBUFFER, 1, offDiscards);
 
-    [self enableOnScreenBuffer];
+    [self enableResolveBuffer];
+    glBindFramebuffer(GL_FRAMEBUFFER, m_sampleBuffer);
     const GLenum discards[]  = {GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT};
     glDiscardFramebufferEXT(GL_FRAMEBUFFER, 3, discards);
-
+    
+    [self enableOnScreenBuffer];
+    const GLenum sampleDiscards[]  = {GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT};
+    glDiscardFramebufferEXT(GL_READ_FRAMEBUFFER_APPLE, 2, sampleDiscards);
+    
     return;
 }
 
@@ -331,7 +458,14 @@
 - (void) clearAllRenderBuffersAtXPos:(GLint)xPos atYPos:(GLint)yPos Width:(GLint)W height:(GLint)H { return; }
 
 //...present the render buffer in the device display
-- (void) displayRenderBuffer { return; }
+- (void) presentRenderBuffer
+{
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER_APPLE, m_frameBuffer);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER_APPLE, m_sampleBuffer);
+    glResolveMultisampleFramebufferAPPLE();
+    
+    return;
+}
 
 #pragma mark -
 #pragma mark Global States setters
@@ -781,7 +915,7 @@
 {
     //...enable the vertex position array of the shader
     glEnableVertexAttribArray(m_localShader.Attributes.VertexPosition);
-    
+
     //...bind the vertices VBO to the Vertex Position array of the shader
     glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
     glVertexAttribPointer(m_localShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
@@ -848,6 +982,7 @@
         const GLvoid* colorOffset = (const GLvoid*)(m_geometry.Offsets.ColorOffset);
         
         glEnableVertexAttribArray(m_localShader.Attributes.VertexColor);
+        
         glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
         glVertexAttribPointer(m_localShader.Attributes.VertexColor, 4, GL_FLOAT, GL_FALSE, m_geometry.Stride, colorOffset);
     }
@@ -863,6 +998,7 @@
         const GLvoid* colorOffset = (const GLvoid*)(m_geometry.Offsets.ColorOffset);
         
         glEnableVertexAttribArray(m_localShader.Attributes.VertexColor);
+        
         glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
         glVertexAttribPointer(m_localShader.Attributes.VertexColor, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, colorOffset);
     }
@@ -884,22 +1020,11 @@
 
 - (void) enableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
-    
-    int texUnitId = GL_TEXTURE0 + texUnit;
-    const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[texUnit]);
-    
-    glUniform1f(m_localShader.Uniforms.TexturesEnabled, 1.0);
-    glUniform1i(m_localShader->Textures[texUnit], texUnit);
-    glEnableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
-
-    glActiveTexture(texUnitId);
-    glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
-    [self setTextureParameters:texture];
-    [self setTextureEnvironment:texture];
-    
     // If the texture has UVs, we initialize the array with the proper stride
     if ([m_geometry hasUVsForUnit:texUnit])
     {
+        const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[texUnit]);
+        glEnableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
         glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
         glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
     }
@@ -909,8 +1034,6 @@
 
 - (void) disableTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
-    glUniform1f(m_localShader.Uniforms.TexturesEnabled, 0.0);
-    glActiveTexture(GL_TEXTURE0 + texUnit);
 
     if ([m_geometry hasUVsForUnit:texUnit])
     {
@@ -919,6 +1042,32 @@
     
     return;
 }
+
+- (void) loadTexture:(DSTexture*)texture forUnit:(int)texUnit
+{
+    int texUnitId = GL_TEXTURE0 + texUnit;
+    
+    glUniform1f(m_localShader.Uniforms.TexturesEnabled, 1.0f);
+    glUniform1i(m_localShader->Textures[texUnit], texUnit);
+
+    
+    glActiveTexture(texUnitId);
+    glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
+
+    [self setTextureParameters:texture];
+    [self setTextureEnvironment:texture];
+
+    return;
+}
+
+- (void) unloadTexture:(DSTexture*)texture forUnit:(int)texUnit
+{
+    glUniform1f(m_localShader.Uniforms.TexturesEnabled, 0.0f);
+    glActiveTexture(GL_TEXTURE0 + texUnit);
+
+    return;
+}
+
 
 - (void) setWorldTransformation
 {
@@ -931,7 +1080,7 @@
     if (m_localShader != nil)
     {
         if (m_localShader.Uniforms.NormalMatrix != -1)
-            glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
+            glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, m_currentTransform.Rotate.m);
         
         glUniformMatrix4fv(m_localShader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
     }
@@ -989,7 +1138,7 @@
         default:
             break;
     }
-    
+        
     return;
 }
 
@@ -1175,6 +1324,7 @@
     
     return;
 }
+
 
 
 @end

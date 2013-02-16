@@ -254,9 +254,12 @@
 - (void) setEffect:(DSEffect *)effect
 {
     // decrease reference to current effect
-    if ([m_effect retainCount] > 0)
-        [m_effect release];
-
+    if (m_effect != nil)
+    {
+        if ([m_effect retainCount] > 0)
+            [m_effect release];
+    }
+    
     // bind new effect and increase retains
     m_effect = effect;
     [m_effect retain];

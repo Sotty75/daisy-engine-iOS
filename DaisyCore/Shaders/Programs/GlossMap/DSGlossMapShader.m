@@ -10,26 +10,69 @@
 
 @implementation DSGlossMapShader
 
+static DSGlossMapShader *instance = nil;
+
++ (DSGlossMapShader*) getInstance
+{
+	@synchronized (self)
+    {
+		if (instance == nil)
+        {
+			instance = [[self alloc] init];
+		}
+	}
+	
+	return instance;
+}
+
++ (id) allocWithZone:(NSZone *)zone
+{
+	@synchronized(self)
+    {
+		if (instance == nil)
+        {
+			instance = [super allocWithZone:zone];
+			return instance;
+		}
+	}
+	return nil;
+}
+
 - (id) init
 {
-    if (self = [super init])
-    {
-        m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"GlossMap"];
-        m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"GlossMap"];
+	@synchronized(self)
+	{
+		if ((self = [super init]))
+		{
+            m_programName = @"GlossMap";
+            m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"GlossMap"];
+            m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"GlossMap"];
+            
+            [self createProgram];
+        }
         
-        [self createProgram];
+        return self;
     }
-    
-    return self;
 }
 
-- (void) dealloc
+- (oneway void) release
 {
-    [m_vertexShader release];
-    [m_fragmentShader release];
-    
-    [super dealloc];
+    return;
 }
 
+- (id) copyWithZone:(NSZone *)zone
+{
+	return self;
+}
+
+- (id) retain
+{
+	return self;
+}
+
+- (NSUInteger) retainCount
+{
+	return 1;
+}
 
 @end

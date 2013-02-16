@@ -9,5 +9,9 @@
 #import "DSProgramShader.h"
 
 @interface DSLightMapShader : DSProgramShader
+{}
+
+// Singleton Instance
++ (DSLightMapShader *) getInstance;
 
 @end

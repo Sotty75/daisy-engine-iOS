@@ -15,6 +15,7 @@
 @synthesize Handle = m_programHandle;
 @synthesize Attributes = m_attributes;
 @synthesize Uniforms = m_uniforms;
+@synthesize ProgramName = m_programName;
 
 #pragma mark -
 #pragma mark Initailization Methods

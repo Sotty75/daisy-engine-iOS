@@ -63,7 +63,7 @@
 - (void) initializeShader
 {
     //...initialize the shader program of the effect
-    m_shader = [[DSShadowMapShader alloc] init];
+    m_shader = [DSShadowMapShader getInstance];
     return;
 }
 

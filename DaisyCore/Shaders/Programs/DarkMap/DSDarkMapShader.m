@@ -11,26 +11,69 @@
 @implementation DSDarkMapShader
 
 
+static DSDarkMapShader *instance = nil;
+
++ (DSDarkMapShader*) getInstance
+{
+	@synchronized (self)
+    {
+		if (instance == nil)
+        {
+			instance = [[self alloc] init];
+		}
+	}
+	
+	return instance;
+}
+
++ (id) allocWithZone:(NSZone *)zone
+{
+	@synchronized(self)
+    {
+		if (instance == nil)
+        {
+			instance = [super allocWithZone:zone];
+			return instance;
+		}
+	}
+	return nil;
+}
+
 - (id) init
 {
-    if (self = [super init])
-    {
-        m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"DarkMap"];
-        m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"DarkMap"];
+	@synchronized(self)
+	{
+		if ((self = [super init]))
+		{
+            m_programName = @"DarkMap";
+            m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"DarkMap"];
+            m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"DarkMap"];
+            
+            [self createProgram];
+        }
         
-        [self createProgram];
+        return self;
     }
-    
-    return self;
 }
 
-- (void) dealloc
+- (oneway void) release
 {
-    [m_vertexShader release];
-    [m_fragmentShader release];
-    
-    [super dealloc];
+    return;
 }
 
+- (id) copyWithZone:(NSZone *)zone
+{
+	return self;
+}
+
+- (id) retain
+{
+	return self;
+}
+
+- (NSUInteger) retainCount
+{
+	return 1;
+}
 
 @end

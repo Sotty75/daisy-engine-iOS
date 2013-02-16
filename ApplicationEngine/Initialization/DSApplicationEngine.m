@@ -96,15 +96,17 @@
                 [m_renderer setCamera:currentCamera];
                 [m_renderer drawScene:[currentScene getRootNode]];
                 
+                
                 if (m_isDebugDrawEnabled)
                 {
                     if (currentScene.PhysicsWorld != nil)
                         [currentScene.PhysicsWorld debugDraw];
                 }
+                
             }
         }
         
-        
+        [m_renderer presentRenderBuffer];        
         [m_renderer discardAllRenderBuffers];
     }
     
@@ -304,12 +306,12 @@
 
 - (void) setTopCamera
 {
- 
-//    [m_camera setLocation:GLKVector3Make(0, 50, 0)];
-//    [m_camera setAxesDirection:GLKVector3Make(0, -1, 0)
-//                            up:GLKVector3Make(-1, 0, 0)
-//                         right:GLKVector3Make(0, 0, 1)];
-
+ /*
+    [m_camera setLocation:GLKVector3Make(0, 50, 0)];
+    [m_camera setAxesDirection:GLKVector3Make(0, -1, 0)
+                            up:GLKVector3Make(-1, 0, 0)
+                         right:GLKVector3Make(0, 0, 1)];
+*/
 
    [m_camera setFrameLocation:GLKVector3Make(35, 30, 20) withTarget:GLKVector3Make(7, 0, +5) withRoll:0.0f];
 

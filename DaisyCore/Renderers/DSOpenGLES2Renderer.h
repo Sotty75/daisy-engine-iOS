@@ -16,6 +16,9 @@
 {
     //...buffer idetifiers
     GLuint m_frameBuffer;
+    GLuint m_sampleBuffer;
+    GLuint m_sampleColorRenderBuffer;
+    GLuint m_sampleDepthRenderBuffer;
     GLuint m_colorRenderBuffer;
     GLuint m_depthstencilRenderBuffer;
 

@@ -83,7 +83,7 @@
     [super initializeShader];
     
     //...initialize the shader program of the effect
-    m_shader = [[DSBumpMappingShader alloc] init];
+    m_shader = [DSBumpMappingShader getInstance];
     
     return;
 }

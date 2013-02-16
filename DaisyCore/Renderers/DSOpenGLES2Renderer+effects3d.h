@@ -10,6 +10,12 @@
 
 @interface DSOpenGLES2Renderer (effects3d)
 
+// Pixel Lighting Rendering Selectors
+- (void) enablePixelLightingVAO;
+- (void) disablePixelLightingVAO;
+- (void) drawPixelLighting;
+
+// Shadow Map Rendering Selectors
 - (void) drawShadowMap;
 - (void) enableShadowMap;
 - (void) disableShadowMap;

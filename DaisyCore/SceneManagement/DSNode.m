@@ -250,13 +250,22 @@
 #pragma mark Cache Scene Methods
 - (void) cacheWithRenderer:(DSRenderer*)renderer
 {
+    // if a global effect is attached to the node, we must add it to the list of effects
+    // to be managed by the renderer
+    if (self.Effect != nil)
+        [renderer cacheEffect:self.Effect];
+    
     for (DSSpatial *child in m_children)
-    {
+    {        
         if (child != nil)
         {
-                [child onCacheWithRenderer:renderer];
+            [child onCacheWithRenderer:renderer];
         }
     }
+
+    // once we are done with this node, the effect is removed by the renderers list
+    if (self.Effect != nil)
+        [renderer removeEffectFromCache];
     
     return;
 }

@@ -5,16 +5,11 @@ uniform mat4 AlternateModelView;
 uniform vec3 LightPosition;
 uniform float NearPlane;
 uniform float FarPlane;
+uniform float IsTextureEnabled;
 
 varying vec4 ShadowCoord;
 
 void main(void)
 {
-/*
-    vec4 VertexPositionWorld = AlternateModelView * VertexPosition;
-    vec4 lightVertexVector = normalize(VertexPositionWorld - vec4(LightPosition, 1.0));
-    vec4 BiasedVertexPosition = VertexPositionWorld + 0.025*lightVertexVector;
-*/
-    ShadowCoord = AlternateProjection * AlternateModelView * VertexPosition; // BiasedVertexPosition;
-    gl_Position = ShadowCoord;
+    gl_Position = AlternateProjection * AlternateModelView * VertexPosition;
 }

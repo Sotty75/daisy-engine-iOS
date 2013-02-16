@@ -10,26 +10,64 @@
 
 @implementation DSLightMapShader
 
+static DSLightMapShader *instance = nil;
+
++ (DSLightMapShader*) getInstance
+{
+	@synchronized (self)
+    {
+		if (instance == nil)
+        {
+			instance = [[self alloc] init];
+		}
+	}
+	
+	return instance;
+}
+
++ (id) allocWithZone:(NSZone *)zone
+{
+	@synchronized(self)
+    {
+		if (instance == nil)
+        {
+			instance = [super allocWithZone:zone];
+			return instance;
+		}
+	}
+	return nil;
+}
+
 - (id) init
 {
-    if (self = [super init])
-    {
-        m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"LightMap"];
-        m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"LightMap"];
+	@synchronized(self)
+	{
+		if ((self = [super init]))
+		{
+            m_programName = @"LightMap";
+            m_vertexShader = [[DSVertexShader alloc] initWithProgram:@"LightMap"];
+            m_fragmentShader = [[DSFragmentShader alloc] initWithProgram:@"LightMap"];
+            
+            [self createProgram];
+        }
         
-        [self createProgram];
+        return self;
     }
-    
-    return self;
 }
 
-- (void) dealloc
+- (id) copyWithZone:(NSZone *)zone
 {
-    [m_vertexShader release];
-    [m_fragmentShader release];
-    
-    [super dealloc];
+	return self;
 }
 
+- (id) retain
+{
+	return self;
+}
+
+- (NSUInteger) retainCount
+{
+	return 1;
+}
 
 @end
