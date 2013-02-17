@@ -24,7 +24,6 @@
         // Initialize the geometry state and the bounding volumes
         [self initializeGeometryState];
         
-        [reader release];
     }
     
     return self;
@@ -69,9 +68,7 @@
         // Create texture effect and bind it to the mesh
         DSTexture* texture = [[DSTexture alloc] initWithImage:surface.TextureName usingFormat:surface.TextureFormat];
         DSTextureEffect* effect = [[DSTextureEffect alloc] initWithTexture:texture withUVs:surface->m_textureUVArray withArraySize:surface.TextureUVArraySize];
-        [self setEffect:effect];
-        [texture release];
-        [effect release];
+        [self replaceEffectWith:effect];
     }
     
     return;

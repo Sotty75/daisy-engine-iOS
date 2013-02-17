@@ -41,7 +41,6 @@
 - (void) dealloc
 {
     delete m_wrapped;
-    [super dealloc];
 }
 
 #pragma mark -

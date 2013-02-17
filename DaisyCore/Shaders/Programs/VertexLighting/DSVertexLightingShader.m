@@ -55,25 +55,9 @@ static DSVertexLightingShader *instance = nil;
     }
 }
 
-- (oneway void) release
-{
-    return;
-}
-
 - (id) copyWithZone:(NSZone *)zone
 {
 	return self;
 }
-
-- (id) retain
-{
-	return self;
-}
-
-- (NSUInteger) retainCount
-{
-	return 1;
-}
-
 
 @end

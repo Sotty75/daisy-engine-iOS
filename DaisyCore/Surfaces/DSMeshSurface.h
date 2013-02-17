@@ -36,7 +36,7 @@
     GLfloat *m_textureUVArray;   // [tu, tv]
 }
 
-@property (nonatomic, retain) NSString *TextureName;
+@property (nonatomic, strong) NSString *TextureName;
 @property (nonatomic, readwrite) BOOL IsTextured;
 @property (nonatomic, readwrite) DSGeometryFormat GeometryFormat;
 @property (nonatomic, readwrite) GLuint VertexCount;

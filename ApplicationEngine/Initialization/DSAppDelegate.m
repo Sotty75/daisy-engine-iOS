@@ -69,13 +69,6 @@
      */
 }
 
-- (void)dealloc
-{
-    [m_openGLView release];
-    [renderingWindow release];
-    
-    [super dealloc];
-}
 
 
 @end

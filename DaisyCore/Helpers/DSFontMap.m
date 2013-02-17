@@ -34,11 +34,6 @@
     return self;
 }
 
-- (void) dealloc
-{
-    [m_charsArray release];
-    [super dealloc];
-}
 
 - (void) addChar:(DSFontChar *)newChar
 {

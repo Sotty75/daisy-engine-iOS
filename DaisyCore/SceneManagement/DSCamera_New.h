@@ -95,7 +95,7 @@ DSFrustumPlanes;
 @property (nonatomic, readwrite) GLboolean IsViewportChanged;
 @property (nonatomic, readwrite) GLboolean IsFrustumChanged;
 @property (nonatomic, readwrite) GLKMatrix4 LookAtMatrix;
-@property (nonatomic, retain) DSRenderer *Renderer;
+@property (nonatomic, strong) DSRenderer *Renderer;
 
 //...Camera Frame Management Methods
 - (void) setFrameLocation:(GLKVector3)location 

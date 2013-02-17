@@ -60,7 +60,7 @@ typedef struct tag_ElementIndex
     void *m_textureData;
 }
 
-@property (retain) NSString *m_fileName;
+@property (strong) NSString *m_fileName;
 
 - (DSMeshSurface *) CreateMeshFromObj:(NSString *)filename;
 - (void) updateElementIndexesArray:(NSMutableArray*)newElement;

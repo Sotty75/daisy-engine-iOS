@@ -33,7 +33,7 @@
 
 //...instance methods
 - (void) computeFromGeometry:(DSGeometry*)geometry;
-- (void) transformBy:(DSTransform*)transform toVolume:(DSBoundingVolume**)result;
+- (DSBoundingVolume*) transformBy:(DSTransform*)transform;
 - (int) wichSideOfPlane:(DSPlane*)input;
 - (BOOL) testIntersectionWithRayHavingOrigin:(GLKVector3)origin andDirection:(GLKVector3)direction;
 - (BOOL) testIntersectionWithVolume:(DSBoundingVolume*)input;

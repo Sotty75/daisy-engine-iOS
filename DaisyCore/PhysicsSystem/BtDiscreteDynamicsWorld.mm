@@ -49,8 +49,6 @@ withCollisionConfiguration:(BtDefaultCollisionConfiguration*)configuration
 {
     delete m_wrapped;
 
-    [m_debugDrawer release];
-    [super dealloc];
 }
 
 #pragma mark -

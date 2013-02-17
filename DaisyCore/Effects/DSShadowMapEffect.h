@@ -15,7 +15,7 @@
     DSTransform *m_biasTransform;
 }
 
-@property (nonatomic, retain) DSTransform *BiasTransform;
+@property (nonatomic, strong) DSTransform *BiasTransform;
 
 - (void) setLight:(DSLight*)light;
 

@@ -226,12 +226,6 @@
     [m_cullPlane replaceObjectAtIndex:DS_BOTTOM_PLANE withObject:bottomPlane];
     [m_cullPlane replaceObjectAtIndex:DS_TOP_PLANE withObject:topPlane];
     
-    [farPlane release];
-    [nearPlane release];
-    [leftPlane release];
-    [rightPlane release];
-    [bottomPlane release];
-    [topPlane release];
     
     // This should be a wrapper around a call to updateGS and
     // is executed whenever you set the coordinate  system components
@@ -428,12 +422,12 @@ DMin:(GLfloat)dmin DMax:(GLfloat)dmax
         // initialize culling planes and masks array
         // culling planes are updated during the onFrameChange method
         m_cullPlane = [[NSMutableArray alloc] initWithCapacity:m_cullPlanesQuantity];
-        [m_cullPlane addObject:[[[DSPlane alloc] init] autorelease]];
-        [m_cullPlane addObject:[[[DSPlane alloc] init] autorelease]];
-        [m_cullPlane addObject:[[[DSPlane alloc] init] autorelease]];
-        [m_cullPlane addObject:[[[DSPlane alloc] init] autorelease]];
-        [m_cullPlane addObject:[[[DSPlane alloc] init] autorelease]];
-        [m_cullPlane addObject:[[[DSPlane alloc] init] autorelease]];
+        [m_cullPlane addObject:[[DSPlane alloc] init]];
+        [m_cullPlane addObject:[[DSPlane alloc] init]];
+        [m_cullPlane addObject:[[DSPlane alloc] init]];
+        [m_cullPlane addObject:[[DSPlane alloc] init]];
+        [m_cullPlane addObject:[[DSPlane alloc] init]];
+        [m_cullPlane addObject:[[DSPlane alloc] init]];
         
         // fill cull masks array
         m_cullMask[DS_FAR_PLANE] = DS_CULL_FAR_PLANE;
@@ -458,11 +452,6 @@ DMin:(GLfloat)dmin DMax:(GLfloat)dmax
     return self;
 }
 
-- (void) dealloc
-{
-    [m_cullPlane release];
-    [super dealloc];
-}
 
 
 @end

@@ -36,7 +36,7 @@
     //...initialize model level render states array, using during the draw method
     self.States = [[NSMutableArray alloc] initWithCapacity:DS_GLOBALSTATE_MAXSTATE];
     for (int i = 0; i < DS_GLOBALSTATE_MAXSTATE; ++i)
-        [self.States addObject:[[[DSGlobalState alloc] init] autorelease]];
+        [self.States addObject:[[DSGlobalState alloc] init]];
     
     //...initialize the lights attached to this node
     self.Lights = [[NSMutableArray alloc] init];
@@ -70,12 +70,7 @@
     if (m_interleavedArray != NULL)
         free(m_interleavedArray);
 
-    [m_vertexArrayObjects release];
-    [m_modelBound release];
-    [m_states release];
-    [m_lights release];
     
-    [super dealloc];
 }
 
 #pragma mark -
@@ -116,8 +111,7 @@
 // Update the world bound from the model bound applying the current world transoform
 - (void) updateWorldBound
 {
-    [self.ModelBound transformBy:self.WorldTransform toVolume:&m_WorldBound];
-    
+    m_WorldBound = (DSSphereBoundingVolume*)[self.ModelBound transformBy:self.WorldTransform];
     return;
 }
 
@@ -158,7 +152,11 @@
     {
         //...state
         DSGlobalState *currentState = [[globalStateStack objectAtIndex:i] getTop];
+        DSGlobalState *previousState = [m_states objectAtIndex:currentState.getGlobalStateType];
         [m_states replaceObjectAtIndex:currentState.getGlobalStateType withObject:currentState];
+        
+        // release previous state
+        previousState = nil;
     }
     
     //...clear previous light status
@@ -282,9 +280,9 @@
 
 // For the DSGeometry class, when the effect is set the system
 // loads in the interleaved array the color/texture info
-- (void) setEffect:(DSEffect *)Effect
+- (void) replaceEffectWith:(DSEffect *)Effect
 {
-    [super setEffect:Effect];
+    [super replaceEffectWith:Effect];
     
     if ([m_effect.Textures count] > 0)
     {

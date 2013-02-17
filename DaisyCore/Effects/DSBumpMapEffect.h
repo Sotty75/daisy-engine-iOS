@@ -17,7 +17,7 @@
     GLuint m_cubeMapVBO;
 }
 
-@property (nonatomic, retain) DSLight* Light;
+@property (nonatomic, strong) DSLight* Light;
 
 - (id) initWithPrimaryImage:(NSString*)primaryFileName withUVs:(GLfloat*)primaryUVs
                 withNormalMap:(NSString*)normalMapFileName withNormalUVs:(GLfloat*)normalUVs

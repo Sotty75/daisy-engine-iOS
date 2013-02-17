@@ -20,8 +20,7 @@
         UIImage *uiImage = [UIImage imageWithContentsOfFile:filePath];
         CGImageRef cgImage =  uiImage.CGImage;
         CFMutableDataRef dataRef = CFDataCreateMutableCopy(0, 0, CGDataProviderCopyData(CGImageGetDataProvider(cgImage)));
-        m_imageData = [NSMutableData dataWithData:(NSMutableData*) dataRef];
-        CFRelease(dataRef);
+        m_imageData = [NSMutableData dataWithData:(NSMutableData*) CFBridgingRelease(dataRef)];
         m_textureDescription.Size.x = CGImageGetWidth(cgImage);
         m_textureDescription.Size.y = CGImageGetHeight(cgImage);
         
@@ -394,26 +393,6 @@ static DSResourceManager *instance = nil;
 - (id) copyWithZone:(NSZone *)zone
 {
 	return self;
-}
-
-- (id) retain
-{
-	return self;
-}
-
-- (oneway void) release
-{
-    return;
-}
-
-- (id) autorelease
-{
-	return self;
-}
-
-- (NSUInteger) retainCount
-{
-	return NSUIntegerMax;
 }
 
 - (void) reverseImageData;

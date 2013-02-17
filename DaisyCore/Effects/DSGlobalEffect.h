@@ -21,7 +21,7 @@
 }
 
 @property (nonatomic, readwrite) GLKMatrix4 ProjectionMatrix;
-@property (nonatomic, retain) DSTransform *LookAtTransform;
+@property (nonatomic, strong) DSTransform *LookAtTransform;
 @property (nonatomic, readwrite) GLfloat ViewPortOriginX;
 @property (nonatomic, readwrite) GLfloat ViewPortOriginY;
 @property (nonatomic, readwrite) GLfloat ViewPortWidth;

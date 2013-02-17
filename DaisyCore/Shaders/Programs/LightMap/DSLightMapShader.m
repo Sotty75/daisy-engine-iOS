@@ -60,14 +60,4 @@ static DSLightMapShader *instance = nil;
 	return self;
 }
 
-- (id) retain
-{
-	return self;
-}
-
-- (NSUInteger) retainCount
-{
-	return 1;
-}
-
 @end

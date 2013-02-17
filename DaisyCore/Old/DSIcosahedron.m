@@ -124,7 +124,6 @@
     free(m_facesArray);
     free(m_normalsArray);
     
-    [super dealloc];
 }
 
 @end

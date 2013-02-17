@@ -71,7 +71,6 @@
 - (void) dealloc
 {
     delete m_wrapped;
-    [super dealloc];
 }
 
 - (DSTransform *) getDaisyTransform
@@ -89,9 +88,9 @@
                                            btMatrix[8], btMatrix[9], btMatrix[10]);
 
     // NSLog(@"Current Position: %f", glTranslation.y);
-    return [[[DSTransform alloc] initWithRotation:glRotation
+    return [[DSTransform alloc] initWithRotation:glRotation
                                          withTranslation:glTranslation
                                                withScale:glScale
-                                               isUniform:YES] autorelease];    
+                                               isUniform:YES];    
 }
 @end

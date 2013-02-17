@@ -72,7 +72,6 @@
     if (m_primaryArray != NULL)
         free(m_primaryArray);
     
-    [super dealloc];
 }
 
 - (DSEffect*) clone

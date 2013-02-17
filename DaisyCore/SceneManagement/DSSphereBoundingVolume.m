@@ -69,10 +69,13 @@
     return;
 }
 
-- (void) transformBy:(DSTransform*)transform toVolume:(DSBoundingVolume**)result
+- (DSBoundingVolume*) transformBy:(DSTransform*)transform;
 {
-    (*result).Center = [transform applyForward:self.Center];
-    (*result).Radius = self.Radius*[transform getUniformScaleTransform];
+    DSBoundingVolume *result = [[DSBoundingVolume alloc] init];
+    result.Center = [transform applyForward:self.Center];
+    result.Radius = self.Radius*[transform getUniformScaleTransform];
+    
+    return result;
 }
 
 - (int) wichSideOfPlane:(DSPlane*)input

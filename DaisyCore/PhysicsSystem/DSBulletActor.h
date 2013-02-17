@@ -18,10 +18,10 @@
     BtRigidBodyConstructionInfo *m_constructionInfo;
 }
 
-@property (nonatomic, retain) BtRigidBody* RigidBody;
-@property (nonatomic, retain) BtCollisionShape* CollisionShape;
-@property (nonatomic, retain) BtDefaultMotionState* MotionState;
-@property (nonatomic, retain) BtRigidBodyConstructionInfo *ConstructionInfo;
+@property (nonatomic, strong) BtRigidBody* RigidBody;
+@property (nonatomic, strong) BtCollisionShape* CollisionShape;
+@property (nonatomic, strong) BtDefaultMotionState* MotionState;
+@property (nonatomic, strong) BtRigidBodyConstructionInfo *ConstructionInfo;
 
 
 // World Transform Setters/Getters

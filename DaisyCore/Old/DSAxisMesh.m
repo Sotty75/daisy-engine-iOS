@@ -71,7 +71,6 @@
     free(vertexArray);
     free(colorArray);
     
-    [super dealloc];
 }
 
 @end

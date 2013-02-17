@@ -24,7 +24,6 @@
         DSShaderReader* reader = [[DSShaderReader alloc] init];
         m_shaderSource = [reader GetFragmentShaderFromFile:programName];
         [self buildShaderFromSource:&m_shaderSource];
-        [reader release];
     }
     
     return self;

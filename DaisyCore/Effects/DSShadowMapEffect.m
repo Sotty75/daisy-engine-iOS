@@ -52,13 +52,6 @@
     return self;
 }
 
-- (void) dealloc
-{
-    [m_shader release];
-    [m_biasTransform release];
-    
-    [super dealloc];
-}
 
 - (void) initializeShader
 {

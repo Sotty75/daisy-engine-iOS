@@ -110,11 +110,11 @@ DS_RENDER_PASS;
 @property (nonatomic, readwrite) GLboolean ShowDebugInfo;
 @property (nonatomic, readwrite) GLboolean OverrideRendererCamera;
 @property (nonatomic, readwrite) GLuint ColorsArraySize;
-@property (nonatomic, retain) NSMutableArray* Textures;
-@property (nonatomic, retain) NSMutableArray* TexturesUVs;
-@property (nonatomic, retain) NSMutableArray* TexturesUVsArraySize;
-@property (nonatomic, retain) DSProgramShader* Shader;
-@property (nonatomic, retain) DSProgramShader* UniformColorShader;
+@property (nonatomic, strong) NSMutableArray* Textures;
+@property (nonatomic, strong) NSMutableArray* TexturesUVs;
+@property (nonatomic, strong) NSMutableArray* TexturesUVsArraySize;
+@property (nonatomic, strong) DSProgramShader* Shader;
+@property (nonatomic, strong) DSProgramShader* UniformColorShader;
 @property (nonatomic, readwrite) GLfloat NearPlane;
 @property (nonatomic, readwrite) GLfloat FarPlane;
 @property (nonatomic, assign) SEL OnBeforeDrawElementsSelector;
@@ -147,7 +147,7 @@ DS_RENDER_PASS;
 - (void) addTexture:(DSTexture*)newTexture withUVs:(GLfloat*)textureUVs withArraySize:(int)arraySize;
 - (void) removeAllTextures;
 
-// ...when the setEffect message is sent to an entity
+// ...when the replaceEffectWith message is sent to an entity
 // the geometry texture data is updated with details from the effect
 - (void) updateFromSpatial:(DSSpatial*)entity;
 

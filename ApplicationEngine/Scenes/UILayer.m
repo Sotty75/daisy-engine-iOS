@@ -67,13 +67,6 @@
     [m_root attachChild:m_workInProgessLabel];
     [m_root attachChild:m_titleLabel];
     
-    [sprite release];
-    [m_quadTest release];
 }
 
-- (void) dealloc
-{
-    [m_root release];
-    [super dealloc];
-}
 @end

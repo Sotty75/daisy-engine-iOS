@@ -134,11 +134,5 @@
     return self;
 }
 
-- (void) dealloc
-{
-    [targetView release];
-    
-	[super dealloc];
-}
 
 @end

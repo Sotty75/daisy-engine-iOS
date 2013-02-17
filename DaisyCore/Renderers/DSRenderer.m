@@ -71,8 +71,6 @@
 //...rendering camera
 - (void) setCamera:(DSCamera_New *)camera
 {
-    [camera retain];
-    [m_camera release];
     
     m_camera = camera;
     m_camera.Renderer = self;
@@ -152,7 +150,6 @@
     {
         m_node = node;
         m_globalEffect = (DSGlobalEffect*)node.Effect;
-        [m_globalEffect retain];
         [m_globalEffect drawEffectWithRenderer:self];
 
         m_globalEffect = nil;
@@ -679,16 +676,6 @@
     self.AllowZBufferState = defaultValue;
 }
 
-- (void) dealloc
-{
-    [m_camera release];
-    [m_geometry release];
-    [m_localEffect release];
-    [m_localShader release];
-    [m_effectsList release];
-    
-    [super dealloc];
-}
 
 static DSRenderer *instance = nil;
 

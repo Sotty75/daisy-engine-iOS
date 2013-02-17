@@ -77,11 +77,11 @@
     GLboolean m_allowShadingState;
 }
 
-@property (nonatomic, retain) DSCamera_New *Camera;
-@property (nonatomic, retain) DSEffect *LocalEffect;
-@property (nonatomic, retain) DSProgramShader *LocalShader;
-@property (nonatomic, retain) DSGeometry *Geometry;
-@property (nonatomic, retain) DSStack *EffectsList;
+@property (nonatomic, strong) DSCamera_New *Camera;
+@property (nonatomic, strong) DSEffect *LocalEffect;
+@property (nonatomic, strong) DSProgramShader *LocalShader;
+@property (nonatomic, strong) DSGeometry *Geometry;
+@property (nonatomic, strong) DSStack *EffectsList;
 
 //..draw primitive flags properties
 @property (nonatomic, readwrite) GLboolean AllowGlobalState;

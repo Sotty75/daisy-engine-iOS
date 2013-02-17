@@ -17,9 +17,10 @@
     return;
 }
 
-- (void) transformBy:(DSTransform*)transform toVolume:(DSBoundingVolume**)result
+- (DSBoundingVolume*) transformBy:(DSTransform*)transform;
 {
-    return;
+    DSBoundingVolume *result = [[DSBoundingVolume alloc] init];
+    return result;
 }
 
 - (int) wichSideOfPlane:(DSPlane*)input

@@ -36,7 +36,7 @@
 - (void) setString:(NSString *)String
 {
     if ([m_children count] > 0)
-        [m_children release];
+        ;
 
     m_string = String;
     m_children = [[NSMutableArray alloc] initWithCapacity:[m_string length]];
@@ -74,13 +74,11 @@
         DS2DQuad *currentCharQuad = [[DS2DQuad alloc] initWithTexture:m_fontMap.Texture origin:origin width:width height:height];
         [currentCharQuad setVertexArrayTop:top Bottom:bottom Right:right Left:left];
         [self attachChild:currentCharQuad];
-        [currentCharQuad release];
         
         currentCharOffset += currentFontChar.XAdvance;
         m_stringLenght = currentCharOffset;
     }
 
-    [asciiString release];
     
     return;
 }

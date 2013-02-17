@@ -71,10 +71,6 @@
 }
 
 
-- (void) dealloc
-{
-    [super dealloc];
-}
 
 - (DSEffect*) clone
 {

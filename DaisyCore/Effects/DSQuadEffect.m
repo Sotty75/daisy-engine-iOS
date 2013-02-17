@@ -37,8 +37,6 @@
     if (m_destinationArray != NULL)
         free(m_destinationArray);
     
-    [m_shader release];
-    [super dealloc];
 }
 
 - (void) initializeShader

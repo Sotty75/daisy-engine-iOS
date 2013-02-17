@@ -69,8 +69,7 @@
     GLfloat *uvPointer = (GLfloat*)[[sourceEffect.TexturesUVs objectAtIndex:0] pointerValue];
     GLint uvArraySize = [[sourceEffect.TexturesUVsArraySize objectAtIndex:0] intValue];
     DSBumpMapEffect *diceBumpMap = [[DSBumpMapEffect alloc] initWithPrimaryImage:@"earthTextureNASA" withUVs:uvPointer withNormalMap:@"earthTextureNASA_NRM" withNormalUVs:uvPointer withArraySize:uvArraySize usingFormat:DS_FORMAT_PVR];
-    [m_earthMesh setEffect:diceBumpMap];
-    [diceBumpMap release];
+    [m_earthMesh replaceEffectWith:diceBumpMap];
     
     //...init dice and set dice properties
     m_moonMesh = [[DSTriMesh alloc] initWithObjFile:@"moon" applyTexture:YES];
@@ -94,8 +93,7 @@
                                                                    withNormalMap:@"moon-4k_NRM" withNormalUVs:uvPointer1
                                                                    withArraySize:uvArraySize1
                                                                      usingFormat:DS_FORMAT_PVR];
-    [m_moonMesh setEffect:moonBumbMap];
-    [moonBumbMap release];
+    [m_moonMesh replaceEffectWith:moonBumbMap];
     
     
     //....create the dice controller, then attach it to the dice geometry
@@ -134,15 +132,6 @@
     [m_earthNode attachChild:m_moonNode];
     [m_moonNode attachChild:m_moonMesh];
     
-    [diceController release];
-    [earthMaterial release];
-    [lightController release];
-    [planet1Controller release];
-    [planet2Controller release];
-    [planetRevController release];
-    [m_moonMesh release];
-    [m_earthMesh release];
-    [m_light release];
     
     /*
     NSLog(@"Bullet Engine C++ classes");
@@ -279,9 +268,4 @@
      */
 }
 
-- (void) dealloc
-{
-    [m_root release];
-    [super dealloc];
-}
 @end

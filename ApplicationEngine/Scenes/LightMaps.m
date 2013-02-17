@@ -69,8 +69,7 @@
     GLint uvArraySize = [[sourceEffect.TexturesUVsArraySize objectAtIndex:0] intValue];
 
     DSLightMapEffect *wallMap = [[DSLightMapEffect alloc] initWithPrimaryImage:@"wall" withUVs:uvPointer withSecondaryImage:@"wall_light" withMapUVs:uvPointer withArraySize:uvArraySize usingFormat:DS_FORMAT_PVR];
-    [m_wallMesh setEffect:wallMap];
-    [wallMap release];
+    [m_wallMesh replaceEffectWith:wallMap];
     
     //....create the dice controller, then attach it to the dice geometry
     DSDiceController* diceController = [[DSDiceController alloc] init];
@@ -93,18 +92,7 @@
     // attach geometries
     [m_wallNode attachChild:m_wallMesh];
     
-    [diceController release];
-    [wallMaterial release];
-    [lightController release];
     
 }
 
-- (void) dealloc
-{
-    [m_wallMesh release];
-    [m_light release];
-    [m_wallNode release];
-    [m_root release];
-    [super dealloc];
-}
 @end

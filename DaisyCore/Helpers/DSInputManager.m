@@ -85,25 +85,4 @@ static DSInputManager *instance = nil;
 	return self;
 }
 
-- (id) retain
-{
-	return self;
-}
-
-- (oneway void) release
-{
-    return;
-}
-
-- (id) autorelease
-{
-	return self;
-}
-
-- (NSUInteger) retainCount
-{
-	return NSUIntegerMax;
-}
-
-
 @end

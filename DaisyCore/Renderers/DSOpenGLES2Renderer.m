@@ -38,13 +38,6 @@
     return self;
 }
 
-- (void) dealloc
-{
-    [m_matrixStack release];
-    [m_currentTransform release];
-    
-    [super dealloc];
-}
 
 - (void) createRendererForContext:(EAGLContext *)context fromDrawable:(CAEAGLLayer*) eaglLayer
 {

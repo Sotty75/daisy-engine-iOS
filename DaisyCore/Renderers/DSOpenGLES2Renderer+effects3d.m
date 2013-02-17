@@ -255,7 +255,6 @@
     // The node effect is set back to shadow map once the shadow map rendering
     // passes have been completed
     m_node.Effect = m_globalEffect;
-    [m_globalEffect release];
     
     smEffect = nil;
 }
@@ -291,7 +290,6 @@
     }
     
     
-    [MVTransform release];
 }
 
 - (void) disableShadowMap

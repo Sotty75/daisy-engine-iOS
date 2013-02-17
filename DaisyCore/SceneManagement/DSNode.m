@@ -302,9 +302,4 @@
 
 }
 
-- (void) dealloc
-{
-    [m_children release];
-    [super dealloc];
-}
 @end

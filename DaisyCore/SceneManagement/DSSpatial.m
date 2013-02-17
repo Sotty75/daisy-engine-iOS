@@ -25,6 +25,8 @@
 @synthesize GlobalStatesList = m_globalStatesList;
 @synthesize GlobalLightsList = m_lightsList;
 
+static DSStack *LightsStack = nil;
+static NSMutableArray *GlobalStatesStack = nil;
 
 #pragma mark -
 #pragma mark Geometric Updates Methods
@@ -251,20 +253,10 @@
 }
 
 //...rendering camera
-- (void) setEffect:(DSEffect *)effect
+- (void) replaceEffectWith:(DSEffect *)effect
 {
-    // decrease reference to current effect
-    if (m_effect != nil)
-    {
-        if ([m_effect retainCount] > 0)
-            [m_effect release];
-    }
-    
-    // bind new effect and increase retains
-    m_effect = effect;
-    [m_effect retain];
-    
-    [m_effect updateFromSpatial:self];
+    self.Effect = effect;
+    [self.Effect updateFromSpatial:self];
 }
 
 #pragma mark -
@@ -281,41 +273,29 @@
     
     if (isInitiator) 
     {
-        globalStateStack = [[NSMutableArray alloc] initWithCapacity:DS_GLOBALSTATE_MAXSTATE];
         for (int i = 0; i < DS_GLOBALSTATE_MAXSTATE; ++i)
         {
-            [globalStateStack addObject:[[DSStack alloc] init]];
-            [[globalStateStack objectAtIndex:i] push:[DSGlobalState getDefaultGlobalStateForType:i]];
+            [[GlobalStatesStack objectAtIndex:i] clear];
+            [[GlobalStatesStack objectAtIndex:i] push:[DSGlobalState getDefaultGlobalStateForType:i]];
         }
-        
+
         // ...stack has no lights initially
-        lightStack = [[DSStack alloc] init];
+        [LightsStack clear];
         
         // ...traverse tree to root and push states from root to this node
-        [self propagateStateFromRoot:globalStateStack andLightStack:lightStack];
+        [self propagateStateFromRoot:GlobalStatesStack andLightStack:LightsStack];
     }
     else
     {
         // ...push states at this node
-        [self pushState:globalStateStack andLightStack:lightStack];
+        [self pushState:GlobalStatesStack andLightStack:LightsStack];
     }
     
     // ...propagate the new states to the subtree rooted here or, if geometry, copy states to geometry
-    [self applyRenderState:globalStateStack andLightStack:lightStack];
+    [self applyRenderState:GlobalStatesStack andLightStack:LightsStack];
     
     // ...pop states at this node
-    [self popState:globalStateStack andLightStack:lightStack];
-    
-    if (isInitiator)
-    {
-        // Release memory taken by each state stack
-        for (int i = 0; i < DS_GLOBALSTATE_MAXSTATE; ++i)
-            [[globalStateStack objectAtIndex:i] release];
-            
-        // ...release the memory once the up-down traversal has been completed
-        [globalStateStack release];
-        [lightStack release];
-    }
+    [self popState:GlobalStatesStack andLightStack:LightsStack];
     
     return;
 }
@@ -417,6 +397,20 @@
 {
     if (self = [super init])
     {
+        if (GlobalStatesStack == nil)
+        {
+            GlobalStatesStack = [[NSMutableArray alloc] initWithCapacity:DS_GLOBALSTATE_MAXSTATE];
+            for (int i = 0; i < DS_GLOBALSTATE_MAXSTATE; ++i)
+            {
+                [GlobalStatesStack addObject:[[DSStack alloc] init]];
+            }
+        }
+        
+        if (LightsStack == nil)
+        {
+            LightsStack = [[DSStack alloc] init];
+        }
+        
         m_parent = NULL;
         m_effect = NULL;
         m_noCull = NO;
@@ -432,16 +426,5 @@
     return self;
 }
 
-- (void) dealloc
-{
-    [m_localTransform release];
-    [m_worldTransform release];
-    [m_WorldBound release];
-    [m_globalStatesList release];
-    [m_lightsList release];
-    
-    [super dealloc];
-
-}
 
 @end

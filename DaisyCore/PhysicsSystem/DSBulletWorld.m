@@ -104,17 +104,6 @@
     [m_world debugDraw];
 }
 
-- (void) dealloc
-{
-    [m_actorsList release];
-    [m_world release];
-    [m_solver release];
-    [m_dispatcher release];
-    [m_collisionConfig release];
-    [m_broadphase release];
-    
-    [super dealloc];
-}
 
 
 @end

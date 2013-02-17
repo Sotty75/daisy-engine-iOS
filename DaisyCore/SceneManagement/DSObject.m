@@ -49,7 +49,6 @@
         
         if ([m_controllersList count] == 0)
         {
-            [m_controllersList release];
         }
     }
     
@@ -62,7 +61,6 @@
     if (m_controllersList != nil)
     {
         [m_controllersList removeAllObjects];
-        [m_controllersList release];
     }
     
 
@@ -100,13 +98,6 @@
     return self;
 }
 
-- (void) dealloc
-{
-    if (m_controllersList != nil) 
-        [m_controllersList release];
-        
-    [super dealloc];
-}
 
 
 @end

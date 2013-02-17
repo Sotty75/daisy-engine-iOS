@@ -24,8 +24,8 @@
     BtCollisionShape *m_collisionShape;
 }
 
-@property (nonatomic, retain) BtDefaultMotionState *MotionState;
-@property (nonatomic, retain) BtCollisionShape *CollisionShape;
+@property (nonatomic, strong) BtDefaultMotionState *MotionState;
+@property (nonatomic, strong) BtCollisionShape *CollisionShape;
 
 // Bullet Wrapping Mehtods
 - (void*) getWrappedObject;

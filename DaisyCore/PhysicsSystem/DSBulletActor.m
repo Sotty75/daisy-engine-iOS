@@ -19,15 +19,6 @@
 
 #pragma mark -
 #pragma mark Initialization / Release Methods
-- (void) dealloc
-{
-    [m_rigidBody release];
-    [m_collisionShape release];
-    [m_motionState release];
-    [m_constructionInfo release];
-    
-    [super dealloc];
-}
 
 #pragma mark -
 #pragma mark Getters / Setters

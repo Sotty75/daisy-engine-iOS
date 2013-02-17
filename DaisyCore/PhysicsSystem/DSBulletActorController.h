@@ -15,6 +15,6 @@
     DSBulletActor *m_actor;
 }
 
-@property (nonatomic, retain) DSBulletActor* Actor;
+@property (nonatomic, strong) DSBulletActor* Actor;
 
 @end

@@ -64,10 +64,10 @@ typedef struct tag_DS_GEOMETRY_OFFSETS
 
 }
 
-@property (nonatomic, retain) DSSphereBoundingVolume* ModelBound;
-@property (nonatomic, retain) NSMutableArray* States;
-@property (nonatomic, retain) NSMutableArray* Lights;
-@property (nonatomic, retain) NSMutableDictionary* VAOs;
+@property (nonatomic, strong) DSSphereBoundingVolume* ModelBound;
+@property (nonatomic, strong) NSMutableArray* States;
+@property (nonatomic, strong) NSMutableArray* Lights;
+@property (nonatomic, strong) NSMutableDictionary* VAOs;
 @property (nonatomic, readwrite) DSGeometryType GeometryType;
 @property (nonatomic, readwrite) DSGeometryFormat GeometryFormat;
 @property (nonatomic, readwrite) DSGeometryOffsets Offsets;

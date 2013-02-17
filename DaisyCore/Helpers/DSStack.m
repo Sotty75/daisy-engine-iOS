@@ -37,7 +37,7 @@
     id obj = nil;
     if([m_array count] > 0)
     {
-        obj = [[[m_array lastObject] retain] autorelease];
+        obj = [m_array lastObject];
         [m_array removeLastObject];
     }
     
@@ -48,7 +48,7 @@
 {
     id obj = nil;
     if([m_array count] > 0)
-        obj = [[[m_array lastObject] retain] autorelease];
+        obj = [m_array lastObject];
     
     return obj;
 }
@@ -63,10 +63,5 @@
     [m_array removeAllObjects];
 }
 
-- (void) dealloc
-{
-    [m_array release];
-    [super dealloc];
-}
 
 @end

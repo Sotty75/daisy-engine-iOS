@@ -55,12 +55,6 @@
     return self;
 }
 
-- (void) dealloc
-{
-    [m_lookAtTransform release];
-    
-    [super dealloc];
-}
 
 - (DSGlobalEffect*) clone
 {

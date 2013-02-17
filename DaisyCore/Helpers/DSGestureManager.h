@@ -30,7 +30,7 @@ typedef enum tag_DSGestureTouchCount
     CGPoint startDragPoint;
 }
 
-@property (nonatomic, retain) UIView *targetView;
+@property (nonatomic, strong) UIView *targetView;
 @property (nonatomic, assign) CGPoint startTouchPosition;
 @property (nonatomic, assign) DSGestureTouchCount touchCount;
 

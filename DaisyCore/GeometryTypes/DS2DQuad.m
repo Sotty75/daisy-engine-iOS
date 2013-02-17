@@ -146,15 +146,13 @@
         
         
         DSQuadEffect* effect = [[DSQuadEffect alloc] initWithTexture:texture withUVs:textureUVs withArraySize:8];
-        [self setEffect:effect];
-        [effect release];
+        [self replaceEffectWith:effect];
         
         [self initializeGeometryState];
         
         DSAlphaState* quadAlpha = [[DSAlphaState alloc] init];
         quadAlpha.Enabled = YES;
         [self setCurrentGlobalState:quadAlpha];
-        [quadAlpha release];
         
         [self setPositionCoordX:0 CoordY:0];
     }

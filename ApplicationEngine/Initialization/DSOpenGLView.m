@@ -41,7 +41,6 @@ const BOOL ForceES1 = NO;
         
         if (!m_context || ![EAGLContext setCurrentContext:m_context]) 
         {
-            [self release];
             return nil; 
         }
 
@@ -117,11 +116,7 @@ const BOOL ForceES1 = NO;
     if ([EAGLContext currentContext] == m_context)
         [EAGLContext setCurrentContext:nil];
     
-    [m_context release];
-    [m_applicationEngine release];
-    [m_gestureManager release];
     
-    [super dealloc]; 
 }
 
 #pragma mark -

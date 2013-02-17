@@ -125,7 +125,6 @@
     free(m_normalsArray);
     free(m_textureUVArray);
     
-    [super dealloc];
 }
 
 @end

@@ -25,7 +25,7 @@
 }
 
 @property (nonatomic) DSOpenGLVersion RendererVersion;
-@property (nonatomic, retain) DSViewport *CurrentViewport;
+@property (nonatomic, strong) DSViewport *CurrentViewport;
 @property (nonatomic, readwrite) GLuint ScreenWidth;
 @property (nonatomic, readwrite) GLuint ScreenHeight;
 @property (nonatomic, readwrite) GLuint RenderTextureWidth;

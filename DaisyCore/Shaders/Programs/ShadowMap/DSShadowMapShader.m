@@ -61,20 +61,4 @@ static DSShadowMapShader *instance = nil;
 	return self;
 }
 
-- (oneway void) release
-{
-    return;
-}
-
-- (id) retain
-{
-	return self;
-}
-
-- (NSUInteger) retainCount
-{
-	return 1;
-}
-
-
 @end

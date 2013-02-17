@@ -51,13 +51,10 @@
     [self addCamera:m_camera];
     [self addCamera:orthoCamera];
     
-    [m_camera release];
-    [orthoCamera release];
-    
     TennisTestScene *testScene = [[TennisTestScene alloc] init];
     [self addScene:testScene];
-    [testScene release];
-
+    
+    
     /*
     UILayer *uiScene = [[UILayer alloc] init];
     [self addScene:uiScene];
@@ -65,10 +62,12 @@
     */
     
     /*********************************************************
-    Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
-    [self addScene:testScene];
-    [testScene release];
+     Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
+     [self addScene:testScene];
      
+     
+     [testScene release];
+
     LightMaps *testScene = [[LightMaps alloc] init];
     [self addScene:testScene];
     [testScene release];
@@ -132,7 +131,7 @@
             [currentScene updateWorld];
             
             //...just in this case we call the update scene methods (the UpdateGS method should be called
-            // on cammera change and eventually from a node controller
+            // on camera change and eventually from a node controller
             [[currentScene getRootNode] updateGeometryStateWithTime:appTime isInitiator:true];
             [[currentScene getRootNode] updateRenderState:nil andLightStack:nil];
         }
@@ -306,16 +305,16 @@
 
 - (void) setTopCamera
 {
- /*
+/*
     [m_camera setLocation:GLKVector3Make(0, 50, 0)];
     [m_camera setAxesDirection:GLKVector3Make(0, -1, 0)
                             up:GLKVector3Make(-1, 0, 0)
                          right:GLKVector3Make(0, 0, 1)];
 */
-
    [m_camera setFrameLocation:GLKVector3Make(35, 30, 20) withTarget:GLKVector3Make(7, 0, +5) withRoll:0.0f];
 
 }
+
 
 - (void) setSideCamera
 {
@@ -367,14 +366,5 @@
     return self;
 }
 
-- (void) dealloc
-{
-    [m_renderer release];
-    [m_resourceManager release];
-    [m_meshReader release];
-    [m_scenes release];
-    [m_cameras release];
-    [super dealloc];
-}
 
 @end

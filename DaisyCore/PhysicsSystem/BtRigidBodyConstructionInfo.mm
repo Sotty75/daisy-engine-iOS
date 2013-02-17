@@ -49,7 +49,6 @@
         free(m_wrapped);
     }
         
-    [super dealloc];
 }
 
 #pragma mark -

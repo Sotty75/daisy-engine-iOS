@@ -40,16 +40,6 @@
     return self;
 }
 
-- (void) dealloc
-{
-    [m_vertexArray release];
-    [m_vertexTextureArray release];
-    [m_vertexNormalArray release];
-    [m_elementIndexesArray release];
-    [m_commonVertexArray release];
-    
-    [super dealloc];
-}
 
 // This method parses the OBJ file and generates a DSMesh object
 // if vertex indexing is enabled then we have a normal per each shared vertex,
@@ -66,7 +56,7 @@
     GLfloat vScaleFactor = 1;
     
     //...create an empty mesh object
-    DSMeshSurface *newMesh = [[[DSMeshSurface alloc] initWithName:filename] autorelease];
+    DSMeshSurface *newMesh = [[DSMeshSurface alloc] initWithName:filename];
     
     // Init the arrays used to fill the DSMesh object data
     

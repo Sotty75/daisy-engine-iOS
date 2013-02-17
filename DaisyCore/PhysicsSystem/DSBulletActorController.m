@@ -26,9 +26,4 @@
     return;
 }
 
-- (void) dealloc
-{
-    [m_actor release];
-    [super dealloc];
-}
 @end

@@ -49,7 +49,7 @@ static NSMutableArray* DefaultGlobalState = nil;
     DefaultGlobalState = [[NSMutableArray alloc] initWithCapacity:DS_GLOBALSTATE_MAXSTATE];
     
     for (int i = 0; i < DS_GLOBALSTATE_MAXSTATE; i++)
-        [DefaultGlobalState addObject:[[[DSGlobalState alloc] init] autorelease]];
+        [DefaultGlobalState addObject:[[DSGlobalState alloc] init]];
     
     //...initialize the various default states
     DSZBufferState *defaultZBufferState = [[DSZBufferState alloc] init];

@@ -88,24 +88,14 @@
     return;
 }
 
-
-- (void) dealloc
-{
-    [m_light release];
-    [super dealloc];
-}
-
 - (DSEffect*) clone
 {
     DSBumpMapEffect *newEffect = (DSBumpMapEffect*)[super clone];
     
     if (m_light != nil)
     {
-        [m_light retain];
-        [newEffect->m_light release];
-        newEffect->m_light = m_light;
+        newEffect.Light = m_light;
     }
-    
     
     return newEffect;
 }

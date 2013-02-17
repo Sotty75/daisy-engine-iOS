@@ -191,7 +191,7 @@
 // original effect
 - (DSEffect*) clone
 {
-    DSEffect *newEffect = [[[DSEffect alloc] init] autorelease];
+    DSEffect *newEffect = [[DSEffect alloc] init];
     newEffect.Type = self.Type;
     newEffect.CurrentRenderPass = self.CurrentRenderPass;
     newEffect->m_showDebugInfo = m_showDebugInfo;
@@ -226,22 +226,16 @@
     // then adding a reference to the collection of the originating effect.
     if (m_textures != nil)
     {
-        [newEffect->m_textures release];
-        [m_textures retain];
         newEffect->m_textures = self->m_textures;
     }
     
     if (m_texturesUVs != nil)
     {
-        [newEffect->m_texturesUVs release];
-        [m_texturesUVs retain];
         newEffect->m_texturesUVs = self->m_texturesUVs;
     }
     
     if (m_texturesUvsArraysSize != nil)
     {
-        [newEffect->m_texturesUvsArraysSize release];
-        [m_texturesUvsArraysSize retain];
         newEffect->m_texturesUvsArraysSize = self->m_texturesUvsArraysSize;
     }
     
@@ -251,13 +245,10 @@
 
 - (void) dealloc
 {
-    [m_textures release];
-    [m_texturesUvsArraysSize release];
     
     for (NSValue* arrayPointer in m_texturesUVs)
         free((GLfloat*)[arrayPointer pointerValue]);
     
-    [m_texturesUVs release];
     
     if (m_colorRGBAs != NULL)
         free(m_colorRGBAs);
@@ -271,9 +262,7 @@
     if (m_tangentsDebugArray != NULL)
         free(m_tangentsDebugArray);
     
-    [m_debugShader release];
     
-    [super dealloc];
 }
 
 // Add a texture which doesn't have UVs defined

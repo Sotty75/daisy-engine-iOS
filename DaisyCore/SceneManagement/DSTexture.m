@@ -156,7 +156,6 @@
     if (m_textureData != NULL)
         free(m_textureData);
     
-    [super dealloc];
 }
 
 @end

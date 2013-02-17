@@ -23,20 +23,11 @@
             DSViewport *endVisual = [[DSViewport alloc] init];
             [m_startingVisuals insertObject:startVisual atIndex:i];    
             [m_endingVisuals insertObject:endVisual atIndex:i];    
-            [startVisual release];
-            [endVisual release];
         }
     }
     
     return self;
 }
 
-- (void) dealloc
-{
-    [m_startingVisuals release];
-    [m_endingVisuals release];
-    
-    [super dealloc];
-}
 
 @end

@@ -14,7 +14,7 @@
 {
     
     //...create an empty mesh object
-    DSFontMap *newMap = [[[DSFontMap alloc] init] autorelease];
+    DSFontMap *newMap = [[DSFontMap alloc] init];
     
     // ...the element index is used as a temporary struct
     // to process the different indexes of a single vertex and build
@@ -24,7 +24,6 @@
     
     DSTexture *fontMapTexture = [[DSTexture alloc] initWithImage:filename usingFormat:DS_FORMAT_PNG];
     newMap.Texture = fontMapTexture;
-    [fontMapTexture release];
     
     if ([manager fileExistsAtPath:path])
     {
@@ -153,27 +152,5 @@ static DSFontLoader *instance = nil;
 {
 	return self;
 }
-
-- (id) retain
-{
-	return self;
-}
-
-- (oneway void) release
-{
-    return;
-}
-
-- (id) autorelease
-{
-	return self;
-}
-
-- (NSUInteger) retainCount
-{
-	return NSUIntegerMax;
-}
-
-
 
 @end

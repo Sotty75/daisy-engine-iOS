@@ -31,8 +31,8 @@ DS_STRING_ALIGNMENT;
     GLuint m_xPos, m_yPos;
 }
 
-@property (nonatomic, retain) NSString *String;
-@property (nonatomic, retain) DSFontMap *FontMap;
+@property (nonatomic, strong) NSString *String;
+@property (nonatomic, strong) DSFontMap *FontMap;
 @property (nonatomic, readwrite) DS_STRING_ALIGNMENT Alignment;
 
 // Initialization

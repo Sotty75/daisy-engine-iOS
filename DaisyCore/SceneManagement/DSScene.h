@@ -16,7 +16,7 @@
     DSBulletWorld *m_physicsWorld;
 }
 
-@property (nonatomic, retain) DSBulletWorld * PhysicsWorld;
+@property (nonatomic, strong) DSBulletWorld * PhysicsWorld;
 
 - (void) updateWorld;
 - (void) render;

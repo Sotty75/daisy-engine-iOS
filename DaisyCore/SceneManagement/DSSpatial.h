@@ -44,13 +44,13 @@
 }
 
 
-@property (nonatomic, retain) DSSpatial* Parent;
-@property (nonatomic, retain) DSTransform* LocalTransform;
-@property (nonatomic, retain) DSTransform* WorldTransform;
-@property (nonatomic, retain) DSSphereBoundingVolume* WorldBound;
-@property (nonatomic, retain) DSEffect* Effect;
-@property (nonatomic, retain) NSMutableArray* GlobalStatesList;
-@property (nonatomic, retain) NSMutableArray* GlobalLightsList;
+@property (nonatomic, strong) DSSpatial* Parent;
+@property (nonatomic, strong) DSTransform* LocalTransform;
+@property (nonatomic, strong) DSTransform* WorldTransform;
+@property (nonatomic, strong) DSSphereBoundingVolume* WorldBound;
+@property (nonatomic, strong) DSEffect* Effect;
+@property (nonatomic, strong) NSMutableArray* GlobalStatesList;
+@property (nonatomic, strong) NSMutableArray* GlobalLightsList;
 @property (nonatomic, assign) BOOL WorldIsCurrent;
 @property (nonatomic, assign) BOOL WorldBoundIsCurrent;
 @property (nonatomic, assign) BOOL ForceCull;
@@ -80,7 +80,7 @@
 - (void) removeAllLights;
 
 // Effects management methods
-- (void) setEffect:(DSEffect *)Effect;
+- (void) replaceEffectWith:(DSEffect *)Effect;
 
 // Render state update
 - (void) updateRenderState:(NSMutableArray*)globalStateStack andLightStack:(DSStack*)lightStack;

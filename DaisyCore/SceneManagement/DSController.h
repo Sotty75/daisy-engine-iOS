@@ -40,7 +40,7 @@ DS_ANIMATION_REPEAT_TIME;
 @property (nonatomic, readwrite) double Phase;
 @property (nonatomic, readwrite) double Frequency;
 @property (nonatomic, readwrite) Boolean Active;
-@property (nonatomic, retain) NSObject *Object;
+@property (nonatomic, strong) NSObject *Object;
 
 // Controller animation method
 - (void) updateWithTime:(double)appTime;

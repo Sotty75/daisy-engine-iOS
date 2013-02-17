@@ -18,7 +18,7 @@
     NSMutableArray* m_inputControllers;
 }
 
-@property (nonatomic, retain) NSMutableArray* Controllers;
+@property (nonatomic, strong) NSMutableArray* Controllers;
 
 // Singleton Instance
 + (DSInputManager *) getInstance;

@@ -24,10 +24,10 @@
 
 @property (nonatomic, readwrite) int FontSize;
 @property (nonatomic, readwrite) int CharsCount;
-@property (nonatomic, retain) NSString* FileName;
-@property (nonatomic, retain) NSString* FontName;
-@property (nonatomic, retain) NSMutableDictionary* CharsArray;
-@property (nonatomic, retain) DSTexture *Texture;
+@property (nonatomic, strong) NSString* FileName;
+@property (nonatomic, strong) NSString* FontName;
+@property (nonatomic, strong) NSMutableDictionary* CharsArray;
+@property (nonatomic, strong) DSTexture *Texture;
 
 - (void) addChar:(DSFontChar *)newChar;
 - (DSFontChar *) getCharById:(int)idValue;

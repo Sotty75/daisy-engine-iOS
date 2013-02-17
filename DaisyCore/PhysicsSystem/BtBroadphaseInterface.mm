@@ -40,6 +40,5 @@
 {
     delete m_wrapped;
     
-    [super dealloc];
 }
 @end

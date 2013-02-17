@@ -13,7 +13,7 @@
     NSMutableArray *m_array;
 }
 
-@property (nonatomic, retain) NSMutableArray *Data;
+@property (nonatomic, strong) NSMutableArray *Data;
 
 - (NSUInteger) count;
 - (void) push:(id)item;

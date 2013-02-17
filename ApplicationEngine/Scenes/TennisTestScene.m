@@ -70,18 +70,13 @@
     BtRigidBody *rigidBody = [[BtRigidBody alloc] initWithConstructionInfo:ci];
     
     // Assign rigidbody to actor
-    DSBulletActor *actor = [[[DSBulletActor alloc] init] autorelease];;
+    DSBulletActor *actor = [[DSBulletActor alloc] init];;
     actor.RigidBody = rigidBody;
     actor.MotionState = state;
     actor.CollisionShape = shape;
     actor.ConstructionInfo = ci;
     
     // Release memory
-    [rigidBody release];
-    [ci release];
-    [state release];
-    [shape release];
-    [tr release];
     
     return actor;
 }
@@ -118,18 +113,13 @@
     BtRigidBody *rigidBody = [[BtRigidBody alloc] initWithConstructionInfo:ci];
     
     // Assign rigidbody to actor
-    DSBulletActor *actor = [[[DSBulletActor alloc] init] autorelease];
+    DSBulletActor *actor = [[DSBulletActor alloc] init];
     actor.RigidBody = rigidBody;
     actor.MotionState = state;
     actor.CollisionShape = shape;
     actor.ConstructionInfo = ci;
     
     // Release memory
-    [rigidBody release];
-    [ci release];
-    [state release];
-    [shape release];
-    [tr release];
     
     return actor;
 
@@ -149,8 +139,6 @@
     [m_physicsWorld addActor:m_tennisBallActor];
     [m_physicsWorld addActor:m_tennisCourtActor];
     
-    [ballTransform release];
-    [courtTransform release];
     
     [m_physicsWorld enableDebugDraw];
     
@@ -250,30 +238,12 @@
 
     // enable shadow map effect on the whole scene
     DSShadowMapEffect *shadowMapEffect = [[DSShadowMapEffect alloc] init];
-    [m_root setEffect:shadowMapEffect];
+    [m_root replaceEffectWith:shadowMapEffect];
     
     // attach geometries
     [m_tennisBallNode attachChild:m_tennisBallMesh];
     [m_tennisCourtNode attachChild:m_tennisCourtMesh];
     
-    [shadowMapEffect release];
-    [ballController release];
-    [tennisBallMaterial release];
-    [tennisCourtMaterial release];
-    [lightController release];
-    [m_tennisBallMesh release];
-    [m_tennisCourtMesh release];
-    [m_light release];
 }
 
-- (void) dealloc
-{
-    [m_tennisBallActor release];
-    [m_tennisCourtActor release];
-    [m_tennisBallActorController release];
-    [m_tennisCourtActorController release];
-    [m_physicsWorld release];
-    [m_root release];
-    [super dealloc];
-}
 @end

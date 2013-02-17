@@ -20,11 +20,6 @@
     return self;
 }
 
-- (void) dealloc
-{
-    [m_shader release];
-    [super dealloc];
-}
 
 - (void) initializeShader
 {
