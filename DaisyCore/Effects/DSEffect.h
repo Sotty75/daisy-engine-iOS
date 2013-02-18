@@ -10,6 +10,7 @@
 #import <GLKit/GLKit.h>
 #import "DSObject.h"
 #import "DSRenderer.h"
+#import "DSOpenGLES2Renderer+effects3d.h"
 #import "DSTexture.h"
 #import "DSProgramShader.h"
 #import "DSShaderTypes.h"

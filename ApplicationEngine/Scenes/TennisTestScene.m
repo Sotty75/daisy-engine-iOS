@@ -130,9 +130,6 @@
     m_physicsWorld = [[DSBulletWorld alloc] init];
     [m_physicsWorld setWorldGravity:GLKVector3Make(0, -9.8, 0)];
     
-    DSTransform *ballTransform = [[DSTransform alloc] initWithIdentityMatrix];
-    DSTransform *courtTransform = [[DSTransform alloc] initWithIdentityMatrix];
-    
     m_tennisBallActor = [self buildTennisBall];
     m_tennisCourtActor = [self buildTennisCourt];
     

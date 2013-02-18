@@ -136,36 +136,19 @@
     if (m_allowGlobalState)
         [self setGlobalState:m_geometry.States];
     
-    [self enableVertices];
-    [self enableNormals];
-    [self enableTangents];
-    
-    if (m_allowWorldTransform)
-        [self setWorldTransformation];
-    else
-        [self setScreenTransformation];
-    
-    // Perform Bump Mapping Calculation Using normal map texture texture
-    glEnableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
+    [self setWorldTransformation];
     
     //...enable sampler for texture units
     glUniform1i(m_localShader->Textures[0], 0);
     glUniform1i(m_localShader->Textures[1], 1);
     
-    //...activate the normal map texture
+    //...activate the normal map texture and the decal
     DSTexture *normalMapTexture = [m_localEffect.Textures objectAtIndex:0];
+    DSTexture *decalTexture = [m_localEffect.Textures objectAtIndex:1];
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, normalMapTexture->m_textureBufferName);
-    
-    //...activate the decal texture
-    DSTexture *decalTexture = [m_localEffect.Textures objectAtIndex:1];
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, decalTexture->m_textureBufferName);
-    
-    //...set the texture UVs coordinates
-    const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[0]);
-    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
-    glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
     
     //...calculate the object space light and eye vector as it is used by the shader
     bool isInverted;
@@ -184,21 +167,31 @@
         glUniform3f(m_localShader.Uniforms.EyeVector, objectSpaceEyeVector.x, objectSpaceEyeVector.y, objectSpaceEyeVector.z);
     }
     
-    [self onBeforeDrawElements];
+    [self enableBumpMappingVAO];
     [self drawElements];
-    [self onAfterDrawElements];
-    
-    if (m_allowWorldTransform)
-        [self restoreWorldTransformation];
-    else
-        [self restoreScreenTransformation];
-    
-    [self disableTangents];
-    [self disableNormals];
-    [self disableVertices];
+    [self enableBumpMappingVAO];
+    [self restoreWorldTransformation];
     
     return;
 }
+
+- (void) enableBumpMappingVAO
+{
+    if (m_globalEffect != nil && m_useGlobalEffectShader == YES)
+    {
+        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_globalEffect.Shader.ProgramName] intValue]);
+    }
+    else
+    {
+        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_localShader.ProgramName] intValue]);
+    }
+}
+
+- (void) disableBumpMappingVAO
+{
+    glBindVertexArrayOES(0);
+}
+
 
 #pragma mark -
 #pragma mark Shadow Map Global Effect

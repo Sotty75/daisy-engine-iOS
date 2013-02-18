@@ -195,8 +195,6 @@
 - (void) unloadTextures;
 
 //...draw effects methods - pure virtual
-- (void) drawQuad;
-- (void) drawBumpMap;
 - (void) drawDarkMap;
 - (void) drawLightMap;
 - (void) drawEnvironmentMap;

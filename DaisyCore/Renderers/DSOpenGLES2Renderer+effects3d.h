@@ -15,6 +15,11 @@
 - (void) disablePixelLightingVAO;
 - (void) drawPixelLighting;
 
+// Bump Mapping Rendering Selectors
+- (void) enableBumpMappingVAO;
+- (void) drawBumpMap;
+- (void) disableBumpMappingVAO;
+
 // Shadow Map Rendering Selectors
 - (void) drawShadowMap;
 - (void) enableShadowMap;

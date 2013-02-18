@@ -32,13 +32,6 @@
     return self;
 }
 
-- (void) dealloc
-{
-    if (m_destinationArray != NULL)
-        free(m_destinationArray);
-    
-}
-
 - (void) initializeShader
 {
     //...initialize the shader program of the effect

@@ -7,7 +7,6 @@
 //
 
 #import "DSTextureEffect.h"
-#import "DSOpenGLES2Renderer+effects3d.h"
 
 @implementation DSTextureEffect
 

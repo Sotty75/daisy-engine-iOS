@@ -36,8 +36,8 @@
 
     m_camera = [[DSCamera_New alloc] init];
     
-    [self setTopCamera];
-    // [self setSideCamera];
+    // [self setTopCamera];
+    [self setSideCamera];
     
     DSCamera_New *orthoCamera = [[DSCamera_New alloc] init];
     [orthoCamera setLocation:GLKVector3Make(0, 0, -1.5)];
@@ -51,26 +51,19 @@
     [self addCamera:m_camera];
     [self addCamera:orthoCamera];
     
-    TennisTestScene *testScene = [[TennisTestScene alloc] init];
+    
+    Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
     [self addScene:testScene];
     
-    
-    /*
     UILayer *uiScene = [[UILayer alloc] init];
     [self addScene:uiScene];
-    [uiScene release];
-    */
     
     /*********************************************************
-     Chapter6Scene *testScene = [[Chapter6Scene alloc] init];
-     [self addScene:testScene];
-     
-     
-     [testScene release];
+    TennisTestScene *testScene = [[TennisTestScene alloc] init];
+    [self addScene:testScene];
 
     LightMaps *testScene = [[LightMaps alloc] init];
     [self addScene:testScene];
-    [testScene release];
     **********************************************************/
     
 }
@@ -303,14 +296,15 @@
     }
 }
 
+/*
 - (void) setTopCamera
 {
-/*
+
     [m_camera setLocation:GLKVector3Make(0, 50, 0)];
     [m_camera setAxesDirection:GLKVector3Make(0, -1, 0)
                             up:GLKVector3Make(-1, 0, 0)
                          right:GLKVector3Make(0, 0, 1)];
-*/
+
    [m_camera setFrameLocation:GLKVector3Make(35, 30, 20) withTarget:GLKVector3Make(7, 0, +5) withRoll:0.0f];
 
 }
@@ -323,8 +317,8 @@
                               up:GLKVector3Make(0, 1, 0)
                            right:GLKVector3Make(1, 0, 0)];
 }
-
-/*  Planets Scene Camera Setup
+*/
+/*  Planets Scene Camera Setup */
 - (void) setTopCamera
 {
     [m_camera setLocation:GLKVector3Make(0, 10, 0)];
@@ -340,7 +334,7 @@
                             up:GLKVector3Make(0, 1, 0)
                          right:GLKVector3Make(1, 0, 0)];
 }
-*/
+
 
 #pragma mark -
 #pragma mark Initialization Methods

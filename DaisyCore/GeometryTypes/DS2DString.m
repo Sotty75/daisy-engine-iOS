@@ -35,12 +35,12 @@
 
 - (void) setString:(NSString *)String
 {
-    if ([m_children count] > 0)
-        ;
-
     m_string = String;
+    
+    if (m_children != nil)
+        m_children = nil;
+    
     m_children = [[NSMutableArray alloc] initWithCapacity:[m_string length]];
-
     
     // Make sure the string is in ASCII format
     NSData *asciiData = [m_string dataUsingEncoding:NSASCIIStringEncoding allowLossyConversion:YES];

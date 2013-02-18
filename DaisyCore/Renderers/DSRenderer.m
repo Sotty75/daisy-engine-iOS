@@ -593,7 +593,6 @@
 - (void) getTextureUnitWithInt:(int)unitNumber { return; }
 
 //...draw effects methods - pure virtual
-- (void) drawBumpMap { return; }
 - (void) drawEnvironmentMap { return; }
 - (void) drawDarkMap { return; }
 - (void) drawLightMap { return; }
@@ -601,7 +600,6 @@
 - (void) drawPlanarReflection { return; }
 - (void) drawPlanarShadow { return; }
 - (void) drawProjectedTexture { return; }
-- (void) drawQuad { return; }
 - (void) drawDebugInfo { return; }
 - (void) drawDebugLine:(GLfloat*)array withEffect:(DSEffect *)effect { return; }
 

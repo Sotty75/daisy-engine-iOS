@@ -10,4 +10,8 @@
 
 @interface DSOpenGLES2Renderer (effects2d)
 
+- (void) enableQuadVAO;
+- (void) drawQuad;
+- (void) disableQuadVAO;
+
 @end

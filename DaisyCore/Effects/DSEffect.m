@@ -245,10 +245,11 @@
 
 - (void) dealloc
 {
-    
-    for (NSValue* arrayPointer in m_texturesUVs)
-        free((GLfloat*)[arrayPointer pointerValue]);
-    
+    if (m_texturesUVs != NULL)
+    {
+        for (NSValue* arrayPointer in m_texturesUVs)
+            free((GLfloat*)[arrayPointer pointerValue]);
+    }
     
     if (m_colorRGBAs != NULL)
         free(m_colorRGBAs);

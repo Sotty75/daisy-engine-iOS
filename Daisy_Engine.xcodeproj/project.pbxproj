@@ -311,6 +311,7 @@
 		97CDCD971645572F003ED402 /* Quad.vertex in Resources */ = {isa = PBXBuildFile; fileRef = 97DA67FE163DDD11008B1574 /* Quad.vertex */; };
 		97CFA1FA14DD9B2400B7D058 /* DSIcosahedron.m in Sources */ = {isa = PBXBuildFile; fileRef = 97CFA1F914DD9B2400B7D058 /* DSIcosahedron.m */; };
 		97D4887714F5A6E700BC4878 /* DSParametricCone.m in Sources */ = {isa = PBXBuildFile; fileRef = 97D4887614F5A6E700BC4878 /* DSParametricCone.m */; };
+		97D489D816D2D297007322A1 /* DSRedundantCallsFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = 97D489D716D2D297007322A1 /* DSRedundantCallsFilter.m */; };
 		97D71226166A0DE500007E6A /* BtBroadphaseInterface.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97D71225166A0DE500007E6A /* BtBroadphaseInterface.mm */; };
 		97D71237166A132300007E6A /* BtCollisionDispatcher.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97D71228166A132300007E6A /* BtCollisionDispatcher.mm */; };
 		97D71238166A132300007E6A /* BtCollisionShape.mm in Sources */ = {isa = PBXBuildFile; fileRef = 97D7122A166A132300007E6A /* BtCollisionShape.mm */; };
@@ -941,6 +942,8 @@
 		97CFA1F914DD9B2400B7D058 /* DSIcosahedron.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSIcosahedron.m; sourceTree = "<group>"; };
 		97D4887514F5A6E700BC4878 /* DSParametricCone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSParametricCone.h; sourceTree = "<group>"; };
 		97D4887614F5A6E700BC4878 /* DSParametricCone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSParametricCone.m; sourceTree = "<group>"; };
+		97D489D616D2D297007322A1 /* DSRedundantCallsFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DSRedundantCallsFilter.h; sourceTree = "<group>"; };
+		97D489D716D2D297007322A1 /* DSRedundantCallsFilter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DSRedundantCallsFilter.m; sourceTree = "<group>"; };
 		97D71224166A0DE500007E6A /* BtBroadphaseInterface.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BtBroadphaseInterface.h; path = PhysicsSystem/BtBroadphaseInterface.h; sourceTree = "<group>"; };
 		97D71225166A0DE500007E6A /* BtBroadphaseInterface.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = BtBroadphaseInterface.mm; path = PhysicsSystem/BtBroadphaseInterface.mm; sourceTree = "<group>"; };
 		97D71227166A132300007E6A /* BtCollisionDispatcher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BtCollisionDispatcher.h; path = PhysicsSystem/BtCollisionDispatcher.h; sourceTree = "<group>"; };
@@ -1133,6 +1136,8 @@
 		973E45FA15D9486900E5C4FF /* Renderers */ = {
 			isa = PBXGroup;
 			children = (
+				97D489D616D2D297007322A1 /* DSRedundantCallsFilter.h */,
+				97D489D716D2D297007322A1 /* DSRedundantCallsFilter.m */,
 				9787DA731576B54100516027 /* DSRenderer.h */,
 				9787DA741576B54100516027 /* DSRenderer.m */,
 				971EE0F415A8D9FD00D85CAB /* DSOpenGLES2Renderer.h */,
@@ -2512,6 +2517,7 @@
 				973AFF701692031500319F83 /* DSOpenGLES2Renderer+effects3d.m in Sources */,
 				97513CFD169F81E50069C6C2 /* DSTestEffect.m in Sources */,
 				97513D03169F82AF0069C6C2 /* DSTestShader.m in Sources */,
+				97D489D816D2D297007322A1 /* DSRedundantCallsFilter.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2555,6 +2561,7 @@
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "8FB33371-8DBF-45C7-916F-944C66FC9D4D";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				WARNING_CFLAGS = "-Wno-arc-performSelector-leaks";
 			};
 			name = Debug;
 		};
@@ -2589,6 +2596,7 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
+				WARNING_CFLAGS = "-Wno-arc-performSelector-leaks";
 			};
 			name = Release;
 		};

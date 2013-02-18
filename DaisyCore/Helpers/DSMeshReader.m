@@ -330,6 +330,10 @@
     [newMesh setNormalArrayWithArray:m_cStyleNormalsArray withSize:3*(m_maxIndex+1)];
     [newMesh setTextureArrayWithArray:m_cStyleTextureUVArray withSize:2*(m_maxIndex+1)];
     
+    free(m_cStyleVertexArray);
+    free(m_cStyleNormalsArray);
+    free(m_cStyleTextureUVArray);
+    
     return newMesh;
 }
 

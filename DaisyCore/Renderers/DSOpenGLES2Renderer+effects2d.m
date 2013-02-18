@@ -7,8 +7,9 @@
 //
 
 #import "DSOpenGLES2Renderer+effects2d.h"
-#import "DSGeometry.h"
 #import "DS2DQuad.h"
+#import "DSEffectTypes.h"
+#import "DSGeometry.h"
 
 
 @implementation DSOpenGLES2Renderer (effects2d)
@@ -20,29 +21,34 @@
     if (m_allowGlobalState)
         [self setGlobalState:m_geometry.States];
     
-    [self enableVertices];
-    
-    [self enableTextures];
-    
-    if (m_allowWorldTransform)
-        [self setWorldTransformation];
-    else
-        [self setScreenTransformation];
-    
+    [self loadTextures];
+    [self setWorldTransformation];
+    [self enableQuadVAO];
     [self onBeforeDrawElements];
     [self drawElements];
     [self onAfterDrawElements];
-    
-    if (m_allowWorldTransform)
-        [self restoreWorldTransformation];
-    else
-        [self restoreScreenTransformation];
-    
-    [self disableTextures];
-    
-    [self disableVertices];
+    [self disableQuadVAO];
+    [self restoreWorldTransformation];
+    [self unloadTextures];
     
     return;
+}
+
+- (void) enableQuadVAO
+{
+    if (m_globalEffect != nil && m_useGlobalEffectShader == YES)
+    {
+        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_globalEffect.Shader.ProgramName] intValue]);
+    }
+    else
+    {
+        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_localShader.ProgramName] intValue]);
+    }
+}
+
+- (void) disableQuadVAO
+{
+    glBindVertexArrayOES(0);
 }
 
 
