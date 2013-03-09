@@ -15,8 +15,8 @@
 @implementation DSOpenGLES2Renderer (effects2d)
 
 - (void) drawQuad
-{
-    glUniform1f(m_localShader.Uniforms.Transparency, ((DS2DQuad*)m_geometry).Alpha);
+{    
+    [m_redundantCallsFilter updateUniform1f:m_localShader.Uniforms.Transparency withV0:((DS2DQuad*)m_geometry).Alpha];
     
     if (m_allowGlobalState)
         [self setGlobalState:m_geometry.States];
@@ -38,17 +38,17 @@
 {
     if (m_globalEffect != nil && m_useGlobalEffectShader == YES)
     {
-        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_globalEffect.Shader.ProgramName] intValue]);
+        [m_redundantCallsFilter bindVertexArrayObject:[[m_geometry.VAOs objectForKey:m_globalEffect.Shader.ProgramName] intValue]];
     }
     else
     {
-        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_localShader.ProgramName] intValue]);
+        [m_redundantCallsFilter bindVertexArrayObject:[[m_geometry.VAOs objectForKey:m_localShader.ProgramName] intValue]];
     }
 }
 
 - (void) disableQuadVAO
 {
-    glBindVertexArrayOES(0);
+    [m_redundantCallsFilter bindVertexArrayObject:0];
 }
 
 

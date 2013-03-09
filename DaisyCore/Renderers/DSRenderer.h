@@ -11,6 +11,7 @@
 #import <GLKit/GLKit.h>
 #import "DSObject.h"
 #import "DSStack.h"
+#import "DSRedundantCallsFilter.h"
 
 @class DSSpatial;
 @class DSCamera_New;
@@ -31,6 +32,9 @@
 
 @interface DSRenderer : DSObject
 {
+    //...redundant calls optimizer
+    DSRedundantCallsFilter *m_redundantCallsFilter;
+    
     //...window parameters
     GLint m_width;
     GLint m_height;

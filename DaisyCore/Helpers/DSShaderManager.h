@@ -10,34 +10,12 @@
 #import <GLKit/GLKit.h>
 #import "DSShaderReader.h"
 #import "DSProgramShader.h"
-/*
-typedef struct tag_DSUniformHandles
-{
-    GLboolean LightsEnabled;
-    GLuint ModelView;
-    GLuint Projection;
-    GLuint NormalMatrix;
-    GLuint LightPosition;
-    GLuint TextureTransform;
-}
-DSUniformHandles;
+#import "DSRedundantCallsFilter.h"
 
-typedef struct tag_DSAttributeHandles
-{
-    GLint VertexPosition;
-    GLint VertexNormal;
-    GLint VertexTextureUVs;
-    GLint MaterialAmbientColor;
-    GLint MaterialDiffuseColor;
-    GLint MaterialEmissiveColor;
-    GLint MaterialSpecularColor;
-    GLint MaterialShininess;
-}
-DSAttributeHandles;
-*/
 @interface DSShaderManager : NSObject
 {
     DSShaderReader *m_shaderReader;
+    DSRedundantCallsFilter *m_redundantsCallFilter;
     
     GLuint m_simpleProgram;
     DSAttributeHandles m_attributes;

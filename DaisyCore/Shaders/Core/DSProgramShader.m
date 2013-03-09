@@ -18,12 +18,24 @@
 @synthesize ProgramName = m_programName;
 
 #pragma mark -
-#pragma mark Initailization Methods
+#pragma mark Initialization Methods
+
+- (id) init
+{
+    if (self = [super init])
+    {
+        m_redundantCallsFilter = [DSRedundantCallsFilter getInstance];
+    }
+    
+    return self;
+}
 
 - (id) initWithVertexShader:(DSVertexShader*)vs andFragmentShader:(DSFragmentShader*)fs
 {
     if (self = [super init])
     {
+        m_redundantCallsFilter = [DSRedundantCallsFilter getInstance];
+        
         m_vertexShader = vs;
         m_fragmentShader = fs;
         
@@ -55,7 +67,7 @@
     }
     
     //...make the current program active
-    glUseProgram(m_programHandle);
+    [m_redundantCallsFilter bindProgram:m_programHandle];
     
     //...bind inputs to shader attributes
     m_attributes.VertexPosition = glGetAttribLocation(m_programHandle, "VertexPosition");
@@ -100,7 +112,7 @@
 
 - (void) enable
 {
-    glUseProgram(m_programHandle);
+    [m_redundantCallsFilter bindProgram:m_programHandle];
 }
 
 @end

@@ -95,7 +95,7 @@
 
     //...offscreen color rendering texture setup
     glGenTextures(1, &m_colorTextureBufferName);
-    glBindTexture(GL_TEXTURE_2D, m_colorTextureBufferName);
+    [m_redundantCallsFilter bindTexture:m_colorTextureBufferName];
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, texSize, texSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -104,7 +104,7 @@
         
     //...offscreen depth rendering texture setup
     glGenTextures(1, &m_depthTextureBufferName);
-    glBindTexture(GL_TEXTURE_2D, m_depthTextureBufferName);
+    [m_redundantCallsFilter bindTexture:m_depthTextureBufferName];
     glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT, texSize, texSize, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_SHORT, NULL);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -183,12 +183,12 @@
     
     // Interleaved Array Caching logic
     glGenBuffers(1, &(m_geometry->m_interleavedArrayVBO));
-    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    [m_redundantCallsFilter bindArrayBuffer:m_geometry->m_interleavedArrayVBO];
     glBufferData(GL_ARRAY_BUFFER, m_geometry.InterleavedArraySizeInFloats * sizeof(GLfloat), &(m_geometry->m_interleavedArray[0]), bufferingMode);
     
     // Indexes Array Caching logic
     glGenBuffers(1, &(m_geometry->m_indexesArrayVBO));
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+    [m_redundantCallsFilter bindElementArrayBuffer:m_geometry->m_indexesArrayVBO];
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_geometry.IndexesCount * sizeof(GLuint), &(m_geometry->m_indexesArray[0]), bufferingMode);
     
     return;
@@ -207,12 +207,12 @@
         
         // Create and bind the vertex array object
         glGenVertexArraysOES(1,  &vertexArrayObject);
-        glBindVertexArrayOES(vertexArrayObject);
+        [m_redundantCallsFilter bindVertexArrayObject:vertexArrayObject];
         
         // Configure the attributes in the VAO
         
         // Bind Vertex Position Info
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        [m_redundantCallsFilter bindArrayBuffer:m_geometry->m_interleavedArrayVBO];
         glVertexAttribPointer(shader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
         glEnableVertexAttribArray(shader.Attributes.VertexPosition);
         
@@ -279,9 +279,8 @@
         NSNumber *boxedVAO = [NSNumber numberWithInt:vertexArrayObject];
         [m_geometry.VAOs setObject:boxedVAO forKey:shader.ProgramName];
         
-        glBindBuffer(GL_ARRAY_BUFFER, 0);
-        glBindVertexArrayOES(0);
-        
+        [m_redundantCallsFilter bindArrayBuffer:0];
+        [m_redundantCallsFilter bindVertexArrayObject:0];
     }
     
     return;
@@ -293,7 +292,7 @@
     if (m_localEffect->m_colorRGBAs != NULL || m_localEffect->m_colorRGBAs != NULL)
     {
         glGenBuffers(1, &(m_localEffect->m_colorsArrayVBO));
-        glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_colorsArrayVBO);
+        [m_redundantCallsFilter bindArrayBuffer:m_localEffect->m_colorsArrayVBO];
         
         if (m_localEffect->m_colorRGBAs != NULL)
             glBufferData(GL_ARRAY_BUFFER,
@@ -309,16 +308,14 @@
 }
 
 - (void) cacheTexture:(DSTexture*)texture forUnit:(int)texUnit
-{
-    int texUnitId = GL_TEXTURE0 + texUnit;
-    
+{    
     if (texture.IsTextureBuffered == NO)
     {
         texture.IsTextureBuffered = YES;
         
         glGenTextures(1, &(texture->m_textureBufferName));
-        glActiveTexture(texUnitId);
-        glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
+        [m_redundantCallsFilter updateActiveTexture:(GL_TEXTURE0 + texUnit)];
+        [m_redundantCallsFilter bindTexture:texture->m_textureBufferName];
         
         if (texture.IsTextureCompressed)
         {
@@ -351,17 +348,17 @@
 {
     // Cache normals debug info
     glGenBuffers(1, &(m_localEffect->m_normalsDebugArrayVBO));
-    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_normalsDebugArrayVBO);
+    [m_redundantCallsFilter bindArrayBuffer:m_localEffect->m_normalsDebugArrayVBO];
     glBufferData(GL_ARRAY_BUFFER, m_localEffect.DebugArraySizeInFloats * sizeof(GLfloat), &(m_localEffect->m_normalsDebugArray[0]), GL_STATIC_DRAW);
     
     // Caching tangents debug info
     glGenBuffers(1, &(m_localEffect->m_tangentsDebugArrayVBO));
-    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_tangentsDebugArrayVBO);
+    [m_redundantCallsFilter bindArrayBuffer:m_localEffect->m_tangentsDebugArrayVBO];
     glBufferData(GL_ARRAY_BUFFER, m_localEffect.DebugArraySizeInFloats * sizeof(GLfloat), &(m_localEffect->m_tangentsDebugArray[0]), GL_STATIC_DRAW);
     
     // Caching tangents debug info
     glGenBuffers(1, &(m_localEffect->m_binormalDebugArrayVBO));
-    glBindBuffer(GL_ARRAY_BUFFER, m_localEffect->m_binormalDebugArrayVBO);
+    [m_redundantCallsFilter bindArrayBuffer:m_localEffect->m_binormalDebugArrayVBO];
     glBufferData(GL_ARRAY_BUFFER, m_localEffect.DebugArraySizeInFloats * sizeof(GLfloat), &(m_localEffect->m_binormalDebugArray[0]), GL_STATIC_DRAW);
 
 }
@@ -372,11 +369,18 @@
 - (void) clearColorRenderBuffer
 {
     [self enableOffScreenBuffer];
-    glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
+    [m_redundantCallsFilter clearOffScreenBufferWithRed:m_backgroundColor.r
+                                              withGreen:m_backgroundColor.g
+                                               withBlue:m_backgroundColor.b
+                                              withAlpha:m_backgroundColor.a];
     glClear(GL_COLOR_BUFFER_BIT);
 
     [self enableOnScreenBuffer];
-    glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
+    [m_redundantCallsFilter clearOnScreenBufferWithRed:m_backgroundColor.r
+                                              withGreen:m_backgroundColor.g
+                                               withBlue:m_backgroundColor.b
+                                              withAlpha:m_backgroundColor.a];
+
     glClear(GL_COLOR_BUFFER_BIT);
 
     return;
@@ -385,11 +389,11 @@
 - (void) clearDepthRenderBuffer
 {
     [self enableOffScreenBuffer];
-    glClearDepthf(1.0);
+    [m_redundantCallsFilter clearDepthBufferWithValue:1.0];
     glClear(GL_DEPTH_BUFFER_BIT);
 
     [self enableOnScreenBuffer];
-    glClearDepthf(1.0);
+    [m_redundantCallsFilter clearDepthBufferWithValue:1.0];
     glClear(GL_DEPTH_BUFFER_BIT);    
     
     return;
@@ -398,11 +402,19 @@
 - (void) clearStencilRenderBuffer
 {
     [self enableOffScreenBuffer];
-    glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
+    [m_redundantCallsFilter clearOffScreenBufferWithRed:m_backgroundColor.r
+                                              withGreen:m_backgroundColor.g
+                                               withBlue:m_backgroundColor.b
+                                              withAlpha:m_backgroundColor.a];
+
     glClear(GL_STENCIL_BUFFER_BIT);
 
     [self enableOnScreenBuffer];
-    glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
+    [m_redundantCallsFilter clearOnScreenBufferWithRed:m_backgroundColor.r
+                                              withGreen:m_backgroundColor.g
+                                               withBlue:m_backgroundColor.b
+                                              withAlpha:m_backgroundColor.a];
+
     glClear(GL_STENCIL_BUFFER_BIT);
     
     return;
@@ -410,8 +422,11 @@
 
 - (void) clearAllRenderBuffers
 {
-    glClearDepthf(1.0);
-    glClearColor(m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, m_backgroundColor.a);
+    [m_redundantCallsFilter clearDepthBufferWithValue:1.0];
+    [m_redundantCallsFilter clearOnScreenBufferWithRed:m_backgroundColor.r
+                                              withGreen:m_backgroundColor.g
+                                               withBlue:m_backgroundColor.b
+                                              withAlpha:m_backgroundColor.a];
 
     glBindFramebuffer(GL_FRAMEBUFFER, m_offScreenFrameBuffer);
     glClear(GL_DEPTH_BUFFER_BIT);
@@ -468,45 +483,47 @@
 {
     if (state.Enabled)
     {
-        glEnable(GL_DEPTH_TEST);
-        glDepthMask(GL_TRUE);
         
-        switch (state.Compare)
-        {
-            case DS_ZBUFFER_NEVER:
-                glDepthFunc(GL_NEVER);
-                break;
-            case DS_ZBUFFER_ALWAYS:
-                glDepthFunc(GL_ALWAYS);
-                break;
-            case DS_ZBUFFER_EQUAL:
-                glDepthFunc(GL_EQUAL);
-                break;
-            case DS_ZBUFFER_GEQUAL:
-                glDepthFunc(GL_GEQUAL);
-                break;
-            case DS_ZBUFFER_LEQUAL:
-                glDepthFunc(GL_LEQUAL);
-                break;
-            case DS_ZBUFFER_GREATER:
-                glDepthFunc(GL_GREATER);
-                break;
-            case DS_ZBUFFER_LESS:
-                glDepthFunc(GL_LESS);
-                break;
-            case DS_ZBUFFER_NOTEQUAL:
-                glDepthFunc(GL_NOTEQUAL);
-                break;
-            default:
-                glDepthFunc(GL_ALWAYS);
-                break;
+            [m_redundantCallsFilter enableDepthMask];
+            [m_redundantCallsFilter updateDepthMaskWithValue:GL_TRUE];
+            
+            switch (state.Compare)
+            {
+                case DS_ZBUFFER_NEVER:
+                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_NEVER];
+                    break;
+                case DS_ZBUFFER_ALWAYS:
+                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_ALWAYS];
+                    break;
+                case DS_ZBUFFER_EQUAL:
+                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_EQUAL];
+                    break;
+                case DS_ZBUFFER_GEQUAL:
+                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_GEQUAL];
+                    break;
+                case DS_ZBUFFER_LEQUAL:
+                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_LEQUAL];
+                    break;
+                case DS_ZBUFFER_GREATER:
+                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_GREATER];
+                    break;
+                case DS_ZBUFFER_LESS:
+                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_LESS];
+                    break;
+                case DS_ZBUFFER_NOTEQUAL:
+                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_NOTEQUAL];
+                    break;
+                default:
+                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_ALWAYS];
+                    break;
+            }
         }
-    }
-    else
-    {
-        glDisable(GL_DEPTH_TEST);
-        glDepthMask(GL_FALSE);
-    }
+        else
+        {
+            [m_redundantCallsFilter disableDepthMask];
+            [m_redundantCallsFilter updateDepthMaskWithValue:GL_FALSE];
+        }
+    
     
     return;
 }
@@ -516,8 +533,7 @@
 {
     if (state.Enabled)
     {
-        glDisable(GL_DEPTH_TEST);
-        
+        [m_redundantCallsFilter disableDepthMask];
         
         if (state.AlphaTestEnabled)
         {
@@ -558,7 +574,7 @@
         }
         else
         {
-            glEnable(GL_BLEND);
+            [m_redundantCallsFilter enableBlend];
             GLuint srcFactor, dstFactor;
             
             switch (state.SrcBlend)
@@ -638,24 +654,41 @@
                     break;
             }
             
-            glBlendFunc(srcFactor, dstFactor);
+            [m_redundantCallsFilter updateBlendFunctionWithSource:srcFactor withDest:dstFactor];
         }
         
     }
     else
     {
-        glDisable(GL_BLEND);
+        [m_redundantCallsFilter disableBlend];
     }
     return;
 }
 
 - (void) setMaterialState:(DSMaterialState*)state
 {
-    glUniform3f(m_localShader.Uniforms.MaterialAmbientColor, state.AmbientColor.x, state.AmbientColor.y, state.AmbientColor.z);
-    glUniform3f(m_localShader.Uniforms.MaterialSpecularColor, state.SpecularColor.x, state.SpecularColor.y, state.SpecularColor.z);
-    glUniform3f(m_localShader.Uniforms.MaterialEmissiveColor, state.EmissiveColor.x, state.EmissiveColor.y, state.EmissiveColor.z);
-    glUniform3f(m_localShader.Uniforms.MaterialDiffuseColor, state.DiffuseColor.x, state.DiffuseColor.y, state.DiffuseColor.z);
-    glUniform1f(m_localShader.Uniforms.MaterialShininess, state.Shininess);
+    [m_redundantCallsFilter updateUniform3f:m_localShader.Uniforms.MaterialAmbientColor
+                                     withV0:state.AmbientColor.x
+                                     withV1:state.AmbientColor.y
+                                     withV2:state.AmbientColor.z];
+
+    [m_redundantCallsFilter updateUniform3f:m_localShader.Uniforms.MaterialSpecularColor
+                                     withV0:state.SpecularColor.x
+                                     withV1:state.SpecularColor.y
+                                     withV2:state.SpecularColor.z];
+    
+    [m_redundantCallsFilter updateUniform3f:m_localShader.Uniforms.MaterialEmissiveColor
+                                     withV0:state.EmissiveColor.x
+                                     withV1:state.EmissiveColor.y
+                                     withV2:state.EmissiveColor.z];
+
+    [m_redundantCallsFilter updateUniform3f:m_localShader.Uniforms.MaterialDiffuseColor
+                                     withV0:state.DiffuseColor.x
+                                     withV1:state.DiffuseColor.y
+                                     withV2:state.DiffuseColor.z];
+
+    [m_redundantCallsFilter updateUniform1f:m_localShader.Uniforms.MaterialShininess
+                                     withV0:state.Shininess];
     
     return;
 }
@@ -750,7 +783,8 @@
 {
     if (state.Enabled)
     {
-        glEnable(GL_CULL_FACE);
+        [m_redundantCallsFilter enableCullFace];
+        
         GLuint frontFace;
         GLuint cullFace;
         
@@ -783,12 +817,12 @@
                 break;
         }
         
-        glFrontFace(frontFace);
-        glCullFace(cullFace);
+        [m_redundantCallsFilter updateFrontFace:frontFace];
+        [m_redundantCallsFilter updateCullFace:cullFace];
     }
     else
     {
-        glDisable(GL_CULL_FACE);
+        [m_redundantCallsFilter disableCullFace];
     }
     
     return;
@@ -815,8 +849,10 @@
 - (void) updateViewportTransform
 {
     //...apply the camera transformations
-    glViewport(self.Camera.ViewPortOriginX, self.Camera.ViewPortOriginX, self.Camera.ViewPortWidth, self.Camera.ViewPortHeight);
-
+    [m_redundantCallsFilter updateViewPortWithX:self.Camera.ViewPortOriginX
+                                          withY:self.Camera.ViewPortOriginY
+                                      withWidth:self.Camera.ViewPortWidth
+                                     withHeight:self.Camera.ViewPortHeight];
     return;
 }
 
@@ -850,11 +886,16 @@
     {
         
         //...apply the global effect viewport transformations
-        glViewport(m_globalEffect.ViewPortOriginX, m_globalEffect.ViewPortOriginX, m_globalEffect.ViewPortWidth, m_globalEffect.ViewPortHeight);
-
+        [m_redundantCallsFilter updateViewPortWithX:m_globalEffect.ViewPortOriginX
+                                              withY:m_globalEffect.ViewPortOriginY
+                                          withWidth:m_globalEffect.ViewPortWidth
+                                         withHeight:m_globalEffect.ViewPortHeight];
         
         // setup the projection matrix as required by the global effects
-        glUniformMatrix4fv(m_localShader.Uniforms.Projection, 1, 0, m_globalEffect.ProjectionMatrix.m);
+        [m_redundantCallsFilter updateUniformMatrix4f:m_localShader.Uniforms.Projection
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:m_globalEffect.ProjectionMatrix.m];
 
         // Push the global effect view matrix in the model-view matrix stack
         [m_currentTransform initWithTransformation:m_globalEffect.LookAtTransform];
@@ -862,10 +903,16 @@
     else
     {
         //...apply the camera transformations
-        glViewport(self.Camera.ViewPortOriginX, self.Camera.ViewPortOriginX, self.Camera.ViewPortWidth, self.Camera.ViewPortHeight);
+        [m_redundantCallsFilter updateViewPortWithX:self.Camera.ViewPortOriginX
+                                              withY:self.Camera.ViewPortOriginY
+                                          withWidth:self.Camera.ViewPortWidth
+                                         withHeight:self.Camera.ViewPortHeight];
         
         // setup the projection matrix as required by the camera attached to the renderer
-        glUniformMatrix4fv(m_localShader.Uniforms.Projection, 1, 0, m_projectionMatrix.m);
+        [m_redundantCallsFilter updateUniformMatrix4f:m_localShader.Uniforms.Projection
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:m_projectionMatrix.m];
 
         // Push the camera "lookAt" matrix in the model-view matrix stack
         [m_currentTransform makeFromHomogeneousMatrix:m_camera.LookAtMatrix];
@@ -889,7 +936,7 @@
     {
         GLKMatrix3 transform = GLKMatrix4GetMatrix3([m_currentTransform getHomogeneousMatrix]);
         
-        glUniform1f(m_localShader.Uniforms.LightsEnabled, 1.0);
+        [m_redundantCallsFilter updateUniform1f:m_localShader.Uniforms.LightsEnabled withV0:1.0f];
         glUniform3fv(m_localShader.Uniforms.LightPosition, 1, GLKMatrix3MultiplyVector3(transform, [light getLocation]).v);
         glUniform3fv(m_localShader.Uniforms.LightVector, 1, GLKMatrix3MultiplyVector3(transform, [light getLocation]).v);
     }
@@ -899,7 +946,7 @@
 - (void) disableLight:(DSLight*)light withId:(int)i
 {
     // Disable light calculation
-    glUniform1f(m_localShader.Uniforms.LightsEnabled, 0.0);
+    [m_redundantCallsFilter updateUniform1f:m_localShader.Uniforms.LightsEnabled withV0:0.0f];
     
     return;
 }
@@ -910,7 +957,7 @@
     glEnableVertexAttribArray(m_localShader.Attributes.VertexPosition);
 
     //...bind the vertices VBO to the Vertex Position array of the shader
-    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    [m_redundantCallsFilter bindArrayBuffer:m_geometry->m_interleavedArrayVBO];
     glVertexAttribPointer(m_localShader.Attributes.VertexPosition, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, 0);
     
     return;
@@ -932,7 +979,7 @@
         glEnableVertexAttribArray(m_localShader.Attributes.VertexNormal);
     
         //...bind the vertices VBO to the Vertex Position array of the shader
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        [m_redundantCallsFilter bindArrayBuffer:m_geometry->m_interleavedArrayVBO];
         glVertexAttribPointer(m_localShader.Attributes.VertexNormal, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, normalOffset);
     }
     
@@ -955,7 +1002,7 @@
     glEnableVertexAttribArray(m_localShader.Attributes.VertexTangent);
     
     //...bind the vertices VBO to the Vertex Position array of the shader
-    glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+    [m_redundantCallsFilter bindArrayBuffer:m_geometry->m_interleavedArrayVBO];
     glVertexAttribPointer(m_localShader.Attributes.VertexTangent, 4, GL_FLOAT, GL_FALSE, m_geometry.Stride, tangentOffset);
     
     return;
@@ -976,7 +1023,7 @@
         
         glEnableVertexAttribArray(m_localShader.Attributes.VertexColor);
         
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        [m_redundantCallsFilter bindArrayBuffer:m_geometry->m_interleavedArrayVBO];
         glVertexAttribPointer(m_localShader.Attributes.VertexColor, 4, GL_FLOAT, GL_FALSE, m_geometry.Stride, colorOffset);
     }
     
@@ -992,7 +1039,7 @@
         
         glEnableVertexAttribArray(m_localShader.Attributes.VertexColor);
         
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        [m_redundantCallsFilter bindArrayBuffer:m_geometry->m_interleavedArrayVBO];
         glVertexAttribPointer(m_localShader.Attributes.VertexColor, 3, GL_FLOAT, GL_FALSE, m_geometry.Stride, colorOffset);
     }
     
@@ -1018,7 +1065,7 @@
     {
         const GLvoid* textureOffset = (const GLvoid*)(m_geometry.Offsets.TextureOffset[texUnit]);
         glEnableVertexAttribArray(m_localShader.Attributes.VertexTextureUVs);
-        glBindBuffer(GL_ARRAY_BUFFER, m_geometry->m_interleavedArrayVBO);
+        [m_redundantCallsFilter bindArrayBuffer:m_geometry->m_interleavedArrayVBO];
         glVertexAttribPointer(m_localShader.Attributes.VertexTextureUVs, 2, GL_FLOAT, GL_FALSE, m_geometry.Stride, textureOffset);
     }
     
@@ -1038,14 +1085,10 @@
 
 - (void) loadTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
-    int texUnitId = GL_TEXTURE0 + texUnit;
-    
-    glUniform1f(m_localShader.Uniforms.TexturesEnabled, 1.0f);
-    glUniform1i(m_localShader->Textures[texUnit], texUnit);
-
-    
-    glActiveTexture(texUnitId);
-    glBindTexture(GL_TEXTURE_2D, texture->m_textureBufferName);
+    [m_redundantCallsFilter updateUniform1f:m_localShader.Uniforms.TexturesEnabled withV0:1.0f];
+    [m_redundantCallsFilter updateUniform1f:m_localShader->Textures[texUnit] withV0:texUnit];
+    [m_redundantCallsFilter updateActiveTexture:(GL_TEXTURE0 + texUnit)];
+    [m_redundantCallsFilter bindTexture:texture->m_textureBufferName];
 
     [self setTextureParameters:texture];
     [self setTextureEnvironment:texture];
@@ -1055,9 +1098,8 @@
 
 - (void) unloadTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
-    glUniform1f(m_localShader.Uniforms.TexturesEnabled, 0.0f);
-    glActiveTexture(GL_TEXTURE0 + texUnit);
-
+    [m_redundantCallsFilter updateUniform1f:m_localShader.Uniforms.TexturesEnabled withV0:0.0f];
+    [m_redundantCallsFilter updateActiveTexture:(GL_TEXTURE0 + texUnit)];
     return;
 }
 
@@ -1073,9 +1115,17 @@
     if (m_localShader != nil)
     {
         if (m_localShader.Uniforms.NormalMatrix != -1)
-            glUniformMatrix3fv(m_localShader.Uniforms.NormalMatrix, 1, 0, m_currentTransform.Rotate.m);
+
+        [m_redundantCallsFilter updateUniformMatrix3f:m_localShader.Uniforms.NormalMatrix
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:m_currentTransform.Rotate.m];
         
-        glUniformMatrix4fv(m_localShader.Uniforms.ModelView, 1, 0, [m_currentTransform getHomogeneousMatrix].m);
+        [m_redundantCallsFilter updateUniformMatrix4f:m_localShader.Uniforms.ModelView
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:[m_currentTransform getHomogeneousMatrix].m];
+
     }
     
     return;
@@ -1122,11 +1172,11 @@
     switch (m_geometry.GeometryType)
     {
         case DS_GEOMETRYTYPE_TRIMESH:
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+            [m_redundantCallsFilter bindElementArrayBuffer:m_geometry->m_indexesArrayVBO];
             glDrawElements(GL_TRIANGLES, m_geometry.IndexesCount, GL_UNSIGNED_INT, 0);
             break;
         case DS_GEOMETRYTYPE_2D_QUAD:
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_geometry->m_indexesArrayVBO);
+            [m_redundantCallsFilter bindElementArrayBuffer:m_geometry->m_indexesArrayVBO];
             glDrawElements(GL_TRIANGLES, m_geometry.IndexesCount, GL_UNSIGNED_INT, 0);
         default:
             break;
@@ -1318,6 +1368,18 @@
     return;
 }
 
+// ...beginScene and endScene can be used to perform operations
+// before and after actually rendering the scene
+- (BOOL) beginScene
+{
+    m_isDepthStateSet = NO;
+    return YES;
+}
+
+- (void) endScene
+{
+    return;
+}
 
 
 @end

@@ -635,7 +635,9 @@
 - (id) init
 {
     if (self = [super init])
-    {        
+    {
+        m_redundantCallsFilter = [DSRedundantCallsFilter getInstance];
+        
         m_maxTextures = 0;
         m_maxLights = 0;
         m_drawDeferred = NO;

@@ -97,7 +97,8 @@ static DSShaderManager *instance = nil;
 	{
 		if ((self = [super init])) 
 		{
-                m_shaderReader = [[DSShaderReader alloc] init];
+            m_redundantsCallFilter = [DSRedundantCallsFilter getInstance];
+            m_shaderReader = [[DSShaderReader alloc] init];
         }
         
         return self;
@@ -115,7 +116,7 @@ static DSShaderManager *instance = nil;
     m_simpleProgram = [self buildProgramWithVertexShader:VertexShader andFragmentShader:FragmentShader];
     
     //...make out compile shader program the current used program during the rendering
-    glUseProgram(m_simpleProgram);
+    [m_redundantsCallFilter bindProgram:m_simpleProgram];
     
     //...extract handles to attributes
     m_attributes.VertexPosition = glGetAttribLocation(m_simpleProgram, "VertexPosition");

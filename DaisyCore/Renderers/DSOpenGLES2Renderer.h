@@ -34,6 +34,9 @@
     DSShaderManager *m_shaderManager;
     DSStack *m_matrixStack;
     DSTransform *m_currentTransform;
+    
+    // Depth state enabled
+    GLboolean m_isDepthStateSet;
 }
 
 @end

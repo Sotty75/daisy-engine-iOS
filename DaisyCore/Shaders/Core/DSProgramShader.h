@@ -9,6 +9,7 @@
 #import "DSObject.h"
 #import "DSVertexShader.h"
 #import "DSFragmentShader.h"
+#import "DSRedundantCallsFilter.h"
 
 #define DS_TEXTURE_UNITS 8
 
@@ -53,9 +54,9 @@ DSAttributeHandles;
     GLuint m_programHandle;
     NSString *m_programName;
     
+    DSRedundantCallsFilter* m_redundantCallsFilter;
     DSVertexShader* m_vertexShader;
     DSFragmentShader* m_fragmentShader;
-
     DSAttributeHandles m_attributes;
     DSUniformHandles m_uniforms;
     

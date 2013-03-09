@@ -110,17 +110,17 @@
 {
     if (m_globalEffect != nil && m_useGlobalEffectShader == YES)
     {
-        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_globalEffect.Shader.ProgramName] intValue]);
+        [m_redundantCallsFilter bindVertexArrayObject:[[m_geometry.VAOs objectForKey:m_globalEffect.Shader.ProgramName] intValue]];
     }
     else
     {
-        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_localShader.ProgramName] intValue]);
+        [m_redundantCallsFilter bindVertexArrayObject:[[m_geometry.VAOs objectForKey:m_localShader.ProgramName] intValue]];
     }
 }
 
 - (void) disablePixelLightingVAO
 {
-    glBindVertexArrayOES(0);
+    [m_redundantCallsFilter bindVertexArrayObject:0];
 }
 
 
@@ -139,16 +139,16 @@
     [self setWorldTransformation];
     
     //...enable sampler for texture units
-    glUniform1i(m_localShader->Textures[0], 0);
-    glUniform1i(m_localShader->Textures[1], 1);
+    [m_redundantCallsFilter updateUniform1i:m_localShader->Textures[0] withV0:0];
+    [m_redundantCallsFilter updateUniform1i:m_localShader->Textures[1] withV0:1];
     
     //...activate the normal map texture and the decal
     DSTexture *normalMapTexture = [m_localEffect.Textures objectAtIndex:0];
     DSTexture *decalTexture = [m_localEffect.Textures objectAtIndex:1];
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, normalMapTexture->m_textureBufferName);
-    glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, decalTexture->m_textureBufferName);
+    [m_redundantCallsFilter updateActiveTexture:GL_TEXTURE0];
+    [m_redundantCallsFilter bindTexture:normalMapTexture->m_textureBufferName];
+    [m_redundantCallsFilter updateActiveTexture:GL_TEXTURE1];
+    [m_redundantCallsFilter bindTexture:decalTexture->m_textureBufferName];
     
     //...calculate the object space light and eye vector as it is used by the shader
     bool isInverted;
@@ -162,9 +162,17 @@
         
         GLKVector3 objectSpaceLightLocation = GLKMatrix3MultiplyVector3(inverseModelMatrix, worldSpaceLightLocation);
         GLKVector3 objectSpaceEyeVector = GLKMatrix3MultiplyVector3(inverseModelMatrix, worldSpaceEyeVector);
-        
-        glUniform3f(m_localShader.Uniforms.LightVector, objectSpaceLightLocation.x, objectSpaceLightLocation.y, objectSpaceLightLocation.z);
-        glUniform3f(m_localShader.Uniforms.EyeVector, objectSpaceEyeVector.x, objectSpaceEyeVector.y, objectSpaceEyeVector.z);
+                
+        [m_redundantCallsFilter updateUniform3f:m_localShader.Uniforms.LightVector
+                                         withV0:objectSpaceLightLocation.x
+                                         withV1:objectSpaceLightLocation.y
+                                         withV2:objectSpaceLightLocation.z];
+
+        [m_redundantCallsFilter updateUniform3f:m_localShader.Uniforms.EyeVector
+                                         withV0:objectSpaceEyeVector.x
+                                         withV1:objectSpaceEyeVector.y
+                                         withV2:objectSpaceEyeVector.z];
+
     }
     
     [self enableBumpMappingVAO];
@@ -179,17 +187,17 @@
 {
     if (m_globalEffect != nil && m_useGlobalEffectShader == YES)
     {
-        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_globalEffect.Shader.ProgramName] intValue]);
+        [m_redundantCallsFilter bindVertexArrayObject:[[m_geometry.VAOs objectForKey:m_globalEffect.Shader.ProgramName] intValue]];
     }
     else
     {
-        glBindVertexArrayOES([[m_geometry.VAOs objectForKey:m_localShader.ProgramName] intValue]);
+        [m_redundantCallsFilter bindVertexArrayObject:[[m_geometry.VAOs objectForKey:m_localShader.ProgramName] intValue]];
     }
 }
 
 - (void) disableBumpMappingVAO
 {
-    glBindVertexArrayOES(0);
+    [m_redundantCallsFilter bindVertexArrayObject:0];
 }
 
 
@@ -264,22 +272,46 @@
         [m_globalEffect enableShader];
         
         //...bind the light POV transformation matrix
-        glUniformMatrix4fv(m_globalEffect.Shader.Uniforms.BiasMatrix, 1, 0, [((DSShadowMapEffect*)m_globalEffect).BiasTransform getHomogeneousMatrix].m);
-        glUniformMatrix4fv(m_globalEffect.Shader.Uniforms.AlternateProjection, 1, 0, m_globalEffect.ProjectionMatrix.m);
-        glUniformMatrix4fv(m_globalEffect.Shader.Uniforms.AlternateModelView, 1, 0, [MVTransform getHomogeneousMatrix].m);
-        glUniform1f(m_globalEffect.Shader.Uniforms.NearPlane, m_globalEffect.NearPlane);
-        glUniform1f(m_globalEffect.Shader.Uniforms.FarPlane, m_globalEffect.FarPlane);
-        glCullFace(GL_FRONT);
+        [m_redundantCallsFilter updateUniformMatrix4f:m_globalEffect.Shader.Uniforms.BiasMatrix
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:[((DSShadowMapEffect*)m_globalEffect).BiasTransform getHomogeneousMatrix].m];
+
+        [m_redundantCallsFilter updateUniformMatrix4f:m_globalEffect.Shader.Uniforms.AlternateProjection
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:m_globalEffect.ProjectionMatrix.m];
+
+        [m_redundantCallsFilter updateUniformMatrix4f:m_globalEffect.Shader.Uniforms.AlternateModelView
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:[MVTransform getHomogeneousMatrix].m];
+        
+        [m_redundantCallsFilter updateUniform1f:m_globalEffect.Shader.Uniforms.NearPlane withV0:m_globalEffect.NearPlane];
+        [m_redundantCallsFilter updateUniform1f:m_globalEffect.Shader.Uniforms.FarPlane withV0:m_globalEffect.FarPlane];
+        [m_redundantCallsFilter updateCullFace:GL_FRONT];
     }
     else if (m_globalEffect.CurrentRenderPass == DS_RENDER_PASS_FINAL)
     {
-        // Update the local shader bound to the geometry
-        glUniformMatrix4fv(m_localShader.Uniforms.BiasMatrix, 1, 0, [((DSShadowMapEffect*)m_globalEffect).BiasTransform getHomogeneousMatrix].m);
-        glUniformMatrix4fv(m_localShader.Uniforms.AlternateProjection, 1, 0, m_globalEffect.ProjectionMatrix.m);
-        glUniformMatrix4fv(m_localShader.Uniforms.AlternateModelView, 1, 0, [MVTransform getHomogeneousMatrix].m);
-        glUniform1i(m_localShader.Uniforms.ShadowsEnabled, 1);
-        glUniform1f(m_localShader.Uniforms.NearPlane, m_globalEffect.NearPlane);
-        glUniform1f(m_localShader.Uniforms.FarPlane, m_globalEffect.FarPlane);
+        // Update the local shader bound to the geometry        
+        [m_redundantCallsFilter updateUniformMatrix4f:m_localShader.Uniforms.BiasMatrix
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:[((DSShadowMapEffect*)m_globalEffect).BiasTransform getHomogeneousMatrix].m];
+        
+        [m_redundantCallsFilter updateUniformMatrix4f:m_localShader.Uniforms.AlternateProjection
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:m_globalEffect.ProjectionMatrix.m];
+        
+        [m_redundantCallsFilter updateUniformMatrix4f:m_localShader.Uniforms.AlternateModelView
+                                            withCount:1
+                                         useTranspose:0
+                                           withValues:[MVTransform getHomogeneousMatrix].m];
+        
+        [m_redundantCallsFilter updateUniform1i:m_localShader.Uniforms.ShadowsEnabled withV0:1];
+        [m_redundantCallsFilter updateUniform1f:m_localShader.Uniforms.NearPlane withV0:m_globalEffect.NearPlane];
+        [m_redundantCallsFilter updateUniform1f:m_localShader.Uniforms.FarPlane withV0:m_globalEffect.FarPlane];
     }
     
     
@@ -288,8 +320,7 @@
 - (void) disableShadowMap
 {
     [m_localEffect enableShader];
-    
-    glUniform1i(m_localShader.Uniforms.ShadowsEnabled, 0);
+    [m_redundantCallsFilter updateUniform1i:m_localShader.Uniforms.ShadowsEnabled withV0:1];
 }
 
 
