@@ -483,47 +483,45 @@
 {
     if (state.Enabled)
     {
+        glEnable(GL_DEPTH_TEST);
+        glDepthMask(GL_TRUE);
         
-            [m_redundantCallsFilter enableDepthMask];
-            [m_redundantCallsFilter updateDepthMaskWithValue:GL_TRUE];
-            
-            switch (state.Compare)
-            {
-                case DS_ZBUFFER_NEVER:
-                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_NEVER];
-                    break;
-                case DS_ZBUFFER_ALWAYS:
-                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_ALWAYS];
-                    break;
-                case DS_ZBUFFER_EQUAL:
-                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_EQUAL];
-                    break;
-                case DS_ZBUFFER_GEQUAL:
-                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_GEQUAL];
-                    break;
-                case DS_ZBUFFER_LEQUAL:
-                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_LEQUAL];
-                    break;
-                case DS_ZBUFFER_GREATER:
-                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_GREATER];
-                    break;
-                case DS_ZBUFFER_LESS:
-                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_LESS];
-                    break;
-                case DS_ZBUFFER_NOTEQUAL:
-                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_NOTEQUAL];
-                    break;
-                default:
-                    [m_redundantCallsFilter updateDepthMaskWithValue:GL_ALWAYS];
-                    break;
-            }
-        }
-        else
+        switch (state.Compare)
         {
-            [m_redundantCallsFilter disableDepthMask];
-            [m_redundantCallsFilter updateDepthMaskWithValue:GL_FALSE];
+            case DS_ZBUFFER_NEVER:
+                glDepthFunc(GL_NEVER);
+                break;
+            case DS_ZBUFFER_ALWAYS:
+                glDepthFunc(GL_ALWAYS);
+                break;
+            case DS_ZBUFFER_EQUAL:
+                glDepthFunc(GL_EQUAL);
+                break;
+            case DS_ZBUFFER_GEQUAL:
+                glDepthFunc(GL_GEQUAL);
+                break;
+            case DS_ZBUFFER_LEQUAL:
+                glDepthFunc(GL_LEQUAL);
+                break;
+            case DS_ZBUFFER_GREATER:
+                glDepthFunc(GL_GREATER);
+                break;
+            case DS_ZBUFFER_LESS:
+                glDepthFunc(GL_LESS);
+                break;
+            case DS_ZBUFFER_NOTEQUAL:
+                glDepthFunc(GL_NOTEQUAL);
+                break;
+            default:
+                glDepthFunc(GL_ALWAYS);
+                break;
         }
-    
+    }
+    else
+    {
+        glDisable(GL_DEPTH_TEST);
+        glDepthMask(GL_FALSE);
+    }
     
     return;
 }
@@ -1086,7 +1084,7 @@
 - (void) loadTexture:(DSTexture*)texture forUnit:(int)texUnit
 {
     [m_redundantCallsFilter updateUniform1f:m_localShader.Uniforms.TexturesEnabled withV0:1.0f];
-    [m_redundantCallsFilter updateUniform1f:m_localShader->Textures[texUnit] withV0:texUnit];
+    [m_redundantCallsFilter updateUniform1i:m_localShader->Textures[texUnit] withV0:texUnit];
     [m_redundantCallsFilter updateActiveTexture:(GL_TEXTURE0 + texUnit)];
     [m_redundantCallsFilter bindTexture:texture->m_textureBufferName];
 
@@ -1368,18 +1366,6 @@
     return;
 }
 
-// ...beginScene and endScene can be used to perform operations
-// before and after actually rendering the scene
-- (BOOL) beginScene
-{
-    m_isDepthStateSet = NO;
-    return YES;
-}
-
-- (void) endScene
-{
-    return;
-}
 
 
 @end

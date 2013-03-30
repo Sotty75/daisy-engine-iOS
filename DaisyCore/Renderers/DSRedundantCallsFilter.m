@@ -93,7 +93,7 @@ static DSRedundantCallsFilter *instance = nil;
 // OpenGL Objects Binding
 - (void) bindProgram:(GLuint)program
 {
-    if (YES)//program != m_boundProgram)
+    if (program != m_boundProgram)
     {
         glUseProgram(program);
         m_boundProgram = program;
@@ -104,7 +104,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) bindArrayBuffer:(GLuint)value
 {
-    if (YES)//value != m_boundArrayBuffer)
+    if (value != m_boundArrayBuffer)
     {
         glBindBuffer(GL_ARRAY_BUFFER, value);
         m_boundArrayBuffer = value;
@@ -115,7 +115,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) bindElementArrayBuffer:(GLuint)value
 {
-    if (YES)//value != m_boundElementArrayBuffer)
+    if (value != m_boundElementArrayBuffer)
     {
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, value);
         m_boundElementArrayBuffer = value;
@@ -126,7 +126,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) bindVertexArrayObject:(GLuint)vao
 {
-    if (YES)//vao != m_boundVAO)
+    if (vao != m_boundVAO)
     {
         glBindVertexArrayOES(vao);
         m_boundVAO = vao;
@@ -137,7 +137,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) bindTexture:(GLint)texture
 {
-    if (YES)//texture != m_boundTexture)
+    if (texture != m_boundTexture)
     {
         glBindTexture(GL_TEXTURE_2D, texture);
         m_boundTexture = texture;
@@ -151,7 +151,7 @@ static DSRedundantCallsFilter *instance = nil;
 {
     DSUniform1i *storedUniform = [self getUniform1iForLocation:location];
     
-    if (YES)//value != storedUniform->Value)
+    if (value != storedUniform->Value)
     {
         storedUniform->Value = value;
         glUniform1i(location, value);
@@ -164,7 +164,7 @@ static DSRedundantCallsFilter *instance = nil;
 {
     DSUniform1f *storedUniform = [self getUniform1fForLocation:location];
     
-    if (YES)//v0 != storedUniform->V0)
+    if (v0 != storedUniform->V0)
     {
         storedUniform->V0 = v0;
         glUniform1f(location, v0);
@@ -177,7 +177,7 @@ static DSRedundantCallsFilter *instance = nil;
 {
     DSUniform2f *storedUniform = [self getUniform2fForLocation:location];
     
-    if (YES)//v0 != storedUniform->V0 || v1 != storedUniform->V1)
+    if (v0 != storedUniform->V0 || v1 != storedUniform->V1)
     {
         storedUniform->V0 = v0;
         storedUniform->V1 = v1;
@@ -191,7 +191,7 @@ static DSRedundantCallsFilter *instance = nil;
 {
     DSUniform3f *storedUniform = [self getUniform3fForLocation:location];
     
-    if (YES)//v0 != storedUniform->V0 || v1 != storedUniform->V1 || v2 != storedUniform->V2)
+    if (v0 != storedUniform->V0 || v1 != storedUniform->V1 || v2 != storedUniform->V2)
     {
         storedUniform->V0 = v0;
         storedUniform->V1 = v1;
@@ -206,13 +206,16 @@ static DSRedundantCallsFilter *instance = nil;
 {
     DSUniformMatrix2f *storedUniform = [self getUniformMatrix2fForLocation:location];
     
-    if (YES)//count != storedUniform->Count || transpose!= storedUniform->Transpose ||
-        //values[0] != storedUniform->array[0] || values[1] != storedUniform->array[1])
+    if (count != storedUniform->Count || transpose!= storedUniform->Transpose ||
+        values[0] != storedUniform->array[0] || values[1] != storedUniform->array[1] ||
+        values[2] != storedUniform->array[2] || values[3] != storedUniform->array[3])
     {
         storedUniform->Count = count;
         storedUniform->Transpose = transpose;
         storedUniform->array[0] = values[0];
         storedUniform->array[1] = values[1];
+        storedUniform->array[2] = values[2];
+        storedUniform->array[3] = values[3];
         
         glUniformMatrix2fv(location, count, transpose, values);
     }
@@ -226,16 +229,23 @@ static DSRedundantCallsFilter *instance = nil;
 {
     DSUniformMatrix3f *storedUniform = [self getUniformMatrix3fForLocation:location];
     
-    if (YES)//count != storedUniform->Count || transpose!= storedUniform->Transpose ||
-        ///values[0] != storedUniform->array[0] || values[1] != storedUniform->array[1] ||
-        //values[2] != storedUniform->array[2])
+    if (count != storedUniform->Count || transpose!= storedUniform->Transpose ||
+        values[0] != storedUniform->array[0] || values[1] != storedUniform->array[1] || values[2] != storedUniform->array[2] ||
+        values[3] != storedUniform->array[3] || values[4] != storedUniform->array[4] || values[5] != storedUniform->array[5] ||
+        values[6] != storedUniform->array[6] || values[7] != storedUniform->array[7] || values[8] != storedUniform->array[8] )
     {
         storedUniform->Count = count;
         storedUniform->Transpose = transpose;
         storedUniform->array[0] = values[0];
         storedUniform->array[1] = values[1];
         storedUniform->array[2] = values[2];
-        
+        storedUniform->array[3] = values[3];
+        storedUniform->array[4] = values[4];
+        storedUniform->array[5] = values[5];
+        storedUniform->array[6] = values[6];
+        storedUniform->array[7] = values[7];
+        storedUniform->array[8] = values[8];
+
         glUniformMatrix3fv(location, count, transpose, values);
     }
     
@@ -246,9 +256,12 @@ static DSRedundantCallsFilter *instance = nil;
 {
     DSUniformMatrix4f *storedUniform = [self getUniformMatrix4fForLocation:location];
     
-    if (YES)//count != storedUniform->Count || transpose!= storedUniform->Transpose ||
-        //values[0] != storedUniform->array[0] || values[1] != storedUniform->array[1] ||
-        //values[2] != storedUniform->array[2] || values[3] != storedUniform->array[3])
+    
+    if (count != storedUniform->Count || transpose!= storedUniform->Transpose ||
+        values[0] != storedUniform->array[0] || values[1] != storedUniform->array[1] || values[2] != storedUniform->array[2] || values[3] != storedUniform->array[3] ||
+        values[4] != storedUniform->array[4] || values[5] != storedUniform->array[5] || values[6] != storedUniform->array[6] || values[7] != storedUniform->array[7] ||
+        values[8] != storedUniform->array[8] || values[9] != storedUniform->array[19] || values[10] != storedUniform->array[10] || values[11] != storedUniform->array[11] ||
+        values[12] != storedUniform->array[12] || values[13] != storedUniform->array[13] || values[14] != storedUniform->array[14] || values[15] != storedUniform->array[15] )
     {
         storedUniform->Count = count;
         storedUniform->Transpose = transpose;
@@ -256,6 +269,18 @@ static DSRedundantCallsFilter *instance = nil;
         storedUniform->array[1] = values[1];
         storedUniform->array[2] = values[2];
         storedUniform->array[3] = values[3];
+        storedUniform->array[4] = values[4];
+        storedUniform->array[5] = values[5];
+        storedUniform->array[6] = values[6];
+        storedUniform->array[7] = values[7];
+        storedUniform->array[8] = values[8];
+        storedUniform->array[9] = values[9];
+        storedUniform->array[10] = values[10];
+        storedUniform->array[11] = values[11];
+        storedUniform->array[12] = values[12];
+        storedUniform->array[13] = values[13];
+        storedUniform->array[14] = values[14];
+        storedUniform->array[15] = values[15];
         
         glUniformMatrix4fv(location, count, transpose, values);
     }
@@ -266,7 +291,7 @@ static DSRedundantCallsFilter *instance = nil;
 // Pipeline status
 - (void) enableBlend
 {
-    if (YES)//m_isBlendEnabled == GL_FALSE)
+    if(m_isBlendEnabled == GL_FALSE)
     {
         glEnable(GL_BLEND);
         m_isBlendEnabled = GL_TRUE;
@@ -278,7 +303,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) disableBlend
 {
-    if (YES)//m_isBlendEnabled == GL_TRUE)
+    if (m_isBlendEnabled == GL_TRUE)
     {
         glDisable(GL_BLEND);
         m_isBlendEnabled = GL_FALSE;
@@ -290,7 +315,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) enableCullFace
 {
-    if (YES)//m_isCullFaceEnabled == GL_FALSE)
+    if (m_isCullFaceEnabled == GL_FALSE)
     {
         glEnable(GL_CULL_FACE);
         m_isCullFaceEnabled = GL_TRUE;
@@ -301,7 +326,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) disableCullFace
 {
-    if (YES)//m_isCullFaceEnabled == GL_TRUE)
+    if (m_isCullFaceEnabled == GL_TRUE)
     {
         glDisable(GL_CULL_FACE);
         m_isCullFaceEnabled = GL_FALSE;
@@ -312,7 +337,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) enableDepthMask
 {
-    if (YES)//m_isDepthTestEnabled == GL_FALSE)
+    if (m_isDepthTestEnabled == GL_FALSE)
     {
         glEnable(GL_DEPTH_TEST);
         m_isDepthTestEnabled = GL_TRUE;
@@ -323,7 +348,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) disableDepthMask
 {
-    if (YES)//m_isDepthTestEnabled == GL_TRUE)
+    if (m_isDepthTestEnabled == GL_TRUE)
     {
         glDisable(GL_DEPTH_TEST);
         m_isDepthTestEnabled = GL_FALSE;
@@ -334,7 +359,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) updateDepthMaskWithValue:(GLboolean)value
 {
-    if (YES)//value != m_depthMaskValue)
+    if (value != m_depthMaskValue)
     {
         glDepthMask(value);
         m_depthMaskValue = value;
@@ -345,7 +370,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) updateDepthMaskFunction:(GLenum)value
 {
-    if (YES)//value != m_depthMaskFunction)
+    if (value != m_depthMaskFunction)
     {
         glDepthFunc(value);
         m_depthMaskFunction = value;
@@ -356,7 +381,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) updateBlendFunctionWithSource:(GLenum)src withDest:(GLenum)dest
 {
-    if (YES)//src != m_blendSource || dest != m_blendDest)
+    if (src != m_blendSource || dest != m_blendDest)
     {
         glBlendFunc(src, dest);
         m_blendSource = src;
@@ -367,7 +392,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) updateCullFace:(GLenum)value
 {
-    if (YES)//value != m_cullFaceMode)
+    if (value != m_cullFaceMode)
     {
         glCullFace(value);
         m_cullFaceMode = value;
@@ -378,7 +403,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) updateFrontFace:(GLenum)value
 {
-    if (YES)//value != m_frontFaceOrder)
+    if (value != m_frontFaceOrder)
     {
         glFrontFace(value);
         m_frontFaceOrder = value;
@@ -389,7 +414,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) updateActiveTexture:(GLenum)value
 {
-    if (YES)//m_activeTexture != value)
+    if (m_activeTexture != value)
     {
         glActiveTexture(value);
         m_activeTexture = value;
@@ -400,7 +425,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) clearDepthBufferWithValue:(GLclampf)value
 {
-    if (YES)//m_depthBuffer.Value != value)
+    if (m_depthBuffer.Value != value)
     {
         glClearDepthf(value);
         m_depthBuffer.Value = value;
@@ -411,10 +436,10 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) clearOnScreenBufferWithRed:(GLclampf)r withGreen:(GLclampf)g withBlue:(GLclampf)b withAlpha:(GLclampf)a
 {
-    if (YES)//r != m_onScreenBuffer.Red ||
-        //g != m_onScreenBuffer.Green ||
-        //b != m_onScreenBuffer.Blue ||
-        //a != m_onScreenBuffer.Alpha)
+    if (r != m_onScreenBuffer.Red ||
+        g != m_onScreenBuffer.Green ||
+        b != m_onScreenBuffer.Blue ||
+        a != m_onScreenBuffer.Alpha)
     {
         glClearColor(r, g, b, a);
         m_onScreenBuffer.Red = r;
@@ -428,10 +453,10 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) clearOffScreenBufferWithRed:(GLclampf)r withGreen:(GLclampf)g withBlue:(GLclampf)b withAlpha:(GLclampf)a
 {
-    if (YES)//r != m_offScreenBuffer.Red ||
-        //g != m_offScreenBuffer.Green ||
-        //b != m_offScreenBuffer.Blue ||
-        //a != m_offScreenBuffer.Alpha)
+    if (r != m_offScreenBuffer.Red ||
+        g != m_offScreenBuffer.Green ||
+        b != m_offScreenBuffer.Blue ||
+        a != m_offScreenBuffer.Alpha)
     {
         glClearColor(r, g, b, a);
         m_offScreenBuffer.Red = r;
@@ -445,7 +470,7 @@ static DSRedundantCallsFilter *instance = nil;
 
 - (void) updateViewPortWithX:(GLint)x withY:(GLint)y withWidth:(GLint)w withHeight:(GLint)h
 {
-    if (YES)//x!=m_viewPortX || y!=m_viewPortY || w!=m_viewPortWidth || h!=m_viewPortHeight)
+    if (x!=m_viewPortX || y!=m_viewPortY || w!=m_viewPortWidth || h!=m_viewPortHeight)
     {
         glViewport(x, y, w, h);
         
@@ -494,7 +519,7 @@ static DSRedundantCallsFilter *instance = nil;
     m_uniformMatrix2fArray[m_uniformMatrix2fArraySize-1]->Location = location;
     m_uniformMatrix2fArray[m_uniformMatrix2fArraySize-1]->Count = 0;
     m_uniformMatrix2fArray[m_uniformMatrix2fArraySize-1]->Transpose = GL_FALSE;
-    m_uniformMatrix2fArray[m_uniformMatrix2fArraySize-1]->array = (GLfloat*)malloc(2*sizeof(GLfloat));
+    m_uniformMatrix2fArray[m_uniformMatrix2fArraySize-1]->array = (GLfloat*)malloc(4*sizeof(GLfloat));
     
     return m_uniformMatrix2fArray[m_uniformMatrix2fArraySize-1];
 }
@@ -533,7 +558,7 @@ static DSRedundantCallsFilter *instance = nil;
     m_uniformMatrix3fArray[m_uniformMatrix3fArraySize-1]->Location = location;
     m_uniformMatrix3fArray[m_uniformMatrix3fArraySize-1]->Count = 0;
     m_uniformMatrix3fArray[m_uniformMatrix3fArraySize-1]->Transpose = GL_FALSE;
-    m_uniformMatrix3fArray[m_uniformMatrix3fArraySize-1]->array = (GLfloat*)malloc(3*sizeof(GLfloat));
+    m_uniformMatrix3fArray[m_uniformMatrix3fArraySize-1]->array = (GLfloat*)malloc(9*sizeof(GLfloat));
     
     return m_uniformMatrix3fArray[m_uniformMatrix3fArraySize-1];
 }
@@ -573,7 +598,7 @@ static DSRedundantCallsFilter *instance = nil;
     m_uniformMatrix4fArray[m_uniformMatrix4fArraySize-1]->Location = location;
     m_uniformMatrix4fArray[m_uniformMatrix4fArraySize-1]->Count = 0;
     m_uniformMatrix4fArray[m_uniformMatrix4fArraySize-1]->Transpose = GL_FALSE;
-    m_uniformMatrix4fArray[m_uniformMatrix4fArraySize-1]->array = (GLfloat*)malloc(4*sizeof(GLfloat));
+    m_uniformMatrix4fArray[m_uniformMatrix4fArraySize-1]->array = (GLfloat*)malloc(16*sizeof(GLfloat));
                            
     return m_uniformMatrix4fArray[m_uniformMatrix4fArraySize-1];
 }
