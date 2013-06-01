@@ -7,7 +7,7 @@
 //
 
 #import "DSOpenGLES2Renderer.h"
-#import "DSCamera_New.h"
+#import "DSCamera.h"
 #import "DSLight.h"
 #import "DSGeometry.h"
 #import "DSZBufferState.h"

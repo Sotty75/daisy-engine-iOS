@@ -1,5 +1,5 @@
 //
-//  DSCamera_New.h
+//  DSCamera.h
 //  Chapter6
 //
 //  Created by Luca Paolo Sotgiu on 5/27/12.
@@ -37,7 +37,7 @@ typedef enum tag_DSFrustumPlanes
 }
 DSFrustumPlanes;
 
-@interface DSCamera_New : DSSpatial
+@interface DSCamera : DSSpatial
 {
     // Camera Definition Data
     // The Local Translation vector is used to store the eye position of the camera

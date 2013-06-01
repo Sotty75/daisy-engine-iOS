@@ -10,7 +10,7 @@
 #import "DSGlobalSettings.h"
 #import "DSEffectTypes.h"
 #import "DSGeometry.h"
-#import "DSCamera_New.h"
+#import "DSCamera.h"
 #import "DSLight.h"
 
 @implementation DSOpenGLES2Renderer (effects3d)

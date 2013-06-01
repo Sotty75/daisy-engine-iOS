@@ -1,16 +1,16 @@
 //
-//  DSCamera_New.m
+//  DSCamera.m
 //  Chapter6
 //
 //  Created by Luca Paolo Sotgiu on 5/27/12.
 //  Copyright (c) 2012 Sotty Systems. All rights reserved.
 //
 
-#import "DSCamera_New.h"
+#import "DSCamera.h"
 #import "DSRenderer.h"
 #import "DSGlobalSettings.h"
 
-@implementation DSCamera_New
+@implementation DSCamera
 
 @synthesize DMin = m_DMin;
 @synthesize DMax = m_DMax;

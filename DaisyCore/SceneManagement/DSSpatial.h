@@ -16,7 +16,7 @@
 #import "DSSphereBoundingVolume.h"
 
 @class DSLight;
-@class DSCamera_New;
+@class DSCamera;
 
 @interface DSSpatial : DSObject
 {

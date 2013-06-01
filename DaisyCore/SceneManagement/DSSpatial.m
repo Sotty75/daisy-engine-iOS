@@ -8,7 +8,7 @@
 
 #import "DSSpatial.h"
 #import "DSLight.h"
-#import "DSCamera_New.h"
+#import "DSCamera.h"
 #import "DSController.h"
 
 @implementation DSSpatial
@@ -359,7 +359,7 @@ static NSMutableArray *GlobalStatesStack = nil;
         return;
  
     m_noCull = noCull;
-    DSCamera_New *camera = [renderer getCamera];
+    DSCamera *camera = [renderer getCamera];
     int state = (int)[camera getPlaneState];
     
     // Performs the test comparing the WorldBound to the view frustum

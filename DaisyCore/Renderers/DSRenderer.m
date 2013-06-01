@@ -8,7 +8,7 @@
 
 #import "DSRenderer.h"
 #import "DSNode.h"
-#import "DSCamera_New.h"
+#import "DSCamera.h"
 #import "DSGeometry.h"
 #import "DSEffect.h"
 #import "DSGlobalEffect.h"
@@ -69,7 +69,7 @@
 - (void) drawText:(NSString*)text atXPos:(GLint)xPos atYPos:(GLint)yPos withColor:(GLKVector4)color { return; }
 
 //...rendering camera
-- (void) setCamera:(DSCamera_New *)camera
+- (void) setCamera:(DSCamera *)camera
 {
     
     m_camera = camera;
@@ -78,7 +78,7 @@
     [self updateFrustumTransform];
 }
 
-- (DSCamera_New*) getCamera
+- (DSCamera*) getCamera
 { 
     return m_camera;
 }

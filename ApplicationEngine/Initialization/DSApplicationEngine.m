@@ -34,12 +34,12 @@
     
     // attach the camera and attach it to the renderer
 
-    m_camera = [[DSCamera_New alloc] init];
+    m_camera = [[DSCamera alloc] init];
     
     [self setTopCamera];
     // [self setSideCamera];
     
-    DSCamera_New *orthoCamera = [[DSCamera_New alloc] init];
+    DSCamera *orthoCamera = [[DSCamera alloc] init];
     [orthoCamera setLocation:GLKVector3Make(0, 0, -1.5)];
     [orthoCamera setAxesDirection:GLKVector3Make(0, 0, -1)
                               up:GLKVector3Make(0, 1, 0)
@@ -82,7 +82,7 @@
             for (int currentIndex = 0; currentIndex < [m_scenes count]; currentIndex++)
             {
                 DSScene *currentScene = [m_scenes objectAtIndex:currentIndex];
-                DSCamera_New *currentCamera = [m_cameras objectAtIndex:currentIndex];
+                DSCamera *currentCamera = [m_cameras objectAtIndex:currentIndex];
 
                 [m_renderer setCamera:currentCamera];
                 [m_renderer drawScene:[currentScene getRootNode]];
@@ -114,7 +114,7 @@
         for (int currentIndex = 0; currentIndex < [m_scenes count]; currentIndex++)
         {
             DSScene *currentScene = [m_scenes objectAtIndex:currentIndex];
-            DSCamera_New *currentCamera = [m_cameras objectAtIndex:currentIndex];
+            DSCamera *currentCamera = [m_cameras objectAtIndex:currentIndex];
             
             // set the camera to use for the current scene
             [m_renderer setCamera:currentCamera];
@@ -231,7 +231,7 @@
 
 #pragma mark -
 #pragma mark Cameras Management
-- (void) addCamera:(DSCamera_New *)camera
+- (void) addCamera:(DSCamera *)camera
 {
     //...unload current scene from GPU cache and memory
     [m_cameras addObject:camera];
@@ -239,11 +239,11 @@
     return;
 }
 
-- (void) removeCamera:(DSCamera_New *)camera
+- (void) removeCamera:(DSCamera *)camera
 {
     GLuint targetIndex = -1;
     
-    for (DSCamera_New *currentCamera in m_cameras)
+    for (DSCamera *currentCamera in m_cameras)
     {
         targetIndex++;
         
@@ -280,7 +280,7 @@
     GLKVector2 lowerLeft = settings.CurrentViewport->LowerLeft;
     GLfloat h = 4.0f * size.y / size.x;
     
-    for (DSCamera_New *currentCamera in m_cameras)
+    for (DSCamera *currentCamera in m_cameras)
     {
         if (currentCamera.CameraMode == DS_CAMERA_MODE_ORTHOGRAPHIC)
         {
@@ -298,13 +298,14 @@
 
 - (void) setTopCamera
 {
-
+    /*
     [m_camera setLocation:GLKVector3Make(0, 50, 0)];
     [m_camera setAxesDirection:GLKVector3Make(0, -1, 0)
                             up:GLKVector3Make(-1, 0, 0)
                          right:GLKVector3Make(0, 0, 1)];
-
-   [m_camera setFrameLocation:GLKVector3Make(35, 30, 20) withTarget:GLKVector3Make(7, 0, +5) withRoll:0.0f];
+     */
+  
+    [m_camera setFrameLocation:GLKVector3Make(35, 30, 20) withTarget:GLKVector3Make(7, 0, +5) withRoll:0.0f];
 
 }
 
@@ -344,7 +345,6 @@
     {
         // Initialize application managers
         m_globalSettings = [DSGlobalSettings getInstance];
-        m_inputManager = [DSInputManager getInstance];
         m_resourceManager = [DSResourceManager getInstance];
         m_inputManager = [DSInputManager getInstance];
         m_meshReader = [[DSMeshReader alloc] init];

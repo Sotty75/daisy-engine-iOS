@@ -31,7 +31,7 @@
     DSInputManager *m_inputManager;
     DSResourceManager *m_resourceManager;
     DSMeshReader *m_meshReader;
-    DSCamera_New *m_camera;
+    DSCamera *m_camera;
     
     // Application Engine Flags
     BOOL m_isDebugDrawEnabled;
@@ -53,8 +53,8 @@
 - (void) clearScenes;
 
 // Cameras Management
-- (void) addCamera:(DSCamera_New *)camera;
-- (void) removeCamera:(DSCamera_New *)camera;
+- (void) addCamera:(DSCamera *)camera;
+- (void) removeCamera:(DSCamera *)camera;
 - (void) clearCameras;
 
 // OpenGL Version Specific Methods

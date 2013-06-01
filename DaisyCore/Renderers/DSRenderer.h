@@ -14,7 +14,7 @@
 #import "DSRedundantCallsFilter.h"
 
 @class DSSpatial;
-@class DSCamera_New;
+@class DSCamera;
 @class DSNode;
 @class DSLight;
 @class DSGeometry;
@@ -48,7 +48,7 @@
     GLint m_maxLights;
     
     //...current camera
-    DSCamera_New *m_camera;
+    DSCamera *m_camera;
     GLKMatrix4 m_projectionMatrix;
     
     //...single-pass / multi-pass drawing
@@ -81,7 +81,7 @@
     GLboolean m_allowShadingState;
 }
 
-@property (nonatomic, strong) DSCamera_New *Camera;
+@property (nonatomic, strong) DSCamera *Camera;
 @property (nonatomic, strong) DSEffect *LocalEffect;
 @property (nonatomic, strong) DSProgramShader *LocalShader;
 @property (nonatomic, strong) DSGeometry *Geometry;
@@ -125,8 +125,8 @@
 - (void) drawText:(NSString*)text atXPos:(GLint)xPos atYPos:(GLint)yPos withColor:(GLKVector4)color;
 
 //...rendering camera
-- (void) setCamera:(DSCamera_New *)camera;
-- (DSCamera_New*) getCamera;
+- (void) setCamera:(DSCamera *)camera;
+- (DSCamera*) getCamera;
 
 //...full window buffer operations
 - (void) clearColorRenderBuffer;
